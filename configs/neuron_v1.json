@@ -1,0 +1,33 @@
+{
+  "spec_version": "1.0.0",
+  "configuration": "K=2",
+  "units": {
+    "voltage": "mV",
+    "time": "ms",
+    "conductance": "nS",
+    "capacitance": "pF",
+    "current": "pA",
+    "mg_concentration": "mM"
+  },
+  "num_dendrites": 2,
+  "point_neuron": false,
+  "dendritic_mode": "linear",
+  "c_dend_pF": 45.0,
+  "c_soma_pF": 90.0,
+  "c_ais_pF": 23.0,
+  "g_leak_dend_nS": 2.2,
+  "g_leak_soma_nS": 4.3,
+  "g_leak_ais_nS": 1.0,
+  "e_leak_mV": -71.0,
+  "g_axial_dend_soma_nS": 12.0,
+  "g_axial_soma_ais_nS": 40.0,
+  "v_thresh_ais_mV": -38.25,
+  "delta_t_ais_mV": 2.0,
+  "v_peak_ais_mV": 20.0,
+  "v_reset_ais_mV": -50.0,
+  "t_ref_ms": 2.0,
+  "a_ais_nS": 1.0,
+  "b_ais_pA": 40.0,
+  "tau_w_ais_ms": 120.0,
+  "mg_mM": 1.0
+}

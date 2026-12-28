@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "unit_system": {
+    "voltage": "mV",
+    "time": "ms",
+    "conductance": "nS",
+    "capacitance": "pF",
+    "current": "pA",
+    "mg_concentration": "mM"
+  },
+  "open_disagreements": {
+    "specific_membrane_capacitance_Cm": {
+      "status": "OPEN",
+      "papers": [
+        "Eyal et al. 2016 (eLife)",
+        "Gooch et al. 2022 (eLife)"
+      ],
+      "policy": "Fit effective membrane time constant tau_m = R_m * C_m; do not silently choose either specific C_m value."
+    },
+    "vip_sst_disinhibition": {
+      "status": "ANIMAL_MODEL_CAUSAL",
+      "policy": "Keep VIP and SST as evidence_limited_placeholder profiles; do not fabricate human SST/VIP parameter fits."
+    }
+  },
+  "primary_cohort": {
+    "dataset": "AllenInstitute/human_patchseq_excitatory (Dalley et al. 2026)",
+    "commit": "a80766e28a480cd151761df6d50de6663987419d",
+    "human_metadata_sha256": "fdfa04b34b33cc405624e95d2e8d9ecf01f48e872008bcb9f9a983b201ccaae8",
+    "gate4_acute_l23_it_cells": 259,
+    "gate4_unique_donors": 67,
+    "train_donors": 55,
+    "val_donors": 12,
+    "culture_cells_separate_ephys": 43,
+    "culture_cells_separate_fi": 12
+  },
+  "parameters": {
+    "E_L_mV": {
+      "value": -71.0,
+      "unit": "mV",
+      "provenance": "measured_human",
+      "source": "Dalley 2026 Gate-4 acute L2/3 IT median (-71.014 mV)"
+    },
+    "g_L_total_eff_nS": {
+      "value": 9.7,
+      "unit": "nS",
+      "provenance": "fitted_effective",
+      "source": "1000 / R_in_median (103.123 MOhm)"
+    },
+    "C_total_eff_pF": {
+      "value": 203.2,
+      "unit": "pF",
+      "provenance": "fitted_effective",
+      "source": "tau_m (19.558 ms) * g_L_eff (9.697 nS); C_m disagreement kept open"
+    },
+    "V_T_ais_mV": {
+      "value": -38.25,
+      "unit": "mV",
+      "provenance": "measured_human",
+      "source": "Dalley 2026 Gate-4 median AP threshold (-38.250 mV)"
+    },
+    "V_reset_ais_mV": {
+      "value": -50.0,
+      "unit": "mV",
+      "provenance": "measured_human",
+      "source": "Dalley 2026 Gate-4 median fast trough (-49.969 mV)"
+    },
+    "V_peak_ais_mV": {
+      "value": 20.0,
+      "unit": "mV",
+      "provenance": "engineering_provisional",
+      "source": "AdEx detection ceiling"
+    },
+    "Delta_T_ais_mV": {
+      "value": 2.0,
+      "unit": "mV",
+      "provenance": "engineering_provisional",
+      "source": "Provisional AdEx slope factor"
+    },
+    "t_ref_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "provenance": "engineering_provisional",
+      "source": "Consistent with 0.94 ms AP width + refractory"
+    },
+    "a_ais_nS": {
+      "value": 1.0,
+      "unit": "nS",
+      "provenance": "engineering_provisional",
+      "source": "Provisional subthreshold adaptation"
+    },
+    "b_ais_pA": {
+      "value": 40.0,
+      "unit": "pA",
+      "provenance": "engineering_provisional",
+      "source": "Provisional spike-triggered adaptation"
+    },
+    "tau_w_ais_ms": {
+      "value": 120.0,
+      "unit": "ms",
+      "provenance": "engineering_provisional",
+      "source": "Provisional adaptation time constant"
+    },
+    "g_axial_dend_soma_nS": {
+      "value": 12.0,
+      "unit": "nS",
+      "provenance": "engineering_provisional",
+      "source": "Symmetric dendrite-soma coupling"
+    },
+    "g_axial_soma_ais_nS": {
+      "value": 40.0,
+      "unit": "nS",
+      "provenance": "engineering_provisional",
+      "source": "Symmetric soma-AIS coupling"
+    },
+    "E_AMPA_mV": {
+      "value": 0.0,
+      "unit": "mV",
+      "provenance": "measured_human",
+      "source": "Glutamatergic reversal"
+    },
+    "E_NMDA_mV": {
+      "value": 0.0,
+      "unit": "mV",
+      "provenance": "measured_human",
+      "source": "Glutamatergic reversal"
+    },
+    "E_GABA_A_mV": {
+      "value": -75.0,
+      "unit": "mV",
+      "provenance": "cross_species_placeholder",
+      "source": "Default GABA_A reversal"
+    },
+    "mg_mM": {
+      "value": 1.0,
+      "unit": "mM",
+      "provenance": "measured_human",
+      "source": "Jahr & Stevens 1990 physiological Mg2+"
+    },
+    "sst_placeholder": {
+      "value": null,
+      "unit": "N/A",
+      "provenance": "evidence_limited_placeholder",
+      "source": "No local human SST table"
+    },
+    "vip_placeholder": {
+      "value": null,
+      "unit": "N/A",
+      "provenance": "evidence_limited_placeholder",
+      "source": "VIP->SST tagged animal_model_causal"
+    }
+  }
+}

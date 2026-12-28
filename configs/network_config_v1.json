@@ -1,0 +1,45 @@
+{
+  "spec_version": "1.0.0",
+  "motif": "vip_sst_pyr_disinhibition",
+  "evidence_tag": "animal_model_causal",
+  "neurons": [
+    {
+      "id": 0,
+      "role": "VIP_placeholder",
+      "evidence_class": "evidence_limited_placeholder",
+      "K": 1
+    },
+    {
+      "id": 1,
+      "role": "SST_placeholder",
+      "evidence_class": "evidence_limited_placeholder",
+      "K": 1
+    },
+    {
+      "id": 2,
+      "role": "L23_IT_Pyr_provisional",
+      "evidence_class": "human_acute_l23_it_provisional",
+      "K": 2
+    }
+  ],
+  "edges": [
+    {
+      "pre": 0,
+      "post": 1,
+      "target_compartment": "soma",
+      "receptor": "GABA_A",
+      "delay_ms": 1.0,
+      "g_bar_nS": 12.0,
+      "w_init": 1.0
+    },
+    {
+      "pre": 1,
+      "post": 2,
+      "target_compartment": "dend_0",
+      "receptor": "GABA_A",
+      "delay_ms": 1.5,
+      "g_bar_nS": 12.0,
+      "w_init": 1.0
+    }
+  ]
+}

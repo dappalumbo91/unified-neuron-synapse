@@ -1,0 +1,53 @@
+{
+  "spec_version": "1.0.0",
+  "profiles": {
+    "exc_depressing_ampa": {
+      "receptor": "AMPA",
+      "g_bar_nS": 1.5,
+      "delay_ms": 1.0,
+      "u_baseline": 0.45,
+      "tau_d_ms": 250.0,
+      "tau_f_ms": 20.0,
+      "facilitation_enabled": false,
+      "tau_decay_ms": 5.0,
+      "tau_rise_ms": 0.0,
+      "w_init": 1.0
+    },
+    "exc_facilitating_ampa": {
+      "receptor": "AMPA",
+      "g_bar_nS": 1.0,
+      "delay_ms": 1.0,
+      "u_baseline": 0.12,
+      "tau_d_ms": 100.0,
+      "tau_f_ms": 400.0,
+      "facilitation_enabled": true,
+      "tau_decay_ms": 5.0,
+      "tau_rise_ms": 0.0,
+      "w_init": 1.0
+    },
+    "exc_nmda": {
+      "receptor": "NMDA",
+      "g_bar_nS": 0.8,
+      "delay_ms": 1.0,
+      "u_baseline": 0.25,
+      "tau_d_ms": 200.0,
+      "tau_f_ms": 50.0,
+      "facilitation_enabled": true,
+      "tau_decay_ms": 80.0,
+      "tau_rise_ms": 2.0,
+      "w_init": 1.0
+    },
+    "inh_gaba_a": {
+      "receptor": "GABA_A",
+      "g_bar_nS": 3.0,
+      "delay_ms": 1.0,
+      "u_baseline": 0.35,
+      "tau_d_ms": 200.0,
+      "tau_f_ms": 20.0,
+      "facilitation_enabled": false,
+      "tau_decay_ms": 10.0,
+      "tau_rise_ms": 0.0,
+      "w_init": 1.0
+    }
+  }
+}
