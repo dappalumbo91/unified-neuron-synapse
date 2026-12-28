@@ -1,0 +1,593 @@
+{
+  "work_package": "WP4_cuda_profiling_optimization_energy",
+  "protocol_version": "v0.7.1",
+  "gpu_name": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.11.0+cu128",
+  "energy_measurement_policy": "CPU power is unmeasured (null). GPU board power is measured over >=3.0s synchronized windows (N=5 repeats) with idle baseline subtracted; GPU-vs-GPU only.",
+  "idle_baseline_w": {
+    "pre_w": 51.85833333333332,
+    "post_w": 56.85466666666666,
+    "mean_w": 54.35649999999999
+  },
+  "numerical_equivalence": {
+    "cpu_float64": {
+      "max_abs_diff_v_mV": 3.78054032523778e-10,
+      "max_abs_diff_w_pA": 9.947598300641403e-13,
+      "spike_mismatches": 0,
+      "total_spikes_ref": 400,
+      "tolerance_mV": 1e-10,
+      "passed": false
+    },
+    "cpu_float32": {
+      "max_abs_diff_v_mV": 0.13590025901794434,
+      "max_abs_diff_w_pA": 0.001220703125,
+      "spike_mismatches": 0,
+      "total_spikes_ref": 400,
+      "tolerance_mV": 0.0001,
+      "passed": false
+    },
+    "cuda_float64": {
+      "max_abs_diff_v_mV": 3.337921050672321e-10,
+      "max_abs_diff_w_pA": 6.821210263296962e-13,
+      "spike_mismatches": 0,
+      "total_spikes_ref": 400,
+      "tolerance_mV": 1e-10,
+      "passed": false
+    },
+    "cuda_float32": {
+      "max_abs_diff_v_mV": 0.1290569305419922,
+      "max_abs_diff_w_pA": 0.0009307861328125,
+      "spike_mismatches": 0,
+      "total_spikes_ref": 400,
+      "tolerance_mV": 0.0001,
+      "passed": false
+    }
+  },
+  "cuda_profiling_breakdown": {
+    "B256_T100_f64_ref": {
+      "batch_size": 256,
+      "steps": 100,
+      "dtype": "float64",
+      "mode": "ref",
+      "clean_wall_ms": 481.043,
+      "clean_gpu_span_ms": 480.954,
+      "neuron_steps_per_s": 53217.75102995582,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 604.646,
+        "python_and_dispatch_ms": 463.316,
+        "cpu_gpu_sync_ms": 114.984,
+        "host_device_transfer_ms": 26.347,
+        "cuda_kernel_exec_ms": 62.958
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 76.6,
+        "cpu_gpu_sync_pct": 19.0,
+        "host_device_transfer_pct": 4.4
+      },
+      "sync_and_scalar_calls": 5102
+    },
+    "B256_T100_f64_eager_fast": {
+      "batch_size": 256,
+      "steps": 100,
+      "dtype": "float64",
+      "mode": "eager_fast",
+      "clean_wall_ms": 1936.721,
+      "clean_gpu_span_ms": 1936.57,
+      "neuron_steps_per_s": 13218.215072172748,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 1195.586,
+        "python_and_dispatch_ms": 1188.49,
+        "cpu_gpu_sync_ms": 0.007,
+        "host_device_transfer_ms": 7.089,
+        "cuda_kernel_exec_ms": 113.245
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 99.4,
+        "cpu_gpu_sync_pct": 0.0,
+        "host_device_transfer_pct": 0.6
+      },
+      "sync_and_scalar_calls": 2
+    },
+    "B256_T100_f64_cudagraph": {
+      "batch_size": 256,
+      "steps": 100,
+      "dtype": "float64",
+      "mode": "cudagraph",
+      "clean_wall_ms": 67.314,
+      "clean_gpu_span_ms": 67.051,
+      "neuron_steps_per_s": 380307.2169242552,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 182.731,
+        "python_and_dispatch_ms": 182.7,
+        "cpu_gpu_sync_ms": 0.03,
+        "host_device_transfer_ms": 0.0,
+        "cuda_kernel_exec_ms": 53.147
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 100.0,
+        "cpu_gpu_sync_pct": 0.0,
+        "host_device_transfer_pct": 0.0
+      },
+      "sync_and_scalar_calls": 2
+    },
+    "B256_T100_f32_ref": {
+      "batch_size": 256,
+      "steps": 100,
+      "dtype": "float32",
+      "mode": "ref",
+      "clean_wall_ms": 579.388,
+      "clean_gpu_span_ms": 579.28,
+      "neuron_steps_per_s": 44184.54573030055,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 656.449,
+        "python_and_dispatch_ms": 529.828,
+        "cpu_gpu_sync_ms": 97.083,
+        "host_device_transfer_ms": 29.537,
+        "cuda_kernel_exec_ms": 53.662
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 80.7,
+        "cpu_gpu_sync_pct": 14.8,
+        "host_device_transfer_pct": 4.5
+      },
+      "sync_and_scalar_calls": 5102
+    },
+    "B256_T100_f32_cudagraph": {
+      "batch_size": 256,
+      "steps": 100,
+      "dtype": "float32",
+      "mode": "cudagraph",
+      "clean_wall_ms": 55.862,
+      "clean_gpu_span_ms": 55.786,
+      "neuron_steps_per_s": 458272.1706379117,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 141.409,
+        "python_and_dispatch_ms": 141.379,
+        "cpu_gpu_sync_ms": 0.03,
+        "host_device_transfer_ms": 0.0,
+        "cuda_kernel_exec_ms": 42.498
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 100.0,
+        "cpu_gpu_sync_pct": 0.0,
+        "host_device_transfer_pct": 0.0
+      },
+      "sync_and_scalar_calls": 2
+    },
+    "B1024_T200_f32_ref": {
+      "batch_size": 1024,
+      "steps": 200,
+      "dtype": "float32",
+      "mode": "ref",
+      "clean_wall_ms": 2524.545,
+      "clean_gpu_span_ms": 2524.329,
+      "neuron_steps_per_s": 81123.51633650363,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 2546.533,
+        "python_and_dispatch_ms": 1339.09,
+        "cpu_gpu_sync_ms": 1133.438,
+        "host_device_transfer_ms": 74.005,
+        "cuda_kernel_exec_ms": 108.728
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 52.6,
+        "cpu_gpu_sync_pct": 44.5,
+        "host_device_transfer_pct": 2.9
+      },
+      "sync_and_scalar_calls": 10202
+    },
+    "B1024_T200_f32_cudagraph": {
+      "batch_size": 1024,
+      "steps": 200,
+      "dtype": "float32",
+      "mode": "cudagraph",
+      "clean_wall_ms": 721.174,
+      "clean_gpu_span_ms": 720.966,
+      "neuron_steps_per_s": 283981.27886956604,
+      "profiler_breakdown_ms": {
+        "cpu_total_ms": 1302.704,
+        "python_and_dispatch_ms": 1245.001,
+        "cpu_gpu_sync_ms": 57.704,
+        "host_device_transfer_ms": 0.0,
+        "cuda_kernel_exec_ms": 559.636
+      },
+      "profiler_shares_of_cpu_wall_pct": {
+        "python_and_dispatch_pct": 95.6,
+        "cpu_gpu_sync_pct": 4.4,
+        "host_device_transfer_pct": 0.0
+      },
+      "sync_and_scalar_calls": 2
+    }
+  },
+  "speedups": {
+    "cuda_B256_f64_cudagraph_vs_ref": 16.17,
+    "cuda_B256_f32_cudagraph_vs_ref": 10.37,
+    "cuda_B1024_f32_cudagraph_vs_ref": 3.5,
+    "cuda_B256_f64_cudagraph_vs_cpu_4thread": 1.24,
+    "gpu_net_energy_reduction_B256_f64_x": 6.59,
+    "gpu_net_energy_ratio_uan_opt_f32_vs_gru": 198.4
+  },
+  "cpu_4thread_comparison": {
+    "UAN_K2_ref_step_float64": {
+      "wall_s": {
+        "mean": 0.12514262000040616,
+        "sd": 0.004073370512766327,
+        "min": 0.12218659999780357,
+        "max": 0.13216160000592936
+      },
+      "neuron_steps_per_s": {
+        "mean": 204734.15272463876,
+        "sd": 6435.605724718591,
+        "min": 193702.25541194621,
+        "max": 209515.6097351116
+      },
+      "threads": 4,
+      "energy_j": null
+    },
+    "UAN_K2_opt_step_fast_float64": {
+      "wall_s": {
+        "mean": 0.22290399999474175,
+        "sd": 0.011603834580867115,
+        "min": 0.2130804999906104,
+        "max": 0.24267729998973664
+      },
+      "neuron_steps_per_s": {
+        "mean": 115084.5564687798,
+        "sd": 5691.603808611785,
+        "min": 105489.88307139844,
+        "max": 120142.38750673144
+      },
+      "threads": 4,
+      "energy_j": null
+    },
+    "UAN_K2_ref_step_float32": {
+      "wall_s": {
+        "mean": 0.14297652000386735,
+        "sd": 0.007957570755094848,
+        "min": 0.13074570000753738,
+        "max": 0.1510985999921104
+      },
+      "neuron_steps_per_s": {
+        "mean": 179510.96690574958,
+        "sd": 10353.78652160191,
+        "min": 169425.79217369785,
+        "max": 195799.93834232545
+      },
+      "threads": 4,
+      "energy_j": null
+    },
+    "UAN_K2_opt_step_fast_float32": {
+      "wall_s": {
+        "mean": 0.2564911800058326,
+        "sd": 0.019843729965831745,
+        "min": 0.23631150000437628,
+        "max": 0.28472120000515133
+      },
+      "neuron_steps_per_s": {
+        "mean": 100273.7724303548,
+        "sd": 7525.738530571144,
+        "min": 89912.51792819373,
+        "max": 108331.58775398535
+      },
+      "threads": 4,
+      "energy_j": null
+    }
+  },
+  "gpu_long_window_energy": {
+    "UAN_K2_ref_B256_float64": {
+      "n_repeats": 5,
+      "iters_per_repeat": 2,
+      "total_neuron_steps_per_repeat": 51200,
+      "sampler_backend": "nvidia-smi",
+      "mean_power_samples_per_repeat": 33.2,
+      "peak_vram_mb": 10.015232,
+      "wall_s": {
+        "mean": 3.322043799998937,
+        "sd": 0.5107252224325618,
+        "min": 2.635143399995286,
+        "max": 3.848656899994239
+      },
+      "neuron_steps_per_s": {
+        "mean": 15728.462153642118,
+        "sd": 2581.7197029327526,
+        "min": 13303.342264694116,
+        "max": 19429.682650322404
+      },
+      "trials_per_s": {
+        "mean": 157.28462153642118,
+        "sd": 25.81719702932753,
+        "min": 133.03342264694118,
+        "max": 194.29682650322405
+      },
+      "active_power_w": {
+        "mean": 53.77927668375181,
+        "sd": 0.7878144033227532,
+        "min": 52.65571428571428,
+        "max": 54.56657894736843
+      },
+      "idle_power_w": 51.85833333333332,
+      "net_above_idle_power_w": {
+        "mean": 1.9209433504184985,
+        "sd": 0.7878144033227532,
+        "min": 0.7973809523809621,
+        "max": 2.708245614035107
+      },
+      "gross_energy_j_per_1m_neuron_steps": {
+        "mean": 3487.9338746100525,
+        "sd": 527.7092689189856,
+        "min": 2768.2387287528604,
+        "max": 4015.6479025060094
+      },
+      "net_energy_j_per_1m_neuron_steps": {
+        "mean": 123.17499319837006,
+        "sd": 52.70712645108249,
+        "min": 54.54760061848173,
+        "max": 194.3114073184232
+      },
+      "gross_energy_j_per_256_trials": {
+        "mean": 89.29110719001736,
+        "sd": 13.509357284326029,
+        "min": 70.86691145607323,
+        "max": 102.80058630415384
+      },
+      "net_energy_j_per_256_trials": {
+        "mean": 3.1532798258782737,
+        "sd": 1.3493024371477116,
+        "min": 1.3964185758331324,
+        "max": 4.974372027351634
+      }
+    },
+    "UAN_K2_CUDAGraph_B256_float64": {
+      "n_repeats": 5,
+      "iters_per_repeat": 44,
+      "total_neuron_steps_per_repeat": 1126400,
+      "sampler_backend": "nvidia-smi",
+      "mean_power_samples_per_repeat": 38.4,
+      "peak_vram_mb": 8.553472,
+      "wall_s": {
+        "mean": 4.431184960002429,
+        "sd": 0.14044413663093178,
+        "min": 4.262491000001319,
+        "max": 4.629952500006766
+      },
+      "neuron_steps_per_s": {
+        "mean": 254401.457025048,
+        "sd": 8012.358469898261,
+        "min": 243285.43327352795,
+        "max": 264258.6224814672
+      },
+      "trials_per_s": {
+        "mean": 2544.0145702504797,
+        "sd": 80.12358469898254,
+        "min": 2432.8543327352795,
+        "max": 2642.586224814672
+      },
+      "active_power_w": {
+        "mean": 56.59739742943596,
+        "sd": 0.5887659645074566,
+        "min": 56.18589743589744,
+        "max": 57.6339534883721
+      },
+      "idle_power_w": 51.85833333333332,
+      "net_above_idle_power_w": {
+        "mean": 4.739064096102628,
+        "sd": 0.5887659645074566,
+        "min": 4.327564102564118,
+        "max": 5.77562015503878
+      },
+      "gross_energy_j_per_1m_neuron_steps": {
+        "mean": 222.699381663553,
+        "sd": 9.131693033729155,
+        "min": 213.2770298596394,
+        "max": 236.89849701594645
+      },
+      "net_energy_j_per_1m_neuron_steps": {
+        "mean": 18.692042603308668,
+        "sd": 2.8959856543743125,
+        "min": 16.690266386959017,
+        "max": 23.74009852264849
+      },
+      "gross_energy_j_per_256_trials": {
+        "mean": 5.701104170586957,
+        "sd": 0.2337713416634664,
+        "min": 5.459891964406769,
+        "max": 6.064601523608229
+      },
+      "net_energy_j_per_256_trials": {
+        "mean": 0.47851629064470186,
+        "sd": 0.07413723275198239,
+        "min": 0.4272708195061509,
+        "max": 0.6077465221798014
+      }
+    },
+    "UAN_K2_CUDAGraph_B256_float32": {
+      "n_repeats": 5,
+      "iters_per_repeat": 11,
+      "total_neuron_steps_per_repeat": 281600,
+      "sampler_backend": "nvidia-smi",
+      "mean_power_samples_per_repeat": 47.6,
+      "peak_vram_mb": 8.549376,
+      "wall_s": {
+        "mean": 4.466896100001759,
+        "sd": 0.20610889124998477,
+        "min": 4.285786000007647,
+        "max": 4.7494246999995084
+      },
+      "neuron_steps_per_s": {
+        "mean": 63147.16660490036,
+        "sd": 2862.3119237869837,
+        "min": 59291.391650030615,
+        "max": 65705.56719339172
+      },
+      "trials_per_s": {
+        "mean": 631.4716660490037,
+        "sd": 28.623119237869883,
+        "min": 592.9139165003061,
+        "max": 657.0556719339172
+      },
+      "active_power_w": {
+        "mean": 54.75908436418045,
+        "sd": 0.3481445372497546,
+        "min": 54.35173913043478,
+        "max": 55.266078431372556
+      },
+      "idle_power_w": 51.85833333333332,
+      "net_above_idle_power_w": {
+        "mean": 2.900751030847135,
+        "sd": 0.3481445372497546,
+        "min": 2.4934057971014596,
+        "max": 3.4077450980392356
+      },
+      "gross_energy_j_per_1m_neuron_steps": {
+        "mean": 868.8018786791897,
+        "sd": 45.19133046221271,
+        "min": 827.2014298341093,
+        "max": 932.1096518965586
+      },
+      "net_energy_j_per_1m_neuron_steps": {
+        "mean": 46.19610126705275,
+        "sd": 7.577046933157679,
+        "min": 37.94816639756869,
+        "max": 57.47453387759159
+      },
+      "gross_energy_j_per_256_trials": {
+        "mean": 22.24132809418726,
+        "sd": 1.1568980598326457,
+        "min": 21.1763566037532,
+        "max": 23.862007088551902
+      },
+      "net_energy_j_per_256_trials": {
+        "mean": 1.1826201924365503,
+        "sd": 0.19397240148883652,
+        "min": 0.9714730597777586,
+        "max": 1.4713480672663446
+      }
+    },
+    "UAN_K2_CUDAGraph_B1024_float32": {
+      "n_repeats": 5,
+      "iters_per_repeat": 8,
+      "total_neuron_steps_per_repeat": 819200,
+      "sampler_backend": "nvidia-smi",
+      "mean_power_samples_per_repeat": 39.6,
+      "peak_vram_mb": 8.561664,
+      "wall_s": {
+        "mean": 3.7040296999999556,
+        "sd": 0.1432432653656638,
+        "min": 3.558193000004394,
+        "max": 3.9083079999982147
+      },
+      "neuron_steps_per_s": {
+        "mean": 221426.0690365036,
+        "sd": 8456.72182487982,
+        "min": 209604.77014615384,
+        "max": 230229.22028090898
+      },
+      "trials_per_s": {
+        "mean": 2214.260690365036,
+        "sd": 84.56721824879814,
+        "min": 2096.0477014615385,
+        "max": 2302.2922028090898
+      },
+      "active_power_w": {
+        "mean": 56.85422923655292,
+        "sd": 0.6353537530074617,
+        "min": 56.08128205128204,
+        "max": 57.81476190476191
+      },
+      "idle_power_w": 51.85833333333332,
+      "net_above_idle_power_w": {
+        "mean": 4.995895903219602,
+        "sd": 0.6353537530074617,
+        "min": 4.222948717948718,
+        "max": 5.956428571428589
+      },
+      "gross_energy_j_per_1m_neuron_steps": {
+        "mean": 257.1495833634876,
+        "sd": 12.692248287823212,
+        "min": 245.52819309484235,
+        "max": 275.8275103398108
+      },
+      "net_energy_j_per_1m_neuron_steps": {
+        "mean": 22.671059365484332,
+        "sd": 3.746712651594063,
+        "min": 18.48839631201739,
+        "max": 28.417428512124378
+      },
+      "gross_energy_j_per_256_trials": {
+        "mean": 6.583029334105284,
+        "sd": 0.3249215561682741,
+        "min": 6.285521743227965,
+        "max": 7.061184264699156
+      },
+      "net_energy_j_per_256_trials": {
+        "mean": 0.580379119756399,
+        "sd": 0.095915843880808,
+        "min": 0.4733029455876452,
+        "max": 0.7274861699103841
+      }
+    },
+    "Conv_GRU_B256_float32": {
+      "n_repeats": 5,
+      "iters_per_repeat": 8910,
+      "total_neuron_steps_per_repeat": 228096000,
+      "sampler_backend": "nvidia-smi",
+      "mean_power_samples_per_repeat": 27.2,
+      "peak_vram_mb": 28.882944,
+      "wall_s": {
+        "mean": 2.8926798199972836,
+        "sd": 0.03580997396496318,
+        "min": 2.8347785999940243,
+        "max": 2.9236576999974204
+      },
+      "neuron_steps_per_s": {
+        "mean": 78862595.80107862,
+        "sd": 985781.1839546706,
+        "min": 78017341.08620214,
+        "max": 80463426.66777603
+      },
+      "trials_per_s": {
+        "mean": 788625.9580107862,
+        "sd": 9857.811839546752,
+        "min": 780173.4108620214,
+        "max": 804634.2666777604
+      },
+      "active_power_w": {
+        "mean": 70.21658591133006,
+        "sd": 1.0262550105751065,
+        "min": 69.01931034482759,
+        "max": 71.31586206896552
+      },
+      "idle_power_w": 51.85833333333332,
+      "net_above_idle_power_w": {
+        "mean": 18.35825257799673,
+        "sd": 1.0262550105751067,
+        "min": 17.160977011494268,
+        "max": 19.457528735632195
+      },
+      "gross_energy_j_per_1m_neuron_steps": {
+        "mean": 0.8904446696075897,
+        "sd": 0.014908740357959497,
+        "min": 0.8749490245843997,
+        "max": 0.9129426375113133
+      },
+      "net_energy_j_per_1m_neuron_steps": {
+        "mean": 0.2327849371614891,
+        "sd": 0.012607848246897898,
+        "min": 0.21754752433928748,
+        "max": 0.24823998792941424
+      },
+      "gross_energy_j_per_256_trials": {
+        "mean": 0.022795383541954296,
+        "sd": 0.0003816637531637638,
+        "min": 0.02239869502936063,
+        "max": 0.023371331520289623
+      },
+      "net_energy_j_per_256_trials": {
+        "mean": 0.005959294391334121,
+        "sd": 0.0003227609151205864,
+        "min": 0.005569216623085759,
+        "max": 0.006354943690993005
+      }
+    }
+  }
+}

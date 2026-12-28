@@ -1,6 +1,6 @@
 """Unified Neuron-Synapse Architecture (v1.0 specification)."""
 
-__version__ = "0.5.1"
+__version__ = "0.7.1"
 
 from .compartments import dendritic_active_current, nmda_mg_block, surrogate_spike
 from .config import (

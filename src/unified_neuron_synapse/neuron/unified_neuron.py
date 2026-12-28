@@ -103,6 +103,205 @@ class UnifiedNeuronV1:
         v = self.v if v_mV is None else v_mV
         return v @ self.G_ax.T
 
+
+    def _solve_star_schur(
+        self,
+        diag_vals: torch.Tensor,
+        rhs: torch.Tensor,
+        ais_clamped: torch.Tensor,
+        ais_clamp_v: float,
+    ) -> torch.Tensor:
+        """Exact O(N) analytical Schur-complement solve for star-coupled (dendrites <-> soma <-> AIS).
+
+        Eliminates 4x4 matrix construction and cuSOLVER torch.linalg.solve without any CPU-GPU sync.
+        """
+        if self.cfg.point_neuron:
+            v0 = rhs[:, 0] / diag_vals[:, 0]
+            return torch.where(ais_clamped, torch.full_like(v0, ais_clamp_v), v0).unsqueeze(-1)
+
+        K = self.cfg.num_dendrites
+        s = self.soma_idx
+        a = self.spike_idx
+        g_ds = self.cfg.g_axial_dend_soma_nS
+        g_sa = self.cfg.g_axial_soma_ais_nS
+
+        d_d = diag_vals[:, :K] + g_ds
+        d_s = diag_vals[:, s] + (K * g_ds + g_sa)
+        d_a = diag_vals[:, a] + g_sa
+
+        alpha_a_free = rhs[:, a] / d_a
+        beta_a_free = g_sa / d_a
+        alpha_a = torch.where(ais_clamped, torch.full_like(alpha_a_free, ais_clamp_v), alpha_a_free)
+        beta_a = torch.where(ais_clamped, torch.zeros_like(beta_a_free), beta_a_free)
+
+        inv_d_d = 1.0 / d_d
+        schur_s = d_s - (g_ds * g_ds) * inv_d_d.sum(dim=1) - g_sa * beta_a
+        rhs_s = rhs[:, s] + g_ds * (rhs[:, :K] * inv_d_d).sum(dim=1) + g_sa * alpha_a
+        v_s = rhs_s / schur_s
+
+        v_d = (rhs[:, :K] + g_ds * v_s.unsqueeze(-1)) * inv_d_d
+        v_a = alpha_a + beta_a * v_s
+        return torch.cat([v_d, v_s.unsqueeze(-1), v_a.unsqueeze(-1)], dim=1)
+
+    def step_fast(
+        self,
+        i_ext_pA: Optional[torch.Tensor] = None,
+        g_ampa_nS: Optional[torch.Tensor] = None,
+        g_nmda_nS: Optional[torch.Tensor] = None,
+        g_gaba_a_nS: Optional[torch.Tensor] = None,
+        dt_ms: Optional[float] = None,
+        adex_enabled: bool = True,
+        fixed_substeps: Optional[int] = None,
+    ) -> NeuronStepOutput:
+        """Synchronization-free, branchless analytical Schur-complement step (optimized for batched CUDA & CPU)."""
+        dt = float(self.solver.dt_ms if dt_ms is None else dt_ms)
+        if dt <= 0.0:
+            raise ValueError(f"dt_ms must be > 0, got {dt}")
+
+        B = self.batch_size
+        N = self.n_comp
+        idx_a = self.spike_idx
+
+        i_ext = self._zero_comp() if i_ext_pA is None else i_ext_pA.to(device=self.device, dtype=self.dtype)
+        g_ampa = self._zero_comp() if g_ampa_nS is None else g_ampa_nS.to(device=self.device, dtype=self.dtype)
+        g_nmda_raw = self._zero_comp() if g_nmda_nS is None else g_nmda_nS.to(device=self.device, dtype=self.dtype)
+        g_gaba = self._zero_comp() if g_gaba_a_nS is None else g_gaba_a_nS.to(device=self.device, dtype=self.dtype)
+
+        b_nmda = nmda_mg_block(self.v, self.cfg.mg_mM)
+        g_nmda = g_nmda_raw * b_nmda
+
+        i_active = self._zero_comp()
+        if not self.cfg.point_neuron and self.cfg.num_dendrites > 0 and self.cfg.dendritic_mode != "linear":
+            i_active[:, : self.cfg.num_dendrites] = dendritic_active_current(self.v[:, : self.cfg.num_dendrites], self.cfg)
+
+        has_soma_ap = (not self.cfg.point_neuron) and (self.cfg.soma_ap_pulse_g_nS > 0.0)
+        if has_soma_ap:
+            self.soma_ap_g = self.soma_ap_g * math.exp(-dt / self.cfg.soma_ap_pulse_tau_ms)
+
+        is_adex = bool(adex_enabled and self.cfg.spike_mode == "adex")
+        is_lif = bool(adex_enabled and self.cfg.spike_mode == "lif")
+        n_sub = int(fixed_substeps) if fixed_substeps is not None else (self.solver.adex_substeps if is_adex else 1)
+        sub_dt = dt / n_sub
+
+        spiked = torch.zeros((B,), dtype=torch.bool, device=self.device)
+        spike_times = torch.full((B,), float("nan"), dtype=self.dtype, device=self.device)
+
+        C_inv_dt = self.C / sub_dt
+        g_L_E_L = self.g_L * self.E_L
+        exp_w = math.exp(-sub_dt / self.cfg.tau_w_ais_ms)
+        g_syn_tot_base = g_ampa + g_nmda + g_gaba
+        g_syn_e_base = (
+            g_ampa * self.cfg.e_ampa_mV
+            + g_nmda * self.cfg.e_nmda_mV
+            + g_gaba * self.cfg.e_gaba_a_mV
+        )
+        rhs_const = g_L_E_L.unsqueeze(0) + i_ext - i_active
+        diag_base = (C_inv_dt + self.g_L).unsqueeze(0)
+        thresh_v = self.cfg.v_peak_ais_mV if is_adex else self.cfg.v_thresh_ais_mV
+
+        for sub in range(n_sub):
+            t_sub_start = self.t_ms + sub * sub_dt
+            is_ref = self.ref_remaining_ms > 0.0
+
+            if has_soma_ap:
+                g_syn_tot = g_syn_tot_base.clone()
+                g_syn_e = g_syn_e_base.clone()
+                g_syn_tot[:, self.soma_idx] = g_syn_tot[:, self.soma_idx] + self.soma_ap_g
+                g_syn_e[:, self.soma_idx] = g_syn_e[:, self.soma_idx] + self.soma_ap_g * self.cfg.soma_ap_pulse_e_mV
+            else:
+                g_syn_tot = g_syn_tot_base
+                g_syn_e = g_syn_e_base
+
+            diag_vals = diag_base + g_syn_tot
+            rhs = C_inv_dt.unsqueeze(0) * self.v + rhs_const + g_syn_e
+
+            if is_adex:
+                v_a = self.v[:, idx_a]
+                arg = torch.clamp(
+                    (v_a - self.cfg.v_thresh_ais_mV) / self.cfg.delta_t_ais_mV,
+                    max=self.solver.adex_exp_clip_arg,
+                )
+                i_exp = self.g_L[idx_a] * self.cfg.delta_t_ais_mV * torch.exp(arg)
+                i_adex_a = torch.where(is_ref, torch.zeros_like(i_exp), i_exp - self.w_a)
+                rhs = rhs.clone()
+                rhs[:, idx_a] = rhs[:, idx_a] + i_adex_a
+
+            v_prev_a = self.v[:, idx_a]
+            v_next = self._solve_star_schur(diag_vals, rhs, is_ref, self.cfg.v_reset_ais_mV)
+
+            if adex_enabled and (not self.cfg.point_neuron):
+                overshot = (~is_ref) & (v_next[:, idx_a] > self.cfg.v_peak_ais_mV)
+                v_next_iso = self._solve_star_schur(diag_vals, rhs, overshot | is_ref, self.cfg.v_peak_ais_mV)
+                v_a_clamped = torch.clamp(v_next[:, idx_a], max=self.cfg.v_peak_ais_mV + 50.0)
+                v_next_iso = torch.cat([v_next_iso[:, :-1], v_a_clamped.unsqueeze(-1)], dim=1)
+                v_next = torch.where(overshot.unsqueeze(-1), v_next_iso, v_next)
+
+            if is_adex:
+                v_a_mid = 0.5 * (v_prev_a + v_next[:, idx_a])
+                w_inf = self.cfg.a_ais_nS * (v_a_mid - self.cfg.e_leak_mV)
+                self.w_a = self.w_a * exp_w + w_inf * (1.0 - exp_w)
+
+            self.ref_remaining_ms = torch.clamp(self.ref_remaining_ms - sub_dt, min=0.0)
+
+            if is_adex or is_lif:
+                crossed = (~is_ref) & (v_next[:, idx_a] >= thresh_v)
+                dv = torch.clamp(v_next[:, idx_a] - v_prev_a, min=1e-12)
+                frac = torch.clamp((thresh_v - v_prev_a) / dv, 0.0, 1.0)
+                t_exact = t_sub_start + frac * sub_dt
+                first_spike = crossed & (~spiked)
+                spike_times = torch.where(first_spike, t_exact, spike_times)
+                spiked = spiked | crossed
+
+                v_a_reset = torch.where(crossed, torch.full_like(v_next[:, idx_a], self.cfg.v_reset_ais_mV), v_next[:, idx_a])
+                if N > 1:
+                    v_next = torch.cat([v_next[:, :-1], v_a_reset.unsqueeze(-1)], dim=1)
+                else:
+                    v_next = v_a_reset.unsqueeze(-1)
+                if is_adex:
+                    self.w_a = torch.where(crossed, self.w_a + self.cfg.b_ais_pA, self.w_a)
+                self.ref_remaining_ms = torch.where(
+                    crossed,
+                    torch.full_like(self.ref_remaining_ms, self.cfg.t_ref_ms),
+                    self.ref_remaining_ms,
+                )
+                if has_soma_ap:
+                    self.soma_ap_g = torch.where(
+                        crossed,
+                        self.soma_ap_g + self.cfg.soma_ap_pulse_g_nS,
+                        self.soma_ap_g,
+                    )
+
+            self.v = v_next
+
+        self.t_ms += dt
+        return NeuronStepOutput(
+            v_mV=self.v,
+            w_ais_pA=self.w_a,
+            spikes=spiked,
+            spike_times_ms=spike_times,
+            t_ms=self.t_ms,
+        )
+
+    def step_sequence(
+        self,
+        g_ampa_seq_nS: torch.Tensor,
+        dt_ms: Optional[float] = None,
+        adex_enabled: bool = True,
+        fixed_substeps: Optional[int] = None,
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Run a full [T, B, N_comp] conductance sequence without intermediate host syncs or output cloning."""
+        T = int(g_ampa_seq_nS.shape[0])
+        spike_counts = torch.zeros((self.batch_size,), dtype=self.dtype, device=self.device)
+        for t in range(T):
+            out = self.step_fast(
+                g_ampa_nS=g_ampa_seq_nS[t],
+                dt_ms=dt_ms,
+                adex_enabled=adex_enabled,
+                fixed_substeps=fixed_substeps,
+            )
+            spike_counts = spike_counts + out.spikes.to(self.dtype)
+        return self.v, spike_counts
+
     def graded_output(self) -> torch.Tensor:
         """Reserved for v1.1 (Decision 5: spike output only in executable v1.0)."""
         raise NotImplementedError("Graded output interface is reserved for v1.1; executable v1.0 emits discrete spikes.")

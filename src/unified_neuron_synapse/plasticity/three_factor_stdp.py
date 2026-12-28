@@ -178,9 +178,25 @@ class ThreeFactorSTDP:
             self.step_decay(t_end - t_cur)
         self.t_ms = t_end
 
-    def apply_modulator(self, weights: torch.Tensor, delta: float) -> torch.Tensor:
-        """Apply signed teaching/reward-prediction signal delta: w <- clip(w + eta * delta * e, w_min, w_max)."""
+    def apply_modulator(
+        self,
+        weights: torch.Tensor,
+        delta: float,
+        subthreshold_e: Optional[torch.Tensor] = None,
+    ) -> torch.Tensor:
+        """Apply signed teaching/reward-prediction signal delta: w <- clip(w + eta * delta * e_eff, w_min, w_max).
+
+        Optional v0.7.1 silent-output deadlock guards (disabled by default):
+        - subthreshold_e: voltage-gated subthreshold eligibility substituted ONLY where e == 0 and delta > 0.
+        - cfg.e_clip: symmetric bound on effective eligibility magnitude to prevent single-trial collapse.
+        """
         if not self.cfg.enabled:
             return weights
-        updated = weights + (self.cfg.eta * float(delta)) * self.e
+        e_eff = self.e
+        if subthreshold_e is not None and float(delta) > 0.0:
+            sub = subthreshold_e.to(device=self.device, dtype=self.dtype)
+            e_eff = torch.where(e_eff == 0.0, sub, e_eff)
+        if self.cfg.e_clip is not None:
+            e_eff = torch.clamp(e_eff, min=-self.cfg.e_clip, max=self.cfg.e_clip)
+        updated = weights + (self.cfg.eta * float(delta)) * e_eff
         return torch.clamp(updated, min=self.cfg.w_min, max=self.cfg.w_max)

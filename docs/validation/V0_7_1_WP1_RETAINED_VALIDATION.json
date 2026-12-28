@@ -1,0 +1,1634 @@
+{
+  "work_package": "WP1_validate_retained_capabilities",
+  "protocol_version": "v0.7.1",
+  "cap1_signal_integration": {
+    "capability": "1_signal_integration_wp1_audit",
+    "k2_total_params": 10,
+    "pm15_band_inclusive": [
+      9,
+      11
+    ],
+    "passed": true,
+    "decision": "Retain",
+    "delta_k2_minus_p0": 0.5075000000000001,
+    "delta_k2_minus_pm10p": 0.22125000953674312,
+    "delta_k2_minus_pm11p": 0.23750001192092896,
+    "split": {
+      "train": 80,
+      "val": 40,
+      "test": 80,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    },
+    "conditions": {
+      "K2_v061_Calibrated": {
+        "trainable_params": 2,
+        "total_params": 10,
+        "param_delta_vs_k2_pct": 0.0,
+        "within_pm15_band": true,
+        "directed_edges": 4,
+        "test_acc": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "total_wall_s_10seeds": 4.434489799983567,
+        "device": "cpu (1-thread float64 batched)",
+        "per_seed": {
+          "101": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 27.405087855320456,
+            "wall_s": 0.42329350000363775,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "102": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 27.263906630616138,
+            "wall_s": 0.4794084000022849,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "103": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 27.600623183329187,
+            "wall_s": 0.47629659999802243,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "104": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 27.07418969071332,
+            "wall_s": 0.4558872000052361,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "105": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 26.548157475809,
+            "wall_s": 0.43421370000578463,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "106": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 26.31247027010141,
+            "wall_s": 0.4223253999953158,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "107": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 26.8718267149429,
+            "wall_s": 0.4266763999912655,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "108": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 26.71000191787619,
+            "wall_s": 0.44204579999495763,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "109": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 26.62503928913034,
+            "wall_s": 0.4535003999917535,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "110": {
+            "trainable_params": 2,
+            "total_params": 10,
+            "directed_edges": 4,
+            "val_acc": 1.0,
+            "test_acc": 1.0,
+            "branch_selectivity_margin_mv": 26.863360449008894,
+            "wall_s": 0.42084239999530837,
+            "device": "cpu (1-thread float64 batched)"
+          }
+        },
+        "branch_selectivity_margin_mv": {
+          "mean": 26.92746634768479,
+          "sd": 0.4060700361022219,
+          "min": 26.31247027010141,
+          "max": 27.600623183329187
+        }
+      },
+      "P0_AdEx": {
+        "trainable_params": 2,
+        "total_params": 8,
+        "param_delta_vs_k2_pct": -20.0,
+        "within_pm15_band": false,
+        "directed_edges": 4,
+        "test_acc": {
+          "mean": 0.4925,
+          "sd": 0.051099032389186304,
+          "min": 0.4125,
+          "max": 0.575
+        },
+        "total_wall_s_10seeds": 3.1949349000060465,
+        "device": "cpu (1-thread float64 batched)",
+        "per_seed": {
+          "101": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.375,
+            "test_acc": 0.525,
+            "branch_selectivity_margin_mv": 1.5466887113307877,
+            "wall_s": 0.3264026999968337,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "102": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.475,
+            "test_acc": 0.525,
+            "branch_selectivity_margin_mv": 1.6316223751480834,
+            "wall_s": 0.34847709999303333,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "103": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.525,
+            "test_acc": 0.45,
+            "branch_selectivity_margin_mv": -1.6727533483959078,
+            "wall_s": 0.36375910000060685,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "104": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.525,
+            "test_acc": 0.5,
+            "branch_selectivity_margin_mv": -0.004785001593774041,
+            "wall_s": 0.3529325000126846,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "105": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.525,
+            "test_acc": 0.4625,
+            "branch_selectivity_margin_mv": -0.5765983540888797,
+            "wall_s": 0.2867250999988755,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "106": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.375,
+            "test_acc": 0.55,
+            "branch_selectivity_margin_mv": -1.7611098822844014,
+            "wall_s": 0.28656449999834877,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "107": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.375,
+            "test_acc": 0.45,
+            "branch_selectivity_margin_mv": -0.20599738385472932,
+            "wall_s": 0.30443030000606086,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "108": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.475,
+            "test_acc": 0.475,
+            "branch_selectivity_margin_mv": -1.076149178963334,
+            "wall_s": 0.3176456000073813,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "109": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.55,
+            "test_acc": 0.4125,
+            "branch_selectivity_margin_mv": -0.18799601894596663,
+            "wall_s": 0.30249889999686275,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "110": {
+            "trainable_params": 2,
+            "total_params": 8,
+            "directed_edges": 4,
+            "val_acc": 0.55,
+            "test_acc": 0.575,
+            "branch_selectivity_margin_mv": 2.6566575142393205,
+            "wall_s": 0.30549909999535885,
+            "device": "cpu (1-thread float64 batched)"
+          }
+        },
+        "branch_selectivity_margin_mv": {
+          "mean": 0.03495794325911987,
+          "sd": 1.4745251942289337,
+          "min": -1.7611098822844014,
+          "max": 2.6566575142393205
+        }
+      },
+      "ParamMatched_MLP_10p": {
+        "trainable_params": 10,
+        "total_params": 10,
+        "param_delta_vs_k2_pct": 0.0,
+        "within_pm15_band": true,
+        "directed_edges": 10,
+        "test_acc": {
+          "mean": 0.7787499904632569,
+          "sd": 0.19112696586575334,
+          "min": 0.5874999761581421,
+          "max": 1.0
+        },
+        "total_wall_s_10seeds": 5.642136500013294,
+        "device": "cpu (1-thread float32)",
+        "per_seed": {
+          "101": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 0.5874999761581421,
+            "wall_s": 1.374917599998298,
+            "device": "cpu (1-thread float32)"
+          },
+          "102": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 1.296868400007952,
+            "device": "cpu (1-thread float32)"
+          },
+          "103": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 0.6499999761581421,
+            "wall_s": 1.289522200007923,
+            "device": "cpu (1-thread float32)"
+          },
+          "104": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 1.347734599999967,
+            "device": "cpu (1-thread float32)"
+          },
+          "105": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 0.05745340000430588,
+            "device": "cpu (1-thread float32)"
+          },
+          "106": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 0.04115299999830313,
+            "device": "cpu (1-thread float32)"
+          },
+          "107": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 0.05562139999528881,
+            "device": "cpu (1-thread float32)"
+          },
+          "108": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 0.05741870000201743,
+            "device": "cpu (1-thread float32)"
+          },
+          "109": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 0.061314599995967,
+            "device": "cpu (1-thread float32)"
+          },
+          "110": {
+            "trainable_params": 10,
+            "total_params": 10,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 0.060132600003271364,
+            "device": "cpu (1-thread float32)"
+          }
+        }
+      },
+      "ParamMatched_MLP_11p": {
+        "trainable_params": 11,
+        "total_params": 11,
+        "param_delta_vs_k2_pct": 10.0,
+        "within_pm15_band": true,
+        "directed_edges": 10,
+        "test_acc": {
+          "mean": 0.762499988079071,
+          "sd": 0.1710872173755686,
+          "min": 0.5874999761581421,
+          "max": 1.0
+        },
+        "total_wall_s_10seeds": 0.5873883999884129,
+        "device": "cpu (1-thread float32)",
+        "per_seed": {
+          "101": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.5874999761581421,
+            "wall_s": 0.05739259999245405,
+            "device": "cpu (1-thread float32)"
+          },
+          "102": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 0.06490040000062436,
+            "device": "cpu (1-thread float32)"
+          },
+          "103": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.6499999761581421,
+            "wall_s": 0.058233000003383495,
+            "device": "cpu (1-thread float32)"
+          },
+          "104": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 0.05067419999977574,
+            "device": "cpu (1-thread float32)"
+          },
+          "105": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 0.05068329999630805,
+            "device": "cpu (1-thread float32)"
+          },
+          "106": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.637499988079071,
+            "wall_s": 0.05161239999870304,
+            "device": "cpu (1-thread float32)"
+          },
+          "107": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.699999988079071,
+            "wall_s": 0.0537322000018321,
+            "device": "cpu (1-thread float32)"
+          },
+          "108": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 0.7749999761581421,
+            "wall_s": 0.05305679999582935,
+            "device": "cpu (1-thread float32)"
+          },
+          "109": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 0.07355149999784771,
+            "device": "cpu (1-thread float32)"
+          },
+          "110": {
+            "trainable_params": 11,
+            "total_params": 11,
+            "directed_edges": 10,
+            "test_acc": 1.0,
+            "wall_s": 0.07355200000165496,
+            "device": "cpu (1-thread float32)"
+          }
+        }
+      },
+      "LargerRef_MLP_16p": {
+        "trainable_params": 16,
+        "total_params": 16,
+        "param_delta_vs_k2_pct": 60.0,
+        "within_pm15_band": false,
+        "directed_edges": 12,
+        "test_acc": {
+          "mean": 0.7649999976158142,
+          "sd": 0.22312490351057773,
+          "min": 0.5,
+          "max": 1.0
+        },
+        "total_wall_s_10seeds": 0.5333433999767294,
+        "device": "cpu (1-thread float32)",
+        "per_seed": {
+          "101": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 0.5,
+            "extra_evals": {},
+            "wall_s": 0.049598199999309145,
+            "device": "cpu (1-thread float32)"
+          },
+          "102": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 0.5,
+            "extra_evals": {},
+            "wall_s": 0.07073789999412838,
+            "device": "cpu (1-thread float32)"
+          },
+          "103": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 0.75,
+            "extra_evals": {},
+            "wall_s": 0.04979579999053385,
+            "device": "cpu (1-thread float32)"
+          },
+          "104": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.07050699999672361,
+            "device": "cpu (1-thread float32)"
+          },
+          "105": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 0.762499988079071,
+            "extra_evals": {},
+            "wall_s": 0.04117299999052193,
+            "device": "cpu (1-thread float32)"
+          },
+          "106": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 0.637499988079071,
+            "extra_evals": {},
+            "wall_s": 0.038425599996116944,
+            "device": "cpu (1-thread float32)"
+          },
+          "107": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05119569999806117,
+            "device": "cpu (1-thread float32)"
+          },
+          "108": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 0.5,
+            "extra_evals": {},
+            "wall_s": 0.04869360000884626,
+            "device": "cpu (1-thread float32)"
+          },
+          "109": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05817139999999199,
+            "device": "cpu (1-thread float32)"
+          },
+          "110": {
+            "trainable_params": 16,
+            "total_params": 16,
+            "directed_edges": 12,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05504520000249613,
+            "device": "cpu (1-thread float32)"
+          }
+        }
+      },
+      "Conv_MLP_128p": {
+        "trainable_params": 128,
+        "total_params": 128,
+        "param_delta_vs_k2_pct": 1180.0,
+        "within_pm15_band": false,
+        "directed_edges": 108,
+        "test_acc": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "total_wall_s_10seeds": 0.5309577999869362,
+        "device": "cpu (1-thread float32)",
+        "per_seed": {
+          "101": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05970070000330452,
+            "device": "cpu (1-thread float32)"
+          },
+          "102": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05740150000201538,
+            "device": "cpu (1-thread float32)"
+          },
+          "103": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.06017240000073798,
+            "device": "cpu (1-thread float32)"
+          },
+          "104": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05811179999727756,
+            "device": "cpu (1-thread float32)"
+          },
+          "105": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.053866899994318374,
+            "device": "cpu (1-thread float32)"
+          },
+          "106": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.0452958999958355,
+            "device": "cpu (1-thread float32)"
+          },
+          "107": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.05562830000417307,
+            "device": "cpu (1-thread float32)"
+          },
+          "108": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.03964109999651555,
+            "device": "cpu (1-thread float32)"
+          },
+          "109": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.050640999994357117,
+            "device": "cpu (1-thread float32)"
+          },
+          "110": {
+            "trainable_params": 128,
+            "total_params": 128,
+            "directed_edges": 108,
+            "test_acc": 1.0,
+            "extra_evals": {},
+            "wall_s": 0.050498199998401105,
+            "device": "cpu (1-thread float32)"
+          }
+        }
+      }
+    }
+  },
+  "cap2_selective_processing_2x2": {
+    "capability": "2_selective_processing_wp1_2x2_ablation",
+    "split": {
+      "train": 60,
+      "val": 30,
+      "test": 60,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    },
+    "cells": {
+      "OP4a_Off__OP4b_Off": {
+        "op4a_on": false,
+        "op4b_on": false,
+        "trainable_params": 0,
+        "total_params": 8,
+        "directed_edges": 8,
+        "modulation_channels": {
+          "ach_nicotinic": 0.0,
+          "mglur_group1": 0.0,
+          "sst_inhibitory_gain": 1.0,
+          "sst_mglur1_bias_pA": 0.0
+        },
+        "test_acc": {
+          "mean": 0.7733333333333333,
+          "sd": 0.044583116994975296,
+          "min": 0.7166666666666667,
+          "max": 0.85
+        },
+        "dendritic_snr_db": {
+          "mean": -0.07371631047140267,
+          "sd": 0.47621042644179545,
+          "min": -0.7888401527757084,
+          "max": 0.5848905518174797
+        },
+        "total_wall_s_10seeds": 7.173484900034964,
+        "device": "cpu (1-thread float64 batched)",
+        "per_seed": {
+          "101": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.8333333333333334,
+            "test_acc": 0.85,
+            "dendritic_snr_db": -0.7888401527757084,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7393831000081263,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "102": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.7,
+            "test_acc": 0.75,
+            "dendritic_snr_db": 0.4677996454552113,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.6383586000010837,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "103": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.8666666666666667,
+            "test_acc": 0.7333333333333333,
+            "dendritic_snr_db": 0.5848905518174797,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.6443689000006998,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "104": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.6666666666666666,
+            "test_acc": 0.7166666666666667,
+            "dendritic_snr_db": 0.0019834814558043036,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.6611433000070974,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "105": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.7666666666666667,
+            "test_acc": 0.8333333333333334,
+            "dendritic_snr_db": -0.23679046834704437,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7469972999970196,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "106": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.5666666666666667,
+            "test_acc": 0.75,
+            "dendritic_snr_db": 0.30393958299345847,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7306697000021813,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "107": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.7666666666666667,
+            "test_acc": 0.7833333333333333,
+            "dendritic_snr_db": -0.35074496999720073,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7697089000139385,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "108": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.8666666666666667,
+            "test_acc": 0.7333333333333333,
+            "dendritic_snr_db": -0.7304534571385595,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7270062000025064,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "109": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.7333333333333333,
+            "test_acc": 0.8,
+            "dendritic_snr_db": -0.22580429466991983,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7477337000018451,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "110": {
+            "op4a_on": false,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 8,
+            "directed_edges": 8,
+            "val_acc": 0.8333333333333334,
+            "test_acc": 0.7833333333333333,
+            "dendritic_snr_db": 0.23685697649245224,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7681152000004658,
+            "device": "cpu (1-thread float64 batched)"
+          }
+        }
+      },
+      "OP4a_On__OP4b_Off": {
+        "op4a_on": true,
+        "op4b_on": false,
+        "trainable_params": 0,
+        "total_params": 10,
+        "directed_edges": 8,
+        "modulation_channels": {
+          "ach_nicotinic": 0.8,
+          "mglur_group1": 0.6,
+          "sst_inhibitory_gain": 1.4,
+          "sst_mglur1_bias_pA": 48.0
+        },
+        "test_acc": {
+          "mean": 0.7733333333333332,
+          "sd": 0.047919685895217404,
+          "min": 0.6833333333333333,
+          "max": 0.8333333333333334
+        },
+        "dendritic_snr_db": {
+          "mean": -0.12063716605220062,
+          "sd": 0.7111622118697793,
+          "min": -1.179682873387138,
+          "max": 0.9732461862053075
+        },
+        "total_wall_s_10seeds": 4.507288600012544,
+        "device": "cpu (1-thread float64 batched)",
+        "per_seed": {
+          "101": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.8333333333333334,
+            "test_acc": 0.8333333333333334,
+            "dendritic_snr_db": -1.126534472305387,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.4502993000060087,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "102": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.7,
+            "test_acc": 0.75,
+            "dendritic_snr_db": 0.626821490031505,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.422336899995571,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "103": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.8666666666666667,
+            "test_acc": 0.7333333333333333,
+            "dendritic_snr_db": 0.9732461862053075,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.43623890000162646,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "104": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.6666666666666666,
+            "test_acc": 0.6833333333333333,
+            "dendritic_snr_db": -0.028186117137728065,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.4274401000002399,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "105": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.7666666666666667,
+            "test_acc": 0.8166666666666667,
+            "dendritic_snr_db": -0.3504560245904791,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.44899410000653006,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "106": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.6333333333333333,
+            "test_acc": 0.7666666666666667,
+            "dendritic_snr_db": 0.4093596759456896,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.46432079999067355,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "107": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.7666666666666667,
+            "test_acc": 0.8166666666666667,
+            "dendritic_snr_db": -0.4723804070994788,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.44354839999869,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "108": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.8666666666666667,
+            "test_acc": 0.7333333333333333,
+            "dendritic_snr_db": -1.179682873387138,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.4537670999998227,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "109": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.7333333333333333,
+            "test_acc": 0.8,
+            "dendritic_snr_db": -0.3296181209159322,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.48807430001033936,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "110": {
+            "op4a_on": true,
+            "op4b_on": false,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 8,
+            "val_acc": 0.8333333333333334,
+            "test_acc": 0.8,
+            "dendritic_snr_db": 0.27105900273163486,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.4722687000030419,
+            "device": "cpu (1-thread float64 batched)"
+          }
+        }
+      },
+      "OP4a_Off__OP4b_On": {
+        "op4a_on": false,
+        "op4b_on": true,
+        "trainable_params": 0,
+        "total_params": 10,
+        "directed_edges": 10,
+        "modulation_channels": {
+          "ach_nicotinic": 0.0,
+          "mglur_group1": 0.0,
+          "sst_inhibitory_gain": 1.0,
+          "sst_mglur1_bias_pA": 0.0
+        },
+        "test_acc": {
+          "mean": 0.9266666666666667,
+          "sd": 0.035311663515712674,
+          "min": 0.8666666666666667,
+          "max": 0.9666666666666667
+        },
+        "dendritic_snr_db": {
+          "mean": 10.911967085192433,
+          "sd": 0.3232292310645062,
+          "min": 10.443792488179962,
+          "max": 11.356510719443154
+        },
+        "total_wall_s_10seeds": 7.67953010002384,
+        "device": "cpu (1-thread float64 batched)",
+        "per_seed": {
+          "101": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.9666666666666667,
+            "dendritic_snr_db": 10.443792488179962,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7629548000113573,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "102": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.8666666666666667,
+            "test_acc": 0.9333333333333333,
+            "dendritic_snr_db": 11.295459474253832,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7174728999962099,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "103": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.9666666666666667,
+            "dendritic_snr_db": 11.356510719443154,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7626709000032861,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "104": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9,
+            "test_acc": 0.8666666666666667,
+            "dendritic_snr_db": 11.031863555298747,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7364773000008427,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "105": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.8833333333333333,
+            "dendritic_snr_db": 10.71718908719651,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.8182338000042364,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "106": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.9166666666666666,
+            "dendritic_snr_db": 11.128797662321936,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7956896999967285,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "107": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.9666666666666667,
+            "dendritic_snr_db": 10.674946147607978,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7309183000033954,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "108": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.9333333333333333,
+            "dendritic_snr_db": 10.49664345878164,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7504322000022512,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "109": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.9333333333333333,
+            "dendritic_snr_db": 10.85105541009394,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.7972735000075772,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "110": {
+            "op4a_on": false,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 10,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.9,
+            "dendritic_snr_db": 11.123412848746643,
+            "modulation_channels": {
+              "ach_nicotinic": 0.0,
+              "mglur_group1": 0.0,
+              "sst_inhibitory_gain": 1.0,
+              "sst_mglur1_bias_pA": 0.0
+            },
+            "wall_s": 0.807406699997955,
+            "device": "cpu (1-thread float64 batched)"
+          }
+        }
+      },
+      "OP4a_On__OP4b_On": {
+        "op4a_on": true,
+        "op4b_on": true,
+        "trainable_params": 0,
+        "total_params": 12,
+        "directed_edges": 10,
+        "modulation_channels": {
+          "ach_nicotinic": 0.8,
+          "mglur_group1": 0.6,
+          "sst_inhibitory_gain": 1.4,
+          "sst_mglur1_bias_pA": 48.0
+        },
+        "test_acc": {
+          "mean": 0.9766666666666666,
+          "sd": 0.016101529717988266,
+          "min": 0.95,
+          "max": 1.0
+        },
+        "dendritic_snr_db": {
+          "mean": 16.708583622388172,
+          "sd": 0.4527673841896807,
+          "min": 16.06677989258614,
+          "max": 17.36121628867565
+        },
+        "total_wall_s_10seeds": 7.402951100026257,
+        "device": "cpu (1-thread float64 batched)",
+        "per_seed": {
+          "101": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.9833333333333333,
+            "dendritic_snr_db": 16.092684029459615,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.722421900005429,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "102": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9,
+            "test_acc": 0.9833333333333333,
+            "dendritic_snr_db": 17.221271026293174,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.697978600001079,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "103": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 1.0,
+            "dendritic_snr_db": 17.36121628867565,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.6309270000056131,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "104": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.9833333333333333,
+            "dendritic_snr_db": 16.84976592906004,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.7145796999975573,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "105": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 1.0,
+            "test_acc": 0.95,
+            "dendritic_snr_db": 16.4453399429989,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.8208887999935541,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "106": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.95,
+            "dendritic_snr_db": 16.96283424006136,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.7532999999966705,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "107": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 1.0,
+            "test_acc": 0.9833333333333333,
+            "dendritic_snr_db": 16.426300305443664,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.7838413000135915,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "108": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.9833333333333333,
+            "dendritic_snr_db": 16.06677989258614,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.7423296000051778,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "109": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9333333333333333,
+            "test_acc": 0.9666666666666667,
+            "dendritic_snr_db": 16.603981546779583,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.7833838000078686,
+            "device": "cpu (1-thread float64 batched)"
+          },
+          "110": {
+            "op4a_on": true,
+            "op4b_on": true,
+            "trainable_params": 0,
+            "total_params": 12,
+            "directed_edges": 10,
+            "val_acc": 0.9666666666666667,
+            "test_acc": 0.9833333333333333,
+            "dendritic_snr_db": 17.055663022523607,
+            "modulation_channels": {
+              "ach_nicotinic": 0.8,
+              "mglur_group1": 0.6,
+              "sst_inhibitory_gain": 1.4,
+              "sst_mglur1_bias_pA": 48.0
+            },
+            "wall_s": 0.7533003999997163,
+            "device": "cpu (1-thread float64 batched)"
+          }
+        }
+      }
+    },
+    "factorial_effects": {
+      "accuracy": {
+        "main_effect_OP4a_modulation": {
+          "mean": 0.024999999999999984,
+          "sd": 0.013608276348795427,
+          "ci95_low": 0.015265225535531914,
+          "ci95_high": 0.03473477446446806,
+          "t_stat": 5.809475019311125,
+          "p_value": 0.00025641398280399047
+        },
+        "main_effect_OP4b_disinhibition": {
+          "mean": 0.1783333333333333,
+          "sd": 0.04893936787898945,
+          "ci95_low": 0.14332421854725927,
+          "ci95_high": 0.2133424481194073,
+          "t_stat": 11.523228445814688,
+          "p_value": 1.0867632577124535e-06
+        },
+        "interaction_OP4a_x_OP4b": {
+          "mean": 0.04999999999999995,
+          "sd": 0.04444444444444444,
+          "ci95_low": 0.01820635973463708,
+          "ci95_high": 0.08179364026536282,
+          "t_stat": 3.5575623676894232,
+          "p_value": 0.006142684820879256
+        },
+        "simple_effect_OP4a_given_OP4b_Off": {
+          "mean": 1.1102230246251566e-17,
+          "sd": 0.019245008972987532,
+          "ci95_low": -0.013767050074294029,
+          "ci95_high": 0.01376705007429405,
+          "t_stat": 1.8242825833464348e-15,
+          "p_value": 0.9999999999999986
+        },
+        "simple_effect_OP4a_given_OP4b_On": {
+          "mean": 0.049999999999999954,
+          "sd": 0.03142696805273543,
+          "ci95_low": 0.027518501369756216,
+          "ci95_high": 0.0724814986302437,
+          "t_stat": 5.031152949374524,
+          "p_value": 0.0007082552579339504
+        },
+        "simple_effect_OP4b_given_OP4a_Off": {
+          "mean": 0.15333333333333335,
+          "sd": 0.05199715091910043,
+          "ci95_low": 0.11613681233255596,
+          "ci95_high": 0.19052985433411074,
+          "t_stat": 9.3251758219129,
+          "p_value": 6.380612727601471e-06
+        },
+        "simple_effect_OP4b_given_OP4a_On": {
+          "mean": 0.20333333333333328,
+          "sd": 0.05544433311055401,
+          "ci95_low": 0.1636708467457605,
+          "ci95_high": 0.24299581992090608,
+          "t_stat": 11.597153784597939,
+          "p_value": 1.0293778871832422e-06
+        }
+      },
+      "dendritic_snr_db": {
+        "main_effect_OP4a_modulation": {
+          "mean": 2.8748478408074702,
+          "sd": 0.18567634184246776,
+          "ci95_low": 2.742022987395091,
+          "ci95_high": 3.0076726942198495,
+          "t_stat": 48.961903348364345,
+          "p_value": 3.100904925226537e-12
+        },
+        "main_effect_OP4b_disinhibition": {
+          "mean": 13.907452092052106,
+          "sd": 0.21715407108607648,
+          "ci95_low": 13.752109427641036,
+          "ci95_high": 14.062794756463175,
+          "t_stat": 202.52544583023587,
+          "p_value": 8.874924366001905e-18
+        },
+        "interaction_OP4a_x_OP4b": {
+          "mean": 5.843537392776535,
+          "sd": 0.11838091089197514,
+          "ci95_low": 5.7588527906348626,
+          "ci95_high": 5.928221994918208,
+          "t_stat": 156.096853912521,
+          "p_value": 9.23990203574193e-17
+        }
+      }
+    }
+  }
+}

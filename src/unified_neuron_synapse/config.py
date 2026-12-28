@@ -144,12 +144,15 @@ class PlasticityConfig:
     eta: float = 0.1
     w_min: float = 0.0
     w_max: float = 5.0
+    e_clip: float | None = None
 
     def __post_init__(self) -> None:
         if self.tau_pre_ms <= 0.0 or self.tau_post_ms <= 0.0 or self.tau_e_ms <= 0.0:
             raise ValueError("STDP time constants must be > 0")
         if self.w_min < 0.0 or self.w_max < self.w_min:
             raise ValueError("Require 0 <= w_min <= w_max")
+        if self.e_clip is not None and self.e_clip <= 0.0:
+            raise ValueError("e_clip must be > 0 when specified")
 
 
 @dataclass(frozen=True)

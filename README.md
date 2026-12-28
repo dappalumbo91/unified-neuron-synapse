@@ -61,3 +61,12 @@ Apache License 2.0 (see `LICENSE`).
   - **`Refine` (2):** Capability 5 (Associative Learning: `0.772` @ 50ms, `0.693` @ 100ms) and Capability 6 (Generalization: `0.734` OOD, gap `0.032`).
   - **`Reject` (3):** Capability 3 (Temporal Learning: silent-output deadlock on 9/10 seeds; homeostasis `0/10 > 0.75`), Capability 4 (Adaptation: STP+AdEx collapse to `0.500`), and Capability 7 (Stability: plasticity-rigidity deadlock failed `Acc_T2 >= 0.70` in both partial conflict `0.540` and full reversal `0.250`).
 - **Scientific Results Ledger:** 35 total records (19 immutable `v0.6.0` + 8 immutable `v0.6.1` + 8 appended `v0.7.0`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.
+
+## v0.7.1 Staged Remediation Status
+
+- **Frozen Protocol & Immutability:** Executed `docs/validation/V0_7_1_REMEDIATION_PROTOCOL.md` (Option E staged remediation) while keeping `v0.7.0` (`a2fdfca24f71f99507a3700f7a8cc1683e2739ad`) and ledger lines 1–35 byte-identical (`docs/validation/V0_7_1_REMEDIATION_REPORT.md`).
+- **WP1 (Retained Capabilities Validated):** Cap 1 `K2_v061_Calibrated` (`1.000 ± 0.000`, `10p`) outperformed genuinely parameter-matched `ParamMatched_MLP_10p` (`0.779`) and `ParamMatched_MLP_11p` (`0.762`); Cap 2 `2×2` ablation isolated `OP4b` disinhibition (`+0.178`, `p = 1.09e-6`) + `OP4a × OP4b` interaction (`+0.050`, `p = 6.14e-3`) reaching `0.977` combined.
+- **WP2 & WP3 (Failed Mechanisms Remediated):** STDP `A5_Combined_A1_A3` (bounded `|dw|` + subthreshold eligibility) resolved silent-output deadlock (`0.919` ID / `0.908` OOD, `10/10` seeds `> 0.75`); `UAN_STP_AdEx` passed the predeclared Weber-Fechner adaptation benchmark (`0.989` pre-shift, `1.000` steady-state, `0.028` cumulative error, `10/10` seeds recovered in `28.0 ms`).
+- **WP4 (CUDA Profiling & Synchronized GPU Energy):** Branchless Schur-complement `step_fast()` + `CUDAGraph` cut syncs `5,102 -> 2`, reaching `254,401` nsteps/s long-window (`380,307` profiled, `1.24x` faster than 4-thread CPU) and reducing net RTX 5070 GPU energy `6.59x` (`18.69 J/1M nsteps`), while preserving the `198.4x` gap vs cuDNN `Conv_GRU` (`0.233 J/1M`) and keeping CPU energy unmeasured (`null`).
+- **Scientific Results Ledger:** 40 total records (19 `v0.6.0` + 8 `v0.6.1` + 8 `v0.7.0` + 5 appended `v0.7.1`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.
+

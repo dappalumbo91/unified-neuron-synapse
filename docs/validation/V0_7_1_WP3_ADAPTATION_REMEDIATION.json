@@ -1,0 +1,1779 @@
+{
+  "work_package": "WP3_adaptation_remediation",
+  "protocol_version": "v0.7.1",
+  "v070_preshift_diagnosis": {
+    "seed": 101,
+    "pre_shift_acc": 0.5,
+    "post_shift_acc": 0.5,
+    "frac_predicted_class_0_pre": 1.0,
+    "frac_predicted_class_0_post": 1.0,
+    "max_spikes_pre": 0,
+    "max_spikes_post": 0,
+    "mean_soma_vmax_pre_hi_mV": -49.64412947625759,
+    "mean_soma_vmax_pre_lo_mV": -52.71182237524656,
+    "mean_x_resource_pre_end_hi": 0.09130906057475605,
+    "mean_x_resource_pre_end_lo": 0.2916070656617411,
+    "mean_x_resource_post_end_hi": 0.056266414267546284,
+    "theoretical_x_inf_at_200Hz": 0.0847457627118644,
+    "root_cause": "v_thresh_ais_mV=-48 mV (4 mV higher than UAN_Fixed=-52 mV) combined with strong STP depression (u=0.45, tau_rec=120 ms -> x_inf=0.085 at 200 Hz) collapsed effective EPSP by >11x, causing 0 spikes on 100% of pre- and post-shift trials; tie-break (c1 > c0) predicted class 0 on 100% of trials -> exact 0.500 chance."
+  },
+  "preregistered_gate": "Pre-shift >= 0.85 AND steady-state post-shift >= 0.80 AND >= +0.15 over max(UAN_Fixed, P0_LIF) AND cumulative error reduction >= 0.15",
+  "passed_pre_shift_gate": true,
+  "passed_post_shift_gate": true,
+  "passed": true,
+  "decision": "Retain",
+  "delta_ss_over_best_null": 0.5,
+  "cum_error_reduction_vs_best_null": 0.47150000000000003,
+  "window_midpoints_ms": [
+    20.0,
+    60.0,
+    100.0,
+    140.0,
+    180.0
+  ],
+  "conditions": {
+    "UAN_STP_AdEx": {
+      "trainable_params": 1,
+      "total_params": 10,
+      "directed_edges": 2,
+      "pre_shift_acc": {
+        "mean": 0.9890000000000001,
+        "sd": 0.007745966692414841,
+        "min": 0.975,
+        "max": 1.0
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.86,
+        "sd": 0.07090682462060882,
+        "min": 0.775,
+        "max": 1.0
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.02799999999999998,
+        "sd": 0.014181364924121736,
+        "min": 0.0,
+        "max": 0.04499999999999993
+      },
+      "recovery_trajectory_mean": [
+        0.86,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recovery_trajectory_sd": [
+        0.07090682462060882,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovered_seeds_ge_080": 10,
+      "recovery_time_ms": {
+        "mean": 28.0,
+        "sd": 16.865480854231357,
+        "min": 20.0,
+        "max": 60.0
+      },
+      "total_wall_s_10seeds": 20.789753400007612,
+      "device": "cpu (1-thread float64 batched)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.985,
+          "immediate_post_shift_acc": 0.85,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.85,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.030000000000000027,
+          "wall_s": 2.1481436000030953,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "102": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.975,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.0,
+          "wall_s": 2.1399029000021983,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "103": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.95,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.95,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.010000000000000009,
+          "wall_s": 2.185025200000382,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "104": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.98,
+          "immediate_post_shift_acc": 0.875,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.875,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.025000000000000022,
+          "wall_s": 2.2134633000096073,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "105": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.985,
+          "immediate_post_shift_acc": 0.85,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.85,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.030000000000000027,
+          "wall_s": 1.8405726999917533,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "106": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.825,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.825,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.03499999999999992,
+          "wall_s": 2.1041198000020813,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "107": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 0.875,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.875,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.025000000000000022,
+          "wall_s": 2.0908823999925517,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "108": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.775,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.775,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.04499999999999993,
+          "wall_s": 2.123829200005275,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "109": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.99,
+          "immediate_post_shift_acc": 0.775,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.775,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.04499999999999993,
+          "wall_s": 1.891474999996717,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "110": {
+          "trainable_params": 1,
+          "total_params": 10,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.99,
+          "immediate_post_shift_acc": 0.825,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.825,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.03499999999999992,
+          "wall_s": 2.0523393000039505,
+          "device": "cpu (1-thread float64 batched)"
+        }
+      }
+    },
+    "UAN_STP_Only": {
+      "trainable_params": 1,
+      "total_params": 8,
+      "directed_edges": 2,
+      "pre_shift_acc": {
+        "mean": 0.9899999999999999,
+        "sd": 0.007071067811865481,
+        "min": 0.98,
+        "max": 1.0
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.7024999999999999,
+        "sd": 0.07678432999859626,
+        "min": 0.625,
+        "max": 0.85
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.059499999999999977,
+        "sd": 0.015356865999719256,
+        "min": 0.030000000000000027,
+        "max": 0.07499999999999996
+      },
+      "recovery_trajectory_mean": [
+        0.7025,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recovery_trajectory_sd": [
+        0.07678432999859627,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovered_seeds_ge_080": 10,
+      "recovery_time_ms": {
+        "mean": 52.0,
+        "sd": 16.865480854231357,
+        "min": 20.0,
+        "max": 60.0
+      },
+      "total_wall_s_10seeds": 21.224952299991855,
+      "device": "cpu (1-thread float64 batched)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.985,
+          "immediate_post_shift_acc": 0.7,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.7,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.05999999999999994,
+          "wall_s": 2.1896674999879906,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "102": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.98,
+          "immediate_post_shift_acc": 0.85,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.85,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.030000000000000027,
+          "wall_s": 2.1989096000033896,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "103": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.825,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.825,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.03499999999999992,
+          "wall_s": 2.2046583000046667,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "104": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.98,
+          "immediate_post_shift_acc": 0.7,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.7,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.05999999999999994,
+          "wall_s": 2.248312099996838,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "105": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.985,
+          "immediate_post_shift_acc": 0.7,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.7,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.05999999999999994,
+          "wall_s": 1.9335539000021527,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "106": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.625,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.07499999999999996,
+          "wall_s": 2.1934140999946976,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "107": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 0.675,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.675,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.06500000000000006,
+          "wall_s": 2.2072960999939824,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "108": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.625,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.07499999999999996,
+          "wall_s": 2.2182245000003604,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "109": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.99,
+          "immediate_post_shift_acc": 0.65,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.65,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.06999999999999995,
+          "wall_s": 1.9232634000072721,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "110": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 0.5,
+          "pre_shift_acc": 0.995,
+          "immediate_post_shift_acc": 0.675,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.675,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.06500000000000006,
+          "wall_s": 1.9076528000005055,
+          "device": "cpu (1-thread float64 batched)"
+        }
+      }
+    },
+    "UAN_AdEx_Only": {
+      "trainable_params": 1,
+      "total_params": 8,
+      "directed_edges": 2,
+      "pre_shift_acc": {
+        "mean": 0.9534999999999998,
+        "sd": 0.017004901254246255,
+        "min": 0.925,
+        "max": 0.975
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.5125,
+        "sd": 0.017677669529663705,
+        "min": 0.5,
+        "max": 0.55
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 0.5733333333333335,
+        "sd": 0.05524915506867476,
+        "min": 0.525,
+        "max": 0.6916666666666668
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.45,
+        "sd": 0.03922867431979941,
+        "min": 0.3749999999999999,
+        "max": 0.4850000000000001
+      },
+      "recovery_trajectory_mean": [
+        0.5125,
+        0.5175,
+        0.5425,
+        0.5825000000000001,
+        0.595
+      ],
+      "recovery_trajectory_sd": [
+        0.017677669529663705,
+        0.0264837476367845,
+        0.045719555747817345,
+        0.07269609495854794,
+        0.06540472290116192
+      ],
+      "recovered_seeds_ge_080": 0,
+      "recovery_time_ms": null,
+      "total_wall_s_10seeds": 25.015277099999366,
+      "device": "cpu (1-thread float64 batched)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.96,
+          "immediate_post_shift_acc": 0.525,
+          "steady_state_post_shift_acc": 0.6916666666666668,
+          "recovery_trajectory": [
+            0.525,
+            0.525,
+            0.65,
+            0.7,
+            0.725
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.3749999999999999,
+          "wall_s": 2.546248500002548,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "102": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.93,
+          "immediate_post_shift_acc": 0.55,
+          "steady_state_post_shift_acc": 0.6583333333333333,
+          "recovery_trajectory": [
+            0.55,
+            0.575,
+            0.55,
+            0.725,
+            0.7
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.3800000000000001,
+          "wall_s": 2.544715299998643,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "103": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.95,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.55,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.525,
+            0.55,
+            0.575
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.47,
+          "wall_s": 2.5882692000013776,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "104": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.965,
+          "immediate_post_shift_acc": 0.525,
+          "steady_state_post_shift_acc": 0.5583333333333333,
+          "recovery_trajectory": [
+            0.525,
+            0.525,
+            0.5,
+            0.6,
+            0.575
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.45500000000000007,
+          "wall_s": 2.5763036999996984,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "105": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.925,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.525,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.55,
+            0.525
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.4850000000000001,
+          "wall_s": 2.153839499995229,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "106": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.975,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5416666666666666,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.575,
+            0.55
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.475,
+          "wall_s": 2.4399196000013035,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "107": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.96,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5666666666666668,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.575,
+            0.525,
+            0.6
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.45999999999999996,
+          "wall_s": 2.4341917999990983,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "108": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.945,
+          "immediate_post_shift_acc": 0.525,
+          "steady_state_post_shift_acc": 0.55,
+          "recovery_trajectory": [
+            0.525,
+            0.5,
+            0.55,
+            0.525,
+            0.575
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.4650000000000001,
+          "wall_s": 2.4450560999976005,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "109": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.95,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5416666666666666,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.525,
+            0.525,
+            0.575
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.475,
+          "wall_s": 1.9501406000053976,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "110": {
+          "trainable_params": 1,
+          "total_params": 8,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.975,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.55,
+          "recovery_trajectory": [
+            0.5,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.45999999999999996,
+          "wall_s": 3.3365927999984706,
+          "device": "cpu (1-thread float64 batched)"
+        }
+      }
+    },
+    "UAN_Fixed": {
+      "trainable_params": 1,
+      "total_params": 6,
+      "directed_edges": 2,
+      "pre_shift_acc": {
+        "mean": 0.959,
+        "sd": 0.014681810363696812,
+        "min": 0.925,
+        "max": 0.975
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.5025000000000001,
+        "sd": 0.007905694150420955,
+        "min": 0.5,
+        "max": 0.525
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 0.5,
+        "sd": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.4995,
+        "sd": 0.001581138830084191,
+        "min": 0.495,
+        "max": 0.5
+      },
+      "recovery_trajectory_mean": [
+        0.5025000000000001,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "recovery_trajectory_sd": [
+        0.007905694150420955,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovered_seeds_ge_080": 0,
+      "recovery_time_ms": null,
+      "total_wall_s_10seeds": 25.071329099984723,
+      "device": "cpu (1-thread float64 batched)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.955,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.582931999990251,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "102": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.925,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.630574399998295,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "103": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.97,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.6176777000073344,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "104": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 1.5,
+          "pre_shift_acc": 0.955,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.618825300000026,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "105": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.95,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.2213707999908365,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "106": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.96,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.6323699000058696,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "107": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.975,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.5526260000042384,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "108": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.975,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.5805095999967307,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "109": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.96,
+          "immediate_post_shift_acc": 0.525,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.525,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.495,
+          "wall_s": 2.2133050999982515,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "110": {
+          "trainable_params": 1,
+          "total_params": 6,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 2.5,
+          "pre_shift_acc": 0.965,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.42113829999289,
+          "device": "cpu (1-thread float64 batched)"
+        }
+      }
+    },
+    "P0_LIF": {
+      "trainable_params": 1,
+      "total_params": 4,
+      "directed_edges": 2,
+      "pre_shift_acc": {
+        "mean": 0.946,
+        "sd": 0.014298407059684791,
+        "min": 0.925,
+        "max": 0.975
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.5025000000000001,
+        "sd": 0.007905694150420955,
+        "min": 0.5,
+        "max": 0.525
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 0.5,
+        "sd": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.4995,
+        "sd": 0.001581138830084191,
+        "min": 0.495,
+        "max": 0.5
+      },
+      "recovery_trajectory_mean": [
+        0.5025000000000001,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "recovery_trajectory_sd": [
+        0.007905694150420955,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovered_seeds_ge_080": 0,
+      "recovery_time_ms": null,
+      "total_wall_s_10seeds": 4.667612500023097,
+      "device": "cpu (1-thread float64 batched)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 5.5,
+          "pre_shift_acc": 0.925,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.46269220000249334,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "102": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 5.5,
+          "pre_shift_acc": 0.94,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.47069260000716895,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "103": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 6.5,
+          "pre_shift_acc": 0.945,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.47485470000538044,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "104": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 6.5,
+          "pre_shift_acc": 0.975,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.5045192999969004,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "105": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 6.5,
+          "pre_shift_acc": 0.945,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.43101869999372866,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "106": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 7.5,
+          "pre_shift_acc": 0.93,
+          "immediate_post_shift_acc": 0.525,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.525,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.495,
+          "wall_s": 0.4951108000095701,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "107": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 5.5,
+          "pre_shift_acc": 0.94,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.49646260000008624,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "108": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 6.5,
+          "pre_shift_acc": 0.96,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.49169500000425614,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "109": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 5.5,
+          "pre_shift_acc": 0.95,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.40336530000786297,
+          "device": "cpu (1-thread float64 batched)"
+        },
+        "110": {
+          "trainable_params": 1,
+          "total_params": 4,
+          "directed_edges": 2,
+          "calibrated_threshold_spikes": 5.5,
+          "pre_shift_acc": 0.95,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.4372012999956496,
+          "device": "cpu (1-thread float64 batched)"
+        }
+      }
+    },
+    "ParamMatched_MLP_7p": {
+      "trainable_params": 7,
+      "total_params": 7,
+      "directed_edges": 4,
+      "pre_shift_acc": {
+        "mean": 0.8480000019073486,
+        "sd": 0.24018742804584525,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.7425000011920929,
+        "sd": 0.21182081100021374,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 0.7508333345254262,
+        "sd": 0.2162549485374941,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.2514999985694885,
+        "sd": 0.215755132941212,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "recovery_trajectory_mean": [
+        0.7425000011920929,
+        0.7475000023841858,
+        0.75,
+        0.75,
+        0.7525000035762787
+      ],
+      "recovery_trajectory_sd": [
+        0.21182081100021374,
+        0.2203059759293796,
+        0.21634591443935258,
+        0.22110831666130537,
+        0.21488045613542692
+      ],
+      "recovered_seeds_ge_080": 5,
+      "recovery_time_ms": {
+        "mean": 28.0,
+        "sd": 17.88854381999832,
+        "min": 20.0,
+        "max": 60.0
+      },
+      "total_wall_s_10seeds": 8.461389599993709,
+      "device": "cpu (1-thread float32)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 0.5,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 2.035767499997746,
+          "device": "cpu (1-thread float32)"
+        },
+        "102": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.0,
+          "wall_s": 2.0243012999999337,
+          "device": "cpu (1-thread float32)"
+        },
+        "103": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 0.9750000238418579,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            0.9750000238418579,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.004999995231628418,
+          "wall_s": 1.9692947000003187,
+          "device": "cpu (1-thread float32)"
+        },
+        "104": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 0.875,
+          "steady_state_post_shift_acc": 0.899999996026357,
+          "recovery_trajectory": [
+            0.875,
+            0.875,
+            0.875,
+            0.949999988079071,
+            0.875
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.11000000238418584,
+          "wall_s": 1.9462736999994377,
+          "device": "cpu (1-thread float32)"
+        },
+        "105": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 0.5,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.07061119998979848,
+          "device": "cpu (1-thread float32)"
+        },
+        "106": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 0.5,
+          "immediate_post_shift_acc": 0.5,
+          "steady_state_post_shift_acc": 0.5,
+          "recovery_trajectory": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.5,
+          "wall_s": 0.08873800000583287,
+          "device": "cpu (1-thread float32)"
+        },
+        "107": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.0,
+          "wall_s": 0.0854449000034947,
+          "device": "cpu (1-thread float32)"
+        },
+        "108": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 0.699999988079071,
+          "steady_state_post_shift_acc": 0.7333333293596903,
+          "recovery_trajectory": [
+            0.699999988079071,
+            0.675000011920929,
+            0.699999988079071,
+            0.75,
+            0.75
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.28500000238418577,
+          "wall_s": 0.08880240000144113,
+          "device": "cpu (1-thread float32)"
+        },
+        "109": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 0.9850000143051147,
+          "immediate_post_shift_acc": 0.7749999761581421,
+          "steady_state_post_shift_acc": 0.774999996026357,
+          "recovery_trajectory": [
+            0.7749999761581421,
+            0.8500000238418579,
+            0.824999988079071,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          "recovery_time_ms": 60.0,
+          "cumulative_post_shift_error": 0.2100000023841858,
+          "wall_s": 0.06991099999868311,
+          "device": "cpu (1-thread float32)"
+        },
+        "110": {
+          "trainable_params": 7,
+          "total_params": 7,
+          "directed_edges": 4,
+          "pre_shift_acc": 0.9950000047683716,
+          "immediate_post_shift_acc": 0.6000000238418579,
+          "steady_state_post_shift_acc": 0.6000000238418579,
+          "recovery_trajectory": [
+            0.6000000238418579,
+            0.574999988079071,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.6000000238418579
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.4049999833106994,
+          "wall_s": 0.082244899997022,
+          "device": "cpu (1-thread float32)"
+        }
+      }
+    },
+    "Conv_GRU_194p": {
+      "trainable_params": 194,
+      "total_params": 194,
+      "directed_edges": 60,
+      "pre_shift_acc": {
+        "mean": 0.9710000038146973,
+        "sd": 0.04783072342215638,
+        "min": 0.8650000095367432,
+        "max": 1.0
+      },
+      "immediate_post_shift_acc": {
+        "mean": 0.9,
+        "sd": 0.13228756830670577,
+        "min": 0.6499999761581421,
+        "max": 1.0
+      },
+      "steady_state_post_shift_acc": {
+        "mean": 0.8974999964237215,
+        "sd": 0.14082265278076783,
+        "min": 0.5916666587193807,
+        "max": 1.0
+      },
+      "cumulative_post_shift_error": {
+        "mean": 0.10450000166893006,
+        "sd": 0.1354714041203877,
+        "min": 0.0,
+        "max": 0.38500001430511477
+      },
+      "recovery_trajectory_mean": [
+        0.9,
+        0.8850000023841857,
+        0.8924999952316284,
+        0.9049999952316284,
+        0.8949999988079071
+      ],
+      "recovery_trajectory_sd": [
+        0.13228756830670577,
+        0.13080945420672227,
+        0.15636939751204265,
+        0.11595018624184875,
+        0.15625834260497487
+      ],
+      "recovered_seeds_ge_080": 9,
+      "recovery_time_ms": {
+        "mean": 33.333333333333336,
+        "sd": 40.0,
+        "min": 20.0,
+        "max": 140.0
+      },
+      "total_wall_s_10seeds": 7.932534399966244,
+      "device": "cpu (1-thread float32)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 0.9850000143051147,
+          "immediate_post_shift_acc": 0.949999988079071,
+          "steady_state_post_shift_acc": 0.9416666626930237,
+          "recovery_trajectory": [
+            0.949999988079071,
+            0.875,
+            0.949999988079071,
+            0.8999999761581421,
+            0.9750000238418579
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.07000000476837154,
+          "wall_s": 0.803399399999762,
+          "device": "cpu (1-thread float32)"
+        },
+        "102": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.0,
+          "wall_s": 0.7037081000016769,
+          "device": "cpu (1-thread float32)"
+        },
+        "103": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 0.9850000143051147,
+          "immediate_post_shift_acc": 0.925000011920929,
+          "steady_state_post_shift_acc": 0.9166666467984518,
+          "recovery_trajectory": [
+            0.925000011920929,
+            0.824999988079071,
+            0.8999999761581421,
+            0.949999988079071,
+            0.8999999761581421
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.100000011920929,
+          "wall_s": 0.8351509999920381,
+          "device": "cpu (1-thread float32)"
+        },
+        "104": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 0.6499999761581421,
+          "steady_state_post_shift_acc": 0.5916666587193807,
+          "recovery_trajectory": [
+            0.6499999761581421,
+            0.6499999761581421,
+            0.550000011920929,
+            0.6499999761581421,
+            0.574999988079071
+          ],
+          "recovery_time_ms": null,
+          "cumulative_post_shift_error": 0.38500001430511477,
+          "wall_s": 0.8389998999919044,
+          "device": "cpu (1-thread float32)"
+        },
+        "105": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.0,
+          "wall_s": 0.7519127999985358,
+          "device": "cpu (1-thread float32)"
+        },
+        "106": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 0.9850000143051147,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            0.9750000238418579,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.004999995231628418,
+          "wall_s": 0.8396936999924947,
+          "device": "cpu (1-thread float32)"
+        },
+        "107": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 0.8650000095367432,
+          "immediate_post_shift_acc": 0.925000011920929,
+          "steady_state_post_shift_acc": 0.9666666785875956,
+          "recovery_trajectory": [
+            0.925000011920929,
+            0.9750000238418579,
+            1.0,
+            0.925000011920929,
+            0.9750000238418579
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.039999985694885276,
+          "wall_s": 0.8424734000000171,
+          "device": "cpu (1-thread float32)"
+        },
+        "108": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 0.9900000095367432,
+          "immediate_post_shift_acc": 0.675000011920929,
+          "steady_state_post_shift_acc": 0.7166666587193807,
+          "recovery_trajectory": [
+            0.675000011920929,
+            0.675000011920929,
+            0.699999988079071,
+            0.800000011920929,
+            0.6499999761581421
+          ],
+          "recovery_time_ms": 140.0,
+          "cumulative_post_shift_error": 0.30000000000000004,
+          "wall_s": 0.8669134000083432,
+          "device": "cpu (1-thread float32)"
+        },
+        "109": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 1.0,
+          "immediate_post_shift_acc": 1.0,
+          "steady_state_post_shift_acc": 1.0,
+          "recovery_trajectory": [
+            1.0,
+            0.9750000238418579,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.004999995231628418,
+          "wall_s": 0.6757208999915747,
+          "device": "cpu (1-thread float32)"
+        },
+        "110": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "pre_shift_acc": 0.8999999761581421,
+          "immediate_post_shift_acc": 0.875,
+          "steady_state_post_shift_acc": 0.8416666587193807,
+          "recovery_trajectory": [
+            0.875,
+            0.8999999761581421,
+            0.824999988079071,
+            0.824999988079071,
+            0.875
+          ],
+          "recovery_time_ms": 20.0,
+          "cumulative_post_shift_error": 0.1400000095367432,
+          "wall_s": 0.7745617999898968,
+          "device": "cpu (1-thread float32)"
+        }
+      }
+    }
+  }
+}
