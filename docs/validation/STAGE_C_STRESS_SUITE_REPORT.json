@@ -1,0 +1,174 @@
+{
+  "suite": "Stage C - 19-Test Numerical Stress Suite",
+  "version": "v0.4.0",
+  "total_tests": 19,
+  "passed": 19,
+  "failed": 0,
+  "gate_passed": true,
+  "cuda_available": true,
+  "device_name": "NVIDIA GeForce RTX 5070",
+  "results": [
+    {
+      "id": "N-01",
+      "name": "rest_stability",
+      "max_drift_mV": 9.947598300641403e-14,
+      "passed": true
+    },
+    {
+      "id": "N-02",
+      "name": "sign_convention",
+      "v_pos": -68.0841207335856,
+      "v_neg": -73.9158792664155,
+      "v_ampa": -61.55799894961976,
+      "v_gaba": -71.53194372114864,
+      "passed": true
+    },
+    {
+      "id": "N-03",
+      "name": "passive_cable_steady_state_analytic",
+      "max_err_mV": 8.918660874712714e-06,
+      "passed": true
+    },
+    {
+      "id": "N-04",
+      "name": "axial_current_conservation",
+      "max_abs_sum_pA": 1.1368683772161603e-12,
+      "passed": true
+    },
+    {
+      "id": "N-05",
+      "name": "dt_convergence_vs_scipy_dop853_radau",
+      "dop853_vs_radau_diff_mV": 2.877698079828406e-10,
+      "err_0.1ms_mV": 0.020563799161557483,
+      "err_0.05ms_mV": 0.01028890327805243,
+      "err_0.025ms_mV": 0.005146210323928813,
+      "order_0.1_to_0.05": 0.9990176173692005,
+      "order_0.05_to_0.025": 0.9995068838095549,
+      "passed": true
+    },
+    {
+      "id": "N-06",
+      "name": "adex_fi_and_boundedness",
+      "subthreshold_err_vs_dop853_mV": 0.009771274119195539,
+      "fi_counts_150ms": [
+        0,
+        0,
+        17,
+        30,
+        43
+      ],
+      "passed": true
+    },
+    {
+      "id": "N-07",
+      "name": "reset_and_refractory_ais_only",
+      "spike_t_ms": 16.65000038609302,
+      "soma_at_spike_mV": 2732.2388686539934,
+      "ais_clamped_steps": 18,
+      "soma_integrated_during_ref": true,
+      "passed": true
+    },
+    {
+      "id": "N-08",
+      "name": "inhibition_location_and_egaba",
+      "epsp_ais_mV": {
+        "dend_0": -65.09983842749122,
+        "soma": -65.20426272395625,
+        "ais": -66.64664989836187
+      },
+      "v_regimes_mV": {
+        "-75.0": -72.66543556943714,
+        "-71.0": -71.0000000000001,
+        "-65.0": -68.50184664584603
+      },
+      "passed": true
+    },
+    {
+      "id": "S-01",
+      "name": "tm_pulse_train_analytic",
+      "max_err": 0.0,
+      "passed": true
+    },
+    {
+      "id": "S-02",
+      "name": "stp_recovery_analytic",
+      "max_err": 0.0,
+      "passed": true
+    },
+    {
+      "id": "S-03",
+      "name": "delay_simultaneous_and_weight_capture",
+      "g_arrival_nS": [
+        1.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "S-04",
+      "name": "receptor_kernel_analytic",
+      "single_exp_err": 1.7763568394002505e-15,
+      "biexp_peak_err": 8.985341186651397e-07,
+      "passed": true
+    },
+    {
+      "id": "S-05",
+      "name": "nmda_jahr_stevens_block",
+      "max_err": 0.0,
+      "B_values": [
+        0.04447,
+        0.23016,
+        0.78118,
+        0.97708
+      ],
+      "passed": true
+    },
+    {
+      "id": "S-06",
+      "name": "conductance_shunting",
+      "v_rest_shunt": -71.00000000000006,
+      "v_exc": -64.94102770027057,
+      "v_shunt": -67.91837343283512,
+      "passed": true
+    },
+    {
+      "id": "S-07",
+      "name": "weight_placement_ppr_invariance",
+      "ppr_diff": 0.0,
+      "linear_scale_err": 0.0,
+      "passed": true
+    },
+    {
+      "id": "L-01",
+      "name": "eligibility_decay_and_stp_independence",
+      "decay_err": 0.0,
+      "stp_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "L-02",
+      "name": "weight_bounds",
+      "w_hi": 3.0,
+      "w_lo": 0.0,
+      "passed": true
+    },
+    {
+      "id": "G-01",
+      "name": "surrogate_gradient_check",
+      "grads": [
+        0.5,
+        2.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "id": "X-01",
+      "name": "determinism_cpu_vs_cuda",
+      "cpu_repeat_err": 0.0,
+      "cuda_available": true,
+      "cpu_vs_cuda_err_mV": 2.2737367544323206e-12,
+      "passed": true
+    }
+  ]
+}

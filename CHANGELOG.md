@@ -2,6 +2,11 @@
 
 All notable changes to the Unified Neuron-Synapse Architecture are documented in this file.
 
+## [0.4.0] - 2026-12-27 — Stage C / Mandatory Numerical Gate: 19-Test Stress Suite
+- Implemented complete 19-test numerical stress suite (`N-01..N-08`, `S-01..S-07`, `L-01..L-02`, `G-01`, `X-01`).
+- Verified first-order convergence across `0.1 / 0.05 / 0.025 ms` against independent SciPy `DOP853` and `Radau` reference solutions.
+- Verified CPU vs. NVIDIA RTX 5070 CUDA float64 parity (`X-01`) and published `docs/validation/STAGE_C_STRESS_SUITE_REPORT.{json,md}`.
+
 ## [0.3.0] - 2026-12-27 — Stage B / Gate G2: Dynamic Synapse v1 + Pluggable Three-Factor STDP
 - Implemented `DynamicSynapseV1` with single non-negative weight `w_e >= 0` applied once to `g_bar` and conductance handoff.
 - Implemented exact continuous-time Tsodyks-Markram STP (`u, x`) with explicit `facilitation_enabled` flag and single/bi-exponential receptor kernels.
