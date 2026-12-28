@@ -13,7 +13,26 @@ from .config import (
     SynapseConfig,
 )
 from .modulation import NeuromodulatorState
-from .network import DirectedEdge, MicrocircuitNetworkV1, build_vip_sst_pyr_circuit
+from .network import (
+    AdaptationMechanismConfig,
+    ConsolidationHook,
+    ConsolidationHookConfig,
+    CoordinationMechanismConfig,
+    DirectedEdge,
+    IntegratedLearningNetwork,
+    IntegratedNetworkConfig,
+    LayerConfig,
+    MicrocircuitNetworkV1,
+    ModularReadoutHead,
+    NetworkAccounting,
+    PlasticityMechanismConfig,
+    ReadoutHeadConfig,
+    ReadoutOutput,
+    RoutingConnectionConfig,
+    TrialResult,
+    UnitMechanismConfig,
+    build_vip_sst_pyr_circuit,
+)
 from .neuron import NeuronStepOutput, UnifiedNeuronV1, solve_neuron_reference
 from .plasticity import ThreeFactorSTDP
 from .precision import (
@@ -55,6 +74,21 @@ __all__ = [
     "DirectedEdge",
     "MicrocircuitNetworkV1",
     "build_vip_sst_pyr_circuit",
+    "AdaptationMechanismConfig",
+    "ConsolidationHook",
+    "ConsolidationHookConfig",
+    "CoordinationMechanismConfig",
+    "IntegratedLearningNetwork",
+    "IntegratedNetworkConfig",
+    "LayerConfig",
+    "ModularReadoutHead",
+    "NetworkAccounting",
+    "PlasticityMechanismConfig",
+    "ReadoutHeadConfig",
+    "ReadoutOutput",
+    "RoutingConnectionConfig",
+    "TrialResult",
+    "UnitMechanismConfig",
     "nmda_mg_block",
     "dendritic_active_current",
     "surrogate_spike",

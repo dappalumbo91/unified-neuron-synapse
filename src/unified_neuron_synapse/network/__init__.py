@@ -1,3 +1,39 @@
+from .integrated_core import (
+    AdaptationMechanismConfig,
+    ConsolidationHook,
+    ConsolidationHookConfig,
+    CoordinationMechanismConfig,
+    IntegratedLearningNetwork,
+    IntegratedNetworkConfig,
+    LayerConfig,
+    ModularReadoutHead,
+    NetworkAccounting,
+    PlasticityMechanismConfig,
+    ReadoutHeadConfig,
+    ReadoutOutput,
+    RoutingConnectionConfig,
+    TrialResult,
+    UnitMechanismConfig,
+)
 from .microcircuit import DirectedEdge, MicrocircuitNetworkV1, build_vip_sst_pyr_circuit
 
-__all__ = ["DirectedEdge", "MicrocircuitNetworkV1", "build_vip_sst_pyr_circuit"]
+__all__ = [
+    "AdaptationMechanismConfig",
+    "ConsolidationHook",
+    "ConsolidationHookConfig",
+    "CoordinationMechanismConfig",
+    "DirectedEdge",
+    "IntegratedLearningNetwork",
+    "IntegratedNetworkConfig",
+    "LayerConfig",
+    "MicrocircuitNetworkV1",
+    "ModularReadoutHead",
+    "NetworkAccounting",
+    "PlasticityMechanismConfig",
+    "ReadoutHeadConfig",
+    "ReadoutOutput",
+    "RoutingConnectionConfig",
+    "TrialResult",
+    "UnitMechanismConfig",
+    "build_vip_sst_pyr_circuit",
+]

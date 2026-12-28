@@ -4,7 +4,7 @@ Standardized 20-field experimental record for **Unified Neuron-Synapse Architect
 Every benchmark, correspondence test, and learning experiment (positive, negative, or null)
 is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 
-**Total Logged Records:** 46
+**Total Logged Records:** 48
 
 | Experiment ID | Version | Mechanisms | Baseline | Primary Metric(s) | Time (s) | Energy | Decision |
 |---|---|---|---|---|---:|---|---|
@@ -54,6 +54,8 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 | `v072_wp3_cap5_associative_learning_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, eligibility_traces_delayed_association | UAN_Fixed, UAN_STP_Only, ParamMatched_Linear_8p, Conv_GRU_230p | A5_acc_25ms=0.9617, A5_acc_50ms=0.9517, A5_acc_100ms=0.9467, A5_delay_sensitivity_25_minus_100=0.0150 | 2474.36 | cpu_energy_j=None | **Retain** |
 | `v072_wp3_cap6_generalization_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, K2_v061_compartmental_profile | ParamMatched_Linear_8p, Conv_MLP_130p, Conv_GRU_230p | Full_A5_id=0.9183, Full_A5_mean_ood=0.8539, Full_A5_gap=0.0644, Full_A5_ood_jitter_4ms=0.8983 | 979.01 | cpu_energy_j=None | **Refine** |
 | `v072_wp3_cap7_stability_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, UAN_ThreeFactor_STDP_A5_Homeostatic | UAN_Fixed, ParamMatched_Linear_8p, Conv_MLP_130p, Conv_GRU_230p | partial_A5_t1_before=0.8350, partial_A5_t2=0.6200, partial_A5_t1_after=0.5850, partial_A5_forgetting=0.2500 | 2348.39 | cpu_energy_j=None | **Refine** |
+| `v080_phase1_precision_policy_mixed_precision_audit` | `v0.8.0-phase1` | PrecisionPolicy, K2_compartmental_adex, DynamicSynapseV1_STP, ThreeFactorSTDP_A5_bounded_step_subthreshold, mixed_f32_f64_receptor_buffers | cpu_float64 reference; historical v0.7.2 WP1 pure-float32 bound-hit discrepancy rate 0.0559375 | ref_id_acc_mean=0.8900, ref_ood_acc_mean=0.8975, mixed_precision_verified=True, cuda_float64={'id_acc_mean': 0.89, 'ood_acc_mean': 0.8975, 'max_seed_abs_diff': 0.0, 'probe_1b_gates_passed': 15, 'probe_1b_gates_total': 15, 'all_gates_passed': True, 'bound_hit_diff_count': 0, 'bound_hit_diff_rate': 0.0, 'w_final_mae': 2.067096493973963e-15} | 7640.87 | cpu_energy_j=None | **Retain** |
+| `v080_phase2_integrated_core_cap3_cap4_cap5_regressions` | `v0.8.0-phase2` | IntegratedLearningNetwork, K2_compartmental_adex, ThreeFactorSTDP_A5_bounded_step_subthreshold, DynamicSynapseV1_STP_AdEx, OP4a_neuromodulation_switchable, OP4b_VIP_SST_Pyr_switchable, ModularReadoutHead, PrecisionPolicy_cpu_float64 | v0.7.2 published float64 baselines (Cap 3 ID 0.9163 / OOD 0.8925; Cap 4 pre 0.9875 / ss 0.9983 / 24.0 ms; Cap 5 25/50/100ms 0.9617/0.9517/0.9467) and mechanism-off ablations | cap3_fresh_id_mean=0.9163, cap3_fresh_ood_mean=0.8925, cap3_seeds_passed_075=8, cap3_op4ab_fresh_id_mean=0.9163 | 1538.49 | cpu_energy_j=None | **Retain** |
 
 ## Per-Experiment Notes & Failure Conditions
 
@@ -332,3 +334,15 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 - **Split:** 60 Task 1 train / 60 Task 2 train / 40 Task 1 test / 40 Task 2 test per regime (partial_conflict, full_reversal) per seed | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
 - **Result:** Cap 7 with A5: partial_conflict failed (T2 0.6200, joint 0.6025 vs ParamMatched 0.8900); full_reversal regime passed narrowly (T2 0.7625, joint 0.5038 vs 0.5000) but with catastrophic forgetting 0.5900. Overall failed. Refine.
 - **Failure conditions:** partial_conflict_task2_acquisition_failed (A5 T2 0.62 < 0.70, 0/10 seeds; joint 0.6025 vs 0.8900); partial forgetting 0.25 not interpretable as stability, full_reversal_catastrophic_forgetting (A5 T1 after 0.245, forgetting 0.59) despite narrow regime pass (joint 0.50375 vs 0.5), homeostatic_variant_did_not_repair (partial T2 0.5825, full T2 0.65)
+
+### `v080_phase1_precision_policy_mixed_precision_audit` (`v0.8.0-phase1` — **Retain**)
+- **Dataset:** synthetic_precision_audit_k2_adex_and_cap3_microcircuit_v0.7.2
+- **Split:** Probe 1A: B=16, T=200 steps, step and step_fast; Probe 1B: 80 train / 80 fresh ID / 80 fresh OOD per seed | **Seed(s):** `[201, 202, 203, 204, 205]`
+- **Result:** cuda_float64, cpu_mixed_f32_f64 and cuda_mixed_f32_f64 passed all applicable Probe 1A gates and all 15/15 frozen Probe 1B gates. Bound-hit discrepancy was 0 in every mode, and ID/OOD accuracy matched the reference for all 5 seeds (mean ID 0.8900, OOD 0.8975). mixed_f32_f64 is verified as an optional mode; cpu_float64 remains the default, cuda_float64 the verified CUDA path, and float32_inference_only remains blocked for online learning. Mixed modes are not bitwise-identical to float64 and do not meet the informational strict float64 identity column for v_mae, spike_time_max and elig_max. Phase 1 gate passed; Phase 2 starts on verified float64.
+- **Failure conditions:** 
+
+### `v080_phase2_integrated_core_cap3_cap4_cap5_regressions` (`v0.8.0-phase2` — **Retain**)
+- **Dataset:** synthetic_cap3_seq_cap4_adaptation_cap5_delayed_assoc_v0.7.2_frozen_rng
+- **Split:** Cap 3: 80/40/80+80 fresh ID/OOD; Cap 4: 200 train / 200 test fresh streams; Cap 5: 60/30/60 per gap (25, 50, 100 ms) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** Configuration-driven IntegratedLearningNetwork passed all Phase 2 Cap 3, Cap 4, and Cap 5 regression gates in verified cpu_float64 with exact parity to v0.7.2 baselines: Cap 3 ID 0.9163 / OOD 0.8925 (8/10 > 0.75, identical with OP4a/OP4b enabled); Cap 4 pre-shift 0.9875 / steady-state 0.9983 (+0.4983 vs fixed ablation, 24.0 ms recovery, 10/10); Cap 5 25/50/100 ms = 0.9617 / 0.9517 / 0.9467 (10/10 >= 0.75). Phase 2 gate passed; proceed to Phase 3.
+- **Failure conditions:**
