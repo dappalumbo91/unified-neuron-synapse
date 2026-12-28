@@ -4,7 +4,7 @@ Standardized 20-field experimental record for **Unified Neuron-Synapse Architect
 Every benchmark, correspondence test, and learning experiment (positive, negative, or null)
 is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 
-**Total Logged Records:** 35
+**Total Logged Records:** 46
 
 | Experiment ID | Version | Mechanisms | Baseline | Primary Metric(s) | Time (s) | Energy | Decision |
 |---|---|---|---|---|---:|---|---|
@@ -43,6 +43,17 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 | `v070_cap6_generalization` | `v0.7.0` | ThreeFactorSTDP, K2_compartmental_comparison | ParamMatched_Linear_8p; Conv_MLP_130p(128p); Conv_GRU_230p | UAN_STDP_ood=0.7344, UAN_STDP_gap=0.0322, UAN_Full_ood=0.6711, ParamMatched_Linear_ood=0.9622 | 784.04 | not_measured_cpu_boundary | **Refine** |
 | `v070_cap7_stability` | `v0.7.0` | ThreeFactorSTDP_online_zero_replay | UAN_Fixed; UAN_STP_Only; ParamMatched_Linear_8p; Conv_MLP_130p(128p); Conv_GRU_230p | UAN_partial_T2=0.5400, UAN_partial_joint=0.6375, UAN_full_T2=0.2500, UAN_full_joint=0.4925 | 1224.53 | not_measured_cpu_boundary | **Reject** |
 | `v070_runtime_batched_cpu_vs_cuda` | `v0.7.0` | K2_batched_CPU_reference, K2_naive_step_CUDA, Conv_GRU_same_device_reference | Same-device Conv_GRU_batched_float32 (CPU-vs-CPU and GPU-vs-GPU) | cpu_K2_f64_nsteps_s=262416.9000, cpu_K2_f32_nsteps_s=212440.2000, cuda_K2_f64_nsteps_s=53533.2000, cuda_K2_f32_nsteps_s=53685.9000 | 0.58 | cpu_energy_j=unmeasured_never_compared_to_gpu, cuda_K2_f64_j=11.2, cuda_K2_f32_j=17.14, cuda_GRU_f32_j=0.01736 | **Retain** |
+| `v071_wp1_cap1_param_matched_audit` | `v0.7.1` | K2_v061_Calibrated, NMDA_Mg_block, active_dendrite, shunting_inhibition | P0_AdEx (8p), ParamMatched_MLP_10p (0% delta), ParamMatched_MLP_11p (+10% delta), LargerRef_MLP_16p (+60% relabeled), Conv_MLP_128p | K2_v061_Calibrated=1.0000, P0_AdEx=0.4925, ParamMatched_MLP_10p=0.7788, ParamMatched_MLP_11p=0.7625 | 14.39 | cpu_energy_j=None | **Retain** |
+| `v071_wp1_cap2_2x2_factorial_ablation` | `v0.7.1` | K2_dendritic_gating, OP4a_neuromodulation_2x2, OP4b_VIP_SST_PYR_disinhibition_2x2 | OP4a_Off__OP4b_Off (0.773) and all 2x2 factorial cells on fixed K2 | OP4a_Off__OP4b_Off=0.7733, OP4a_On__OP4b_Off=0.7733, OP4a_Off__OP4b_On=0.9267, OP4a_On__OP4b_On=0.9767 | 26.76 | cpu_energy_j=None | **Retain** |
+| `v071_wp2_cap3_stdp_deadlock_remediation` | `v0.7.1` | ThreeFactorSTDP_delayed_arrival, e_clip_bounded_step_A1, subthreshold_eligibility_A3, A5_Combined_A1_A3 | A0_v070_Baseline (preserved failure), A1..A4 individual ablations, BagOfEvents_4p, ParamMatched_Linear_8p, Conv_GRU_194p | A0_v070_id=0.5413, A0_v070_ood=0.5488, A0_seeds_gt_075=1, A1_id=0.8475 | 1146.98 | cpu_energy_j=None | **Retain** |
+| `v071_wp3_cap4_adaptation_remediation` | `v0.7.1` | DynamicSynapseV1_STP_depression, AdEx_somatic_adaptation, UAN_STP_AdEx | UAN_Fixed (6p), P0_LIF (4p), UAN_STP_Only (8p), UAN_AdEx_Only (8p), ParamMatched_MLP_7p, Conv_GRU_194p | UAN_STP_AdEx_pre=0.9890, UAN_STP_AdEx_imm=0.8600, UAN_STP_AdEx_ss=1.0000, UAN_STP_AdEx_cum_err=0.0280 | 20.79 | cpu_energy_j=None | **Retain** |
+| `v071_wp4_cuda_profile_schur_cudagraph_energy` | `v0.7.1` | UnifiedNeuronV1_step_fast_star_schur, torch_cuda_CUDAGraph_replay | UAN_K2_ref_step (CUDA & 4-thread CPU), Conv_GRU_B256_float32 (same-GPU energy ref) | spike_mismatches_all_modes=0, total_spikes_ref=400, max_abs_diff_v_mV_cuda_f64=0.0000, max_abs_diff_v_mV_cuda_f32=0.1291 | 93.80 | cpu_energy_j=None, idle_baseline_w=51.8583, UAN_K2_ref_B256_f64_net_j_per_1m=123.175, UAN_K2_CUDAGraph_B256_f64_net_j_per_1m=18.692, UAN_K2_CUDAGraph_B256_f32_net_j_per_1m=46.196, UAN_K2_CUDAGraph_B1024_f32_net_j_per_1m=22.671, Conv_GRU_B256_f32_net_j_per_1m=0.2328, gpu_net_energy_reduction_B256_f64_x=6.59, gpu_net_energy_ratio_uan_f32_vs_gru=198.4 | **Retain** |
+| `v072_wp1_float32_numerical_behavioral_audit` | `v0.7.2` | K2_compartmental_adex, DynamicSynapseV1_STP, ThreeFactorSTDP_A5_bounded_step_subthreshold, step_fast_CUDAGraph | CPU float64 reference (vs CUDA float64, CPU float32, CUDA float32) | ref_id_acc_mean=0.8900, ref_ood_acc_mean=0.8975, cuda_f64_all_gates_passed=True, cpu_f32_all_gates_passed=False | 4051.92 | cpu_energy_j=None | **Refine** |
+| `v072_wp2_cap3_a5_stdp_regression` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, DynamicSynapseV1_delayed_arrival | v0.7.1 A5_Combined_A1_A3 (0.919 ID / 0.908 OOD, 10/10 seeds > 0.75) | f64_fresh_id_mean=0.9163, f64_fresh_ood_mean=0.8925, f64_seeds_passed_075=8, f32_fresh_id_mean=0.9163 | 483.81 | cpu_energy_j=None | **Retain** |
+| `v072_wp2_cap4_stp_adex_adaptation_regression` | `v0.7.2` | DynamicSynapseV1_STP_depression, AdEx_somatic_adaptation, UAN_STP_AdEx | UAN_Fixed (steady-state post-shift 0.5) | UAN_STP_AdEx_pre=0.9875, UAN_STP_AdEx_imm=0.9000, UAN_STP_AdEx_ss=0.9983, UAN_STP_AdEx_cum_err=0.0215 | 483.81 | cpu_energy_j=None | **Retain** |
+| `v072_wp3_cap5_associative_learning_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, eligibility_traces_delayed_association | UAN_Fixed, UAN_STP_Only, ParamMatched_Linear_8p, Conv_GRU_230p | A5_acc_25ms=0.9617, A5_acc_50ms=0.9517, A5_acc_100ms=0.9467, A5_delay_sensitivity_25_minus_100=0.0150 | 2474.36 | cpu_energy_j=None | **Retain** |
+| `v072_wp3_cap6_generalization_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, K2_v061_compartmental_profile | ParamMatched_Linear_8p, Conv_MLP_130p, Conv_GRU_230p | Full_A5_id=0.9183, Full_A5_mean_ood=0.8539, Full_A5_gap=0.0644, Full_A5_ood_jitter_4ms=0.8983 | 979.01 | cpu_energy_j=None | **Refine** |
+| `v072_wp3_cap7_stability_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, UAN_ThreeFactor_STDP_A5_Homeostatic | UAN_Fixed, ParamMatched_Linear_8p, Conv_MLP_130p, Conv_GRU_230p | partial_A5_t1_before=0.8350, partial_A5_t2=0.6200, partial_A5_t1_after=0.5850, partial_A5_forgetting=0.2500 | 2348.39 | cpu_energy_j=None | **Refine** |
 
 ## Per-Experiment Notes & Failure Conditions
 
@@ -255,3 +266,69 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 - **Split:** N/A (25,600 neuron-steps: B=256, steps=100) | **Seed(s):** `0`
 - **Result:** Batched CPU (4 threads, B=256) reached 262,417 neuron-steps/s (f64) and 212,440 (f32), 4.9x and 4.0x faster than naive per-step CUDA (53,533 f64, 53,686 f32). Same-device GPU energy: UAN_K2 11.20 J (f64) / 17.14 J (f32) vs Conv_GRU 0.0174 J (f32).
 - **Failure conditions:** naive_step_cuda_4.9x_slower_than_batched_cpu_f64, K2_cuda_uses_645x_more_gpu_energy_than_Conv_GRU_f32
+
+### `v071_wp1_cap1_param_matched_audit` (`v0.7.1` — **Retain**)
+- **Dataset:** synthetic_branch_selectivity_v0.7.0_10seed
+- **Split:** 80 train / 40 val / 80 test per seed (seeds 101..110) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** K2_v061_Calibrated achieved 1.000 +- 0.000 (+26.927 mV margin), beating P0_AdEx (+0.508), exact-matched ParamMatched_MLP_10p (0.779, +0.221), and ParamMatched_MLP_11p (0.762, +0.238).
+- **Failure conditions:** v0.7.0 ParamMatched_MLP_16p (+60%) was outside +-15% band; preserved and relabeled LargerRef_MLP_16p
+
+### `v071_wp1_cap2_2x2_factorial_ablation` (`v0.7.1` — **Retain**)
+- **Dataset:** synthetic_selective_processing_v0.7.0_10seed
+- **Split:** 60 train / 30 val / 60 test per seed (seeds 101..110) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** 2x2 ablation isolates OP4b disinhibition as main driver (+0.178 acc, +13.907 dB SNR, p=1.09e-6) with significant OP4a x OP4b synergy (+0.050 acc, +5.844 dB SNR, p=6.14e-3) lifting combined accuracy to 0.977.
+- **Failure conditions:** OP4a_modulation_alone_has_zero_effect_without_OP4b_disinhibition (delta=0.000, p=1.00)
+
+### `v071_wp2_cap3_stdp_deadlock_remediation` (`v0.7.1` — **Retain**)
+- **Dataset:** synthetic_temporal_sequence_fresh_heldout_v0.7.1_10seed
+- **Split:** 120 online train / 80 fresh ID test / 80 fresh OOD test (seed+10000 RNG, seeds 101..110) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** 4-level diagnosis pinpointed absorbing silent-output fixed point (single-trial |dw|=0.841 -> w_min -> r=0 -> e=0). Combining bounded step (A1) + subthreshold eligibility (A3) in A5 achieved 0.919 ID / 0.908 OOD with 10/10 seeds > 0.75 (passing gate).
+- **Failure conditions:** A0_v070_deadlock_9_of_10_seeds (mean max |dw|=0.841, 72.0 dead trials), A1_alone_failed_mean_gate (0.848 ID / 0.831 OOD), A2_softbound_failed (0/10 seeds), A3_alone_failed_mean_gate (0.728 ID / 0.734 OOD, 6/10 seeds), A4_homeostasis_only_failed (0/10 seeds), Conv_GRU_194p_causal_streaming_at_chance_0.500_under_120_online_trials
+
+### `v071_wp3_cap4_adaptation_remediation` (`v0.7.1` — **Retain**)
+- **Dataset:** synthetic_weber_fechner_background_shift_v0.7.1_10seed
+- **Split:** Pre-shift calibration + 5 post-shift windows [20, 60, 100, 140, 180] ms (seeds 101..110) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** Diagnosed v0.7.0 pre-shift silence. On redesigned Weber-Fechner shift, UAN_STP_AdEx hit 0.989 pre-shift, 0.860 immediate, 1.000 steady-state (+0.500 over nulls), 0.028 cum. error (-0.472), 10/10 seeds recovered in 28.0 ms.
+- **Failure conditions:** v0.7.0_UAN_STP_AdEx_had_0_spikes_pre_shift (-48 mV thresh + 11.8x STP depression -> 0.500 chance), UAN_AdEx_Only_failed_post_shift_recovery (0/10 seeds >= 0.80, steady-state 0.573)
+
+### `v071_wp4_cuda_profile_schur_cudagraph_energy` (`v0.7.1` — **Retain**)
+- **Dataset:** synthetic_cuda_profile_and_long_window_energy_v0.7.1
+- **Split:** N/A (B=256/1024, T=100/200; N=5 repeats >=3.0s synchronized GPU energy windows) | **Seed(s):** `0`
+- **Result:** Eliminated 5,100 host syncs via branchless Schur-complement step_fast() + CUDAGraph: 16.17x long-window f64 GPU speedup (254,401 nsteps/s, 1.24x faster than 4-thread CPU) and 6.59x lower net GPU energy (18.69 J/1M nsteps), with 0/400 spike mismatches.
+- **Failure conditions:** eager_step_fast_without_CUDAGraph_slower_than_ref (13,218 vs 53,218 nsteps/s), strict_1e-10_mV_f64_and_1e-4_mV_f32_voltage_tolerance_exceeded_near_spikes (3.34e-10 mV f64, 0.129 mV f32; 0/400 spike mismatches), UAN_K2_CUDAGraph_f32_still_198.4x_higher_net_GPU_energy_than_Conv_GRU_f32
+
+### `v072_wp1_float32_numerical_behavioral_audit` (`v0.7.2` — **Refine**)
+- **Dataset:** synthetic_precision_audit_k2_adex_and_cap3_microcircuit_v0.7.2
+- **Split:** Probe 1A: B=16, T=200 steps; Probe 1B: 80 train / 80 fresh ID / 80 fresh OOD per seed; Probe 1C: B=256/1024, T=100 | **Seed(s):** `[201, 202, 203, 204, 205]`
+- **Result:** CUDA float64 passed all 15 Probe 1B gates. CPU and CUDA float32 failed only bound_hit_diff (rate 0.0559375) with identical per-seed accuracy (mean abs diff 0.0). Probe 1C reproduced ~449k-452k nsteps/s for B=256 float32 under clean idle conditions; the v0.7.1 63,147 nsteps/s long-window figure is attributed to GPU contention (idle baseline 51.86 W vs 14.24 W start telemetry). Verdict: float64 for online plasticity; mixed precision required.
+- **Failure conditions:** cpu_f32_and_cuda_f32_failed_bound_hit_diff_gate (179 diffs, rate 0.0559375 > 0.02), float32_probe_1a_reset_window_voltage_excursions_and_spike_time_shifts (max |dV| 64.96 mV step / 21.33 mV step_fast; max dt_spike 0.364 / 0.384 ms), mixed_precision_required_but_not_implemented_or_audited_in_v0.7.2
+
+### `v072_wp2_cap3_a5_stdp_regression` (`v0.7.2` — **Retain**)
+- **Dataset:** synthetic_cap3_temporal_sequence_v0.7.2_fresh_streams_10seed
+- **Split:** 80 train (seed+3100) / 40 val (seed+3200) / 80 fresh ID (seed+20300) / 80 fresh OOD (seed+20400) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** A5 STDP regression on fresh held-out streams: fresh ID 0.91625, fresh OOD 0.8925, 8/10 seeds > 0.75 on both; float32 identical to float64 (max abs diff 0.0, 10/10 pass agreement). Passed.
+- **Failure conditions:** seeds_105_and_106_fresh_ood_exactly_0.75_not_gt_0.75 (8/10 seeds passed; gate >= 8/10 met)
+
+### `v072_wp2_cap4_stp_adex_adaptation_regression` (`v0.7.2` — **Retain**)
+- **Dataset:** synthetic_weber_fechner_background_shift_v0.7.2_fresh_streams_10seed
+- **Split:** fresh pre-shift calibration (seed+24100, 200 trials) / fresh pre+post shift test (seed+24200, 200 trials, 5 post-shift windows) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** UAN_STP_AdEx regression on fresh streams: pre-shift 0.9875, immediate 0.900, steady-state 0.99833 (+0.49833 over UAN_Fixed 0.5), cumulative error 0.0215, 10/10 seeds recovered (mean 24.0 ms); float32 identical to float64. Passed.
+- **Failure conditions:** 
+
+### `v072_wp3_cap5_associative_learning_a5_retest` (`v0.7.2` — **Retain**)
+- **Dataset:** synthetic_cap5_delayed_association_v0.7.0_definition_10seed
+- **Split:** 60 train / 30 val / 60 test per delay (25, 50, 100 ms) per seed | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** A5 STDP delayed associative learning: 0.9617 (25 ms), 0.9517 (50 ms), 0.9467 (100 ms), 10/10 seeds >= 0.75 at every delay; passes >= 0.85 at 50 ms and >= 0.75 at 100 ms (v0.7.0 A0: 0.795 / 0.772 / 0.693).
+- **Failure conditions:** ParamMatched_Linear_8p_still_higher (0.9917 at 50/100 ms), Conv_GRU_230p_at_chance_0.5_under_campaign_budget
+
+### `v072_wp3_cap6_generalization_a5_retest` (`v0.7.2` — **Refine**)
+- **Dataset:** synthetic_cap6_generalization_v0.7.0_definition_10seed
+- **Split:** 80 clean train / 40 clean val / 60 ID test / 60 each OOD (jitter_4ms, dropout_30pct, rate_scale_1_5x) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** Best UAN UAN_Full_Compartmental_A5: ID 0.9183, mean OOD 0.8539 (>= 0.80 met), gap 0.0644 > ParamMatched_Linear_8p gap 0.0278 (gap criterion failed). Refine.
+- **Failure conditions:** generalization_gap_exceeds_param_matched_baseline (0.0644 vs 0.0278), weakest_shift_rate_scale_1_5x (Full_A5 0.8033 vs ParamMatched_Linear_8p 0.9967)
+
+### `v072_wp3_cap7_stability_a5_retest` (`v0.7.2` — **Refine**)
+- **Dataset:** synthetic_cap7_continual_learning_v0.7.0_definition_10seed_2regimes
+- **Split:** 60 Task 1 train / 60 Task 2 train / 40 Task 1 test / 40 Task 2 test per regime (partial_conflict, full_reversal) per seed | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** Cap 7 with A5: partial_conflict failed (T2 0.6200, joint 0.6025 vs ParamMatched 0.8900); full_reversal regime passed narrowly (T2 0.7625, joint 0.5038 vs 0.5000) but with catastrophic forgetting 0.5900. Overall failed. Refine.
+- **Failure conditions:** partial_conflict_task2_acquisition_failed (A5 T2 0.62 < 0.70, 0/10 seeds; joint 0.6025 vs 0.8900); partial forgetting 0.25 not interpretable as stability, full_reversal_catastrophic_forgetting (A5 T1 after 0.245, forgetting 0.59) despite narrow regime pass (joint 0.50375 vs 0.5), homeostatic_variant_did_not_repair (partial T2 0.5825, full T2 0.65)

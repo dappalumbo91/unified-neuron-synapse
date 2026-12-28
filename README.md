@@ -70,3 +70,11 @@ Apache License 2.0 (see `LICENSE`).
 - **WP4 (CUDA Profiling & Synchronized GPU Energy):** Branchless Schur-complement `step_fast()` + `CUDAGraph` cut syncs `5,102 -> 2`, reaching `254,401` nsteps/s long-window (`380,307` profiled, `1.24x` faster than 4-thread CPU) and reducing net RTX 5070 GPU energy `6.59x` (`18.69 J/1M nsteps`), while preserving the `198.4x` gap vs cuDNN `Conv_GRU` (`0.233 J/1M`) and keeping CPU energy unmeasured (`null`).
 - **Scientific Results Ledger:** 40 total records (19 `v0.6.0` + 8 `v0.6.1` + 8 `v0.7.0` + 5 appended `v0.7.1`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.
 
+## v0.7.2 Pre-v0.8.0 Validation Status
+
+- **Frozen Protocol & Immutability:** Executed `docs/validation/V0_7_2_VALIDATION_PROTOCOL.md` while keeping `v0.7.1` (`ae1e911b65a3313bd5c0a85dc10721c4823cc816`) and ledger lines 1–40 byte-identical (`docs/validation/V0_7_2_VALIDATION_REPORT.md`).
+- **WP1 Precision:** `CUDA float64` passed all gates; `float32` failed only the weight-bound discrepancy gate (rate `0.0559375`) and showed AdEx reset spike-time shifts, so `mixed_precision_required = true` and online plasticity stays in `float64`.
+- **WP2 Regression:** Cap 3 `A5` (`0.91625` ID / `0.8925` OOD, `8/10`) and Cap 4 `UAN_STP_AdEx` (`0.99833` steady-state, `10/10`) remain **Retained** on fresh streams.
+- **WP3 Retest:** Cap 5 **Retain** (`0.9517` @ 50 ms, `0.9467` @ 100 ms); Cap 6 **Refine** (OOD `0.8539`, gap `0.0644` vs `0.0278`); Cap 7 **Refine** (`partial_conflict` T2 `0.6200`; `full_reversal` forgetting `0.5900`).
+- **WP4 Design:** `docs/architecture/V0_8_0_INTEGRATED_ARCHITECTURE_DESIGN.md` (design only; no `v0.8.0` implementation).
+- **Scientific Results Ledger:** 46 total records (40 through `v0.7.1` + 6 appended `v0.7.2`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.
