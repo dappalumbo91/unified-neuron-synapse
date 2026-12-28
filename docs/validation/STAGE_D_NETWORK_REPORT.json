@@ -3,23 +3,23 @@
   "version": "v0.5.0",
   "vip_sst_pyr_vip_off": {
     "VIP": 0,
-    "SST": 15,
+    "SST": 9,
     "Pyr": 0
   },
   "vip_sst_pyr_vip_on": {
-    "VIP": 70,
+    "VIP": 19,
     "SST": 0,
-    "Pyr": 32
+    "Pyr": 10
   },
   "op4a_ach_only": {
     "VIP": 0,
-    "SST": 15,
+    "SST": 9,
     "Pyr": 0
   },
   "op4a_mglur1_only": {
     "VIP": 0,
-    "SST": 26,
-    "Pyr": 33
+    "SST": 17,
+    "Pyr": 0
   },
   "disinhibition_verified": true
 }

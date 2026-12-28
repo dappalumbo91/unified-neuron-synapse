@@ -53,17 +53,17 @@
       "fi_counts_150ms": [
         0,
         0,
-        17,
-        30,
-        43
+        2,
+        12,
+        26
       ],
       "passed": true
     },
     {
       "id": "N-07",
       "name": "reset_and_refractory_ais_only",
-      "spike_t_ms": 16.65000038609302,
-      "soma_at_spike_mV": 2732.2388686539934,
+      "spike_t_ms": 16.653021025476825,
+      "soma_at_spike_mV": -27.967966118912948,
       "ais_clamped_steps": 18,
       "soma_integrated_during_ref": true,
       "passed": true
@@ -167,7 +167,7 @@
       "name": "determinism_cpu_vs_cuda",
       "cpu_repeat_err": 0.0,
       "cuda_available": true,
-      "cpu_vs_cuda_err_mV": 2.2737367544323206e-12,
+      "cpu_vs_cuda_err_mV": 7.126743639673805e-12,
       "passed": true
     }
   ]

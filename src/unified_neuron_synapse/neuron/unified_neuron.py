@@ -213,6 +213,21 @@ class UnifiedNeuronV1:
             v_prev_a = self.v[:, idx_a].clone()
             v_next = torch.linalg.solve(A, rhs.unsqueeze(-1)).squeeze(-1)
 
+            # Isolate suprathreshold AdEx blowup above V_peak so unphysical V_A >> V_peak
+            # cannot drag V_soma via axial coupling on the spike-crossing substep.
+            if adex_enabled and (not self.cfg.point_neuron):
+                overshot = (~is_ref) & (v_next[:, idx_a] > self.cfg.v_peak_ais_mV)
+                if torch.any(overshot):
+                    A_iso = A.clone()
+                    rhs_iso = rhs.clone()
+                    A_iso[overshot, idx_a, :] = 0.0
+                    A_iso[overshot, idx_a, idx_a] = 1.0
+                    rhs_iso[overshot, idx_a] = self.cfg.v_peak_ais_mV
+                    v_next_iso = torch.linalg.solve(A_iso, rhs_iso.unsqueeze(-1)).squeeze(-1)
+                    # Preserve true crossing value for timestamp interpolation while keeping soma/dendrites physical
+                    v_next_iso[overshot, idx_a] = torch.clamp(v_next[overshot, idx_a], max=self.cfg.v_peak_ais_mV + 50.0)
+                    v_next = torch.where(overshot.unsqueeze(-1), v_next_iso, v_next)
+
             # Exact exponential update for adaptation w_a (continues evolving during refractory!)
             v_a_mid = 0.5 * (v_prev_a + v_next[:, idx_a])
             w_inf = self.cfg.a_ais_nS * (v_a_mid - self.cfg.e_leak_mV)
