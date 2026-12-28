@@ -2,6 +2,12 @@
 
 All notable changes to the Unified Neuron-Synapse Architecture are documented in this file.
 
+## [Unreleased]
+
+### Preflight & Errata (Pre-v0.7.0)
+- Added `docs/validation/ERRATUM_v0.6.1_B3_SEED_PROVENANCE.md` reconciling the `v0.6.1` B3 prose seed-ID conflation (`101, 202, 303` vs `[101..110]`) against the exact per-seed JSON records without modifying the preserved `v0.6.1` tag, release, or manifest.
+- Captured `docs/validation/V0_7_0_PREFLIGHT_SNAPSHOT.json` recording pre-campaign `HEAD` (`2ce8ffbe0082070e8df5472c11caf70452f44891`), frozen protocol checksum, 27-line ledger immutability hash, and calibrated `K2` profile checksum.
+
 ## [0.6.1] - 2026-12-28 — Targeted Corrections & Frozen v0.7.0 Benchmark Protocol
 - **Immutable Preservation:** Preserved `v0.6.0` tag, reports, parameter profile, SHA-256 manifests (`v0.1.0`..`v0.6.0`), and the 19 `v0.6.0` Scientific Results Ledger records byte-for-byte untouched.
 - **Task 1 (Delayed-Arrival STDP Timing):** Fixed `ThreeFactorSTDP` and `MicrocircuitNetworkV1` so presynaptic STDP trace updates and pairing occur at `t_arrival = t_emit + delay_ms` (applied once and only once via `DynamicSynapseV1.last_arrived_events`), while preserving STP `(u, x)` release and weight capture at `t_emit`. Added 6 deterministic timing unit tests (`tests/synapse/test_v061_stdp_timing.py`) and 10-seed B3 verification (`0.630 +/- 0.211` orig, `0.617 +/- 0.203` fresh held-out; silent-output deadlock on 7/10 seeds documented).

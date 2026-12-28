@@ -1,0 +1,176 @@
+{
+  "campaign_version": "v0.7.0",
+  "captured_before_campaign_execution": true,
+  "git": {
+    "pre_campaign_head_sha": "2ce8ffbe0082070e8df5472c11caf70452f44891",
+    "preserved_v061_tag_sha": "2ce8ffbe0082070e8df5472c11caf70452f44891",
+    "working_tree_clean_before_erratum": true
+  },
+  "immutable_artifact_checksums_sha256": {
+    "docs/validation/V0_7_0_BENCHMARK_PROTOCOL.md": "ae156f58fe742858e8672da84dca1ed059c87d4cbdd39474f608464f05e5b021",
+    "manifests/RELEASE_v0.6.1_SHA256.json": "5aa2ca9f9feb28e8ec4b214afb1046c0d024c755412ab86e2ba8b4a347d2c9d3",
+    "configs/parameter_profiles/human_acute_l23_it_k2_calibrated_v0.6.1.json": "5aefd7db901a9fa40b72c834df4074d68e497c48937f2d314292ad566964a57b",
+    "docs/validation/GATE_B_TIMING_AND_INTERFERENCE_AUDIT_v0.6.1.json": "6fa7fd420e62ba1f71bc8e253b09f4113f6a24943c833d7e2c770a71ca166993",
+    "docs/validation/GATE_A_K2_CALIBRATION_v0.6.1.json": "ae4bff4b6218f8edb27c22593e3217d64873c4c8dabd42d1e5eded0d8bb740e1",
+    "manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl_first_19_lines": "7dad263cfceb36cdb587ca8ae8defeeb1939dba718a18ea3f5684de62d5cf891",
+    "manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl_first_27_lines": "eaca05c33217eb4ff084780eae3147816b562382b37c7e3a50d4eae93a01eff8",
+    "manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl_line_count": 27
+  },
+  "v0_6_1_baseline_summary": {
+    "gate_a_55donor_cv": {
+      "P0_AdEx_v060": {
+        "cv_loss_v061": 12.291564833582315,
+        "fi_mae_hz": 5.373767841401238,
+        "fi_rmse_hz": 7.160744824584394,
+        "rheobase_mae_pA": 109.48141695702671,
+        "isi_adapt_ratio_mae": 5.438468889099726,
+        "adapt_mean_mae": 0.08641181891064324,
+        "folds_with_adapt": 5,
+        "frac_sweeps_ge3_spikes": 0.024553719245747587,
+        "mean_pred_rate_hz": 0.19472146273635657
+      },
+      "K2_v061_calibrated": {
+        "cv_loss_v061": 12.380795354629143,
+        "fi_mae_hz": 5.315667699614099,
+        "fi_rmse_hz": 7.158380588368582,
+        "rheobase_mae_pA": 111.36759581881533,
+        "isi_adapt_ratio_mae": 9.223118007752257,
+        "adapt_mean_mae": 0.12606753111824034,
+        "folds_with_adapt": 5,
+        "frac_sweeps_ge3_spikes": 0.019497827542332553,
+        "mean_pred_rate_hz": 0.47312311206118507
+      }
+    },
+    "gate_a_spatial_selectivity_mv": {
+      "test_a_clustered_vs_distributed_nmda_ampa": {
+        "k2_clustered": {
+          "v_soma_peak_mV": -42.79116007207335,
+          "depol_mV": 29.508839927926644,
+          "spikes": 0
+        },
+        "k2_distributed": {
+          "v_soma_peak_mV": -39.618059428518066,
+          "depol_mV": 32.68194057148193,
+          "spikes": 0
+        },
+        "k2_peak_diff_mV": -3.173100643555287,
+        "p0_clustered": {
+          "v_soma_peak_mV": -23.810754508758503,
+          "depol_mV": 48.48924549124149,
+          "spikes": 1
+        },
+        "p0_distributed": {
+          "v_soma_peak_mV": -23.810754508758503,
+          "depol_mV": 48.48924549124149,
+          "spikes": 1
+        },
+        "p0_peak_diff_mV": 0.0
+      },
+      "test_b_on_branch_vs_off_branch_shunting": {
+        "k2_on_branch": {
+          "v_soma_peak_mV": -59.67572589740457,
+          "depol_mV": 12.624274102595429,
+          "spikes": 0
+        },
+        "k2_off_branch": {
+          "v_soma_peak_mV": -49.62464912574408,
+          "depol_mV": 22.67535087425592,
+          "spikes": 0
+        },
+        "k2_shunting_selectivity_mV": 10.05107677166049,
+        "k2_spike_diff": 0,
+        "p0_on_branch": {
+          "v_soma_peak_mV": -53.094427226483965,
+          "depol_mV": 19.20557277351603,
+          "spikes": 0
+        },
+        "p0_off_branch": {
+          "v_soma_peak_mV": -53.094427226483965,
+          "depol_mV": 19.20557277351603,
+          "spikes": 0
+        },
+        "p0_shunting_selectivity_mV": 0.0,
+        "p0_spike_diff": 0
+      }
+    },
+    "gate_b_b3_stdp_10seed_orig": {
+      "mean": 0.6300000000000001,
+      "sd": 0.2110818693198342,
+      "min": 0.5,
+      "max": 1.0
+    },
+    "gate_b_b3_stdp_10seed_fresh": {
+      "mean": 0.6166666666666667,
+      "sd": 0.20321490175746537,
+      "min": 0.5,
+      "max": 1.0
+    },
+    "gate_b_b4_stdp_interference": {
+      "acc_t1_before": {
+        "mean": 0.765,
+        "sd": 0.1841647812874836,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "acc_t2": {
+        "mean": 0.29500000000000004,
+        "sd": 0.17070116838759156,
+        "min": 0.05,
+        "max": 0.5
+      },
+      "acc_t1_after": {
+        "mean": 0.72,
+        "sd": 0.18885620632287062,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "forgetting": {
+        "mean": 0.045,
+        "sd": 0.14230249470757705,
+        "min": 0.0,
+        "max": 0.44999999999999996
+      }
+    },
+    "profiling_reference": {}
+  },
+  "b3_provenance_reconciliation": {
+    "erratum_path": "docs/validation/ERRATUM_v0.6.1_B3_SEED_PROVENANCE.md",
+    "seeds_3_historical": [
+      101,
+      202,
+      303
+    ],
+    "seeds_10_expanded": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "stdp_10seed_learned_ids": [
+      104,
+      105,
+      110
+    ],
+    "stdp_10seed_failed_ids": [
+      101,
+      102,
+      103,
+      106,
+      107,
+      108,
+      109
+    ],
+    "stdp_3seed_failed_ids": [
+      101,
+      202,
+      303
+    ],
+    "fresh_held_out_definition": "Fresh trial instances from disjoint RNG stream (seed + 10000) with shifted onset U[-1.5,+2.0] ms evaluated on the same trained model per seed ID."
+  }
+}
