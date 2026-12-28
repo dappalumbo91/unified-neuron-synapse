@@ -2,6 +2,12 @@
 
 All notable changes to the Unified Neuron-Synapse Architecture are documented in this file.
 
+## [0.3.0] - 2026-12-27 — Stage B / Gate G2: Dynamic Synapse v1 + Pluggable Three-Factor STDP
+- Implemented `DynamicSynapseV1` with single non-negative weight `w_e >= 0` applied once to `g_bar` and conductance handoff.
+- Implemented exact continuous-time Tsodyks-Markram STP (`u, x`) with explicit `facilitation_enabled` flag and single/bi-exponential receptor kernels.
+- Explicitly separated presynaptic release (capturing `w_e` at release time) from delayed receptor activation (`delay_ms >= dt_ms`) with deterministic simultaneous-event ordering.
+- Implemented independent pluggable `ThreeFactorSTDP` eligibility module (`p, r, e`) with exact pre/post update ordering and zero mutation of STP state.
+
 ## [0.2.0] - 2026-12-27 — Stage A / Gate G1: Core Unified Artificial Neuron v1
 - Implemented `UnifiedNeuronV1` supporting `P0` point-neuron baseline and `K in {1, 2, 4}` dendritic compartments + soma + AIS.
 - Implemented implicit Backward Euler coupled-compartment passive solver with symmetric axial coupling and controlled AdEx substepping at AIS.

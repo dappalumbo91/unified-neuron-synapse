@@ -1,1 +1,3 @@
-"""Subpackage synapse for Unified Neuron-Synapse Architecture v1.0."""
+from .dynamic_synapse import DelayedReleaseEvent, DynamicSynapseV1
+
+__all__ = ["DynamicSynapseV1", "DelayedReleaseEvent"]

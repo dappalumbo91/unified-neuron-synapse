@@ -1,0 +1,185 @@
+"""Stage B: Dynamic Synapse v1 (Tsodyks-Markram STP, delayed release-time weight capture, conductance handoff)."""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import List, Optional, Tuple
+
+import torch
+
+from ..config import SolverConfig, SynapseConfig
+
+
+@dataclass
+class DelayedReleaseEvent:
+    t_arrival_ms: float
+    edge_idx: int
+    q_release: float
+    w_captured: float
+
+
+class DynamicSynapseV1:
+    """Reusable Dynamic Synapse v1 bank of E synapses sharing a SynapseConfig profile."""
+
+    def __init__(
+        self,
+        config: SynapseConfig | None = None,
+        solver: SolverConfig | None = None,
+        num_synapses: int = 1,
+        device: str | torch.device = "cpu",
+    ) -> None:
+        self.cfg = config or SynapseConfig()
+        self.solver = solver or SolverConfig()
+        self.num_synapses = int(num_synapses)
+        self.device = torch.device(device)
+        self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+
+        if self.cfg.delay_ms < self.solver.dt_ms - 1e-12:
+            raise ValueError(f"Minimum delay rule violated: delay_ms ({self.cfg.delay_ms}) < dt_ms ({self.solver.dt_ms})")
+
+        # Peak-normalization factor for bi-exponential receptor kernel
+        if self.cfg.tau_rise_ms > 0.0:
+            tr = self.cfg.tau_rise_ms
+            td = self.cfg.tau_decay_ms
+            t_peak = (tr * td / (td - tr)) * math.log(td / tr)
+            self._biexp_norm = 1.0 / (math.exp(-t_peak / td) - math.exp(-t_peak / tr))
+        else:
+            self._biexp_norm = 1.0
+
+        self.reset_state()
+
+    def reset_state(self) -> None:
+        E = self.num_synapses
+        self.w = torch.full((E,), self.cfg.w_init, dtype=self.dtype, device=self.device)
+        self.u = torch.full((E,), self.cfg.u_baseline, dtype=self.dtype, device=self.device)
+        self.x = torch.ones((E,), dtype=self.dtype, device=self.device)
+        self.last_stp_t_ms = torch.zeros((E,), dtype=self.dtype, device=self.device)
+
+        # Unweighted receptor state s (for inspection) and release-weight-captured state s_w
+        self.s_decay = torch.zeros((E,), dtype=self.dtype, device=self.device)
+        self.s_rise = torch.zeros((E,), dtype=self.dtype, device=self.device)
+        self.sw_decay = torch.zeros((E,), dtype=self.dtype, device=self.device)
+        self.sw_rise = torch.zeros((E,), dtype=self.dtype, device=self.device)
+
+        self._queue: List[DelayedReleaseEvent] = []
+        self.t_ms: float = 0.0
+
+    def set_weights(self, weights: torch.Tensor) -> None:
+        w = weights.to(device=self.device, dtype=self.dtype)
+        if torch.any(w < 0.0):
+            raise ValueError("Synaptic weights must be >= 0 (Decision 2)")
+        self.w = w.clone()
+
+    def decay_stp_to(self, t_ms: float) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Analytically decay STP states (u, x) to timestamp t_ms without mutating weights."""
+        dt_vec = torch.clamp(
+            torch.full_like(self.last_stp_t_ms, float(t_ms)) - self.last_stp_t_ms,
+            min=0.0,
+        )
+        U = self.cfg.u_baseline
+        if self.cfg.facilitation_enabled:
+            exp_f = torch.exp(-dt_vec / self.cfg.tau_f_ms)
+            self.u = U + (self.u - U) * exp_f
+        else:
+            self.u = torch.full_like(self.u, U)
+        exp_d = torch.exp(-dt_vec / self.cfg.tau_d_ms)
+        self.x = 1.0 - (1.0 - self.x) * exp_d
+        self.last_stp_t_ms = torch.full_like(self.last_stp_t_ms, float(t_ms))
+        return self.u.clone(), self.x.clone()
+
+    def on_presynaptic_spike(self, edge_idx: int, t_spike_ms: float) -> float:
+        """Execute presynaptic release at t_spike_ms, capture w_e, and enqueue delayed arrival."""
+        dt_e = max(0.0, float(t_spike_ms) - float(self.last_stp_t_ms[edge_idx].item()))
+        U = self.cfg.u_baseline
+        if self.cfg.facilitation_enabled:
+            u_val = U + (float(self.u[edge_idx].item()) - U) * math.exp(-dt_e / self.cfg.tau_f_ms)
+            u_plus = min(1.0, max(0.0, u_val + U * (1.0 - u_val)))
+        else:
+            u_plus = U
+        x_val = 1.0 - (1.0 - float(self.x[edge_idx].item())) * math.exp(-dt_e / self.cfg.tau_d_ms)
+        q = u_plus * x_val
+        x_plus = min(1.0, max(0.0, x_val - q))
+
+        self.u[edge_idx] = u_plus
+        self.x[edge_idx] = x_plus
+        self.last_stp_t_ms[edge_idx] = float(t_spike_ms)
+
+        w_cap = float(self.w[edge_idx].item())
+        self._queue.append(
+            DelayedReleaseEvent(
+                t_arrival_ms=float(t_spike_ms) + self.cfg.delay_ms,
+                edge_idx=int(edge_idx),
+                q_release=q,
+                w_captured=w_cap,
+            )
+        )
+        return q
+
+    @property
+    def s(self) -> torch.Tensor:
+        if self.cfg.tau_rise_ms > 0.0:
+            return self._biexp_norm * (self.s_decay - self.s_rise)
+        return self.s_decay
+
+    @property
+    def conductance_nS(self) -> torch.Tensor:
+        if self.cfg.tau_rise_ms > 0.0:
+            sw = self._biexp_norm * (self.sw_decay - self.sw_rise)
+        else:
+            sw = self.sw_decay
+        return self.cfg.g_bar_nS * sw
+
+    def step(
+        self,
+        dt_ms: Optional[float] = None,
+        pre_spikes: Optional[torch.Tensor] = None,
+        pre_spike_times_ms: Optional[torch.Tensor] = None,
+    ) -> torch.Tensor:
+        """Advance synapse by dt_ms, processing presynaptic releases and delayed arrivals.
+
+        Returns effective receptor conductance g_{e,r}(t) [E] in nS.
+        """
+        dt = float(self.solver.dt_ms if dt_ms is None else dt_ms)
+        if self.cfg.delay_ms < dt - 1e-12:
+            raise ValueError(f"Minimum delay rule violated: delay_ms ({self.cfg.delay_ms}) < dt_ms ({dt})")
+        t_next = self.t_ms + dt
+
+        # 1. Process new presynaptic spikes (release + weight capture + delayed enqueue)
+        if pre_spikes is not None:
+            sp_cpu = pre_spikes.detach().to("cpu", dtype=torch.bool)
+            for e in range(self.num_synapses):
+                if bool(sp_cpu[e].item()):
+                    t_sp = t_next if pre_spike_times_ms is None else float(pre_spike_times_ms[e].item())
+                    if math.isnan(t_sp):
+                        t_sp = t_next
+                    self.on_presynaptic_spike(e, t_sp)
+
+        # 2. Exact exponential decay of existing receptor states across dt
+        exp_d = math.exp(-dt / self.cfg.tau_decay_ms)
+        self.s_decay = self.s_decay * exp_d
+        self.sw_decay = self.sw_decay * exp_d
+        if self.cfg.tau_rise_ms > 0.0:
+            exp_r = math.exp(-dt / self.cfg.tau_rise_ms)
+            self.s_rise = self.s_rise * exp_r
+            self.sw_rise = self.sw_rise * exp_r
+
+        # 3. Deterministic arrival of delayed release events in (t_ms, t_next]
+        if self._queue:
+            due = [ev for ev in self._queue if ev.t_arrival_ms <= t_next + 1e-12]
+            if due:
+                self._queue = [ev for ev in self._queue if ev.t_arrival_ms > t_next + 1e-12]
+                due.sort(key=lambda ev: (ev.t_arrival_ms, ev.edge_idx))
+                for ev in due:
+                    rem = max(0.0, t_next - ev.t_arrival_ms)
+                    fd = math.exp(-rem / self.cfg.tau_decay_ms)
+                    dq = ev.q_release * fd
+                    dqw = ev.q_release * ev.w_captured * fd
+                    self.s_decay[ev.edge_idx] = self.s_decay[ev.edge_idx] + dq
+                    self.sw_decay[ev.edge_idx] = self.sw_decay[ev.edge_idx] + dqw
+                    if self.cfg.tau_rise_ms > 0.0:
+                        fr = math.exp(-rem / self.cfg.tau_rise_ms)
+                        self.s_rise[ev.edge_idx] = self.s_rise[ev.edge_idx] + ev.q_release * fr
+                        self.sw_rise[ev.edge_idx] = self.sw_rise[ev.edge_idx] + ev.q_release * ev.w_captured * fr
+
+        self.t_ms = t_next
+        return self.conductance_nS.clone()
