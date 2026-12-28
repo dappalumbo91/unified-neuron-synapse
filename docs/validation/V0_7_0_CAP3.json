@@ -1,0 +1,805 @@
+{
+  "capability": "3_temporal_learning",
+  "preregistered_threshold": "Mean accuracy >= 0.85 across 10 seeds (>= 8/10 seeds > 0.75)",
+  "best_uan_variant": "UAN_ThreeFactor_STDP",
+  "passed": false,
+  "decision": "Reject",
+  "split": {
+    "train": 80,
+    "val": 40,
+    "test": 80,
+    "shifted_ood_test": 80,
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ]
+  },
+  "conditions": {
+    "UAN_Fixed": {
+      "trainable_params": 0,
+      "total_params": 8,
+      "directed_edges": 8,
+      "test_acc": {
+        "mean": 0.4800000000000001,
+        "sd": 0.1085254706406647,
+        "min": 0.3375,
+        "max": 0.65
+      },
+      "shifted_ood_acc": {
+        "mean": 0.475,
+        "sd": 0.08122328620674137,
+        "min": 0.35,
+        "max": 0.65
+      },
+      "seeds_gt_075_id": 0,
+      "seeds_gt_075_ood": 0,
+      "total_wall_s_10seeds": 620.7795409999962,
+      "device": "cpu (1-thread float64)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.4,
+          "test_acc": 0.45,
+          "shifted_ood_acc": 0.5375,
+          "wall_s": 61.07710190000216,
+          "device": "cpu (1-thread float64)"
+        },
+        "102": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.475,
+          "test_acc": 0.375,
+          "shifted_ood_acc": 0.475,
+          "wall_s": 60.85824059999868,
+          "device": "cpu (1-thread float64)"
+        },
+        "103": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.35,
+          "test_acc": 0.375,
+          "shifted_ood_acc": 0.4125,
+          "wall_s": 60.98898609999742,
+          "device": "cpu (1-thread float64)"
+        },
+        "104": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.6375,
+          "shifted_ood_acc": 0.4875,
+          "wall_s": 71.42127779999282,
+          "device": "cpu (1-thread float64)"
+        },
+        "105": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.575,
+          "test_acc": 0.55,
+          "shifted_ood_acc": 0.35,
+          "wall_s": 70.625168700004,
+          "device": "cpu (1-thread float64)"
+        },
+        "106": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.525,
+          "test_acc": 0.5125,
+          "shifted_ood_acc": 0.475,
+          "wall_s": 70.72993180000049,
+          "device": "cpu (1-thread float64)"
+        },
+        "107": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.375,
+          "test_acc": 0.425,
+          "shifted_ood_acc": 0.4125,
+          "wall_s": 53.08372119998967,
+          "device": "cpu (1-thread float64)"
+        },
+        "108": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.4875,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 53.1225059999997,
+          "device": "cpu (1-thread float64)"
+        },
+        "109": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.575,
+          "test_acc": 0.3375,
+          "shifted_ood_acc": 0.45,
+          "wall_s": 53.460839200008195,
+          "device": "cpu (1-thread float64)"
+        },
+        "110": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.575,
+          "test_acc": 0.65,
+          "shifted_ood_acc": 0.65,
+          "wall_s": 65.41176770000311,
+          "device": "cpu (1-thread float64)"
+        }
+      }
+    },
+    "UAN_STP_Only": {
+      "trainable_params": 0,
+      "total_params": 8,
+      "directed_edges": 8,
+      "test_acc": {
+        "mean": 0.48500000000000004,
+        "sd": 0.0681603501555951,
+        "min": 0.375,
+        "max": 0.5875
+      },
+      "shifted_ood_acc": {
+        "mean": 0.5125,
+        "sd": 0.08660254037844387,
+        "min": 0.4,
+        "max": 0.6875
+      },
+      "seeds_gt_075_id": 0,
+      "seeds_gt_075_ood": 0,
+      "total_wall_s_10seeds": 588.4745275000168,
+      "device": "cpu (1-thread float64)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.525,
+          "test_acc": 0.375,
+          "shifted_ood_acc": 0.4,
+          "wall_s": 61.35119030000351,
+          "device": "cpu (1-thread float64)"
+        },
+        "102": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5125,
+          "shifted_ood_acc": 0.475,
+          "wall_s": 62.20876550000685,
+          "device": "cpu (1-thread float64)"
+        },
+        "103": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.55,
+          "test_acc": 0.525,
+          "shifted_ood_acc": 0.5625,
+          "wall_s": 62.32961050000449,
+          "device": "cpu (1-thread float64)"
+        },
+        "104": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.425,
+          "test_acc": 0.4625,
+          "shifted_ood_acc": 0.5375,
+          "wall_s": 64.55126059999748,
+          "device": "cpu (1-thread float64)"
+        },
+        "105": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.45,
+          "test_acc": 0.4375,
+          "shifted_ood_acc": 0.4125,
+          "wall_s": 64.23381520000112,
+          "device": "cpu (1-thread float64)"
+        },
+        "106": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.4375,
+          "wall_s": 64.97848570000497,
+          "device": "cpu (1-thread float64)"
+        },
+        "107": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.6,
+          "test_acc": 0.4625,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 52.08642590000818,
+          "device": "cpu (1-thread float64)"
+        },
+        "108": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.55,
+          "test_acc": 0.4125,
+          "shifted_ood_acc": 0.55,
+          "wall_s": 51.78344939999806,
+          "device": "cpu (1-thread float64)"
+        },
+        "109": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.6,
+          "test_acc": 0.5875,
+          "shifted_ood_acc": 0.6875,
+          "wall_s": 51.74417349998839,
+          "device": "cpu (1-thread float64)"
+        },
+        "110": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.45,
+          "test_acc": 0.575,
+          "shifted_ood_acc": 0.5625,
+          "wall_s": 53.2073509000038,
+          "device": "cpu (1-thread float64)"
+        }
+      }
+    },
+    "UAN_ThreeFactor_STDP": {
+      "trainable_params": 8,
+      "total_params": 8,
+      "directed_edges": 8,
+      "test_acc": {
+        "mean": 0.545,
+        "sd": 0.14230249470757705,
+        "min": 0.5,
+        "max": 0.95
+      },
+      "shifted_ood_acc": {
+        "mean": 0.545,
+        "sd": 0.14230249470757705,
+        "min": 0.5,
+        "max": 0.95
+      },
+      "seeds_gt_075_id": 1,
+      "seeds_gt_075_ood": 1,
+      "total_wall_s_10seeds": 737.3481686000014,
+      "device": "cpu (1-thread float64)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 86.83436259999871,
+          "device": "cpu (1-thread float64)"
+        },
+        "102": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.925,
+          "test_acc": 0.95,
+          "shifted_ood_acc": 0.95,
+          "wall_s": 90.1854658999946,
+          "device": "cpu (1-thread float64)"
+        },
+        "103": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 80.27888970001368,
+          "device": "cpu (1-thread float64)"
+        },
+        "104": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 72.94307700000354,
+          "device": "cpu (1-thread float64)"
+        },
+        "105": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 71.29419749999943,
+          "device": "cpu (1-thread float64)"
+        },
+        "106": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 72.57031860000279,
+          "device": "cpu (1-thread float64)"
+        },
+        "107": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 66.71629639998719,
+          "device": "cpu (1-thread float64)"
+        },
+        "108": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 65.9263013000018,
+          "device": "cpu (1-thread float64)"
+        },
+        "109": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 64.91532499999448,
+          "device": "cpu (1-thread float64)"
+        },
+        "110": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 65.68393460000516,
+          "device": "cpu (1-thread float64)"
+        }
+      }
+    },
+    "UAN_ThreeFactor_STDP_Homeostatic": {
+      "trainable_params": 10,
+      "total_params": 10,
+      "directed_edges": 8,
+      "test_acc": {
+        "mean": 0.5262499999999999,
+        "sd": 0.048394358027448695,
+        "min": 0.5,
+        "max": 0.6375
+      },
+      "shifted_ood_acc": {
+        "mean": 0.5425000000000001,
+        "sd": 0.0674948557710553,
+        "min": 0.5,
+        "max": 0.6625
+      },
+      "seeds_gt_075_id": 0,
+      "seeds_gt_075_ood": 0,
+      "total_wall_s_10seeds": 851.802981100016,
+      "device": "cpu (1-thread float64)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.55,
+          "test_acc": 0.5375,
+          "shifted_ood_acc": 0.6,
+          "wall_s": 95.2676810999983,
+          "device": "cpu (1-thread float64)"
+        },
+        "102": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.6,
+          "test_acc": 0.6375,
+          "shifted_ood_acc": 0.6625,
+          "wall_s": 95.82805840000219,
+          "device": "cpu (1-thread float64)"
+        },
+        "103": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 90.28568480000831,
+          "device": "cpu (1-thread float64)"
+        },
+        "104": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 71.42450180000742,
+          "device": "cpu (1-thread float64)"
+        },
+        "105": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.625,
+          "test_acc": 0.5875,
+          "shifted_ood_acc": 0.65,
+          "wall_s": 72.75615799998923,
+          "device": "cpu (1-thread float64)"
+        },
+        "106": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5125,
+          "wall_s": 72.72600340000645,
+          "device": "cpu (1-thread float64)"
+        },
+        "107": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 94.95870840000862,
+          "device": "cpu (1-thread float64)"
+        },
+        "108": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 89.93821709998883,
+          "device": "cpu (1-thread float64)"
+        },
+        "109": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 91.3374094000028,
+          "device": "cpu (1-thread float64)"
+        },
+        "110": {
+          "trainable_params": 10,
+          "total_params": 10,
+          "directed_edges": 8,
+          "val_acc": 0.5,
+          "test_acc": 0.5,
+          "shifted_ood_acc": 0.5,
+          "wall_s": 77.2805587000039,
+          "device": "cpu (1-thread float64)"
+        }
+      }
+    },
+    "ParamMatched_Linear_8p": {
+      "trainable_params": 8,
+      "total_params": 8,
+      "directed_edges": 8,
+      "test_acc": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "shifted_ood_acc": {
+        "mean": 0.9987500011920929,
+        "sd": 0.003952843305481742,
+        "min": 0.987500011920929,
+        "max": 1.0
+      },
+      "seeds_gt_075_id": 10,
+      "seeds_gt_075_ood": 10,
+      "total_wall_s_10seeds": 4.153482300025644,
+      "device": "cpu (1-thread float32)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 1.2490056000096956,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "102": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 1.3152681000065058,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "103": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 1.4623371999914525,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "104": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 0.013721600000280887,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "105": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 0.013878600002499297,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "106": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 0.012470100002246909,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "107": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 0.02097860000503715,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "108": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 0.987500011920929
+          },
+          "wall_s": 0.021158499992452562,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.987500011920929
+        },
+        "109": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 0.021490900006028824,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        },
+        "110": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "test_acc": 1.0,
+          "extra_evals": {
+            "shifted_ood_acc": 1.0
+          },
+          "wall_s": 0.02317310000944417,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 1.0
+        }
+      }
+    },
+    "Conv_GRU_194p": {
+      "trainable_params": 194,
+      "total_params": 194,
+      "directed_edges": 60,
+      "test_acc": {
+        "mean": 0.5,
+        "sd": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "shifted_ood_acc": {
+        "mean": 0.5,
+        "sd": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "seeds_gt_075_id": 0,
+      "seeds_gt_075_ood": 0,
+      "total_wall_s_10seeds": 8.913453500019386,
+      "device": "cpu (1-thread float32)",
+      "per_seed": {
+        "101": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.9094576000061352,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "102": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.9451151999965077,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "103": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.9905906000058167,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "104": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.7797572999988915,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "105": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.6428452999971341,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "106": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.6898594000085723,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "107": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 1.0801317000004929,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "108": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 1.046066000009887,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "109": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.9986647000041557,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        },
+        "110": {
+          "trainable_params": 194,
+          "total_params": 194,
+          "directed_edges": 60,
+          "test_acc": 0.5,
+          "extra_evals": {
+            "shifted_ood_acc": 0.5
+          },
+          "wall_s": 0.8309656999917934,
+          "device": "cpu (1-thread float32)",
+          "shifted_ood_acc": 0.5
+        }
+      }
+    }
+  }
+}

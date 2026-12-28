@@ -4,7 +4,7 @@ Standardized 20-field experimental record for **Unified Neuron-Synapse Architect
 Every benchmark, correspondence test, and learning experiment (positive, negative, or null)
 is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 
-**Total Logged Records:** 27
+**Total Logged Records:** 35
 
 | Experiment ID | Version | Mechanisms | Baseline | Primary Metric(s) | Time (s) | Energy | Decision |
 |---|---|---|---|---|---:|---|---|
@@ -35,6 +35,14 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 | `v061_gateB_B4_interference_param_matched_8p` | `v0.6.1` | Linear_8p_SGD_zero_replay | UAN_ThreeFactor_STDP (8 params) | acc_t1_before=0.9100, acc_t2=0.9400, acc_t1_after=0.1350, forgetting=0.7750 | 0.19 | not_measured_cpu | **Retain** |
 | `v061_gateB_B4_interference_conventional_gru_230p` | `v0.6.1` | PyTorch_GRU_hidden6_Adam_zero_replay | UAN_ThreeFactor_STDP (8 params) | acc_t1_before=0.5750, acc_t2=0.5000, acc_t1_after=0.5000, forgetting=0.0750 | 2.59 | not_measured_cpu | **Refine** |
 | `v061_profile_uan_cpu_vs_cuda` | `v0.6.1` | MicrocircuitNetworkV1_cProfile, UnifiedNeuronV1_batched_CPU_CUDA | Scalar MicrocircuitNetworkV1 CPU (2381.4 neuron-steps/s) | cpu_f64_B256_speedup=67.1200, cpu_f32_B256_speedup=74.6800, cuda_f64_B256_speedup=7.1500 | 2.02 | not_measured_cpu_vs_gpu_boundary_preserved | **Retain** |
+| `v070_cap1_signal_integration` | `v0.7.0` | K2_v061_calibrated_compartmental, AMPA_NMDA_coincidence, branch_specific_GABA_A_shunting | P0_AdEx; ParamMatched_MLP_16p; Conv_MLP_128p | K2_test_acc=1.0000, P0_AdEx_test_acc=0.4925, K2_margin_mV=26.9270, ParamMatched_MLP_16p=0.7650 | 4.95 | not_measured_cpu_boundary | **Retain** |
+| `v070_cap2_selective_processing` | `v0.7.0` | OP4a_modulation, OP4b_VIP_SST_Pyr_disinhibition, K2_dendritic_gating | UAN_No_Modulation; ParamMatched_GatedLinear_10p; Conv_GRU_248p | UAN_Mod_acc=0.9267, UAN_NoMod_acc=0.7733, UAN_Mod_snr_dB=10.9120, ParamMatched_GatedLinear_10p=0.9917 | 7.71 | not_measured_cpu_boundary | **Retain** |
+| `v070_cap3_temporal_learning` | `v0.7.0` | delayed_arrival_ThreeFactorSTDP, STP, homeostatic_threshold_variant | UAN_Fixed; UAN_STP_Only; ParamMatched_Linear_8p; Conv_GRU_194p | UAN_STDP_id=0.5450, UAN_STDP_ood=0.5450, UAN_Homeo_id=0.5262, ParamMatched_Linear_8p=1.0000 | 737.35 | not_measured_cpu_boundary | **Reject** |
+| `v070_cap4_adaptation` | `v0.7.0` | Tsodyks_Markram_STP, AdEx_spike_frequency_adaptation | P0_LIF; UAN_Fixed; ParamMatched_MLP_7p; Conv_GRU_194p | UAN_STP_AdEx_post=0.5000, UAN_Fixed_post=0.9875, P0_LIF_post=0.9675, Conv_GRU_194p_post=0.9325 | 7.82 | not_measured_cpu_boundary | **Reject** |
+| `v070_cap5_associative_learning` | `v0.7.0` | ThreeFactorSTDP_eligibility_trace, explicit_trial_end_delta | UAN_Fixed; UAN_STP_Only; ParamMatched_Linear_8p; Conv_GRU_230p | UAN_STDP_25ms=0.7950, UAN_STDP_50ms=0.7717, UAN_STDP_100ms=0.6933, ParamMatched_Linear_50ms=0.9917 | 2017.70 | not_measured_cpu_boundary | **Refine** |
+| `v070_cap6_generalization` | `v0.7.0` | ThreeFactorSTDP, K2_compartmental_comparison | ParamMatched_Linear_8p; Conv_MLP_130p(128p); Conv_GRU_230p | UAN_STDP_ood=0.7344, UAN_STDP_gap=0.0322, UAN_Full_ood=0.6711, ParamMatched_Linear_ood=0.9622 | 784.04 | not_measured_cpu_boundary | **Refine** |
+| `v070_cap7_stability` | `v0.7.0` | ThreeFactorSTDP_online_zero_replay | UAN_Fixed; UAN_STP_Only; ParamMatched_Linear_8p; Conv_MLP_130p(128p); Conv_GRU_230p | UAN_partial_T2=0.5400, UAN_partial_joint=0.6375, UAN_full_T2=0.2500, UAN_full_joint=0.4925 | 1224.53 | not_measured_cpu_boundary | **Reject** |
+| `v070_runtime_batched_cpu_vs_cuda` | `v0.7.0` | K2_batched_CPU_reference, K2_naive_step_CUDA, Conv_GRU_same_device_reference | Same-device Conv_GRU_batched_float32 (CPU-vs-CPU and GPU-vs-GPU) | cpu_K2_f64_nsteps_s=262416.9000, cpu_K2_f32_nsteps_s=212440.2000, cuda_K2_f64_nsteps_s=53533.2000, cuda_K2_f32_nsteps_s=53685.9000 | 0.58 | cpu_energy_j=unmeasured_never_compared_to_gpu, cuda_K2_f64_j=11.2, cuda_K2_f32_j=17.14, cuda_GRU_f32_j=0.01736 | **Retain** |
 
 ## Per-Experiment Notes & Failure Conditions
 
@@ -199,3 +207,51 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 - **Split:** N/A (runtime profiling) | **Seed(s):** `0`
 - **Result:** Batched CPU B=256 achieved 67.1x (float64) and 74.7x (float32) speedup over scalar MicrocircuitNetworkV1 CPU; naive Python-loop CUDA B=256 was 9.4x slower than batched CPU due to per-step host syncs. Protocol frozen for v0.7.0.
 - **Failure conditions:** naive_cuda_loop_host_sync_bound_9.4x_slower_than_batched_cpu
+
+### `v070_cap1_signal_integration` (`v0.7.0` — **Retain**)
+- **Dataset:** synthetic_cap1_spatial_integration_v0.7.0
+- **Split:** 80 train / 40 val / 80 test (10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** PASS (Retain): K2_v061_Calibrated achieved 1.000 +/- 0.000 test accuracy (branch selectivity margin 26.927 +/- 0.406 mV) vs P0_AdEx 0.492 +/- 0.051 (delta +0.5075 >= +0.15), ParamMatched_MLP_16p 0.765 +/- 0.223, Conv_MLP_128p 1.000 +/- 0.000. Reported separately from human somatic current-clamp CV.
+- **Failure conditions:** none_on_synthetic_spatial_task; somatic_current_clamp_reference_remains_P0_AdEx
+
+### `v070_cap2_selective_processing` (`v0.7.0` — **Retain**)
+- **Dataset:** synthetic_cap2_context_gated_2stream_v0.7.0
+- **Split:** 60 train / 30 val / 60 test (10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** PASS (Retain): UAN_VIP_SST_Pyr_Modulated achieved 0.927 +/- 0.035 (SNR gain 10.912 +/- 0.323 dB) vs UAN_No_Modulation 0.773 +/- 0.045 (delta +0.1533 >= +0.10), ParamMatched_GatedLinear_10p 0.992 +/- 0.012, Conv_GRU_248p 0.632 +/- 0.121.
+- **Failure conditions:** none_against_preregistered_gate; below_ParamMatched_GatedLinear_10p_0.9917
+
+### `v070_cap3_temporal_learning` (`v0.7.0` — **Reject**)
+- **Dataset:** synthetic_cap3_sequence_order_v0.7.0
+- **Split:** 80 train / 40 val / 80 ID test / 80 shifted-OOD test (10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** FAIL (Reject): UAN_ThreeFactor_STDP scored 0.545 +/- 0.142 ID / 0.545 +/- 0.142 OOD (1/10 seeds > 0.75); UAN_ThreeFactor_STDP_Homeostatic scored 0.526 +/- 0.048 ID / 0.543 +/- 0.067 OOD (0/10 > 0.75). ParamMatched_Linear_8p scored 1.000 +/- 0.000 ID / 0.999 +/- 0.004 OOD; Conv_GRU_194p scored 0.500 +/- 0.000.
+- **Failure conditions:** silent_output_deadlock_9_of_10_seeds_STDP, homeostatic_variant_0_of_10_seeds_gt_0.75, failed_preregistered_threshold_0.85_and_8_of_10_gt_0.75
+
+### `v070_cap4_adaptation` (`v0.7.0` — **Reject**)
+- **Dataset:** synthetic_cap4_3x_rate_shift_v0.7.0
+- **Split:** 60 train / 40 pre-shift test / 40 post-shift test (10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** FAIL (Reject): UAN_STP_AdEx collapsed to 0.500 +/- 0.000 post-shift (pre-shift 0.500 +/- 0.000) vs unadapted UAN_Fixed 0.988 +/- 0.018 and P0_LIF 0.967 +/- 0.021 (delta -0.4875). ParamMatched_MLP_7p scored 0.700 +/- 0.258, Conv_GRU_194p 0.932 +/- 0.078.
+- **Failure conditions:** over_depression_and_adaptation_collapse_to_chance_0.500, negative_delta_minus_0.4875_vs_UAN_Fixed
+
+### `v070_cap5_associative_learning` (`v0.7.0` — **Refine**)
+- **Dataset:** synthetic_cap5_delayed_credit_assignment_25_50_100ms_v0.7.0
+- **Split:** 60 train / 30 val / 60 test per gap (25, 50, 100 ms; 10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** FAIL (Refine): UAN_ThreeFactor_STDP demonstrated genuine delayed credit assignment above fixed/STP-only ablations (0.795 +/- 0.207 @ 25ms, 0.772 +/- 0.159 @ 50ms, 0.693 +/- 0.117 @ 100ms), but missed preregistered >=0.85@50ms and >=0.75@100ms gates. ParamMatched_Linear_8p scored 0.992 +/- 0.009 @ 50ms and 0.992 +/- 0.009 @ 100ms; Conv_GRU_230p stayed at 0.500 +/- 0.000.
+- **Failure conditions:** below_0.85_at_50ms_and_0.75_at_100ms_high_seed_variance
+
+### `v070_cap6_generalization` (`v0.7.0` — **Refine**)
+- **Dataset:** synthetic_cap6_ood_jitter_dropout_ratescale_v0.7.0
+- **Split:** 80 clean train / 40 clean val / 60 ID test / 3x60 OOD test (10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** FAIL (Refine): UAN_ThreeFactor_STDP scored 0.734 +/- 0.168 mean OOD (ID 0.767 +/- 0.194, gap 0.032 +/- 0.054) and UAN_Full_Compartmental scored 0.671 +/- 0.140 OOD (gap 0.029 +/- 0.053), below >=0.80 OOD and ParamMatched_Linear_8p (0.962 +/- 0.013, gap 0.028 +/- 0.020).
+- **Failure conditions:** ood_accuracy_0.7344_below_0.80_gate, degradation_gap_0.0322_exceeds_param_matched_0.0278
+
+### `v070_cap7_stability` (`v0.7.0` — **Reject**)
+- **Dataset:** synthetic_cap7_shared_synapse_partial_and_full_reversal_v0.7.0
+- **Split:** T1 60tr/40te -> T2 60tr/40te (zero replay; partial_conflict & full_reversal; 10 seeds [101..110]) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** FAIL (Reject): UAN_ThreeFactor_STDP failed the Acc_T2>=0.70 acquisition gate in both partial_conflict (T2=0.540 +/- 0.174, Joint=0.637 +/- 0.119 vs ParamMatched 0.890 +/- 0.066) and full_reversal (T2=0.250 +/- 0.175, Joint=0.493 +/- 0.019 vs ParamMatched 0.500 +/- 0.017). Zero measured forgetting (0.000 +/- 0.000) reflects plasticity-rigidity deadlock, not continual learning.
+- **Failure conditions:** failed_Acc_T2_ge_0.70_acquisition_gate_in_both_regimes, plasticity_rigidity_deadlock_zero_forgetting_is_not_retention, joint_score_below_ParamMatched_Linear_8p_in_both_regimes
+
+### `v070_runtime_batched_cpu_vs_cuda` (`v0.7.0` — **Retain**)
+- **Dataset:** synthetic_runtime_workload_B256_S100_v0.7.0
+- **Split:** N/A (25,600 neuron-steps: B=256, steps=100) | **Seed(s):** `0`
+- **Result:** Batched CPU (4 threads, B=256) reached 262,417 neuron-steps/s (f64) and 212,440 (f32), 4.9x and 4.0x faster than naive per-step CUDA (53,533 f64, 53,686 f32). Same-device GPU energy: UAN_K2 11.20 J (f64) / 17.14 J (f32) vs Conv_GRU 0.0174 J (f32).
+- **Failure conditions:** naive_step_cuda_4.9x_slower_than_batched_cpu_f64, K2_cuda_uses_645x_more_gpu_energy_than_Conv_GRU_f32

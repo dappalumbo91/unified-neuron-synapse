@@ -1,6 +1,6 @@
 # Unified Neuron-Synapse Architecture (`unified-neuron-synapse`)
 
-**Status:** Active development (`v0.6.1` — Targeted timing/K2/B4 corrections & frozen `v0.7.0` benchmark protocol).
+**Status:** Active development (`v0.7.0` — Frozen seven-capability benchmark campaign completed: 2 Retain, 2 Refine, 3 Reject).
 
 > **Scientific Honesty Statement:** This mathematical architecture is under active development. Biological fidelity and any AI performance advantages over conventional neural networks (MLPs, point-neuron networks, GRUs, 1D-CNNs) remain **experimental questions** to be settled strictly by controlled, reproducible measurements. No performance superiority or biological equivalence is claimed prior to verified test and benchmark results.
 
@@ -52,3 +52,12 @@ Apache License 2.0 (see `LICENSE`).
 - **B4 Interference Audit (Task 3):** Audited `v0.6.0` B4 shortcut channels and ran 10-seed reversal-interference follow-up (`shared_synapses_fraction = 1.0`); no continual-learning advantage is claimed (`UAN_ThreeFactor_STDP` exhibited plasticity-rigidity deadlock with `Acc_T2 = 0.295`).
 - **Profiling & Frozen `v0.7.0` Protocol (Task 4):** Same-CPU batching (`B=256`) delivers `67.1x-74.7x` speedup over scalar `MicrocircuitNetworkV1`. The 7-capability benchmark protocol is frozen in `docs/validation/V0_7_0_BENCHMARK_PROTOCOL.md`.
 - **Scientific Results Ledger:** 27 total records (19 immutable `v0.6.0` + 8 appended `v0.6.1`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.
+
+## v0.7.0 Seven-Capability Campaign Status
+
+- **Frozen Protocol & Preflight:** Executed `docs/validation/V0_7_0_BENCHMARK_PROTOCOL.md` across 10 deterministic seeds `[101..110]` with zero protocol amendments after reconciling `v0.6.1` B3 seed provenance (`docs/validation/ERRATUM_v0.6.1_B3_SEED_PROVENANCE.md`, commit `defa4730`) and preserving `v0.6.1` untouched.
+- **Outcome Tally (`docs/validation/V0_7_0_CAMPAIGN_REPORT.md`):**
+  - **`Retain` (2):** Capability 1 (Signal Integration: `K2_v061_Calibrated` `1.000` vs `P0_AdEx` `0.493`, `+26.927 mV` branch selectivity — reported separately from human somatic current-clamp CV) and Capability 2 (Selective Processing: `UAN_VIP_SST_Pyr_Modulated` `0.927` vs unmodulated `0.773`, `+10.912 dB` SNR gain).
+  - **`Refine` (2):** Capability 5 (Associative Learning: `0.772` @ 50ms, `0.693` @ 100ms) and Capability 6 (Generalization: `0.734` OOD, gap `0.032`).
+  - **`Reject` (3):** Capability 3 (Temporal Learning: silent-output deadlock on 9/10 seeds; homeostasis `0/10 > 0.75`), Capability 4 (Adaptation: STP+AdEx collapse to `0.500`), and Capability 7 (Stability: plasticity-rigidity deadlock failed `Acc_T2 >= 0.70` in both partial conflict `0.540` and full reversal `0.250`).
+- **Scientific Results Ledger:** 35 total records (19 immutable `v0.6.0` + 8 immutable `v0.6.1` + 8 appended `v0.7.0`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.

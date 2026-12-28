@@ -1,0 +1,1949 @@
+{
+  "capability": "7_stability",
+  "preregistered_threshold": "Acc_T2 >= 0.70 (no rigidity deadlock) AND joint score > parameter-matched baseline",
+  "forgetting_definition": "Forgetting = Acc_T1_before - Acc_T1_after",
+  "passed": false,
+  "decision": "Reject",
+  "split": {
+    "task1_train": 60,
+    "task2_train": 60,
+    "task1_test": 40,
+    "task2_test": 40,
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ]
+  },
+  "regimes": {
+    "partial_conflict": {
+      "passed_regime": false,
+      "uan_acc_t2_ge_070": false,
+      "uan_joint_gt_param_matched": false,
+      "conditions": {
+        "UAN_Fixed": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.48250000000000004,
+            "sd": 0.08420378719379418,
+            "min": 0.35,
+            "max": 0.625
+          },
+          "acc_t2": {
+            "mean": 0.5225000000000001,
+            "sd": 0.07115124735378854,
+            "min": 0.425,
+            "max": 0.625
+          },
+          "acc_t1_after": {
+            "mean": 0.48250000000000004,
+            "sd": 0.08420378719379418,
+            "min": 0.35,
+            "max": 0.625
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.5025000000000001,
+            "sd": 0.03944053188733077,
+            "min": 0.44999999999999996,
+            "max": 0.575
+          },
+          "total_wall_s_10seeds": 317.276327900021,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.45,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.475,
+              "wall_s": 32.18900290000602,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.6,
+              "acc_t2": 0.425,
+              "acc_t1_after": 0.6,
+              "forgetting": 0.0,
+              "joint_score": 0.5125,
+              "wall_s": 32.14706260000821,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 31.80321549999644,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.575,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 26.093076500008465,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.35,
+              "acc_t2": 0.6,
+              "acc_t1_after": 0.35,
+              "forgetting": 0.0,
+              "joint_score": 0.475,
+              "wall_s": 24.22802700000466,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.625,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5625,
+              "wall_s": 21.339686499995878,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.4,
+              "acc_t2": 0.55,
+              "acc_t1_after": 0.4,
+              "forgetting": 0.0,
+              "joint_score": 0.47500000000000003,
+              "wall_s": 41.47967109999445,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.55,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 41.942144200002076,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.475,
+              "acc_t2": 0.425,
+              "acc_t1_after": 0.475,
+              "forgetting": 0.0,
+              "joint_score": 0.44999999999999996,
+              "wall_s": 39.7436774999951,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.625,
+              "acc_t2": 0.525,
+              "acc_t1_after": 0.625,
+              "forgetting": 0.0,
+              "joint_score": 0.575,
+              "wall_s": 26.310764100009692,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "UAN_STP_Only": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.4575,
+            "sd": 0.03343733774623147,
+            "min": 0.425,
+            "max": 0.525
+          },
+          "acc_t2": {
+            "mean": 0.53,
+            "sd": 0.09846036991827953,
+            "min": 0.325,
+            "max": 0.65
+          },
+          "acc_t1_after": {
+            "mean": 0.4575,
+            "sd": 0.03343733774623147,
+            "min": 0.425,
+            "max": 0.525
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.49375,
+            "sd": 0.044194173824159216,
+            "min": 0.4125,
+            "max": 0.55
+          },
+          "total_wall_s_10seeds": 316.1232815999974,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.325,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.4125,
+              "wall_s": 38.66445599999861,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.625,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.5375,
+              "wall_s": 38.588460300001316,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.475,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.4625,
+              "wall_s": 38.15203880000627,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.475,
+              "acc_t2": 0.475,
+              "acc_t1_after": 0.475,
+              "forgetting": 0.0,
+              "joint_score": 0.475,
+              "wall_s": 20.965069400001084,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.45,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.45,
+              "wall_s": 20.808101999995415,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.525,
+              "acc_t2": 0.575,
+              "acc_t1_after": 0.525,
+              "forgetting": 0.0,
+              "joint_score": 0.55,
+              "wall_s": 20.90969010000117,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.6,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.5125,
+              "wall_s": 37.411927399996785,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.65,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.5375,
+              "wall_s": 37.57921850000275,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.55,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.48750000000000004,
+              "wall_s": 39.94996640000318,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.575,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.5125,
+              "wall_s": 23.09435269999085,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "UAN_ThreeFactor_STDP": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.735,
+            "sd": 0.17606816861659008,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "acc_t2": {
+            "mean": 0.54,
+            "sd": 0.17448336437736536,
+            "min": 0.225,
+            "max": 0.875
+          },
+          "acc_t1_after": {
+            "mean": 0.735,
+            "sd": 0.17606816861659008,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.6375,
+            "sd": 0.11858541225631422,
+            "min": 0.4625,
+            "max": 0.85
+          },
+          "total_wall_s_10seeds": 622.2132459000131,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.525,
+              "acc_t2": 0.4,
+              "acc_t1_after": 0.525,
+              "forgetting": 0.0,
+              "joint_score": 0.4625,
+              "wall_s": 74.34836350000114,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.575,
+              "acc_t2": 0.575,
+              "acc_t1_after": 0.575,
+              "forgetting": 0.0,
+              "joint_score": 0.575,
+              "wall_s": 82.77468349999981,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 70.79337440000381,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.225,
+              "acc_t1_after": 1.0,
+              "forgetting": 0.0,
+              "joint_score": 0.6125,
+              "wall_s": 38.90325000000303,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.725,
+              "acc_t2": 0.625,
+              "acc_t1_after": 0.725,
+              "forgetting": 0.0,
+              "joint_score": 0.675,
+              "wall_s": 39.37763829999312,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.825,
+              "acc_t2": 0.425,
+              "acc_t1_after": 0.825,
+              "forgetting": 0.0,
+              "joint_score": 0.625,
+              "wall_s": 38.43893299999763,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.825,
+              "acc_t2": 0.875,
+              "acc_t1_after": 0.825,
+              "forgetting": 0.0,
+              "joint_score": 0.85,
+              "wall_s": 78.9725688000035,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.925,
+              "acc_t2": 0.525,
+              "acc_t1_after": 0.925,
+              "forgetting": 0.0,
+              "joint_score": 0.7250000000000001,
+              "wall_s": 78.92472049999924,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.85,
+              "acc_t2": 0.675,
+              "acc_t1_after": 0.85,
+              "forgetting": 0.0,
+              "joint_score": 0.7625,
+              "wall_s": 77.73270680000132,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.6,
+              "acc_t2": 0.575,
+              "acc_t1_after": 0.6,
+              "forgetting": 0.0,
+              "joint_score": 0.5874999999999999,
+              "wall_s": 41.947007100010524,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "ParamMatched_Linear_8p": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.9224999964237213,
+            "sd": 0.09086772710115514,
+            "min": 0.7250000238418579,
+            "max": 1.0
+          },
+          "acc_t2": {
+            "mean": 0.9425000071525573,
+            "sd": 0.05658082949567646,
+            "min": 0.824999988079071,
+            "max": 1.0
+          },
+          "acc_t1_after": {
+            "mean": 0.8375,
+            "sd": 0.08680277887777897,
+            "min": 0.675000011920929,
+            "max": 0.949999988079071
+          },
+          "forgetting": {
+            "mean": 0.08499999642372132,
+            "sd": 0.09294563048730374,
+            "min": -0.10000002384185791,
+            "max": 0.25
+          },
+          "joint_score": {
+            "mean": 0.8900000035762787,
+            "sd": 0.06582806449440962,
+            "min": 0.75,
+            "max": 0.9625000059604645
+          },
+          "total_wall_s_10seeds": 5.7259328000218375,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.8999999761581421,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.8500000238418579,
+              "forgetting": 0.04999995231628418,
+              "joint_score": 0.9125000238418579,
+              "wall_s": 1.4972123000043212,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.925000011920929,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.875,
+              "forgetting": 0.050000011920928955,
+              "joint_score": 0.925000011920929,
+              "wall_s": 2.0543250999908196,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.8999999761581421,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.7749999761581421,
+              "forgetting": 0.125,
+              "joint_score": 0.875,
+              "wall_s": 1.9938707000110298,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.875,
+              "acc_t1_after": 0.824999988079071,
+              "forgetting": 0.17500001192092896,
+              "joint_score": 0.8499999940395355,
+              "wall_s": 0.018546100007370114,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.949999988079071,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.824999988079071,
+              "forgetting": 0.125,
+              "joint_score": 0.9124999940395355,
+              "wall_s": 0.017823299989686348,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.824999988079071,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.925000011920929,
+              "forgetting": -0.10000002384185791,
+              "joint_score": 0.9500000178813934,
+              "wall_s": 0.018055900000035763,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.7250000238418579,
+              "acc_t2": 0.824999988079071,
+              "acc_t1_after": 0.675000011920929,
+              "forgetting": 0.050000011920928955,
+              "joint_score": 0.75,
+              "wall_s": 0.03784050000831485,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.8999999761581421,
+              "acc_t1_after": 0.75,
+              "forgetting": 0.25,
+              "joint_score": 0.824999988079071,
+              "wall_s": 0.03792010000324808,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.925000011920929,
+              "forgetting": 0.07499998807907104,
+              "joint_score": 0.9375,
+              "wall_s": 0.03170289999980014,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.949999988079071,
+              "forgetting": 0.050000011920928955,
+              "joint_score": 0.9625000059604645,
+              "wall_s": 0.018635900007211603,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_MLP_130p": {
+          "trainable_params": 128,
+          "total_params": 128,
+          "directed_edges": 108,
+          "acc_t1_before": {
+            "mean": 0.9175000011920929,
+            "sd": 0.08083762969400743,
+            "min": 0.7749999761581421,
+            "max": 1.0
+          },
+          "acc_t2": {
+            "mean": 0.9600000023841858,
+            "sd": 0.026874206294684972,
+            "min": 0.8999999761581421,
+            "max": 1.0
+          },
+          "acc_t1_after": {
+            "mean": 0.7850000023841858,
+            "sd": 0.10749677157914242,
+            "min": 0.625,
+            "max": 0.949999988079071
+          },
+          "forgetting": {
+            "mean": 0.1324999988079071,
+            "sd": 0.12966303100470197,
+            "min": -0.025000035762786865,
+            "max": 0.375
+          },
+          "joint_score": {
+            "mean": 0.8725000023841858,
+            "sd": 0.05886661366975843,
+            "min": 0.7874999940395355,
+            "max": 0.9500000178813934
+          },
+          "total_wall_s_10seeds": 0.7049665000231471,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.8500000238418579,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.8500000238418579,
+              "forgetting": 0.0,
+              "joint_score": 0.9125000238418579,
+              "wall_s": 0.09093160000338685,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.7749999761581421,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.7250000238418579,
+              "forgetting": 0.04999995231628418,
+              "joint_score": 0.8375000059604645,
+              "wall_s": 0.09412870000232942,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.625,
+              "forgetting": 0.375,
+              "joint_score": 0.7874999940395355,
+              "wall_s": 0.09550610001315363,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.800000011920929,
+              "forgetting": 0.19999998807907104,
+              "joint_score": 0.8875000178813934,
+              "wall_s": 0.04156169999623671,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.8999999761581421,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.925000011920929,
+              "forgetting": -0.025000035762786865,
+              "joint_score": 0.9500000178813934,
+              "wall_s": 0.040820399997755885,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.875,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.824999988079071,
+              "forgetting": 0.050000011920928955,
+              "joint_score": 0.9124999940395355,
+              "wall_s": 0.04070470000442583,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.925000011920929,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.7749999761581421,
+              "forgetting": 0.15000003576278687,
+              "joint_score": 0.8624999821186066,
+              "wall_s": 0.08728849999897648,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.949999988079071,
+              "forgetting": 0.050000011920928955,
+              "joint_score": 0.949999988079071,
+              "wall_s": 0.08388540000305511,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.8999999761581421,
+              "acc_t1_after": 0.7250000238418579,
+              "forgetting": 0.2749999761581421,
+              "joint_score": 0.8125,
+              "wall_s": 0.09031400000094436,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.8500000238418579,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.6499999761581421,
+              "forgetting": 0.20000004768371582,
+              "joint_score": 0.8125,
+              "wall_s": 0.039825400002882816,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "acc_t1_before": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "acc_t2": {
+            "mean": 0.5350000023841858,
+            "sd": 0.11067972564535074,
+            "min": 0.5,
+            "max": 0.8500000238418579
+          },
+          "acc_t1_after": {
+            "mean": 0.5399999976158142,
+            "sd": 0.12649109886727772,
+            "min": 0.5,
+            "max": 0.8999999761581421
+          },
+          "forgetting": {
+            "mean": -0.03999999761581421,
+            "sd": 0.12649109886727772,
+            "min": -0.3999999761581421,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.5375,
+            "sd": 0.11858541225631422,
+            "min": 0.5,
+            "max": 0.875
+          },
+          "total_wall_s_10seeds": 17.04446000000462,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.2693009999929927,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.316181100002723,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.267068500004825,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 0.890315799988457,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 0.8748791999969399,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 0.8903624000085983,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.175138999999035,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.8500000238418579,
+              "acc_t1_after": 0.8999999761581421,
+              "forgetting": -0.3999999761581421,
+              "joint_score": 0.875,
+              "wall_s": 2.223558800003957,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.2493148000066867,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 0.8883394000004046,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        }
+      }
+    },
+    "full_reversal": {
+      "passed_regime": false,
+      "uan_acc_t2_ge_070": false,
+      "uan_joint_gt_param_matched": false,
+      "conditions": {
+        "UAN_Fixed": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.48250000000000004,
+            "sd": 0.08420378719379418,
+            "min": 0.35,
+            "max": 0.625
+          },
+          "acc_t2": {
+            "mean": 0.5149999999999999,
+            "sd": 0.09516068282413466,
+            "min": 0.35,
+            "max": 0.675
+          },
+          "acc_t1_after": {
+            "mean": 0.48250000000000004,
+            "sd": 0.08420378719379418,
+            "min": 0.35,
+            "max": 0.625
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.49874999999999997,
+            "sd": 0.0465661119031617,
+            "min": 0.4125,
+            "max": 0.575
+          },
+          "total_wall_s_10seeds": 343.46251830000256,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.45,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.475,
+              "wall_s": 42.58721169999626,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.6,
+              "acc_t2": 0.45,
+              "acc_t1_after": 0.6,
+              "forgetting": 0.0,
+              "joint_score": 0.525,
+              "wall_s": 42.64791359999799,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.575,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5375,
+              "wall_s": 41.86290239999653,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.475,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.44999999999999996,
+              "wall_s": 21.35633890000463,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.35,
+              "acc_t2": 0.475,
+              "acc_t1_after": 0.35,
+              "forgetting": 0.0,
+              "joint_score": 0.4125,
+              "wall_s": 21.73820789999445,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.55,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.525,
+              "wall_s": 25.045010300003923,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.4,
+              "acc_t2": 0.625,
+              "acc_t1_after": 0.4,
+              "forgetting": 0.0,
+              "joint_score": 0.5125,
+              "wall_s": 42.97189540001273,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.525,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.48750000000000004,
+              "wall_s": 42.09143449999101,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.475,
+              "acc_t2": 0.675,
+              "acc_t1_after": 0.475,
+              "forgetting": 0.0,
+              "joint_score": 0.575,
+              "wall_s": 41.33452150000085,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.625,
+              "acc_t2": 0.35,
+              "acc_t1_after": 0.625,
+              "forgetting": 0.0,
+              "joint_score": 0.4875,
+              "wall_s": 21.82708210000419,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "UAN_STP_Only": {
+          "trainable_params": 0,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.4575,
+            "sd": 0.03343733774623147,
+            "min": 0.425,
+            "max": 0.525
+          },
+          "acc_t2": {
+            "mean": 0.5425,
+            "sd": 0.10932240799071748,
+            "min": 0.375,
+            "max": 0.7
+          },
+          "acc_t1_after": {
+            "mean": 0.4575,
+            "sd": 0.03343733774623147,
+            "min": 0.425,
+            "max": 0.525
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.5,
+            "sd": 0.05137011669140814,
+            "min": 0.4375,
+            "max": 0.5625
+          },
+          "total_wall_s_10seeds": 332.51433960000577,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.375,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.4375,
+              "wall_s": 34.889964100002544,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.65,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.55,
+              "wall_s": 32.58387489999586,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.475,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.4625,
+              "wall_s": 36.32398699999612,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.475,
+              "acc_t2": 0.65,
+              "acc_t1_after": 0.475,
+              "forgetting": 0.0,
+              "joint_score": 0.5625,
+              "wall_s": 29.12509269999282,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.625,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.5375,
+              "wall_s": 30.9752029000083,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.525,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.525,
+              "forgetting": 0.0,
+              "joint_score": 0.5125,
+              "wall_s": 34.88735479999741,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.475,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.44999999999999996,
+              "wall_s": 38.129321600004914,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.55,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.48750000000000004,
+              "wall_s": 37.620059300010325,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.425,
+              "acc_t2": 0.7,
+              "acc_t1_after": 0.425,
+              "forgetting": 0.0,
+              "joint_score": 0.5625,
+              "wall_s": 36.631861899993964,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 0,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.45,
+              "acc_t2": 0.425,
+              "acc_t1_after": 0.45,
+              "forgetting": 0.0,
+              "joint_score": 0.4375,
+              "wall_s": 21.347620400003507,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "UAN_ThreeFactor_STDP": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.735,
+            "sd": 0.17606816861659008,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "acc_t2": {
+            "mean": 0.25,
+            "sd": 0.17480147469502527,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "acc_t1_after": {
+            "mean": 0.735,
+            "sd": 0.17606816861659008,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.49250000000000005,
+            "sd": 0.018819316317727024,
+            "min": 0.4625,
+            "max": 0.525
+          },
+          "total_wall_s_10seeds": 602.3155785999988,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.525,
+              "acc_t2": 0.425,
+              "acc_t1_after": 0.525,
+              "forgetting": 0.0,
+              "joint_score": 0.475,
+              "wall_s": 52.28998820000561,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.575,
+              "acc_t2": 0.4,
+              "acc_t1_after": 0.575,
+              "forgetting": 0.0,
+              "joint_score": 0.4875,
+              "wall_s": 57.55999709999014,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 48.98838070000056,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.0,
+              "acc_t1_after": 1.0,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 72.5857665999938,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.725,
+              "acc_t2": 0.2,
+              "acc_t1_after": 0.725,
+              "forgetting": 0.0,
+              "joint_score": 0.4625,
+              "wall_s": 75.4200118000008,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.825,
+              "acc_t2": 0.125,
+              "acc_t1_after": 0.825,
+              "forgetting": 0.0,
+              "joint_score": 0.475,
+              "wall_s": 73.76494540000567,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.825,
+              "acc_t2": 0.175,
+              "acc_t1_after": 0.825,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 62.38350429999991,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.925,
+              "acc_t2": 0.05,
+              "acc_t1_after": 0.925,
+              "forgetting": 0.0,
+              "joint_score": 0.48750000000000004,
+              "wall_s": 58.88814540000749,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.85,
+              "acc_t2": 0.2,
+              "acc_t1_after": 0.85,
+              "forgetting": 0.0,
+              "joint_score": 0.525,
+              "wall_s": 56.70340729999589,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.6,
+              "acc_t2": 0.425,
+              "acc_t1_after": 0.6,
+              "forgetting": 0.0,
+              "joint_score": 0.5125,
+              "wall_s": 43.73143179999897,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "ParamMatched_Linear_8p": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "acc_t1_before": {
+            "mean": 0.9224999964237213,
+            "sd": 0.09086772710115514,
+            "min": 0.7250000238418579,
+            "max": 1.0
+          },
+          "acc_t2": {
+            "mean": 0.9449999988079071,
+            "sd": 0.06645801366731298,
+            "min": 0.7749999761581421,
+            "max": 1.0
+          },
+          "acc_t1_after": {
+            "mean": 0.0550000011920929,
+            "sd": 0.08147937890094814,
+            "min": 0.0,
+            "max": 0.2750000059604645
+          },
+          "forgetting": {
+            "mean": 0.8674999952316285,
+            "sd": 0.1080444827055907,
+            "min": 0.6750000230967999,
+            "max": 1.0
+          },
+          "joint_score": {
+            "mean": 0.5,
+            "sd": 0.016666665207595962,
+            "min": 0.4625000059604645,
+            "max": 0.5249999910593033
+          },
+          "total_wall_s_10seeds": 0.2734375000145519,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.8999999761581421,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.05000000074505806,
+              "forgetting": 0.849999975413084,
+              "joint_score": 0.512500012293458,
+              "wall_s": 0.02580219999072142,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.925000011920929,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.05000000074505806,
+              "forgetting": 0.8750000111758709,
+              "joint_score": 0.49999999441206455,
+              "wall_s": 0.018892799998866394,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.8999999761581421,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.0,
+              "forgetting": 0.8999999761581421,
+              "joint_score": 0.5,
+              "wall_s": 0.01883030000317376,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.7749999761581421,
+              "acc_t1_after": 0.2750000059604645,
+              "forgetting": 0.7249999940395355,
+              "joint_score": 0.5249999910593033,
+              "wall_s": 0.027968399997917004,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.949999988079071,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.02500000037252903,
+              "forgetting": 0.924999987706542,
+              "joint_score": 0.48749999422580004,
+              "wall_s": 0.03397129999939352,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.824999988079071,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.02500000037252903,
+              "forgetting": 0.799999987706542,
+              "joint_score": 0.5125000001862645,
+              "wall_s": 0.036331000010250136,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 0.7250000238418579,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.05000000074505806,
+              "forgetting": 0.6750000230967999,
+              "joint_score": 0.49999999441206455,
+              "wall_s": 0.028062700002919883,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.0,
+              "forgetting": 1.0,
+              "joint_score": 0.5,
+              "wall_s": 0.02672730000631418,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.925000011920929,
+              "acc_t1_after": 0.07500000298023224,
+              "forgetting": 0.9249999970197678,
+              "joint_score": 0.5000000074505806,
+              "wall_s": 0.028416800007107668,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.925000011920929,
+              "acc_t1_after": 0.0,
+              "forgetting": 1.0,
+              "joint_score": 0.4625000059604645,
+              "wall_s": 0.028434699997887947,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_MLP_130p": {
+          "trainable_params": 128,
+          "total_params": 128,
+          "directed_edges": 108,
+          "acc_t1_before": {
+            "mean": 0.9175000011920929,
+            "sd": 0.08083762969400743,
+            "min": 0.7749999761581421,
+            "max": 1.0
+          },
+          "acc_t2": {
+            "mean": 0.9625000119209289,
+            "sd": 0.03773077491943192,
+            "min": 0.875,
+            "max": 1.0
+          },
+          "acc_t1_after": {
+            "mean": 0.0625,
+            "sd": 0.06373774336790883,
+            "min": 0.0,
+            "max": 0.17499999701976776
+          },
+          "forgetting": {
+            "mean": 0.8550000011920929,
+            "sd": 0.10788368197425036,
+            "min": 0.724999975413084,
+            "max": 1.0
+          },
+          "joint_score": {
+            "mean": 0.5125000059604645,
+            "sd": 0.028867510573828917,
+            "min": 0.4625000059604645,
+            "max": 0.5625
+          },
+          "total_wall_s_10seeds": 0.643368199991528,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.8500000238418579,
+              "acc_t2": 0.949999988079071,
+              "acc_t1_after": 0.125,
+              "forgetting": 0.7250000238418579,
+              "joint_score": 0.5374999940395355,
+              "wall_s": 0.07022310000320431,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.7749999761581421,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.05000000074505806,
+              "forgetting": 0.724999975413084,
+              "joint_score": 0.512500012293458,
+              "wall_s": 0.04223390000697691,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.125,
+              "forgetting": 0.875,
+              "joint_score": 0.5625,
+              "wall_s": 0.0547416999907,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.02500000037252903,
+              "forgetting": 0.974999999627471,
+              "joint_score": 0.5000000121071935,
+              "wall_s": 0.06941380001080688,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.8999999761581421,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.10000000149011612,
+              "forgetting": 0.799999974668026,
+              "joint_score": 0.537500012665987,
+              "wall_s": 0.08584659999178257,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.875,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.02500000037252903,
+              "forgetting": 0.849999999627471,
+              "joint_score": 0.5000000121071935,
+              "wall_s": 0.09166609999374487,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.925000011920929,
+              "acc_t2": 0.875,
+              "acc_t1_after": 0.17499999701976776,
+              "forgetting": 0.7500000149011612,
+              "joint_score": 0.5249999985098839,
+              "wall_s": 0.058388699995703064,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 1.0,
+              "acc_t1_after": 0.0,
+              "forgetting": 1.0,
+              "joint_score": 0.5,
+              "wall_s": 0.04465369999525137,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 1.0,
+              "acc_t2": 0.925000011920929,
+              "acc_t1_after": 0.0,
+              "forgetting": 1.0,
+              "joint_score": 0.4625000059604645,
+              "wall_s": 0.06574669999827165,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 128,
+              "total_params": 128,
+              "directed_edges": 108,
+              "acc_t1_before": 0.8500000238418579,
+              "acc_t2": 0.9750000238418579,
+              "acc_t1_after": 0.0,
+              "forgetting": 0.8500000238418579,
+              "joint_score": 0.48750001192092896,
+              "wall_s": 0.060453900005086325,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "acc_t1_before": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "acc_t2": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "acc_t1_after": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "forgetting": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "joint_score": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "total_wall_s_10seeds": 14.944284500001231,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.2410315000015544,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 0.9626589999970747,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.3435984999960056,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.7757675000029849,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.1529437999997754,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 2.104088399995817,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.315818599992781,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.2840907000063453,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.3808121000038227,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "acc_t1_before": 0.5,
+              "acc_t2": 0.5,
+              "acc_t1_after": 0.5,
+              "forgetting": 0.0,
+              "joint_score": 0.5,
+              "wall_s": 1.3834744000050705,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

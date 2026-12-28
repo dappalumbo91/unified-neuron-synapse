@@ -2,11 +2,18 @@
 
 All notable changes to the Unified Neuron-Synapse Architecture are documented in this file.
 
-## [Unreleased]
-
-### Preflight & Errata (Pre-v0.7.0)
-- Added `docs/validation/ERRATUM_v0.6.1_B3_SEED_PROVENANCE.md` reconciling the `v0.6.1` B3 prose seed-ID conflation (`101, 202, 303` vs `[101..110]`) against the exact per-seed JSON records without modifying the preserved `v0.6.1` tag, release, or manifest.
-- Captured `docs/validation/V0_7_0_PREFLIGHT_SNAPSHOT.json` recording pre-campaign `HEAD` (`2ce8ffbe0082070e8df5472c11caf70452f44891`), frozen protocol checksum, 27-line ledger immutability hash, and calibrated `K2` profile checksum.
+## [0.7.0] - 2026-12-28 — Seven-Capability Benchmark Campaign
+- **Preflight & B3 Seed-Provenance Reconciliation (`defa4730`):** Added `docs/validation/ERRATUM_v0.6.1_B3_SEED_PROVENANCE.md` reconciling the `v0.6.1` B3 prose seed-ID conflation (`[101, 202, 303]` vs `[101..110]`) and captured `docs/validation/V0_7_0_PREFLIGHT_SNAPSHOT.json` while keeping `v0.6.1` (`2ce8ffbe`), all prior manifests, and the first 27 ledger records byte-for-byte immutable.
+- **Frozen 10-Seed Seven-Capability Campaign (`[101..110]`, zero protocol amendments):** Executed all seven capabilities against parameter-matched and conventional baselines (`docs/validation/V0_7_0_CAMPAIGN_REPORT.md`, raw JSONs `V0_7_0_CAPS_1_2_4_RT.json`, `V0_7_0_CAP3.json`, `V0_7_0_CAP5.json`, `V0_7_0_CAP6.json`, `V0_7_0_CAP7.json`):
+  - **Cap 1 (Signal Integration — `Retain`):** `K2_v061_Calibrated` `1.000 +/- 0.000` (`+26.927 mV` branch selectivity margin) vs `P0_AdEx` `0.493 +/- 0.051` (`delta = +0.508 >= +0.15`), `ParamMatched_MLP_16p` `0.765 +/- 0.223`, `Conv_MLP_128p` `1.000 +/- 0.000`. Reported separately from human somatic current-clamp CV.
+  - **Cap 2 (Selective Processing — `Retain`):** `UAN_VIP_SST_Pyr_Modulated` `0.927 +/- 0.035` (`+10.912 dB` SNR gain) vs `UAN_No_Modulation` `0.773 +/- 0.045` (`delta = +0.153 >= +0.10`), `ParamMatched_GatedLinear_10p` `0.992 +/- 0.012`, `Conv_GRU_248p` `0.632 +/- 0.121`.
+  - **Cap 3 (Temporal Learning — `Reject`):** Silent-output deadlock persisted on 9/10 seeds (`UAN_ThreeFactor_STDP` `0.545 +/- 0.142`, 1/10 > 0.75); threshold homeostasis (`0.526 +/- 0.048`, 0/10 > 0.75) failed to rescue it; `ParamMatched_Linear_8p` scored `1.000 +/- 0.000`.
+  - **Cap 4 (Adaptation — `Reject`):** `UAN_STP_AdEx` collapsed to `0.500 +/- 0.000` post-shift due to over-depression/adaptation vs `UAN_Fixed` `0.988 +/- 0.018` and `P0_LIF` `0.968 +/- 0.021` (`delta = -0.488`).
+  - **Cap 5 (Associative Learning — `Refine`):** `UAN_ThreeFactor_STDP` showed genuine delayed credit assignment (`0.795` @ 25ms, `0.772` @ 50ms, `0.693` @ 100ms) above fixed/STP-only ablations, but missed `>= 0.85 @ 50ms` and `>= 0.75 @ 100ms` (`ParamMatched_Linear_8p` `0.992`).
+  - **Cap 6 (Generalization — `Refine`):** `UAN_ThreeFactor_STDP` achieved `0.734 +/- 0.168` OOD (gap `0.032`), below `>= 0.80` OOD and `ParamMatched_Linear_8p` (`0.962`, gap `0.028`).
+  - **Cap 7 (Stability — `Reject`):** `UAN_ThreeFactor_STDP` failed the `Acc_T2 >= 0.70` acquisition gate in both `partial_conflict` (`T2 = 0.540`, `Joint = 0.638`) and `full_reversal` (`T2 = 0.250`, `Joint = 0.493`) due to plasticity-rigidity deadlock (`Forgetting = 0.000` is rigidity, not retention).
+- **Same-Device Runtime & Energy Boundaries:** Batched CPU (`B=256`, 4 threads) reached `262,417` neuron-steps/s (`f64`) / `212,440` (`f32`), `4.90x` / `3.96x` faster than naive step-by-step CUDA (`53,533` / `53,686`). Same-device RTX 5070 GPU energy: `UAN_K2` `11.20 J` (`f64`) vs `Conv_GRU` `0.0174 J` (`f32`); CPU energy kept unmeasured.
+- **Audit, Ledger & Tests:** Appended 8 standardized `v0.7.0` records to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` (35 total records), added `tests/integration/test_v070_campaign_artifacts.py`, and built `manifests/RELEASE_v0.7.0_SHA256.json`.
 
 ## [0.6.1] - 2026-12-28 — Targeted Corrections & Frozen v0.7.0 Benchmark Protocol
 - **Immutable Preservation:** Preserved `v0.6.0` tag, reports, parameter profile, SHA-256 manifests (`v0.1.0`..`v0.6.0`), and the 19 `v0.6.0` Scientific Results Ledger records byte-for-byte untouched.
