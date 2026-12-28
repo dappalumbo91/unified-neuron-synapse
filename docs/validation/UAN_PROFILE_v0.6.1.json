@@ -1,0 +1,311 @@
+{
+  "version": "v0.6.1",
+  "hardware": {
+    "cpu_threads": 8,
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 5070"
+  },
+  "scalar_microcircuit_cpu_profile": {
+    "n_steps": 800,
+    "n_neurons": 6,
+    "n_edges": 8,
+    "wall_s": 2.0156331000034697,
+    "ms_per_step": 2.519541375004337,
+    "neuron_steps_per_s": 2381.385778985142,
+    "top_hotspots": [
+      {
+        "file": "microcircuit.py",
+        "line": 90,
+        "function": "step",
+        "calls": 800,
+        "tottime_s": 0.17137,
+        "cumtime_s": 2.00644,
+        "cum_pct": 99.54
+      },
+      {
+        "file": "unified_neuron.py",
+        "line": 113,
+        "function": "step",
+        "calls": 4800,
+        "tottime_s": 0.76252,
+        "cumtime_s": 1.53046,
+        "cum_pct": 75.93
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method torch._C._linalg.linalg_solve>",
+        "calls": 5356,
+        "tottime_s": 0.18506,
+        "cumtime_s": 0.18506,
+        "cum_pct": 9.18
+      },
+      {
+        "file": "nonlinearities.py",
+        "line": 9,
+        "function": "nmda_mg_block",
+        "calls": 4800,
+        "tottime_s": 0.07016,
+        "cumtime_s": 0.14709,
+        "cum_pct": 7.3
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method torch.zeros>",
+        "calls": 34824,
+        "tottime_s": 0.12232,
+        "cumtime_s": 0.12232,
+        "cum_pct": 6.07
+      },
+      {
+        "file": "three_factor_stdp.py",
+        "line": 87,
+        "function": "step_events",
+        "calls": 6400,
+        "tottime_s": 0.02134,
+        "cumtime_s": 0.10789,
+        "cum_pct": 5.35
+      },
+      {
+        "file": "dynamic_synapse.py",
+        "line": 144,
+        "function": "step",
+        "calls": 6400,
+        "tottime_s": 0.06324,
+        "cumtime_s": 0.10282,
+        "cum_pct": 5.1
+      },
+      {
+        "file": "unified_neuron.py",
+        "line": 110,
+        "function": "_zero_comp",
+        "calls": 24000,
+        "tottime_s": 0.00987,
+        "cumtime_s": 0.09432,
+        "cum_pct": 4.68
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'clone' of 'torch._C.TensorBase' objects>",
+        "calls": 27384,
+        "tottime_s": 0.0822,
+        "cumtime_s": 0.0822,
+        "cum_pct": 4.08
+      },
+      {
+        "file": "three_factor_stdp.py",
+        "line": 65,
+        "function": "step_decay",
+        "calls": 6736,
+        "tottime_s": 0.07356,
+        "cumtime_s": 0.07707,
+        "cum_pct": 3.82
+      }
+    ]
+  },
+  "batched_k2_benchmarks": {
+    "cpu_float64": [
+      {
+        "device": "cpu",
+        "dtype": "float64",
+        "batch_size": 1,
+        "n_steps": 400,
+        "wall_s": 0.3683,
+        "ms_per_step": 0.9208,
+        "neuron_steps_per_s": 1086.1,
+        "rss_mb": 539.08,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 0.46
+      },
+      {
+        "device": "cpu",
+        "dtype": "float64",
+        "batch_size": 16,
+        "n_steps": 400,
+        "wall_s": 0.428,
+        "ms_per_step": 1.07,
+        "neuron_steps_per_s": 14953.2,
+        "rss_mb": 542.48,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 6.28
+      },
+      {
+        "device": "cpu",
+        "dtype": "float64",
+        "batch_size": 64,
+        "n_steps": 400,
+        "wall_s": 0.46754,
+        "ms_per_step": 1.1688,
+        "neuron_steps_per_s": 54755.1,
+        "rss_mb": 543.16,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 22.99
+      },
+      {
+        "device": "cpu",
+        "dtype": "float64",
+        "batch_size": 256,
+        "n_steps": 400,
+        "wall_s": 0.64065,
+        "ms_per_step": 1.6016,
+        "neuron_steps_per_s": 159838.2,
+        "rss_mb": 543.61,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 67.12
+      }
+    ],
+    "cpu_float32": [
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "batch_size": 1,
+        "n_steps": 400,
+        "wall_s": 0.4216,
+        "ms_per_step": 1.054,
+        "neuron_steps_per_s": 948.8,
+        "rss_mb": 543.69,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 0.4
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "batch_size": 16,
+        "n_steps": 400,
+        "wall_s": 0.47547,
+        "ms_per_step": 1.1887,
+        "neuron_steps_per_s": 13460.4,
+        "rss_mb": 543.7,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 5.65
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "batch_size": 64,
+        "n_steps": 400,
+        "wall_s": 0.61055,
+        "ms_per_step": 1.5264,
+        "neuron_steps_per_s": 41929.4,
+        "rss_mb": 543.72,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 17.61
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "batch_size": 256,
+        "n_steps": 400,
+        "wall_s": 0.57582,
+        "ms_per_step": 1.4395,
+        "neuron_steps_per_s": 177833.6,
+        "rss_mb": 543.71,
+        "peak_vram_mb": 0.0,
+        "speedup_vs_scalar_microcircuit_cpu": 74.68
+      }
+    ],
+    "cuda_float64": [
+      {
+        "device": "cuda",
+        "dtype": "float64",
+        "batch_size": 1,
+        "n_steps": 400,
+        "wall_s": 7.72655,
+        "ms_per_step": 19.3164,
+        "neuron_steps_per_s": 51.8,
+        "rss_mb": 983.02,
+        "peak_vram_mb": 8.14,
+        "speedup_vs_scalar_microcircuit_cpu": 0.02
+      },
+      {
+        "device": "cuda",
+        "dtype": "float64",
+        "batch_size": 16,
+        "n_steps": 400,
+        "wall_s": 7.27945,
+        "ms_per_step": 18.1986,
+        "neuron_steps_per_s": 879.2,
+        "rss_mb": 1006.6,
+        "peak_vram_mb": 8.15,
+        "speedup_vs_scalar_microcircuit_cpu": 0.37
+      },
+      {
+        "device": "cuda",
+        "dtype": "float64",
+        "batch_size": 64,
+        "n_steps": 400,
+        "wall_s": 5.81736,
+        "ms_per_step": 14.5434,
+        "neuron_steps_per_s": 4400.6,
+        "rss_mb": 1006.6,
+        "peak_vram_mb": 8.18,
+        "speedup_vs_scalar_microcircuit_cpu": 1.85
+      },
+      {
+        "device": "cuda",
+        "dtype": "float64",
+        "batch_size": 256,
+        "n_steps": 400,
+        "wall_s": 6.01621,
+        "ms_per_step": 15.0405,
+        "neuron_steps_per_s": 17020.7,
+        "rss_mb": 1006.61,
+        "peak_vram_mb": 8.34,
+        "speedup_vs_scalar_microcircuit_cpu": 7.15
+      }
+    ],
+    "cuda_float32": [
+      {
+        "device": "cuda",
+        "dtype": "float32",
+        "batch_size": 1,
+        "n_steps": 400,
+        "wall_s": 7.78864,
+        "ms_per_step": 19.4716,
+        "neuron_steps_per_s": 51.4,
+        "rss_mb": 1007.04,
+        "peak_vram_mb": 8.14,
+        "speedup_vs_scalar_microcircuit_cpu": 0.02
+      },
+      {
+        "device": "cuda",
+        "dtype": "float32",
+        "batch_size": 16,
+        "n_steps": 400,
+        "wall_s": 7.15833,
+        "ms_per_step": 17.8958,
+        "neuron_steps_per_s": 894.1,
+        "rss_mb": 1007.12,
+        "peak_vram_mb": 8.15,
+        "speedup_vs_scalar_microcircuit_cpu": 0.38
+      },
+      {
+        "device": "cuda",
+        "dtype": "float32",
+        "batch_size": 64,
+        "n_steps": 400,
+        "wall_s": 7.43695,
+        "ms_per_step": 18.5924,
+        "neuron_steps_per_s": 3442.3,
+        "rss_mb": 1007.14,
+        "peak_vram_mb": 8.16,
+        "speedup_vs_scalar_microcircuit_cpu": 1.45
+      },
+      {
+        "device": "cuda",
+        "dtype": "float32",
+        "batch_size": 256,
+        "n_steps": 400,
+        "wall_s": 8.57021,
+        "ms_per_step": 21.4255,
+        "neuron_steps_per_s": 11948.4,
+        "rss_mb": 1007.08,
+        "peak_vram_mb": 8.24,
+        "speedup_vs_scalar_microcircuit_cpu": 5.02
+      }
+    ]
+  },
+  "measurement_boundaries": "CPU comparisons are reported strictly on the same CPU; GPU comparisons strictly on the same RTX 5070 GPU. CPU package energy is not measured and is never compared against GPU-only board energy."
+}

@@ -84,7 +84,12 @@ def test_live_v060_ledger_and_gate_a_single_shot_audit() -> None:
     ledger_path = REPO_ROOT / "manifests" / "SCIENTIFIC_RESULTS_LEDGER.jsonl"
     assert ledger_path.exists()
     records = load_ledger(ledger_path)
-    assert len(records) == 19  # 3 Gate A + 16 Gate B
+    import hashlib
+    raw_lines = ledger_path.read_bytes().splitlines(keepends=True)
+    assert len(raw_lines) >= 19
+    assert hashlib.sha256(b"".join(raw_lines[:19])).hexdigest() == "7dad263cfceb36cdb587ca8ae8defeeb1939dba718a18ea3f5684de62d5cf891"
+    v060_records = [r for r in records if r["architecture_version"] == "v0.6.0"]
+    assert len(v060_records) == 19  # 3 Gate A + 16 Gate B (immutable v0.6.0 records)
     for r in records:
         for f in REQUIRED_LEDGER_FIELDS:
             assert f in r

@@ -1,4 +1,16 @@
-"""Stage D / Gate G3: Sparse directed microcircuit network (OP-5) with OP-4a modulation and OP-4b disinhibition."""
+"""Stage D / Gate G3: Sparse directed microcircuit network (OP-5) with OP-4a modulation and OP-4b disinhibition.
+
+Event Timing Contract (v0.6.1):
+- Step 1: Each DynamicSynapseV1 advances across (t, t + dt], delivering delayed packets whose
+  t_arrival = t_emit + delay_ms falls in (t, t + dt] and recording them in `last_arrived_events`.
+- Step 2: Each UnifiedNeuronV1 advances across (t, t + dt] under those arrived conductances and
+  produces exact interpolated soma/AIS spike timestamps t_emit in (t, t + dt].
+- Step 3:
+  * Presynaptic emission at t_emit executes STP (u, x) release, captures w_e, and enqueues the
+    delayed packet at t_arrival = t_emit + delay_ms (delay applied once and only once).
+  * Pluggable ThreeFactorSTDP advances across (t, t + dt] using `synapse.last_arrived_events`
+    (t_arrival) paired with postsynaptic spike timestamps (t_post) in exact sub-step time order.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -90,7 +102,7 @@ class MicrocircuitNetworkV1:
         ach_gain = self.mod.sst_inhibitory_gain()
         mglur_bias = self.mod.sst_mglur1_bias_pA()
 
-        # 1. Advance receptor conductances for all edges (delivering delayed packets due at t + dt)
+        # 1. Advance receptor conductances for all edges (delivering delayed packets due in (t, t + dt])
         for ei, edge in enumerate(self.edges):
             g_edge = self.synapses[ei].step(dt_ms=dt)[0]
             if edge.is_sst_output:
@@ -122,7 +134,7 @@ class MicrocircuitNetworkV1:
             )
             outputs.append(out)
 
-        # 3. Enqueue presynaptic releases for neurons that spiked + update pluggable STDP traces
+        # 3. Enqueue presynaptic releases at t_emit + update pluggable STDP at delayed t_arrival
         for ei, edge in enumerate(self.edges):
             pre_out = outputs[edge.pre_id]
             post_out = outputs[edge.post_id]
@@ -133,11 +145,20 @@ class MicrocircuitNetworkV1:
                 self.synapses[ei].on_presynaptic_spike(0, t_sp)
             plast = self.plasticity[ei]
             if plast is not None:
-                plast.step_decay(dt)
-                if pre_spiked:
-                    plast.on_pre_spikes(torch.tensor([True], device=self.device))
-                if post_spiked:
-                    plast.on_post_spikes(torch.tensor([True], device=self.device))
+                pre_arrivals = [
+                    (ev.t_arrival_ms, ev.edge_idx)
+                    for ev in self.synapses[ei].last_arrived_events
+                ]
+                post_events = (
+                    [(float(post_out.spike_times_ms[0].item()), 0)]
+                    if post_spiked
+                    else []
+                )
+                plast.step_events(
+                    dt_ms=dt,
+                    pre_arrival_events=pre_arrivals,
+                    post_spike_events=post_events,
+                )
                 if modulator_delta != 0.0:
                     new_w = plast.apply_modulator(self.synapses[ei].w, modulator_delta)
                     self.synapses[ei].set_weights(new_w)

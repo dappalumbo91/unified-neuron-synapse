@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "architecture_version": "v0.6.1",
+  "calibration_scope": "55_training_donors_only_5fold_donor_grouped_cv",
+  "prior_12_donor_holdout_used_for_selection": false,
+  "cohort_split": {
+    "split_seed": 26,
+    "train_donors_count": 55,
+    "train_cells_count": 207,
+    "test_donors_count": 12,
+    "test_cells_count": 52,
+    "donor_overlap_count": 0,
+    "train_donor_list_sha256": "cf6e06c17cdb8b6c2afa10d04e3a909c4e2db179bac4719421f02e26aeb57145",
+    "test_donor_list_sha256": "6537fed5a5c542f6db05fe8be53b1d19ab9e693ed21cdfde394f92f9eeeecd59"
+  },
+  "root_causes_fixed": [
+    "v0.6.0 composite_cv_loss penalized N/A adaptation by +5.0 vs up to +7.5 for finite adaptation, actively selecting silent K2 configs; v0.6.1 penalizes N/A by +15.0.",
+    "In K2 passive partitioning, g_L[ais] is ~0.10*g_in (~1 nS), so v0.6.0 a_ais=2.0 nS, b_ais=70 pA, v_thresh_offset=+2.0 mV, g_sa=30 nS silenced the AIS; train-only CV recalibrated AIS parameters."
+  ],
+  "selected_k2_v061_hyperparameters": {
+    "v_thresh_offset": -2.5,
+    "delta_t": 2.5,
+    "a_ais": 0.0,
+    "b_ais": 10.0,
+    "tau_w": 200.0,
+    "t_ref": 2.0,
+    "g_ds": 12.0,
+    "g_sa": 100.0
+  },
+  "reference_p0_adex_v060_hyperparameters": {
+    "v_thresh_offset": -1.0,
+    "delta_t": 2.5,
+    "a_ais": 0.5,
+    "b_ais": 30.0,
+    "tau_w": 200.0,
+    "t_ref": 2.0
+  },
+  "historical_k2_v060_hyperparameters": {
+    "v_thresh_offset": 2.0,
+    "delta_t": 2.0,
+    "a_ais": 2.0,
+    "b_ais": 70.0,
+    "tau_w": 100.0,
+    "t_ref": 2.0,
+    "g_ds": 12.0,
+    "g_sa": 30.0
+  }
+}

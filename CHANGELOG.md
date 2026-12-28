@@ -2,6 +2,19 @@
 
 All notable changes to the Unified Neuron-Synapse Architecture are documented in this file.
 
+## [0.6.1] - 2026-12-28 — Targeted Corrections & Frozen v0.7.0 Benchmark Protocol
+- **Immutable Preservation:** Preserved `v0.6.0` tag, reports, parameter profile, SHA-256 manifests (`v0.1.0`..`v0.6.0`), and the 19 `v0.6.0` Scientific Results Ledger records byte-for-byte untouched.
+- **Task 1 (Delayed-Arrival STDP Timing):** Fixed `ThreeFactorSTDP` and `MicrocircuitNetworkV1` so presynaptic STDP trace updates and pairing occur at `t_arrival = t_emit + delay_ms` (applied once and only once via `DynamicSynapseV1.last_arrived_events`), while preserving STP `(u, x)` release and weight capture at `t_emit`. Added 6 deterministic timing unit tests (`tests/synapse/test_v061_stdp_timing.py`) and 10-seed B3 verification (`0.630 +/- 0.211` orig, `0.617 +/- 0.203` fresh held-out; silent-output deadlock on 7/10 seeds documented).
+- **Task 2 (Train-Only K2 Calibration & Dendritic Selectivity):** Diagnosed `v0.6.0` K2 AIS under-firing strictly on the 55 training donors (fixed CV N/A penalty `+5.0 -> +15.0` and recalibrated K2 AIS parameters via 5-fold donor-grouped CV to `fi_mae = 5.316 Hz`, finite adaptation on 5/5 folds; saved `configs/parameter_profiles/human_acute_l23_it_k2_calibrated_v0.6.1.json`). Added spatially segregated dendritic synaptic-input test (`K2` `+10.051 mV` branch-specific `GABA_A` shunting selectivity and `-3.173 mV` clustered-vs-distributed sensitivity vs `P0` `0.000 mV`) and 3 unit tests (`tests/neuron/test_v061_k2_calibration_and_dendritic.py`).
+- **Task 3 (B4 Structural Audit & Reversal Interference):** Audited `v0.6.0` B4 (consistent shortcut channels `0` and `3` allowed conflict-free joint solution) and ran 10-seed `B4_Interference` (`shared_synapses_fraction = 1.0`, exact label reversal). Documented honest plasticity-rigidity failure on UAN (`Acc_T2 = 0.295`) vs catastrophic forgetting on 8-param linear baseline (`Acc_T2 = 0.940`, `Forgetting = +0.775`).
+- **Task 4 (UAN Profiling & Frozen v0.7.0 Protocol):** Profiled `MicrocircuitNetworkV1` CPU path (`75.9%` in `UnifiedNeuronV1.step()`) and benchmarked batched CPU (`67.1x` `float64` / `74.7x` `float32` at `B = 256`) vs naive step-by-step CUDA (`9.4x` slower than batched CPU due to host-device syncs). Froze the 7-capability benchmark protocol in `docs/validation/V0_7_0_BENCHMARK_PROTOCOL.md`.
+- Appended 8 standardized `v0.6.1` records to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` (total 27 records) and generated `manifests/RELEASE_v0.6.1_SHA256.json`.
+
+## [0.6.0] - 2026-12-27 — Gate A Biological Correspondence, Gate B Learning Demos & Scientific Results Ledger
+- Added `P0_LIF` spike mode and 20-field Scientific Results Ledger (`src/unified_neuron_synapse/validation/ledger.py`, 19 immutable records).
+- Completed Gate A donor-grouped 5-fold CV on 55 training donors and single-shot 12-donor test on the 259-cell / 67-donor acute human L2/3 IT cohort (`P0_AdEx` retained as reference; K2 AIS under-firing preserved honestly).
+- Completed Gate B learning demonstrations (`B1`–`B4`, 3 seeds) with explicit teaching signal separated from neutral `OP-4a` modulation.
+
 ## [0.5.1] - 2026-12-27 — Numerical Hardening: Multi-Compartment AdEx Blowup Isolation
 - Fixed suprathreshold AdEx blowup coupling in `UnifiedNeuronV1.step()`: on the spike-crossing substep where `V_A > V_peak`, soma and dendritic compartments now solve against `V_A = V_peak` so the unphysical exponential asymptote never perturbs `V_soma` across BLAS implementations.
 - Re-verified all 19 Stage C numerical stress tests and Stage D integration tests (33/33 PASS, 0 warnings, deterministic across CPU/CUDA and Linux/Windows).

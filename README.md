@@ -1,6 +1,6 @@
 # Unified Neuron-Synapse Architecture (`unified-neuron-synapse`)
 
-**Status:** Active development (`v0.6.0` — Mathematical specification, empirical crosswalk, and interface scaffolding).
+**Status:** Active development (`v0.6.1` — Targeted timing/K2/B4 corrections & frozen `v0.7.0` benchmark protocol).
 
 > **Scientific Honesty Statement:** This mathematical architecture is under active development. Biological fidelity and any AI performance advantages over conventional neural networks (MLPs, point-neuron networks, GRUs, 1D-CNNs) remain **experimental questions** to be settled strictly by controlled, reproducible measurements. No performance superiority or biological equivalence is claimed prior to verified test and benchmark results.
 
@@ -44,3 +44,11 @@ Apache License 2.0 (see `LICENSE`).
 - **Scientific Results Ledger:** 19 standardized 20-field records logged in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized in `docs/validation/SCIENTIFIC_RESULTS_LEDGER.md`.
 - **Gate A (Human Biological Correspondence):** Evaluated on the 259-cell / 67-donor acute human L2/3 IT cohort (5-fold donor-grouped CV inside 55 training donors; single-shot test on 12 untouched donors). See `docs/validation/GATE_A_BIOLOGICAL_CORRESPONDENCE_REPORT.md`. Raw DANDI:002018 NWB voltage traces remain pending; Eyal vs. Gooch `C_m` remains open.
 - **Gate B (End-to-End Learning Demonstrations):** Multi-seed (`[101, 202, 303]`) evaluation across B1–B4 with teaching signal `delta` strictly separated from `OP-4a`. See `docs/validation/GATE_B_LEARNING_DEMONSTRATIONS_REPORT.md`. Biological fidelity and AI performance advantages remain experimental questions under active investigation.
+
+## v0.6.1 Correction & Protocol-Freeze Status
+
+- **Delayed-Arrival STDP Timing (Task 1):** `ThreeFactorSTDP` now timestamps presynaptic pairing at `t_arrival = t_emit + delay_ms` (applied once via `DynamicSynapseV1.last_arrived_events`) while preserving STP `(u, x)` release and weight capture at `t_emit` (`tests/synapse/test_v061_stdp_timing.py`, 6 tests). See `docs/validation/GATE_B_TIMING_AND_INTERFERENCE_AUDIT_v0.6.1.md`.
+- **Train-Only K2 Calibration & Dendritic Selectivity (Task 2):** K2 AIS under-firing diagnosed and recalibrated strictly inside the 55 training donors (`configs/parameter_profiles/human_acute_l23_it_k2_calibrated_v0.6.1.json`; `P0_AdEx` remains the somatic current-clamp reference). Spatially segregated dendritic tests confirm `K2` resolves branch-specific `GABA_A` shunting (`+10.051 mV`) where `P0_AdEx` is structurally blind (`0.000 mV`). See `docs/validation/GATE_A_K2_CALIBRATION_v0.6.1.md`.
+- **B4 Interference Audit (Task 3):** Audited `v0.6.0` B4 shortcut channels and ran 10-seed reversal-interference follow-up (`shared_synapses_fraction = 1.0`); no continual-learning advantage is claimed (`UAN_ThreeFactor_STDP` exhibited plasticity-rigidity deadlock with `Acc_T2 = 0.295`).
+- **Profiling & Frozen `v0.7.0` Protocol (Task 4):** Same-CPU batching (`B=256`) delivers `67.1x-74.7x` speedup over scalar `MicrocircuitNetworkV1`. The 7-capability benchmark protocol is frozen in `docs/validation/V0_7_0_BENCHMARK_PROTOCOL.md`.
+- **Scientific Results Ledger:** 27 total records (19 immutable `v0.6.0` + 8 appended `v0.6.1`) in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl`.

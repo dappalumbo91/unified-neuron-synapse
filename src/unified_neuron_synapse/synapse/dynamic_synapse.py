@@ -1,4 +1,13 @@
-"""Stage B: Dynamic Synapse v1 (Tsodyks-Markram STP, delayed release-time weight capture, conductance handoff)."""
+"""Stage B: Dynamic Synapse v1 (Tsodyks-Markram STP, delayed release-time weight capture, conductance handoff).
+
+Event Timeline (v0.6.1 explicit contract):
+- t_emit: Presynaptic soma/AIS spike emission timestamp.
+- t_release_capture == t_emit: Presynaptic STP (u, x) update, release q = u^+ x^-, and long-term
+  weight w_e capture occur at t_emit (Approved Decisions 2 & 4).
+- t_arrival = t_emit + delay_ms: Effective presynaptic arrival time at the postsynaptic synapse
+  where receptor conductance updates and ThreeFactorSTDP pre-spike trace/pairing occur.
+  delay_ms is applied once and only once when enqueuing DelayedReleaseEvent.
+"""
 from __future__ import annotations
 
 import math
@@ -16,6 +25,7 @@ class DelayedReleaseEvent:
     edge_idx: int
     q_release: float
     w_captured: float
+    t_emit_ms: float = 0.0
 
 
 class DynamicSynapseV1:
@@ -62,6 +72,7 @@ class DynamicSynapseV1:
         self.sw_rise = torch.zeros((E,), dtype=self.dtype, device=self.device)
 
         self._queue: List[DelayedReleaseEvent] = []
+        self.last_arrived_events: List[DelayedReleaseEvent] = []
         self.t_ms: float = 0.0
 
     def set_weights(self, weights: torch.Tensor) -> None:
@@ -88,7 +99,7 @@ class DynamicSynapseV1:
         return self.u.clone(), self.x.clone()
 
     def on_presynaptic_spike(self, edge_idx: int, t_spike_ms: float) -> float:
-        """Execute presynaptic release at t_spike_ms, capture w_e, and enqueue delayed arrival."""
+        """Execute presynaptic release at t_emit = t_spike_ms, capture w_e, and enqueue arrival at t_emit + delay_ms."""
         dt_e = max(0.0, float(t_spike_ms) - float(self.last_stp_t_ms[edge_idx].item()))
         U = self.cfg.u_baseline
         if self.cfg.facilitation_enabled:
@@ -111,6 +122,7 @@ class DynamicSynapseV1:
                 edge_idx=int(edge_idx),
                 q_release=q,
                 w_captured=w_cap,
+                t_emit_ms=float(t_spike_ms),
             )
         )
         return q
@@ -137,12 +149,18 @@ class DynamicSynapseV1:
     ) -> torch.Tensor:
         """Advance synapse by dt_ms, processing presynaptic releases and delayed arrivals.
 
+        Populates `self.last_arrived_events` with all DelayedReleaseEvent objects whose
+        t_arrival_ms fell in (t_ms, t_ms + dt_ms], sorted deterministically by
+        (t_arrival_ms, edge_idx), so downstream plasticity modules consume the exact
+        single-delayed arrival timestamps.
+
         Returns effective receptor conductance g_{e,r}(t) [E] in nS.
         """
         dt = float(self.solver.dt_ms if dt_ms is None else dt_ms)
         if self.cfg.delay_ms < dt - 1e-12:
             raise ValueError(f"Minimum delay rule violated: delay_ms ({self.cfg.delay_ms}) < dt_ms ({dt})")
         t_next = self.t_ms + dt
+        self.last_arrived_events = []
 
         # 1. Process new presynaptic spikes (release + weight capture + delayed enqueue)
         if pre_spikes is not None:
@@ -169,6 +187,7 @@ class DynamicSynapseV1:
             if due:
                 self._queue = [ev for ev in self._queue if ev.t_arrival_ms > t_next + 1e-12]
                 due.sort(key=lambda ev: (ev.t_arrival_ms, ev.edge_idx))
+                self.last_arrived_events = list(due)
                 for ev in due:
                     rem = max(0.0, t_next - ev.t_arrival_ms)
                     fd = math.exp(-rem / self.cfg.tau_decay_ms)
