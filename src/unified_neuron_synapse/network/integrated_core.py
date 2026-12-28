@@ -39,6 +39,11 @@ from ..precision import (
     check_online_learning_allowed,
     enforce_policy,
 )
+from ..plasticity.consolidation import (
+    ConsolidationHook,
+    ConsolidationHookConfig,
+    build_consolidation_hook,
+)
 from .microcircuit import DirectedEdge, MicrocircuitNetworkV1
 
 RoutingPattern = Literal["all_to_all", "one_to_one", "feed_forward", "lateral", "recurrent", "skip"]
@@ -241,18 +246,6 @@ class CoordinationMechanismConfig:
             ach_sst_gain=self.ach_sst_gain,
             mglur_sst_bias_pA=self.mglur_sst_bias_pA,
         )
-
-
-@dataclass(frozen=True)
-class ConsolidationHookConfig:
-    """Phase 3 continual-learning extension hook configuration (disabled in Phase 2)."""
-
-    enabled: bool = False
-    fast_slow_weights: bool = False
-    importance_protection: bool = False
-    context_gated_subpopulations: bool = False
-    budgeted_replay: bool = False
-    consolidation_interval_trials: int = 0
 
 
 @dataclass(frozen=True)
@@ -735,6 +728,115 @@ class IntegratedNetworkConfig:
             seed=seed,
         )
 
+    @classmethod
+    def for_cap7(
+        cls,
+        *,
+        seed: int = 101,
+        num_columns: int = 1,
+        compartmental: bool = True,
+        a5_enabled: bool = True,
+        stp_enabled: bool = True,
+        adex_enabled: bool = True,
+        op4a_enabled: bool = False,
+        op4b_enabled: bool = False,
+        consolidation: Optional[ConsolidationHookConfig] = None,
+        precision_policy: str = DEFAULT_PRECISION_MODE,
+    ) -> "IntegratedNetworkConfig":
+        """Configuration matching the v0.7.2 Cap 7 continual-learning task.
+
+        num_columns=1 reproduces the exact 8-edge v0.7.2 single-column baseline.
+        num_columns>=2 creates multi-column sub-populations with per-column readout heads
+        for Mechanism 3 (context-gated sub-populations).
+        """
+        if num_columns < 1:
+            raise ValueError("num_columns must be >= 1")
+        routing = tuple(
+            RoutingConnectionConfig(
+                src_layer=-1,
+                src_column=0,
+                dst_layer=0,
+                dst_column=ci,
+                pattern="all_to_all",
+                delays_ms=(1.0,),
+                plastic=a5_enabled,
+            )
+            for ci in range(num_columns)
+        )
+        if num_columns == 1:
+            readouts = (
+                ReadoutHeadConfig(
+                    name="cap7_stab",
+                    mode="spike_count",
+                    source_layer=0,
+                    source_columns=(0,),
+                    num_outputs=2,
+                    tie_break_membrane=True,
+                ),
+            )
+        else:
+            readouts = tuple(
+                ReadoutHeadConfig(
+                    name=f"col_{ci}",
+                    mode="spike_count",
+                    source_layer=0,
+                    source_columns=(ci,),
+                    num_outputs=2,
+                    tie_break_membrane=True,
+                )
+                for ci in range(num_columns)
+            )
+        return cls(
+            num_inputs=4,
+            layers=(
+                LayerConfig(
+                    num_columns=num_columns,
+                    units_per_column=2,
+                    unit=UnitMechanismConfig(
+                        compartmental=compartmental,
+                        num_dendrites=2 if compartmental else 0,
+                        spike_mode="adex",
+                        adex_adaptation=adex_enabled,
+                        v_thresh_ais_mV=-44.0,
+                        delta_t_ais_mV=2.0,
+                        b_ais_pA=20.0,
+                        a_ais_nS=1.0,
+                        tau_w_ais_ms=80.0,
+                        t_ref_ms=2.0,
+                    ),
+                ),
+            ),
+            routing=routing,
+            adaptation=AdaptationMechanismConfig(
+                stp_enabled=stp_enabled,
+                adex_enabled=adex_enabled,
+                g_bar_nS=55.0,
+                u_baseline=0.35,
+                tau_d_ms=150.0,
+                tau_f_ms=100.0,
+                facilitation_enabled=stp_enabled,
+                tau_decay_ms=6.0,
+            ),
+            plasticity=PlasticityMechanismConfig(
+                a5_enabled=a5_enabled,
+                tau_e_ms=120.0,
+                eta_base=0.22,
+                eta_eff=0.04,
+                e_clip=2.0,
+                w_min=0.05,
+                w_max=2.0,
+            ),
+            coordination=CoordinationMechanismConfig(
+                op4a_enabled=op4a_enabled,
+                op4b_enabled=op4b_enabled,
+            ),
+            consolidation=consolidation or ConsolidationHookConfig(),
+            readouts=readouts,
+            solver=SolverConfig(dt_ms=0.5, adex_substeps=4, dtype="float64"),
+            precision_policy=precision_policy,
+            seed=seed,
+        )
+
 
 # ---------------------------------------------------------------------------
 # Explicit parameter / edge / compartment accounting
@@ -851,33 +953,6 @@ class TrialResult:
     bound_hits_max: int
 
 
-class ConsolidationHook:
-    """Phase 3 continual-learning extension point (no-op default in Phase 2)."""
-
-    def on_network_init(self, network: "IntegratedLearningNetwork") -> None:
-        return None
-
-    def filter_weight_update(
-        self,
-        edge_idx: int,
-        w_old: float,
-        dw: float,
-        context_id: Optional[str] = None,
-    ) -> float:
-        return dw
-
-    def on_trial_end(
-        self,
-        network: "IntegratedLearningNetwork",
-        trial_result: TrialResult,
-        context_id: Optional[str] = None,
-    ) -> None:
-        return None
-
-    def on_task_boundary(self, network: "IntegratedLearningNetwork", task_id: str) -> None:
-        return None
-
-
 # ---------------------------------------------------------------------------
 # Integrated Learning Network
 # ---------------------------------------------------------------------------
@@ -895,7 +970,15 @@ class IntegratedLearningNetwork:
     ) -> None:
         self.config = config
         self.device = torch.device(device)
-        self.consolidation_hook = consolidation_hook or ConsolidationHook()
+        if consolidation_hook is not None:
+            self.consolidation_hook = consolidation_hook
+        elif config.consolidation.enabled:
+            self.consolidation_hook = build_consolidation_hook(config.consolidation, seed=config.seed)
+        else:
+            self.consolidation_hook = ConsolidationHook()
+        self._last_trial_spike_train: Optional[np.ndarray] = None
+        self._last_trial_target_y: Optional[int] = None
+        self._last_trial_learn: bool = False
 
         # Enforce Phase 1 PrecisionPolicy
         self.precision_policy = PrecisionPolicy(
@@ -1186,7 +1269,10 @@ class IntegratedLearningNetwork:
         if learn:
             check_online_learning_allowed(self.precision_policy)
 
-        r_name = readout_name or self.default_readout_name
+        if readout_name is not None:
+            r_name = readout_name
+        else:
+            r_name = self.consolidation_hook.resolve_readout_name(context_id, self.default_readout_name)
         if r_name not in self.readouts:
             raise KeyError(f"Unknown readout head {r_name!r}; available: {list(self.readouts)}")
 
@@ -1318,8 +1404,15 @@ class IntegratedLearningNetwork:
             bound_hits_min=bound_hits_min,
             bound_hits_max=bound_hits_max,
         )
+        self._last_trial_spike_train = spike_train
+        self._last_trial_target_y = target_y
+        self._last_trial_learn = learn
         self.consolidation_hook.on_trial_end(self, res, context_id=context_id)
         return res
+
+    def notify_task_boundary(self, task_id: str) -> None:
+        """Notify the active Phase 3 consolidation hook of a task boundary."""
+        self.consolidation_hook.on_task_boundary(self, task_id)
 
     def run_adaptation_stream(
         self,

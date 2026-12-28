@@ -4,7 +4,7 @@ Standardized 20-field experimental record for **Unified Neuron-Synapse Architect
 Every benchmark, correspondence test, and learning experiment (positive, negative, or null)
 is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 
-**Total Logged Records:** 48
+**Total Logged Records:** 49
 
 | Experiment ID | Version | Mechanisms | Baseline | Primary Metric(s) | Time (s) | Energy | Decision |
 |---|---|---|---|---|---:|---|---|
@@ -56,6 +56,7 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 | `v072_wp3_cap7_stability_a5_retest` | `v0.7.2` | ThreeFactorSTDP_A5_bounded_step_subthreshold, UAN_ThreeFactor_STDP_A5_Homeostatic | UAN_Fixed, ParamMatched_Linear_8p, Conv_MLP_130p, Conv_GRU_230p | partial_A5_t1_before=0.8350, partial_A5_t2=0.6200, partial_A5_t1_after=0.5850, partial_A5_forgetting=0.2500 | 2348.39 | cpu_energy_j=None | **Refine** |
 | `v080_phase1_precision_policy_mixed_precision_audit` | `v0.8.0-phase1` | PrecisionPolicy, K2_compartmental_adex, DynamicSynapseV1_STP, ThreeFactorSTDP_A5_bounded_step_subthreshold, mixed_f32_f64_receptor_buffers | cpu_float64 reference; historical v0.7.2 WP1 pure-float32 bound-hit discrepancy rate 0.0559375 | ref_id_acc_mean=0.8900, ref_ood_acc_mean=0.8975, mixed_precision_verified=True, cuda_float64={'id_acc_mean': 0.89, 'ood_acc_mean': 0.8975, 'max_seed_abs_diff': 0.0, 'probe_1b_gates_passed': 15, 'probe_1b_gates_total': 15, 'all_gates_passed': True, 'bound_hit_diff_count': 0, 'bound_hit_diff_rate': 0.0, 'w_final_mae': 2.067096493973963e-15} | 7640.87 | cpu_energy_j=None | **Retain** |
 | `v080_phase2_integrated_core_cap3_cap4_cap5_regressions` | `v0.8.0-phase2` | IntegratedLearningNetwork, K2_compartmental_adex, ThreeFactorSTDP_A5_bounded_step_subthreshold, DynamicSynapseV1_STP_AdEx, OP4a_neuromodulation_switchable, OP4b_VIP_SST_Pyr_switchable, ModularReadoutHead, PrecisionPolicy_cpu_float64 | v0.7.2 published float64 baselines (Cap 3 ID 0.9163 / OOD 0.8925; Cap 4 pre 0.9875 / ss 0.9983 / 24.0 ms; Cap 5 25/50/100ms 0.9617/0.9517/0.9467) and mechanism-off ablations | cap3_fresh_id_mean=0.9163, cap3_fresh_ood_mean=0.8925, cap3_seeds_passed_075=8, cap3_op4ab_fresh_id_mean=0.9163 | 1538.49 | cpu_energy_j=None | **Retain** |
+| `v080_phase3_continual_learning_consolidation_ablations` | `v0.8.0-phase3` | IntegratedLearningNetwork, K2_compartmental_adex, DynamicSynapseV1_STP, ThreeFactorSTDP_A5, OP4a_OP4b_coordination, FastSlowWeightsHook_M1, ImportanceProtectionHook_M2, ContextGatedSubpopulationHook_M3, BudgetedReplayHook_M4, CompositeConsolidationHook | v0.7.2 Cap 7 UAN_ThreeFactor_STDP_A5 & ParamMatched_Linear_8p (partial_conflict joint=0.8900, full_reversal joint=0.5000) | partial_conflict_baseline_t2=0.6200, partial_conflict_baseline_joint=0.6025, partial_conflict_m1_t2=0.7325, partial_conflict_m1_joint=0.6462 | 1738.84 | cpu_energy_j=None | **Refine** |
 
 ## Per-Experiment Notes & Failure Conditions
 
@@ -345,4 +346,10 @@ is appended to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized below.
 - **Dataset:** synthetic_cap3_seq_cap4_adaptation_cap5_delayed_assoc_v0.7.2_frozen_rng
 - **Split:** Cap 3: 80/40/80+80 fresh ID/OOD; Cap 4: 200 train / 200 test fresh streams; Cap 5: 60/30/60 per gap (25, 50, 100 ms) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
 - **Result:** Configuration-driven IntegratedLearningNetwork passed all Phase 2 Cap 3, Cap 4, and Cap 5 regression gates in verified cpu_float64 with exact parity to v0.7.2 baselines: Cap 3 ID 0.9163 / OOD 0.8925 (8/10 > 0.75, identical with OP4a/OP4b enabled); Cap 4 pre-shift 0.9875 / steady-state 0.9983 (+0.4983 vs fixed ablation, 24.0 ms recovery, 10/10); Cap 5 25/50/100 ms = 0.9617 / 0.9517 / 0.9467 (10/10 >= 0.75). Phase 2 gate passed; proceed to Phase 3.
-- **Failure conditions:**
+- **Failure conditions:** 
+
+### `v080_phase3_continual_learning_consolidation_ablations` (`v0.8.0-phase3` — **Refine**)
+- **Dataset:** cap7_continual_learning_partial_conflict_and_full_reversal_v0.7.2_frozen
+- **Split:** 60 T1 train / 40 T1 test / 60 T2 train / 40 T2 test per seed (seeds 101..110) | **Seed(s):** `[101, 102, 103, 104, 105, 106, 107, 108, 109, 110]`
+- **Result:** Controlled 10-seed Phase 3 ablations in verified cpu_float64 reproduced v0.7.2 Cap 7 baseline exactly and isolated per-mechanism roles: M1_FastSlow unlocked Task 2 acquisition on both regimes (partial T2 0.7325, 6/10; full_reversal T2 0.8050, 9/10); M2_Importance protected T1 (F=-0.0125 partial) but suppressed T2 plasticity (<0.70 both regimes); M4_BudgetedReplay halved partial_conflict forgetting (0.2500 -> 0.1250) without hurting T2; M3_ContextGated (and C4_ContextGated_OP4ab) solved full_reversal decisively (T2=0.8400, 9/10, T1a=0.8350, J=0.8375 vs 0.5000 linear, F=0.0000) and reached highest partial_conflict joint (0.7575, F=0.0000) while exposing the even/odd dendritic-routing ceiling on partial_t2 (0.6800). Overall Cap 7 dual-regime gate remains partial (full_reversal passed with context gating; partial_conflict below 0.8900 linear target).
+- **Failure conditions:** partial_conflict joint_score remained below ParamMatched_Linear_8p (0.8900) across all 10 conditions (best: M3_ContextGated 0.7575, T2=0.6800 due to even/odd dendritic compartment pairing on partial_t2), M2_Importance harmed Task 2 plasticity below 0.70 on both regimes (0.5500 partial, 0.5925 full_reversal), Unscoped FastSlow boundary decay attenuated inactive Column 0 in C3_ContextGated_FastSlow_Importance (T1_after 0.8350 -> 0.7625)

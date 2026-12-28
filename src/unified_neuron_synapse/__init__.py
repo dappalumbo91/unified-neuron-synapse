@@ -34,7 +34,16 @@ from .network import (
     build_vip_sst_pyr_circuit,
 )
 from .neuron import NeuronStepOutput, UnifiedNeuronV1, solve_neuron_reference
-from .plasticity import ThreeFactorSTDP
+from .plasticity import (
+    BudgetedReplayHook,
+    CompositeConsolidationHook,
+    ContextGatedSubpopulationHook,
+    FastSlowWeightsHook,
+    ImportanceProtectionHook,
+    ReplaySample,
+    ThreeFactorSTDP,
+    build_consolidation_hook,
+)
 from .precision import (
     DEFAULT_PRECISION_MODE,
     MIXED_PRECISION_VERIFIED,
@@ -70,6 +79,13 @@ __all__ = [
     "DynamicSynapseV1",
     "DelayedReleaseEvent",
     "ThreeFactorSTDP",
+    "FastSlowWeightsHook",
+    "ImportanceProtectionHook",
+    "ContextGatedSubpopulationHook",
+    "BudgetedReplayHook",
+    "CompositeConsolidationHook",
+    "ReplaySample",
+    "build_consolidation_hook",
     "NeuromodulatorState",
     "DirectedEdge",
     "MicrocircuitNetworkV1",
