@@ -9,6 +9,7 @@ All notable changes to the Unified Neuron-Synapse Architecture are documented in
 - **Task 3 (B4 Structural Audit & Reversal Interference):** Audited `v0.6.0` B4 (consistent shortcut channels `0` and `3` allowed conflict-free joint solution) and ran 10-seed `B4_Interference` (`shared_synapses_fraction = 1.0`, exact label reversal). Documented honest plasticity-rigidity failure on UAN (`Acc_T2 = 0.295`) vs catastrophic forgetting on 8-param linear baseline (`Acc_T2 = 0.940`, `Forgetting = +0.775`).
 - **Task 4 (UAN Profiling & Frozen v0.7.0 Protocol):** Profiled `MicrocircuitNetworkV1` CPU path (`75.9%` in `UnifiedNeuronV1.step()`) and benchmarked batched CPU (`67.1x` `float64` / `74.7x` `float32` at `B = 256`) vs naive step-by-step CUDA (`9.4x` slower than batched CPU due to host-device syncs). Froze the 7-capability benchmark protocol in `docs/validation/V0_7_0_BENCHMARK_PROTOCOL.md`.
 - Appended 8 standardized `v0.6.1` records to `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` (total 27 records) and generated `manifests/RELEASE_v0.6.1_SHA256.json`.
+- **CI Fix:** GitHub Actions now installs `pandas`, `scikit-learn`, and `psutil`, which the Gate A / v0.6.1 K2 calibration scripts import; the first v0.6.1 CI run failed at test collection because `scikit-learn` was missing on the runner.
 
 ## [0.6.0] - 2026-12-27 — Gate A Biological Correspondence, Gate B Learning Demos & Scientific Results Ledger
 - Added `P0_LIF` spike mode and 20-field Scientific Results Ledger (`src/unified_neuron_synapse/validation/ledger.py`, 19 immutable records).

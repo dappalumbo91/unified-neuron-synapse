@@ -4,8 +4,8 @@
   "file_count": 86,
   "files": {
     ".github/workflows/ci.yml": {
-      "bytes": 674,
-      "sha256": "37e1c980db79344d4d55f61ae0ff263c5b5143cb5f80f887172cee870fbb6840"
+      "bytes": 701,
+      "sha256": "20e7916e7f6dfbe7b0aec2faec915364b8bd1b4dc6c958d4fc60000712075614"
     },
     ".gitignore": {
       "bytes": 159,
@@ -40,8 +40,8 @@
       "sha256": "703eb88684448de1b3da1c6c4d85ce96f1bde44b44e1f9e096ade78bf6a38198"
     },
     "CHANGELOG.md": {
-      "bytes": 9758,
-      "sha256": "8a010e4f699a78d0a210bba0eb5dc7469f3fd1e82e677222d55f56bdb4a64e22"
+      "bytes": 9997,
+      "sha256": "cf3533ab749e8be36198d12ad11895121b8996bf3c05daf2ee896bd2747dfdbd"
     },
     "CITATION.cff": {
       "bytes": 448,
