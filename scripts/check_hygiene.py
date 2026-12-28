@@ -13,7 +13,7 @@ FORBIDDEN_PATTERNS = [
     re.compile(r"hf_[A-Za-z0-9]{20,}"),
 ]
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "dist", "build"}
-TEXT_EXTS = {".md", ".py", ".json", ".yml", ".yaml", ".toml", ".cff", ".txt", ".csv"}
+TEXT_EXTS = {".md", ".py", ".json", ".yml", ".yaml", ".toml", ".cff", ".txt", ".csv", ".jsonl"}
 
 violations = []
 for p in ROOT.rglob("*"):

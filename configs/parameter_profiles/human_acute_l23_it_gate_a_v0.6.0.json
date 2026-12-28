@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "architecture_version": "v0.6.0",
+  "cohort": "Dalley et al. (2026) acute human L2/3 IT Gate-4 (N=259 cells, 67 donors; fit strictly on 55 training donors / 207 cells)",
+  "eyal_vs_gooch_cm_status": "OPEN \u2014 effective lumped capacitance C_eff = tau_m * g_in used; specific C_m (0.45 vs 0.9 uF/cm^2) not assumed.",
+  "sst_vip_status": "evidence_limited_placeholder (VIP->SST tagged animal_model_causal)",
+  "train_subtype_passive_medians": {
+    "L2 IT": {
+      "n_train_cells": 140,
+      "v_rest": -72.32697296,
+      "r_in": 111.5552464,
+      "tau_ms": 19.307447,
+      "g_in_nS": 8.964581804599591,
+      "c_eff_pF": 177.63195429937275,
+      "v_thresh": -37.390626905000005,
+      "v_reset": -49.93437576
+    },
+    "L3 IT": {
+      "n_train_cells": 67,
+      "v_rest": -66.67384338,
+      "r_in": 85.95782997,
+      "tau_ms": 20.372536,
+      "g_in_nS": 11.633611508678246,
+      "c_eff_pF": 240.97037856253732,
+      "v_thresh": -40.15625381,
+      "v_reset": -50.80000305
+    }
+  },
+  "selected_model_hyperparameters": {
+    "P0_LIF": {
+      "v_thresh_offset": 3.0,
+      "t_ref": 10.0
+    },
+    "P0_AdEx": {
+      "v_thresh_offset": -1.0,
+      "delta_t": 2.5,
+      "a_ais": 0.5,
+      "b_ais": 30.0,
+      "tau_w": 200.0,
+      "t_ref": 2.0
+    },
+    "K2_Compartmental_AdEx": {
+      "v_thresh_offset": 2.0,
+      "delta_t": 2.0,
+      "a_ais": 2.0,
+      "b_ais": 70.0,
+      "tau_w": 100.0,
+      "t_ref": 2.0,
+      "g_ds": 12.0,
+      "g_sa": 30.0
+    }
+  }
+}

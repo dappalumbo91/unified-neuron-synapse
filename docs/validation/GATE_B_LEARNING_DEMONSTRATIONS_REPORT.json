@@ -1,0 +1,354 @@
+{
+  "gate": "Gate B \u2014 End-to-End Learning Demonstrations",
+  "architecture_version": "v0.6.0",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "teaching_signal_definition": {
+    "description": "Explicit signed per-output teaching/reward-prediction signal delta delivered at the end of each training trial (after the 50 ms silent delay in B2): for target output neuron y*, delta = +1.0 when misclassified (or +0.25 when correct for trace consolidation); for non-target output neuron 1 - y*, delta = -1.0 when it spiked or misclassified (else -0.15). Applied via ThreeFactorSTDP: w <- clip(w + eta * delta * e, w_min, w_max).",
+    "op4a_separation": "STRICT \u2014 NeuromodulatorState() held at neutral baseline across all Gate B trials."
+  },
+  "experiments": {
+    "B1": {
+      "name": "Paired Association",
+      "description": "4-ch noisy burst cue [0,25]ms -> 2 outputs; delta at t=40ms",
+      "conditions": {
+        "UAN_Fixed": {
+          "test_acc_mean": 0.4667,
+          "test_acc_sd": 0.0577,
+          "per_seed_acc": [
+            0.5,
+            0.4,
+            0.5
+          ],
+          "wall_time_total_s": 39.016,
+          "wall_time_per_seed_s": 13.005,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 4800
+        },
+        "UAN_STP_Only": {
+          "test_acc_mean": 0.5667,
+          "test_acc_sd": 0.1041,
+          "per_seed_acc": [
+            0.6,
+            0.45,
+            0.65
+          ],
+          "wall_time_total_s": 37.176,
+          "wall_time_per_seed_s": 12.392,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 4800
+        },
+        "UAN_ThreeFactor_STDP": {
+          "test_acc_mean": 0.7667,
+          "test_acc_sd": 0.1893,
+          "per_seed_acc": [
+            0.85,
+            0.55,
+            0.9
+          ],
+          "wall_time_total_s": 38.765,
+          "wall_time_per_seed_s": 12.922,
+          "n_params": 8,
+          "lr": 0.22,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 4800
+        },
+        "Conventional_Baseline": {
+          "test_acc_mean": 0.9833,
+          "test_acc_sd": 0.0289,
+          "per_seed_acc": [
+            0.95,
+            1.0,
+            1.0
+          ],
+          "wall_time_total_s": 0.711,
+          "wall_time_per_seed_s": 0.237,
+          "n_params": 30,
+          "lr": 0.05,
+          "vram_mb": 17.26,
+          "device": "cuda",
+          "energy": {
+            "gpu_avg_power_W": 55.82,
+            "estimated_gpu_energy_J": 32.294
+          },
+          "sim_steps_per_seed": 40
+        }
+      }
+    },
+    "B2": {
+      "name": "Delayed Association",
+      "description": "4-ch cue [0,25]ms -> 50ms silent gap [25,75]ms -> delta at t=75ms",
+      "conditions": {
+        "UAN_Fixed": {
+          "test_acc_mean": 0.5,
+          "test_acc_sd": 0.05,
+          "per_seed_acc": [
+            0.5,
+            0.45,
+            0.55
+          ],
+          "wall_time_total_s": 66.779,
+          "wall_time_per_seed_s": 22.26,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 9000
+        },
+        "UAN_STP_Only": {
+          "test_acc_mean": 0.5667,
+          "test_acc_sd": 0.1041,
+          "per_seed_acc": [
+            0.6,
+            0.45,
+            0.65
+          ],
+          "wall_time_total_s": 54.316,
+          "wall_time_per_seed_s": 18.105,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 9000
+        },
+        "UAN_ThreeFactor_STDP": {
+          "test_acc_mean": 0.8333,
+          "test_acc_sd": 0.1607,
+          "per_seed_acc": [
+            0.9,
+            0.65,
+            0.95
+          ],
+          "wall_time_total_s": 63.189,
+          "wall_time_per_seed_s": 21.063,
+          "n_params": 8,
+          "lr": 0.22,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 9000
+        },
+        "Conventional_Baseline": {
+          "test_acc_mean": 0.5,
+          "test_acc_sd": 0.0,
+          "per_seed_acc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "wall_time_total_s": 0.461,
+          "wall_time_per_seed_s": 0.154,
+          "n_params": 230,
+          "lr": 0.03,
+          "vram_mb": 25.29,
+          "device": "cuda",
+          "energy": {
+            "gpu_avg_power_W": 55.78,
+            "estimated_gpu_energy_J": 12.07
+          },
+          "sim_steps_per_seed": 40
+        }
+      }
+    },
+    "B3": {
+      "name": "Sequence Discrimination",
+      "description": "2-ch order A->B vs B->A with identical spike counts (3/ch); axonal delays 1ms & 19ms",
+      "conditions": {
+        "UAN_Fixed": {
+          "test_acc_mean": 0.45,
+          "test_acc_sd": 0.25,
+          "per_seed_acc": [
+            0.45,
+            0.7,
+            0.2
+          ],
+          "wall_time_total_s": 52.553,
+          "wall_time_per_seed_s": 17.518,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 7700
+        },
+        "UAN_STP_Only": {
+          "test_acc_mean": 0.6167,
+          "test_acc_sd": 0.0764,
+          "per_seed_acc": [
+            0.55,
+            0.6,
+            0.7
+          ],
+          "wall_time_total_s": 43.69,
+          "wall_time_per_seed_s": 14.563,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 7700
+        },
+        "UAN_ThreeFactor_STDP": {
+          "test_acc_mean": 0.5,
+          "test_acc_sd": 0.0,
+          "per_seed_acc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "wall_time_total_s": 47.453,
+          "wall_time_per_seed_s": 15.818,
+          "n_params": 8,
+          "lr": 0.22,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 7700
+        },
+        "Conventional_Baseline": {
+          "test_acc_mean": 1.0,
+          "test_acc_sd": 0.0,
+          "per_seed_acc": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "wall_time_total_s": 0.431,
+          "wall_time_per_seed_s": 0.144,
+          "n_params": 194,
+          "lr": 0.03,
+          "vram_mb": 25.29,
+          "device": "cuda",
+          "energy": {
+            "gpu_avg_power_W": 55.88,
+            "estimated_gpu_energy_J": 7.918
+          },
+          "sim_steps_per_seed": 50
+        }
+      }
+    },
+    "B4": {
+      "name": "Sequential Two-Task Learning",
+      "description": "Task 1 (40 trials) -> Task 2 overlapping shift (40 trials, 0 replay); measures retention & forgetting",
+      "conditions": {
+        "UAN_Fixed": {
+          "test_acc_mean": 0.4917,
+          "test_acc_sd": 0.0382,
+          "per_seed_acc": [
+            0.525,
+            0.45,
+            0.5
+          ],
+          "wall_time_total_s": 107.733,
+          "wall_time_per_seed_s": 35.911,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 11200,
+          "acc_t1_before_mean": 0.4667,
+          "acc_t2_mean": 0.5167,
+          "acc_t1_after_mean": 0.4667,
+          "forgetting_mean": 0.0,
+          "forgetting_sd": 0.0
+        },
+        "UAN_STP_Only": {
+          "test_acc_mean": 0.5333,
+          "test_acc_sd": 0.0382,
+          "per_seed_acc": [
+            0.525,
+            0.5,
+            0.575
+          ],
+          "wall_time_total_s": 100.437,
+          "wall_time_per_seed_s": 33.479,
+          "n_params": 8,
+          "lr": 0.0,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 11200,
+          "acc_t1_before_mean": 0.5667,
+          "acc_t2_mean": 0.5,
+          "acc_t1_after_mean": 0.5667,
+          "forgetting_mean": 0.0,
+          "forgetting_sd": 0.0
+        },
+        "UAN_ThreeFactor_STDP": {
+          "test_acc_mean": 0.7,
+          "test_acc_sd": 0.1561,
+          "per_seed_acc": [
+            0.75,
+            0.525,
+            0.825
+          ],
+          "wall_time_total_s": 70.764,
+          "wall_time_per_seed_s": 23.588,
+          "n_params": 8,
+          "lr": 0.22,
+          "vram_mb": 0.0,
+          "device": "cpu (float64 deterministic)",
+          "energy": "not_measured_cpu",
+          "sim_steps_per_seed": 11200,
+          "acc_t1_before_mean": 0.7667,
+          "acc_t2_mean": 0.6333,
+          "acc_t1_after_mean": 0.7667,
+          "forgetting_mean": 0.0,
+          "forgetting_sd": 0.0
+        },
+        "Conventional_Baseline": {
+          "test_acc_mean": 0.625,
+          "test_acc_sd": 0.1323,
+          "per_seed_acc": [
+            0.575,
+            0.775,
+            0.525
+          ],
+          "wall_time_total_s": 0.363,
+          "wall_time_per_seed_s": 0.121,
+          "n_params": 230,
+          "lr": 0.03,
+          "vram_mb": 25.29,
+          "device": "cuda",
+          "energy": {
+            "gpu_avg_power_W": 7.48,
+            "estimated_gpu_energy_J": 1.027
+          },
+          "sim_steps_per_seed": 40,
+          "acc_t1_before_mean": 0.5167,
+          "acc_t2_mean": 0.65,
+          "acc_t1_after_mean": 0.6,
+          "forgetting_mean": -0.0833,
+          "forgetting_sd": 0.1041
+        }
+      }
+    }
+  },
+  "runtime": {
+    "total_wall_time_s": 727.11,
+    "peak_ram_mb": 434.43,
+    "hardware": {
+      "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+      "python": "3.14.4",
+      "torch": "2.11.0+cu128",
+      "uan_device": "cpu (float64 deterministic)",
+      "baseline_device": "cuda"
+    }
+  }
+}

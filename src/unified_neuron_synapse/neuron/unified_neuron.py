@@ -148,7 +148,9 @@ class UnifiedNeuronV1:
             self.soma_ap_g = self.soma_ap_g * decay_ap
 
         # Determine whether AIS needs AdEx substepping
-        near_thresh = bool(adex_enabled and torch.any(self.v[:, idx_a] > (self.cfg.v_thresh_ais_mV - 6.0 * self.cfg.delta_t_ais_mV)))
+        is_adex = bool(adex_enabled and self.cfg.spike_mode == "adex")
+        is_lif = bool(adex_enabled and self.cfg.spike_mode == "lif")
+        near_thresh = bool(is_adex and torch.any(self.v[:, idx_a] > (self.cfg.v_thresh_ais_mV - 6.0 * self.cfg.delta_t_ais_mV)))
         n_sub = self.solver.adex_substeps if near_thresh else 1
         sub_dt = dt / n_sub
 
@@ -178,7 +180,7 @@ class UnifiedNeuronV1:
 
             # AdEx exponential current (inward, added to RHS) and adaptation w_a (outward, subtracted)
             i_adex_in = torch.zeros((B, N), dtype=self.dtype, device=self.device)
-            if adex_enabled:
+            if is_adex:
                 v_a = self.v[:, idx_a]
                 arg = torch.clamp(
                     (v_a - self.cfg.v_thresh_ais_mV) / self.cfg.delta_t_ais_mV,
@@ -229,20 +231,22 @@ class UnifiedNeuronV1:
                     v_next = torch.where(overshot.unsqueeze(-1), v_next_iso, v_next)
 
             # Exact exponential update for adaptation w_a (continues evolving during refractory!)
-            v_a_mid = 0.5 * (v_prev_a + v_next[:, idx_a])
-            w_inf = self.cfg.a_ais_nS * (v_a_mid - self.cfg.e_leak_mV)
-            self.w_a = self.w_a * exp_w + w_inf * (1.0 - exp_w)
+            if is_adex:
+                v_a_mid = 0.5 * (v_prev_a + v_next[:, idx_a])
+                w_inf = self.cfg.a_ais_nS * (v_a_mid - self.cfg.e_leak_mV)
+                self.w_a = self.w_a * exp_w + w_inf * (1.0 - exp_w)
 
             # Decrement refractory timer
             self.ref_remaining_ms = torch.clamp(self.ref_remaining_ms - sub_dt, min=0.0)
 
             # Threshold crossing detection at AIS only
-            if adex_enabled:
-                crossed = (~is_ref) & (v_next[:, idx_a] >= self.cfg.v_peak_ais_mV)
+            if is_adex or is_lif:
+                thresh_v = self.cfg.v_peak_ais_mV if is_adex else self.cfg.v_thresh_ais_mV
+                crossed = (~is_ref) & (v_next[:, idx_a] >= thresh_v)
                 if torch.any(crossed):
                     # Linear interpolation for exact spike timestamp within substep
                     dv = torch.clamp(v_next[:, idx_a] - v_prev_a, min=1e-12)
-                    frac = torch.clamp((self.cfg.v_peak_ais_mV - v_prev_a) / dv, 0.0, 1.0)
+                    frac = torch.clamp((thresh_v - v_prev_a) / dv, 0.0, 1.0)
                     t_exact = t_sub_start + frac * sub_dt
                     first_spike = crossed & (~spiked)
                     spike_times = torch.where(first_spike, t_exact, spike_times)
@@ -250,7 +254,8 @@ class UnifiedNeuronV1:
 
                     # Reset AIS ONLY (never reset soma or dendrites!)
                     v_next[crossed, idx_a] = self.cfg.v_reset_ais_mV
-                    self.w_a = torch.where(crossed, self.w_a + self.cfg.b_ais_pA, self.w_a)
+                    if is_adex:
+                        self.w_a = torch.where(crossed, self.w_a + self.cfg.b_ais_pA, self.w_a)
                     self.ref_remaining_ms = torch.where(
                         crossed,
                         torch.full_like(self.ref_remaining_ms, self.cfg.t_ref_ms),

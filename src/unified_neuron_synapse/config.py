@@ -19,6 +19,7 @@ CANONICAL_UNITS = {
 
 DendriticMode = Literal["linear", "gidon_dcaap", "gooch_na"]
 ReceptorType = Literal["AMPA", "NMDA", "GABA_A"]
+SpikeMode = Literal["adex", "lif"]
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,7 @@ class NeuronConfig:
     num_dendrites: int = 2
     point_neuron: bool = False
     dendritic_mode: DendriticMode = "linear"
+    spike_mode: SpikeMode = "adex"
 
     c_dend_pF: float = 45.0
     c_soma_pF: float = 90.0

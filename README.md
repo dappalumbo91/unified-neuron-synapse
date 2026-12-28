@@ -1,6 +1,6 @@
 # Unified Neuron-Synapse Architecture (`unified-neuron-synapse`)
 
-**Status:** Active development (`v0.5.1` — Mathematical specification, empirical crosswalk, and interface scaffolding).
+**Status:** Active development (`v0.6.0` — Mathematical specification, empirical crosswalk, and interface scaffolding).
 
 > **Scientific Honesty Statement:** This mathematical architecture is under active development. Biological fidelity and any AI performance advantages over conventional neural networks (MLPs, point-neuron networks, GRUs, 1D-CNNs) remain **experimental questions** to be settled strictly by controlled, reproducible measurements. No performance superiority or biological equivalence is claimed prior to verified test and benchmark results.
 
@@ -38,3 +38,9 @@ This repository never distributes raw human electrophysiological recordings, res
 ## License
 
 Apache License 2.0 (see `LICENSE`).
+
+## v0.6.0 Validation Status (Gate A, Gate B & Scientific Results Ledger)
+
+- **Scientific Results Ledger:** 19 standardized 20-field records logged in `manifests/SCIENTIFIC_RESULTS_LEDGER.jsonl` and summarized in `docs/validation/SCIENTIFIC_RESULTS_LEDGER.md`.
+- **Gate A (Human Biological Correspondence):** Evaluated on the 259-cell / 67-donor acute human L2/3 IT cohort (5-fold donor-grouped CV inside 55 training donors; single-shot test on 12 untouched donors). See `docs/validation/GATE_A_BIOLOGICAL_CORRESPONDENCE_REPORT.md`. Raw DANDI:002018 NWB voltage traces remain pending; Eyal vs. Gooch `C_m` remains open.
+- **Gate B (End-to-End Learning Demonstrations):** Multi-seed (`[101, 202, 303]`) evaluation across B1–B4 with teaching signal `delta` strictly separated from `OP-4a`. See `docs/validation/GATE_B_LEARNING_DEMONSTRATIONS_REPORT.md`. Biological fidelity and AI performance advantages remain experimental questions under active investigation.
