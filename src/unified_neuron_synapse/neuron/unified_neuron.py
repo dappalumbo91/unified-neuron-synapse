@@ -19,6 +19,7 @@ import torch
 
 from ..compartments.nonlinearities import dendritic_active_current, nmda_mg_block
 from ..config import NeuronConfig, SolverConfig
+from ..precision import coerce_precision_policy
 
 
 @dataclass
@@ -39,12 +40,19 @@ class UnifiedNeuronV1:
         solver: SolverConfig | None = None,
         batch_size: int = 1,
         device: str | torch.device = "cpu",
+        precision_policy=None,
     ) -> None:
         self.cfg = config or NeuronConfig()
         self.solver = solver or SolverConfig()
         self.batch_size = int(batch_size)
         self.device = torch.device(device)
-        self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+        # Optional v0.8.0 precision policy; None keeps the legacy solver.dtype behavior.
+        self.precision_policy = coerce_precision_policy(precision_policy)
+        if self.precision_policy is None:
+            self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+        else:
+            # Mixed precision keeps all neuron state (incl. AdEx reset/substeps) in float64.
+            self.dtype = self.precision_policy.state_dtype
         self.n_comp = self.cfg.num_compartments
         self.comp_names = self.cfg.compartment_names
         self.comp_to_idx: Dict[str, int] = {name: i for i, name in enumerate(self.comp_names)}

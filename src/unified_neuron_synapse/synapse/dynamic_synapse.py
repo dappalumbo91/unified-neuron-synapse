@@ -17,6 +17,7 @@ from typing import List, Optional, Tuple
 import torch
 
 from ..config import SolverConfig, SynapseConfig
+from ..precision import coerce_precision_policy
 
 
 @dataclass
@@ -37,12 +38,22 @@ class DynamicSynapseV1:
         solver: SolverConfig | None = None,
         num_synapses: int = 1,
         device: str | torch.device = "cpu",
+        precision_policy=None,
     ) -> None:
         self.cfg = config or SynapseConfig()
         self.solver = solver or SolverConfig()
         self.num_synapses = int(num_synapses)
         self.device = torch.device(device)
-        self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+        # Optional v0.8.0 precision policy; None keeps the legacy solver.dtype behavior.
+        self.precision_policy = coerce_precision_policy(precision_policy)
+        if self.precision_policy is None:
+            self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+            self.buffer_dtype = self.dtype
+        else:
+            # Master weights and STP (u, x) use the policy state dtype (float64 unless
+            # float32_inference_only); passive receptor buffers may be float32 in mixed mode.
+            self.dtype = self.precision_policy.state_dtype
+            self.buffer_dtype = self.precision_policy.synaptic_buffer_dtype
 
         if self.cfg.delay_ms < self.solver.dt_ms - 1e-12:
             raise ValueError(f"Minimum delay rule violated: delay_ms ({self.cfg.delay_ms}) < dt_ms ({self.solver.dt_ms})")
@@ -66,10 +77,11 @@ class DynamicSynapseV1:
         self.last_stp_t_ms = torch.zeros((E,), dtype=self.dtype, device=self.device)
 
         # Unweighted receptor state s (for inspection) and release-weight-captured state s_w
-        self.s_decay = torch.zeros((E,), dtype=self.dtype, device=self.device)
-        self.s_rise = torch.zeros((E,), dtype=self.dtype, device=self.device)
-        self.sw_decay = torch.zeros((E,), dtype=self.dtype, device=self.device)
-        self.sw_rise = torch.zeros((E,), dtype=self.dtype, device=self.device)
+        bd = getattr(self, "buffer_dtype", self.dtype)
+        self.s_decay = torch.zeros((E,), dtype=bd, device=self.device)
+        self.s_rise = torch.zeros((E,), dtype=bd, device=self.device)
+        self.sw_decay = torch.zeros((E,), dtype=bd, device=self.device)
+        self.sw_rise = torch.zeros((E,), dtype=bd, device=self.device)
 
         self._queue: List[DelayedReleaseEvent] = []
         self.last_arrived_events: List[DelayedReleaseEvent] = []
@@ -139,7 +151,11 @@ class DynamicSynapseV1:
             sw = self._biexp_norm * (self.sw_decay - self.sw_rise)
         else:
             sw = self.sw_decay
-        return self.cfg.g_bar_nS * sw
+        g = self.cfg.g_bar_nS * sw
+        if g.dtype != self.dtype:
+            # Mixed precision: promote the float32 buffer conductance to the float64 state dtype.
+            g = g.to(self.dtype)
+        return g
 
     def step(
         self,

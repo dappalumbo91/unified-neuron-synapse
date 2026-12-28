@@ -21,6 +21,18 @@ DendriticMode = Literal["linear", "gidon_dcaap", "gooch_na"]
 ReceptorType = Literal["AMPA", "NMDA", "GABA_A"]
 SpikeMode = Literal["adex", "lif"]
 
+# v0.8.0 Phase 1: explicit precision policy (defined in .precision; re-exported here).
+from .precision import (  # noqa: E402
+    DEFAULT_PRECISION_MODE,
+    MIXED_PRECISION_VERIFIED,
+    PRECISION_MODES,
+    PrecisionPolicy,
+    PrecisionPolicyError,
+    PrecisionResolution,
+    enforce_policy,
+    resolve_learning_dtype,
+)
+
 
 @dataclass(frozen=True)
 class SolverConfig:

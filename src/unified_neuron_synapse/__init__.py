@@ -16,6 +16,16 @@ from .modulation import NeuromodulatorState
 from .network import DirectedEdge, MicrocircuitNetworkV1, build_vip_sst_pyr_circuit
 from .neuron import NeuronStepOutput, UnifiedNeuronV1, solve_neuron_reference
 from .plasticity import ThreeFactorSTDP
+from .precision import (
+    DEFAULT_PRECISION_MODE,
+    MIXED_PRECISION_VERIFIED,
+    PRECISION_MODES,
+    PrecisionPolicy,
+    PrecisionPolicyError,
+    PrecisionResolution,
+    enforce_policy,
+    resolve_learning_dtype,
+)
 from .synapse import DelayedReleaseEvent, DynamicSynapseV1
 
 __all__ = [
@@ -27,6 +37,14 @@ __all__ = [
     "ModulationConfig",
     "NetworkConfig",
     "SolverConfig",
+    "PrecisionPolicy",
+    "PrecisionPolicyError",
+    "PrecisionResolution",
+    "PRECISION_MODES",
+    "DEFAULT_PRECISION_MODE",
+    "MIXED_PRECISION_VERIFIED",
+    "resolve_learning_dtype",
+    "enforce_policy",
     "UnifiedNeuronV1",
     "NeuronStepOutput",
     "solve_neuron_reference",

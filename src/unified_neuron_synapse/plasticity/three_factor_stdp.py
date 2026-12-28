@@ -20,6 +20,7 @@ from typing import List, Optional, Sequence, Tuple
 import torch
 
 from ..config import PlasticityConfig
+from ..precision import check_online_learning_allowed, coerce_precision_policy
 
 
 class ThreeFactorSTDP:
@@ -31,10 +32,13 @@ class ThreeFactorSTDP:
         num_synapses: int = 1,
         dtype: torch.dtype = torch.float64,
         device: str | torch.device = "cpu",
+        precision_policy=None,
     ) -> None:
         self.cfg = config or PlasticityConfig()
         self.num_synapses = int(num_synapses)
-        self.dtype = dtype
+        # Optional v0.8.0 precision policy; None keeps the legacy dtype argument.
+        self.precision_policy = coerce_precision_policy(precision_policy)
+        self.dtype = dtype if self.precision_policy is None else self.precision_policy.state_dtype
         self.device = torch.device(device)
         self.reset_state()
 
@@ -192,6 +196,7 @@ class ThreeFactorSTDP:
         """
         if not self.cfg.enabled:
             return weights
+        check_online_learning_allowed(getattr(self, "precision_policy", None))
         e_eff = self.e
         if subthreshold_e is not None and float(delta) > 0.0:
             sub = subthreshold_e.to(device=self.device, dtype=self.dtype)

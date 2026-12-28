@@ -22,6 +22,7 @@ from ..config import ModulationConfig, NeuronConfig, PlasticityConfig, SolverCon
 from ..modulation import NeuromodulatorState
 from ..neuron import NeuronStepOutput, UnifiedNeuronV1
 from ..plasticity import ThreeFactorSTDP
+from ..precision import check_online_learning_allowed, coerce_precision_policy
 from ..synapse import DynamicSynapseV1
 
 
@@ -46,14 +47,20 @@ class MicrocircuitNetworkV1:
         modulation: ModulationConfig | None = None,
         neuron_roles: Optional[Sequence[str]] = None,
         device: str | torch.device = "cpu",
+        precision_policy=None,
     ) -> None:
         self.solver = solver or SolverConfig()
         self.device = torch.device(device)
-        self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+        # Optional v0.8.0 precision policy; None keeps the legacy solver.dtype behavior.
+        self.precision_policy = coerce_precision_policy(precision_policy)
+        if self.precision_policy is None:
+            self.dtype = torch.float64 if self.solver.dtype == "float64" else torch.float32
+        else:
+            self.dtype = self.precision_policy.state_dtype
         self.mod = NeuromodulatorState(modulation)
 
         self.neurons: List[UnifiedNeuronV1] = [
-            UnifiedNeuronV1(cfg, self.solver, batch_size=1, device=self.device)
+            UnifiedNeuronV1(cfg, self.solver, batch_size=1, device=self.device, precision_policy=self.precision_policy)
             for cfg in neuron_configs
         ]
         self.num_neurons = len(self.neurons)
@@ -69,9 +76,9 @@ class MicrocircuitNetworkV1:
             post_n = self.neurons[e.post_id]
             if e.target_compartment not in post_n.comp_to_idx:
                 raise ValueError(f"Compartment {e.target_compartment!r} not in neuron {e.post_id} ({post_n.comp_names})")
-            self.synapses.append(DynamicSynapseV1(e.synapse_config, self.solver, num_synapses=1, device=self.device))
+            self.synapses.append(DynamicSynapseV1(e.synapse_config, self.solver, num_synapses=1, device=self.device, precision_policy=self.precision_policy))
             if e.plasticity_config is not None:
-                self.plasticity.append(ThreeFactorSTDP(e.plasticity_config, num_synapses=1, dtype=self.dtype, device=self.device))
+                self.plasticity.append(ThreeFactorSTDP(e.plasticity_config, num_synapses=1, dtype=self.dtype, device=self.device, precision_policy=self.precision_policy))
             else:
                 self.plasticity.append(None)
 
@@ -95,6 +102,8 @@ class MicrocircuitNetworkV1:
     ) -> List[NeuronStepOutput]:
         """Advance all synapses and neurons by one fixed step dt_ms."""
         dt = float(self.solver.dt_ms if dt_ms is None else dt_ms)
+        if modulator_delta != 0.0:
+            check_online_learning_allowed(self.precision_policy)
         g_ampa = [n._zero_comp() for n in self.neurons]
         g_nmda = [n._zero_comp() for n in self.neurons]
         g_gaba = [n._zero_comp() for n in self.neurons]
