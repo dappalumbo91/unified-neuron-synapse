@@ -1,6 +1,6 @@
 # Unified Neuron-Synapse Architecture (`unified-neuron-synapse`)
 
-**Status:** Active development (`v0.1.0` — Mathematical specification, empirical crosswalk, and interface scaffolding).
+**Status:** Active development (`v0.2.0` — Mathematical specification, empirical crosswalk, and interface scaffolding).
 
 > **Scientific Honesty Statement:** This mathematical architecture is under active development. Biological fidelity and any AI performance advantages over conventional neural networks (MLPs, point-neuron networks, GRUs, 1D-CNNs) remain **experimental questions** to be settled strictly by controlled, reproducible measurements. No performance superiority or biological equivalence is claimed prior to verified test and benchmark results.
 
