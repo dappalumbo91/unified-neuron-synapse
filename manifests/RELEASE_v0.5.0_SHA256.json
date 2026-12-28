@@ -1,0 +1,239 @@
+{
+  "project": "unified-neuron-synapse",
+  "version": "v0.5.0",
+  "file_count": 58,
+  "files": {
+    ".github/workflows/ci.yml": {
+      "bytes": 674,
+      "sha256": "37e1c980db79344d4d55f61ae0ff263c5b5143cb5f80f887172cee870fbb6840"
+    },
+    ".gitignore": {
+      "bytes": 159,
+      "sha256": "204bd9daa37d8c18ce390c8bc1d71d2a13a7c7cdca8cdb25576328f303845d84"
+    },
+    "benchmarks/adaptation/README.md": {
+      "bytes": 259,
+      "sha256": "7d8485f41bb1f416f668a3e3da0aed1f9842b95887dd48dff2017da324d82a96"
+    },
+    "benchmarks/association/README.md": {
+      "bytes": 258,
+      "sha256": "17eb6eee28964a7bb0a9ed4bc6d752f5780e2267b3d9af66d59e4d30c8e6df08"
+    },
+    "benchmarks/generalization/README.md": {
+      "bytes": 241,
+      "sha256": "773b33dbd239454d8112a6f007f0844b5a73a4cab645fa27843b09300d41e4aa"
+    },
+    "benchmarks/selective_processing/README.md": {
+      "bytes": 287,
+      "sha256": "e57433c7e790c828ba2c343ffee2231dad7c63e678b19ba8b40077053adf0438"
+    },
+    "benchmarks/signal_integration/README.md": {
+      "bytes": 276,
+      "sha256": "d5f001fcc2be3a6f5de27187c2434eaffb7cd25e34f9bb7638f1f3cddb65d3d9"
+    },
+    "benchmarks/stability/README.md": {
+      "bytes": 250,
+      "sha256": "af9038b9588063c378e216c9471f0c426e5d91dcebc8e0a38aedd17ef7a43ccd"
+    },
+    "benchmarks/temporal_learning/README.md": {
+      "bytes": 289,
+      "sha256": "703eb88684448de1b3da1c6c4d85ce96f1bde44b44e1f9e096ade78bf6a38198"
+    },
+    "CHANGELOG.md": {
+      "bytes": 3746,
+      "sha256": "036867742b8c66080605aca683a06ec8b972e1a12f1e71b40dbeac0ef4d05149"
+    },
+    "CITATION.cff": {
+      "bytes": 448,
+      "sha256": "2f7bc73caaf4906d73be9b9320e700ad268c6aebceee82367427ee189caee0fa"
+    },
+    "configs/network_config_v1.json": {
+      "bytes": 902,
+      "sha256": "b65652a80ef5cd12ec015f37ec8c9d88fdf3346048729a2f82f87722ebceffef"
+    },
+    "configs/neuron_v1.json": {
+      "bytes": 716,
+      "sha256": "94cf9e006c93f3f0809101789c32a5d0df862409a5f4d7a18d99d4ee38aae234"
+    },
+    "configs/synapse_v1.json": {
+      "bytes": 1207,
+      "sha256": "eb66d29f6febb7123c019b3a2862b613cce9f4b9582b054f2e5205438d5e524d"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 734,
+      "sha256": "89bd8c9c5f52b37819546112c29343f510183ffb8ae2cc70eaa16fc21d4551ab"
+    },
+    "docs/biological_research/UAN_V1_REFERENCE_COHORT_CROSSWALK.md": {
+      "bytes": 3701,
+      "sha256": "b699b776b7279de925ca190dea2c384231d096c0fcf9e433e1ed774acad11216"
+    },
+    "docs/decisions/UAN_V1_CLARIFICATION_DISPOSITIONS.md": {
+      "bytes": 2662,
+      "sha256": "a04643f088746c9da10c4f74d64c5654cd1ebf428bb7d5d8a2e09797a1af3506"
+    },
+    "docs/decisions/UAN_V1_IMPLEMENTATION_READINESS_DECISIONS.md": {
+      "bytes": 21713,
+      "sha256": "575f6077eec31d7be22e8ee4b9b6ff84407252302d6a59e44469fb2044fd9d05"
+    },
+    "docs/mathematical_specifications/UAN_V1_PARAMETER_PROVENANCE.json": {
+      "bytes": 4404,
+      "sha256": "b08bc7d2a9955ef4aea9594d87c3557f90e41380d749a12a1f6a73aff6fed303"
+    },
+    "docs/mathematical_specifications/Unified_Artificial_Neuron_v1.0_Mathematical_Specification.md": {
+      "bytes": 5536,
+      "sha256": "83f3899bdd15240054a7038ff0b1bf09375e012f0ddfd9aeb365a2b595140819"
+    },
+    "docs/validation/STAGE_C_STRESS_SUITE_REPORT.json": {
+      "bytes": 4002,
+      "sha256": "ea139bf9288ce53e82ce94c7c58caaa5c5cd41187b114b686b8800679014eeb1"
+    },
+    "docs/validation/STAGE_C_STRESS_SUITE_REPORT.md": {
+      "bytes": 2728,
+      "sha256": "2ad56d77f930e8935ba3ad2c28784888d574e24c9cb5c3e1dbfd19907c77776f"
+    },
+    "docs/validation/STAGE_D_NETWORK_REPORT.json": {
+      "bytes": 406,
+      "sha256": "25f9c69729f54cf2c3af199c83523dabccd2ecbe5fea6930b2ec42c6b38e374a"
+    },
+    "examples/vip_sst_pyr_disinhibition_demo.py": {
+      "bytes": 1119,
+      "sha256": "e49c44793f67e4440cc3283bb15dbb650a8371af9676b8fb4cbade76e783c2ad"
+    },
+    "LICENSE": {
+      "bytes": 750,
+      "sha256": "5a6884a15b8220bd13d934517c8f347da88b5806913c27bdf07a1393227fe485"
+    },
+    "manifests/RELEASE_v0.1.0_SHA256.json": {
+      "bytes": 6226,
+      "sha256": "f550fecc8fc78ae78cc73013ec35d4210d3b64fe5ab4a1eab8201f9e80f53904"
+    },
+    "manifests/RELEASE_v0.2.0_SHA256.json": {
+      "bytes": 7066,
+      "sha256": "31eaa45b988fdcff3ba3a7191cab89c10616a5bd4bf7a30ca151f3df73bc271c"
+    },
+    "manifests/RELEASE_v0.3.0_SHA256.json": {
+      "bytes": 7735,
+      "sha256": "b84aabdb8b39c1b633c64ade546ad95e998544c72c2e779768629cbe3a926e0c"
+    },
+    "manifests/RELEASE_v0.4.0_SHA256.json": {
+      "bytes": 8394,
+      "sha256": "853919de37813e94507a02899ba4bb5155ca23f8a0faf68b4d4a1fe2680b3ead"
+    },
+    "pyproject.toml": {
+      "bytes": 670,
+      "sha256": "a95f77b003e717681824fb274d8c8d4e8fb7b94f52b23b032775ea72657e7736"
+    },
+    "README.md": {
+      "bytes": 2541,
+      "sha256": "9c31fd12f780328de0afc94d25e108b94995b55624f69acaa87bb53808a45e54"
+    },
+    "scripts/build_manifest.py": {
+      "bytes": 1237,
+      "sha256": "00af1b3af2ccce34358764712e9db8db870b7007454a502078ff4369c2dea8d4"
+    },
+    "scripts/check_hygiene.py": {
+      "bytes": 1297,
+      "sha256": "cbecd1095cbcf0eb3ff8e76d3e9611631fb92e749909d79e1a9ce969e4fddde8"
+    },
+    "src/unified_neuron_synapse/__init__.py": {
+      "bytes": 1162,
+      "sha256": "95fc3621147d3fb43e5d4f2e48c9558babe9bb7921d842c3449dc023a09de7fc"
+    },
+    "src/unified_neuron_synapse/compartments/__init__.py": {
+      "bytes": 161,
+      "sha256": "17095bf176715d4b7efaedd55850a7538f47b05c3f39b6fb9223f93f006a634f"
+    },
+    "src/unified_neuron_synapse/compartments/nonlinearities.py": {
+      "bytes": 2436,
+      "sha256": "0a483feae171c30f0a8f927350457dbcc042d2bf69ea55268a4e8e3e7d95b02d"
+    },
+    "src/unified_neuron_synapse/config.py": {
+      "bytes": 5789,
+      "sha256": "9b9cb896b01fba17ba7fb913c6ba6d3e9ed41b8d34cce68fc56d08a78e5270bb"
+    },
+    "src/unified_neuron_synapse/modulation/__init__.py": {
+      "bytes": 84,
+      "sha256": "0a21a5901c486866f25265b7247968ba5520370a02697c2eb536718c5a744866"
+    },
+    "src/unified_neuron_synapse/modulation/neuromodulation.py": {
+      "bytes": 1583,
+      "sha256": "4bc32724bd2c50c0d6dd3239091fc07e9c37a2bbb354f25ec50cb22763c6747b"
+    },
+    "src/unified_neuron_synapse/network/__init__.py": {
+      "bytes": 171,
+      "sha256": "f4d1822f00b074681e28fa0166027a0d7d3a565ac93b61d9adc596fcb19f24c1"
+    },
+    "src/unified_neuron_synapse/network/microcircuit.py": {
+      "bytes": 7978,
+      "sha256": "5a7ff2c2970eb08019fbfe2a0b699d2c756b508c681106ef7c1fee81e732f411"
+    },
+    "src/unified_neuron_synapse/neuron/__init__.py": {
+      "bytes": 192,
+      "sha256": "d6cfa343e2cd5ec14436c7a4283469f7021710f6888a9a66029faa686eaef54b"
+    },
+    "src/unified_neuron_synapse/neuron/reference_solver.py": {
+      "bytes": 3316,
+      "sha256": "b6e6698462ed44e268b562ea12ee6b41306e3c35f567b4308711db2660e4cfd6"
+    },
+    "src/unified_neuron_synapse/neuron/unified_neuron.py": {
+      "bytes": 12544,
+      "sha256": "a8cbc3de24fb9934f6f0df265eca71f2e1975e8ca86be6f9f2829176c6466bdb"
+    },
+    "src/unified_neuron_synapse/plasticity/__init__.py": {
+      "bytes": 78,
+      "sha256": "0e39eb51393c8d54ad6536c39f08c4ce5b5d616433fb8e31973086bbb174bff3"
+    },
+    "src/unified_neuron_synapse/plasticity/three_factor_stdp.py": {
+      "bytes": 2577,
+      "sha256": "3513a9650815aec27c647336c24a5d1e0f18a860fb92a53c5eea081e4fe9f22d"
+    },
+    "src/unified_neuron_synapse/synapse/__init__.py": {
+      "bytes": 122,
+      "sha256": "2f39401ab1ac9a289eb515ca719817f33a58662ef71ae9ab4f949c432e6fc78a"
+    },
+    "src/unified_neuron_synapse/synapse/dynamic_synapse.py": {
+      "bytes": 7899,
+      "sha256": "7ffa8d075ea8af8c2fdec1a5c32d7c6b668817f9746946775ffd63f429b7bf4f"
+    },
+    "src/unified_neuron_synapse.egg-info/dependency_links.txt": {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "src/unified_neuron_synapse.egg-info/PKG-INFO": {
+      "bytes": 3125,
+      "sha256": "9601b75f8648b66d7640e4b6854b1b0ee215799cd10fcf6d0c499bf7a17a4b22"
+    },
+    "src/unified_neuron_synapse.egg-info/requires.txt": {
+      "bytes": 54,
+      "sha256": "4157266ba7d6c8bb2974095ad26e101d11a7cbc84c255ec640f309fe7cc3e969"
+    },
+    "src/unified_neuron_synapse.egg-info/SOURCES.txt": {
+      "bytes": 649,
+      "sha256": "c97af109ad06f1a326d6f5dc9987e07bf3d7d570558ed30be212e5c116af3b6f"
+    },
+    "src/unified_neuron_synapse.egg-info/top_level.txt": {
+      "bytes": 23,
+      "sha256": "86372e0bb615bd107b3f3f32a0240a1b949750274879b96d923109edeffbe6d9"
+    },
+    "tests/integration/test_stage_d_network.py": {
+      "bytes": 4606,
+      "sha256": "87c2097fa1e7d4e4f9469920c34c525c0c656fd564d13c2ff8a33097179678e3"
+    },
+    "tests/neuron/test_g0_interfaces.py": {
+      "bytes": 1315,
+      "sha256": "2a2b039d65a2e89de892b1ede141a2eae4034156c33ff95184722a7016539a24"
+    },
+    "tests/neuron/test_stage_a_neuron.py": {
+      "bytes": 2609,
+      "sha256": "d46a3fbc791690aa4aa3526fd9ba43d4f70d28d858b542ee24e5a088672dc7ee"
+    },
+    "tests/numerical/test_stage_c_stress_suite.py": {
+      "bytes": 20913,
+      "sha256": "7f4c1f41d79fb77e7c2fc052ca9a2acef09c5cb9c591ae8209ac2a522a773c6a"
+    },
+    "tests/synapse/test_stage_b_synapse.py": {
+      "bytes": 1954,
+      "sha256": "41b203b86fe735e96686aa522214690a48e448e795f933f4db02f88d0f475981"
+    }
+  }
+}

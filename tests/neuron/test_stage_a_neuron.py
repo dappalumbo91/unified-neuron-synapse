@@ -56,7 +56,7 @@ def test_dendritic_modes_and_reference_solver():
     i_vec = np.array([150.0, 0.0, 0.0, 0.0])
     v_ref, _ = solve_neuron_reference(cfg, (0.0, 20.0), t_eval, lambda t: i_vec, adex_enabled=False, method="DOP853")
     n = UnifiedNeuronV1(cfg, SolverConfig(dt_ms=0.1))
-    i_t = torch.tensor([i_vec], dtype=torch.float64)
+    i_t = torch.tensor(i_vec, dtype=torch.float64).unsqueeze(0)
     for _ in range(200):
         out = n.step(i_ext_pA=i_t, adex_enabled=False)
     err = np.max(np.abs(out.v_mV[0].numpy() - v_ref[-1]))

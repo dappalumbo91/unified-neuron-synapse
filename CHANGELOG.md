@@ -2,6 +2,12 @@
 
 All notable changes to the Unified Neuron-Synapse Architecture are documented in this file.
 
+## [0.5.0] - 2026-12-27 — Stage D / Gate G3: Integrated Microcircuit Network
+- Implemented `MicrocircuitNetworkV1` with external sparse directed COO edge routing (`OP-5`) targeting specific dendritic, somatic, and AIS compartments.
+- Implemented `NeuromodulatorState` (`OP-4a`) with separate typed `ach_nicotinic` and `mglur_group1` channels.
+- Implemented `build_vip_sst_pyr_circuit` (`OP-4b`, tagged `animal_model_causal`) demonstrating emergent disinhibition using 3 configured `UnifiedNeuronV1` instances and 2 inhibitory `DynamicSynapseV1` edges.
+- Added runnable demo `examples/vip_sst_pyr_disinhibition_demo.py` and Stage D integration test suite (`docs/validation/STAGE_D_NETWORK_REPORT.json`).
+
 ## [0.4.0] - 2026-12-27 — Stage C / Mandatory Numerical Gate: 19-Test Stress Suite
 - Implemented complete 19-test numerical stress suite (`N-01..N-08`, `S-01..S-07`, `L-01..L-02`, `G-01`, `X-01`).
 - Verified first-order convergence across `0.1 / 0.05 / 0.025 ms` against independent SciPy `DOP853` and `Radau` reference solutions.

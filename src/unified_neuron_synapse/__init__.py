@@ -1,6 +1,6 @@
 """Unified Neuron-Synapse Architecture (v1.0 specification)."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 from .compartments import dendritic_active_current, nmda_mg_block, surrogate_spike
 from .config import (
@@ -12,6 +12,8 @@ from .config import (
     SolverConfig,
     SynapseConfig,
 )
+from .modulation import NeuromodulatorState
+from .network import DirectedEdge, MicrocircuitNetworkV1, build_vip_sst_pyr_circuit
 from .neuron import NeuronStepOutput, UnifiedNeuronV1, solve_neuron_reference
 from .plasticity import ThreeFactorSTDP
 from .synapse import DelayedReleaseEvent, DynamicSynapseV1
@@ -31,6 +33,10 @@ __all__ = [
     "DynamicSynapseV1",
     "DelayedReleaseEvent",
     "ThreeFactorSTDP",
+    "NeuromodulatorState",
+    "DirectedEdge",
+    "MicrocircuitNetworkV1",
+    "build_vip_sst_pyr_circuit",
     "nmda_mg_block",
     "dendritic_active_current",
     "surrogate_spike",

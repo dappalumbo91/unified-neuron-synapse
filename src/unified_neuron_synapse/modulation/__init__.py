@@ -1,1 +1,3 @@
-"""Subpackage modulation for Unified Neuron-Synapse Architecture v1.0."""
+from .neuromodulation import NeuromodulatorState
+
+__all__ = ["NeuromodulatorState"]

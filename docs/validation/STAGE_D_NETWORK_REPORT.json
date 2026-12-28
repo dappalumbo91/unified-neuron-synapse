@@ -1,0 +1,25 @@
+{
+  "stage": "Stage D / Gate G3 - Integrated Microcircuit",
+  "version": "v0.5.0",
+  "vip_sst_pyr_vip_off": {
+    "VIP": 0,
+    "SST": 15,
+    "Pyr": 0
+  },
+  "vip_sst_pyr_vip_on": {
+    "VIP": 70,
+    "SST": 0,
+    "Pyr": 32
+  },
+  "op4a_ach_only": {
+    "VIP": 0,
+    "SST": 15,
+    "Pyr": 0
+  },
+  "op4a_mglur1_only": {
+    "VIP": 0,
+    "SST": 26,
+    "Pyr": 33
+  },
+  "disinhibition_verified": true
+}
