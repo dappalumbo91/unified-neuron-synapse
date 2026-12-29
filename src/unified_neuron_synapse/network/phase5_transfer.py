@@ -1,0 +1,1138 @@
+"""v0.8.0 Phase 5 (Track A): Transferable learning, routing, readouts, and context inference.
+
+Opt-in experimental module built on top of IntegratedLearningNetwork without altering
+any v0.7.2 defaults or core Cap 3-5 behavior.
+
+Implements Decisions Q1-Q9 (Sections 13A and 13B of V0_8_0_PHASE5_SCALE_OUT_DESIGN.md)
+and the frozen protocol in docs/validation/V0_8_0_PHASE5_TRANSFER_PROTOCOL.md.
+"""
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import asdict, dataclass
+from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+from unified_neuron_synapse.network.integrated_core import (
+    AdaptationMechanismConfig,
+    CoordinationMechanismConfig,
+    IntegratedLearningNetwork,
+    IntegratedNetworkConfig,
+    LayerConfig,
+    PlasticityMechanismConfig,
+    ReadoutHeadConfig,
+    RoutingConnectionConfig,
+    UnitMechanismConfig,
+)
+from unified_neuron_synapse.config import SolverConfig
+from unified_neuron_synapse.precision import PrecisionPolicy, PrecisionPolicyError
+
+RoutingMode = Literal["fixed_modulo", "fixed_one_per_dendrite", "randomized", "learned"]
+Phase5ReadoutMode = Literal[
+    "H0_spike_count",
+    "H1_branch_tiebreak",
+    "H3_shared_linear",
+    "H3_branch_concat",
+    "H3_branch_specific",
+]
+TaskPairId = Literal[
+    "P1_NonlinearXOR_TemporalShift",
+    "P2_Cap7_PartialConflict_Reuse",
+    "P3_TemporalSequence_OrderTransfer",
+]
+
+DT_MS = 0.5
+DURATION_MS = 80.0
+NUM_STEPS = int(round(DURATION_MS / DT_MS))  # 160
+NUM_CHANNELS = 4
+CHECKPOINTS = (0, 20, 40, 60)
+
+
+@dataclass(frozen=True)
+class SeedBundle:
+    """Explicitly separated provenance seeds (Section 13A.1)."""
+
+    sweep_seed: int
+    model_init_seed: int
+    data_gen_seed: int
+    env_seed: int
+
+    @classmethod
+    def from_sweep_seed(cls, s: int) -> "SeedBundle":
+        return cls(
+            sweep_seed=int(s),
+            model_init_seed=int(s),
+            data_gen_seed=int(s) + 10000,
+            env_seed=int(s) + 20000,
+        )
+
+    def to_dict(self) -> Dict[str, int]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class TrialExample:
+    spikes: np.ndarray  # shape (T, 4), float64 0/1
+    label: int  # 0 or 1
+    context_id: int  # 0 for Task A, 1 for Task B
+    task_name: str
+
+
+def _poisson_burst(
+    rng: np.random.Generator,
+    T: int,
+    dt_ms: float,
+    active_channels: Sequence[int],
+    win_start_ms: float,
+    win_end_ms: float,
+    active_rate_hz: float,
+    bg_rate_hz: float,
+    jitter_ms: float = 0.0,
+) -> np.ndarray:
+    """Generate a 4-channel Poisson spike train with optional spike-time jitter."""
+    dt_s = dt_ms / 1000.0
+    spikes = np.zeros((T, NUM_CHANNELS), dtype=np.float64)
+    p_bg = min(0.95, bg_rate_hz * dt_s)
+    p_act = min(0.95, active_rate_hz * dt_s)
+    s0 = max(0, int(round(win_start_ms / dt_ms)))
+    s1 = min(T, int(round(win_end_ms / dt_ms)))
+
+    bg_mask = rng.random((T, NUM_CHANNELS)) < p_bg
+    spikes[bg_mask] = 1.0
+
+    for ch in active_channels:
+        act_mask = rng.random(s1 - s0) < p_act
+        if jitter_ms > 0.0:
+            idxs = np.nonzero(act_mask)[0] + s0
+            if len(idxs) > 0:
+                shifts = np.round(rng.normal(0.0, jitter_ms / dt_ms, size=len(idxs))).astype(int)
+                shifted = np.clip(idxs + shifts, 0, T - 1)
+                spikes[shifted, ch] = 1.0
+        else:
+            spikes[s0:s1, ch] = np.where(act_mask, 1.0, spikes[s0:s1, ch])
+    return spikes
+
+
+def _make_task_examples(
+    task_name: str,
+    context_id: int,
+    n_examples: int,
+    data_rng: np.random.Generator,
+    env_rng: np.random.Generator,
+) -> List[TrialExample]:
+    """Generate balanced binary trials for a named Phase 5 task."""
+    half = n_examples // 2
+    labels = [0] * half + [1] * (n_examples - half)
+    order = env_rng.permutation(len(labels))
+    out: List[TrialExample] = []
+
+    for idx in order:
+        y = int(labels[idx])
+        if task_name == "xor_pair_early":
+            pair = (0, 1) if (y == 0 and data_rng.random() < 0.5) else (2, 3) if y == 0 else (
+                (0, 2) if data_rng.random() < 0.5 else (1, 3)
+            )
+            sp = _poisson_burst(data_rng, NUM_STEPS, DT_MS, pair, 10.0, 40.0, 120.0, 5.0, 0.0)
+        elif task_name == "xor_pair_delayed_noisy":
+            pair = (0, 1) if (y == 0 and data_rng.random() < 0.5) else (2, 3) if y == 0 else (
+                (0, 2) if data_rng.random() < 0.5 else (1, 3)
+            )
+            sp = _poisson_burst(data_rng, NUM_STEPS, DT_MS, pair, 35.0, 65.0, 120.0, 12.0, 2.0)
+        elif task_name == "partial_t1":
+            pair = (0, 1) if y == 0 else (2, 3)
+            sp = _poisson_burst(data_rng, NUM_STEPS, DT_MS, pair, 10.0, 40.0, 120.0, 5.0, 0.0)
+        elif task_name == "partial_t2":
+            pair = (0, 2) if y == 0 else (1, 3)
+            sp = _poisson_burst(data_rng, NUM_STEPS, DT_MS, pair, 10.0, 40.0, 120.0, 5.0, 0.0)
+        elif task_name == "seq_order_pair01":
+            first, second = ((0,), (1,)) if y == 0 else ((1,), (0,))
+            sp1 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, first, 10.0, 30.0, 120.0, 5.0, 0.0)
+            sp2 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, second, 35.0, 55.0, 120.0, 0.0, 0.0)
+            sp = np.clip(sp1 + sp2, 0.0, 1.0)
+        elif task_name == "seq_order_coupled_4ch":
+            first, second = ((0, 2), (1, 3)) if y == 0 else ((1, 3), (0, 2))
+            sp1 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, first, 10.0, 30.0, 120.0, 5.0, 0.0)
+            sp2 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, second, 35.0, 55.0, 120.0, 0.0, 0.0)
+            sp = np.clip(sp1 + sp2, 0.0, 1.0)
+        else:
+            raise ValueError(f"Unknown Phase 5 task: {task_name}")
+        out.append(TrialExample(spikes=sp, label=y, context_id=context_id, task_name=task_name))
+    return out
+
+
+def generate_pair_dataset(
+    pair_id: TaskPairId,
+    seeds: SeedBundle,
+    n_train_a: int = 60,
+    n_test_a: int = 40,
+    n_train_b: int = 60,
+    n_test_b: int = 40,
+) -> Dict[str, Any]:
+    """Generate deterministic train/test splits for a Phase 5 transfer pair."""
+    pair_tasks: Dict[TaskPairId, Tuple[str, str]] = {
+        "P1_NonlinearXOR_TemporalShift": ("xor_pair_early", "xor_pair_delayed_noisy"),
+        "P2_Cap7_PartialConflict_Reuse": ("partial_t1", "partial_t2"),
+        "P3_TemporalSequence_OrderTransfer": ("seq_order_pair01", "seq_order_coupled_4ch"),
+    }
+    task_a, task_b = pair_tasks[pair_id]
+    data_rng_a_tr = np.random.default_rng(seeds.data_gen_seed * 17 + 1)
+    data_rng_a_te = np.random.default_rng(seeds.data_gen_seed * 17 + 2)
+    data_rng_b_tr = np.random.default_rng(seeds.data_gen_seed * 17 + 3)
+    data_rng_b_te = np.random.default_rng(seeds.data_gen_seed * 17 + 4)
+
+    env_rng_a_tr = np.random.default_rng(seeds.env_seed * 19 + 1)
+    env_rng_a_te = np.random.default_rng(seeds.env_seed * 19 + 2)
+    env_rng_b_tr = np.random.default_rng(seeds.env_seed * 19 + 3)
+    env_rng_b_te = np.random.default_rng(seeds.env_seed * 19 + 4)
+
+    train_a = _make_task_examples(task_a, 0, n_train_a, data_rng_a_tr, env_rng_a_tr)
+    test_a = _make_task_examples(task_a, 0, n_test_a, data_rng_a_te, env_rng_a_te)
+    train_b = _make_task_examples(task_b, 1, n_train_b, data_rng_b_tr, env_rng_b_tr)
+    test_b = _make_task_examples(task_b, 1, n_test_b, data_rng_b_te, env_rng_b_te)
+
+    # Unknown-context test set: perturbed/rate-shifted mixed inputs (no matching prototype)
+    unk_rng = np.random.default_rng(seeds.data_gen_seed * 17 + 9)
+    unknown_trials: List[TrialExample] = []
+    for i in range(min(20, len(test_b))):
+        base = test_b[i]
+        noise = (unk_rng.random(base.spikes.shape) < (20.0 * DT_MS / 1000.0)).astype(np.float64)
+        sp = np.clip(base.spikes + noise, 0.0, 1.0)
+        unknown_trials.append(TrialExample(spikes=sp, label=base.label, context_id=-1, task_name="unknown"))
+
+    # Context-transition stream: 10 A -> 10 B -> 10 A without external boundary labels
+    n_tr = min(10, len(test_a) // 2, len(test_b))
+    transition_trials = list(test_a[:n_tr]) + list(test_b[:n_tr]) + list(test_a[n_tr : 2 * n_tr])
+
+    return {
+        "pair_id": pair_id,
+        "task_a": task_a,
+        "task_b": task_b,
+        "train_a": train_a,
+        "test_a": test_a,
+        "train_b": train_b,
+        "test_b": test_b,
+        "unknown_trials": unknown_trials,
+        "transition_trials": transition_trials,
+    }
+
+
+@dataclass(frozen=True)
+class Phase5Config:
+    """Opt-in Phase 5 UAN candidate configuration."""
+
+    name: str
+    routing_mode: RoutingMode = "fixed_one_per_dendrite"
+    readout_mode: Phase5ReadoutMode = "H3_branch_concat"
+    num_dendrites: int = 4
+    area_conserved: bool = True
+    num_output_neurons: int = 2
+    num_contexts: int = 2
+    precision_mode: str = "cuda_float64"
+    lr_readout: float = 0.05
+    l2_readout: float = 1e-3
+    lr_routing: float = 0.05
+    routing_temp: float = 1.0
+    eta_stdp: float = 0.05
+    context_ema: float = 0.15
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class Phase5Accounting:
+    """Explicit accounting separating stored parameters from functional DoF."""
+
+    synaptic_trainable_params: int
+    readout_trainable_params: int
+    routing_trainable_params: int
+    stored_trainable_params: int
+    functional_dof: int
+    directed_edges: int
+    compartments: int
+    context_state_scalars: int
+    extra_state_scalars: int
+
+    def to_dict(self) -> Dict[str, int]:
+        return asdict(self)
+
+
+class Phase5TransferNetwork:
+    """Opt-in Phase 5 UAN wrapper supporting routing variants, trained branch readouts,
+    and distributed internal context state without modifying v0.7.2 defaults."""
+
+    def __init__(self, config: Phase5Config, model_init_seed: int) -> None:
+        self.cfg = config
+        self.model_init_seed = int(model_init_seed)
+
+        # Enforce precision policy: pure float32 online learning is forbidden (Q9)
+        self.policy = PrecisionPolicy(mode=config.precision_mode)
+        if self.policy.mode == "float32_inference_only":
+            raise PrecisionPolicyError("Pure float32 online learning is prohibited in Phase 5 (Decision Q9).")
+        if self.policy.mode == "cuda_float64" and not torch.cuda.is_available():
+            raise RuntimeError("cuda_float64 requested but CUDA is not available.")
+
+        self.rng = np.random.default_rng(self.model_init_seed)
+        self.K = int(config.num_dendrites)
+        self.num_out = int(config.num_output_neurons)
+        self.num_contexts = int(config.num_contexts)
+
+        # Build underlying IntegratedLearningNetwork with K dendrites (area-conserved if enabled)
+        scale = (2.0 / self.K) if (config.area_conserved and self.K > 2) else 1.0
+        out_unit = UnitMechanismConfig(
+            num_dendrites=self.K,
+            c_dend_pF=35.0 * scale,
+            g_leak_dend_nS=2.0 * scale,
+            g_axial_dend_soma_nS=12.0 * scale,
+        )
+        # For learned routing, we wire all_dendrites so alpha[ch, dend] can softly route across K branches
+        # without ever hand-encoding input classes to branches.
+        core_dend_routing = (
+            "all_dendrites"
+            if config.routing_mode == "learned"
+            else ("one_per_dendrite" if config.routing_mode in ("fixed_one_per_dendrite", "randomized") else "modulo")
+        )
+        g_bar = 55.0 / self.K if config.routing_mode == "learned" else 55.0
+
+        self._core_cfg = IntegratedNetworkConfig(
+            num_inputs=NUM_CHANNELS,
+            precision_policy=self.policy.mode,
+            seed=self.model_init_seed,
+            solver=SolverConfig(dt_ms=DT_MS, adex_substeps=4, dtype="float64"),
+            layers=(
+                LayerConfig(
+                    num_columns=1,
+                    units_per_column=self.num_out,
+                    unit=out_unit,
+                ),
+            ),
+            routing=(
+                RoutingConnectionConfig(
+                    src_layer=-1,
+                    src_column=0,
+                    dst_layer=0,
+                    dst_column=0,
+                    pattern="all_to_all",
+                    delays_ms=(1.0,),
+                    plastic=True,
+                    target_compartments=tuple(f"dend_{k}" for k in range(self.K)),
+                    dendrite_routing=core_dend_routing,
+                ),
+            ),
+            adaptation=AdaptationMechanismConfig(g_bar_nS=g_bar),
+            plasticity=PlasticityMechanismConfig(a5_enabled=True, eta_eff=config.eta_stdp),
+            coordination=CoordinationMechanismConfig(op4b_enabled=False),
+            readouts=(
+                ReadoutHeadConfig(
+                    name="default",
+                    mode="branch_aware_spike_count",
+                    source_layer=0,
+                    source_columns=(0,),
+                    num_outputs=2,
+                ),
+            ),
+        )
+        dev_str = "cuda" if self.policy.mode == "cuda_float64" else "cpu"
+        self.core = IntegratedLearningNetwork(self._core_cfg, device=dev_str)
+        self.device = self.core.device
+        self.dtype = self.policy.state_dtype  # torch.float64
+
+        in_id_to_ch = {int(nid): ch for ch, nid in enumerate(self.core.input_neuron_ids)}
+        # Task-agnostic channel-to-dendrite permutation for randomized routing
+        if config.routing_mode == "randomized":
+            perm = self.rng.permutation(NUM_CHANNELS)
+            self.channel_perm = tuple(int(p) for p in perm)
+        else:
+            self.channel_perm = tuple(range(NUM_CHANNELS))
+
+        # Learned routing logits alpha[ch, dend] in float64 (initialized uniformly = 0.0)
+        if config.routing_mode == "learned":
+            self.routing_logits = np.zeros((NUM_CHANNELS, self.K), dtype=np.float64)
+            self._init_routing_logits = self.routing_logits.copy()
+        else:
+            self.routing_logits = None
+            self._init_routing_logits = None
+
+        # Readout feature dimension per output neuron:
+        # H3_shared_linear: [spike_count, v_soma_norm] -> 2 per neuron
+        # H3_branch_concat / H3_branch_specific: [spike_count, v_soma_norm, v_dend_0..K-1_norm, early, late] -> (4 + K) per neuron
+        if config.readout_mode == "H3_shared_linear":
+            self.feat_dim = self.num_out * 2
+        elif config.readout_mode in ("H3_branch_concat", "H3_branch_specific"):
+            self.feat_dim = self.num_out * (4 + self.K)
+        else:
+            self.feat_dim = 0
+
+        if config.readout_mode in ("H3_shared_linear", "H3_branch_concat"):
+            ro_rng = np.random.default_rng(self.model_init_seed + 777)
+            self.ro_W = ro_rng.normal(0.0, 0.1 / math.sqrt(max(1, self.feat_dim)), size=(2, self.feat_dim)).astype(np.float64)
+            self.ro_b = np.zeros((2,), dtype=np.float64)
+            self._init_ro_W = self.ro_W.copy()
+            self._init_ro_b = self.ro_b.copy()
+        elif config.readout_mode == "H3_branch_specific":
+            ro_rng = np.random.default_rng(self.model_init_seed + 777)
+            self.ro_W = ro_rng.normal(
+                0.0, 0.1 / math.sqrt(max(1, self.feat_dim)), size=(self.num_contexts, 2, self.feat_dim)
+            ).astype(np.float64)
+            self.ro_b = np.zeros((self.num_contexts, 2), dtype=np.float64)
+            self._init_ro_W = self.ro_W.copy()
+            self._init_ro_b = self.ro_b.copy()
+        else:
+            self.ro_W = None
+            self.ro_b = None
+            self._init_ro_W = None
+            self._init_ro_b = None
+
+        # Snapshot initial synaptic weights for exact A_to_B_reset control
+        self._init_syn_weights = [float(s.w.item()) for s in self.core.net.synapses]
+
+        # Distributed internal context state vector c in R^M (Q6 & Q7)
+        # Signature dim: 4 early channel counts + 4 late channel counts + 4*4 pairwise co-activity = 24? Keep compact: 8 (early+late) + 6 pairwise = 14
+        self.sig_dim = 14
+        self.context_state = np.full((self.num_contexts,), 1.0 / self.num_contexts, dtype=np.float64)
+        self.context_prototypes = np.zeros((self.num_contexts, self.sig_dim), dtype=np.float64)
+        self.context_counts = np.zeros((self.num_contexts,), dtype=np.float64)
+
+        # Precompute edge -> Optional[(ch, dend_idx)] lookup for input edges only
+        self._edge_ch_dend: List[Optional[Tuple[int, int]]] = []
+        for edge in self.core.net.edges:
+            ch = in_id_to_ch.get(int(edge.pre_id))
+            if ch is None:
+                self._edge_ch_dend.append(None)
+            else:
+                comp = edge.target_compartment
+                d_idx = int(comp.split("_")[1]) if comp.startswith("dend_") else 0
+                self._edge_ch_dend.append((ch, d_idx))
+
+    def accounting(self) -> Phase5Accounting:
+        syn_p = sum(1 for p in self.core.net.plasticity if p is not None)
+        if self.ro_W is not None and self.ro_b is not None:
+            ro_p = int(self.ro_W.size + self.ro_b.size)
+            # Binary softmax over 2 classes has 1 independent logit difference per feature + 1 bias diff
+            if self.cfg.readout_mode == "H3_branch_specific":
+                ro_dof = int(self.num_contexts * (self.feat_dim + 1))
+            else:
+                ro_dof = int(self.feat_dim + 1)
+        else:
+            ro_p = 0
+            ro_dof = 0
+
+        if self.routing_logits is not None:
+            route_p = int(self.routing_logits.size)
+            # Softmax over K branches per channel has (K - 1) independent degrees of freedom per channel
+            route_dof = int(NUM_CHANNELS * (self.K - 1))
+        else:
+            route_p = 0
+            route_dof = 0
+
+        stored = syn_p + ro_p + route_p
+        func_dof = syn_p + ro_dof + route_dof
+        ctx_scalars = int(self.context_state.size + self.context_prototypes.size + self.context_counts.size)
+        core_acc = self.core.accounting()
+        return Phase5Accounting(
+            synaptic_trainable_params=syn_p,
+            readout_trainable_params=ro_p,
+            routing_trainable_params=route_p,
+            stored_trainable_params=stored,
+            functional_dof=func_dof,
+            directed_edges=core_acc.directed_edges,
+            compartments=core_acc.total_compartments,
+            context_state_scalars=ctx_scalars,
+            extra_state_scalars=ctx_scalars + route_p,
+        )
+
+    def reset_learned_representations(self) -> None:
+        """Exact A_to_B_reset control (Q3): reset all learned synaptic, routing, readout, and context state."""
+        for syn, w0 in zip(self.core.net.synapses, self._init_syn_weights):
+            syn.set_weights(torch.tensor([w0], dtype=self.dtype, device=self.device))
+        self.core.reset_trial_state()
+        if self.routing_logits is not None and self._init_routing_logits is not None:
+            self.routing_logits = self._init_routing_logits.copy()
+        if self.ro_W is not None and self._init_ro_W is not None:
+            self.ro_W = self._init_ro_W.copy()
+        if self.ro_b is not None and self._init_ro_b is not None:
+            self.ro_b = self._init_ro_b.copy()
+        self.context_state = np.full((self.num_contexts,), 1.0 / self.num_contexts, dtype=np.float64)
+        self.context_prototypes.fill(0.0)
+        self.context_counts.fill(0.0)
+
+    def routing_distribution(self) -> np.ndarray:
+        """Return (NUM_CHANNELS, K) routing probability matrix for telemetry."""
+        if self.routing_logits is not None:
+            z = self.routing_logits / max(1e-6, self.cfg.routing_temp)
+            z = z - np.max(z, axis=1, keepdims=True)
+            e = np.exp(z)
+            return e / np.sum(e, axis=1, keepdims=True)
+        mat = np.zeros((NUM_CHANNELS, self.K), dtype=np.float64)
+        for item in self._edge_ch_dend:
+            if item is not None:
+                mat[item[0], item[1]] += 1.0
+        row_sums = np.maximum(1.0, np.sum(mat, axis=1, keepdims=True))
+        return mat / row_sums
+
+    def route_entropy(self) -> float:
+        p = self.routing_distribution()
+        p_safe = np.clip(p, 1e-12, 1.0)
+        ent = -np.sum(p_safe * np.log(p_safe), axis=1)
+        return float(np.mean(ent))
+
+    def _trial_signature(self, spikes: np.ndarray) -> np.ndarray:
+        """Unsupervised trial input signature (no label access) for context inference."""
+        mid = spikes.shape[0] // 2
+        early = spikes[:mid].sum(axis=0) / 10.0
+        late = spikes[mid:].sum(axis=0) / 10.0
+        total = spikes.sum(axis=0) / 10.0
+        pairs = []
+        for i in range(NUM_CHANNELS):
+            for j in range(i + 1, NUM_CHANNELS):
+                pairs.append(total[i] * total[j])
+        sig = np.concatenate([early, late, np.asarray(pairs, dtype=np.float64)])
+        norm = float(np.linalg.norm(sig))
+        if norm > 1e-9:
+            sig = sig / norm
+        return sig
+
+    def infer_context_state(self, spikes: np.ndarray, oracle_context: Optional[int] = None) -> Tuple[np.ndarray, int]:
+        """Compute distributed internal context state c in R^M (Q6, Q7)."""
+        if oracle_context is not None and 0 <= oracle_context < self.num_contexts:
+            c = np.zeros((self.num_contexts,), dtype=np.float64)
+            c[oracle_context] = 1.0
+            self.context_state = c
+            return c, int(oracle_context)
+
+        active = self.context_counts > 0
+        if not np.any(active):
+            c = np.full((self.num_contexts,), 1.0 / self.num_contexts, dtype=np.float64)
+            self.context_state = c
+            return c, 0
+
+        sig = self._trial_signature(spikes)
+        sims = np.full((self.num_contexts,), -1.0, dtype=np.float64)
+        for m in range(self.num_contexts):
+            if active[m]:
+                proto = self.context_prototypes[m]
+                pnorm = float(np.linalg.norm(proto))
+                sims[m] = float(np.dot(sig, proto) / max(1e-9, pnorm))
+
+        # Softmax over cosine similarity with temperature 0.15; if max sim < 0.5, pull toward uniform
+        temp = 0.15
+        z = (sims - np.max(sims)) / temp
+        e = np.exp(z) * active.astype(np.float64)
+        c_inst = e / max(1e-12, float(np.sum(e)))
+        if float(np.max(sims)) < 0.5:
+            uniform = np.full((self.num_contexts,), 1.0 / self.num_contexts, dtype=np.float64)
+            c_inst = 0.5 * c_inst + 0.5 * uniform
+
+        # Smooth internal state slightly across trials in a stream
+        alpha = self.cfg.context_ema
+        self.context_state = (1.0 - alpha) * self.context_state + alpha * c_inst
+        self.context_state = self.context_state / max(1e-12, float(np.sum(self.context_state)))
+        return self.context_state.copy(), int(np.argmax(self.context_state))
+
+    def _update_context_prototype(self, spikes: np.ndarray, context_id: int) -> None:
+        if 0 <= context_id < self.num_contexts:
+            sig = self._trial_signature(spikes)
+            cnt = self.context_counts[context_id]
+            self.context_prototypes[context_id] = (self.context_prototypes[context_id] * cnt + sig) / (cnt + 1.0)
+            self.context_counts[context_id] = cnt + 1.0
+
+    def _build_readout_features(
+        self,
+        counts: np.ndarray,
+        early_counts: np.ndarray,
+        late_counts: np.ndarray,
+        v_soma_max: np.ndarray,
+        v_dend_max: np.ndarray,
+    ) -> np.ndarray:
+        """Build standardized readout feature vector from solver internal state (no test leakage)."""
+        # Fixed physical normalizations: rest = -70 mV, scale = 30 mV; spike count scale = 5.0
+        c_norm = counts / 5.0
+        vs_norm = (v_soma_max + 70.0) / 30.0
+        if self.cfg.readout_mode == "H3_shared_linear":
+            return np.concatenate([c_norm, vs_norm]).astype(np.float64)
+        vd_norm = ((v_dend_max + 70.0) / 30.0).reshape(-1)
+        e_norm = early_counts / 5.0
+        l_norm = late_counts / 5.0
+        return np.concatenate([c_norm, vs_norm, vd_norm, e_norm, l_norm]).astype(np.float64)
+
+    def run_trial(
+        self,
+        example: TrialExample,
+        *,
+        learn: bool = False,
+        freeze_shared: bool = False,
+        use_oracle_context: bool = True,
+    ) -> Dict[str, Any]:
+        """Run one spike-train trial through the UAN core + Phase 5 routing/readout/context."""
+        self.core.reset_trial_state()
+        T = example.spikes.shape[0]
+        mid = T // 2
+        net = self.core.net
+        dev = self.device
+        td = self.dtype
+
+        # Apply learned routing gains (if routing_mode == "learned") by scaling effective synaptic weight during forward pass
+        route_p = self.routing_distribution() if self.routing_logits is not None else None
+        saved_w: Optional[List[float]] = None
+        if route_p is not None:
+            saved_w = [float(s.w.item()) for s in net.synapses]
+            for ei, item in enumerate(self._edge_ch_dend):
+                if item is not None:
+                    ch, d_idx = item
+                    w_eff = saved_w[ei] * (self.K * float(route_p[ch, d_idx]))
+                    net.synapses[ei].set_weights(torch.tensor([w_eff], dtype=td, device=dev))
+
+        out_ids = list(self.core.column_neuron_ids[(0, 0)][: self.num_out])
+        in_ids = list(self.core.input_neuron_ids)
+        pulse_t = torch.tensor([[self.core.config.input_current_pA]], dtype=td, device=dev)
+
+        counts = np.zeros((self.num_out,), dtype=np.float64)
+        early_counts = np.zeros((self.num_out,), dtype=np.float64)
+        late_counts = np.zeros((self.num_out,), dtype=np.float64)
+        v_soma_max = np.full((self.num_out,), -1e9, dtype=np.float64)
+        v_dend_max = np.full((self.num_out, self.K), -1e9, dtype=np.float64)
+        p_peak = [0.0] * len(net.edges)
+
+        # Keep running maxima on device to avoid per-step GPU->CPU syncs
+        v_s_max_t = [torch.full((1,), -1e9, dtype=td, device=dev) for _ in out_ids]
+        v_d_max_t = [torch.full((self.K,), -1e9, dtype=td, device=dev) for _ in out_ids]
+        c_early_t = [torch.zeros((1,), dtype=td, device=dev) for _ in out_ids]
+        c_late_t = [torch.zeros((1,), dtype=td, device=dev) for _ in out_ids]
+        p_peak_t = [torch.zeros((1,), dtype=td, device=dev) for _ in net.edges]
+
+        sp_np = example.spikes
+        soma_idxs = [net.neurons[nid].soma_idx for nid in out_ids]
+        for t_idx in range(T):
+            i_ext_map: Dict[int, torch.Tensor] = {}
+            row = sp_np[t_idx]
+            for ch in range(NUM_CHANNELS):
+                if row[ch] > 0.5:
+                    i_ext_map[in_ids[self.channel_perm[ch]]] = pulse_t
+            outs = net.step(i_ext_by_neuron=i_ext_map, modulator_delta=0.0, dt_ms=DT_MS)
+            for ui, nid in enumerate(out_ids):
+                o = outs[nid]
+                spk = o.spikes[0].to(td).reshape(1)
+                if t_idx < mid:
+                    c_early_t[ui] = c_early_t[ui] + spk
+                else:
+                    c_late_t[ui] = c_late_t[ui] + spk
+                v_s_max_t[ui] = torch.maximum(v_s_max_t[ui], o.v_mV[0, soma_idxs[ui]].reshape(1))
+                v_d_max_t[ui] = torch.maximum(v_d_max_t[ui], o.v_mV[0, : self.K])
+            if learn and not freeze_shared:
+                for ei, plast in enumerate(net.plasticity):
+                    if plast is not None:
+                        p_peak_t[ei] = torch.maximum(p_peak_t[ei], plast.p.max().reshape(1))
+
+        # Single device->host transfer after trial
+        for ui in range(self.num_out):
+            early_counts[ui] = float(c_early_t[ui].item())
+            late_counts[ui] = float(c_late_t[ui].item())
+            counts[ui] = early_counts[ui] + late_counts[ui]
+            v_soma_max[ui] = float(v_s_max_t[ui].item())
+            v_dend_max[ui] = v_d_max_t[ui].detach().cpu().numpy()
+        if learn and not freeze_shared:
+            for ei in range(len(net.edges)):
+                p_peak[ei] = float(p_peak_t[ei].item())
+
+        # Restore master weights before applying plasticity updates
+        if saved_w is not None:
+            for ei, w_orig in enumerate(saved_w):
+                net.synapses[ei].set_weights(torch.tensor([w_orig], dtype=td, device=dev))
+
+        # Context state (oracle or inferred)
+        oracle_ctx = example.context_id if (use_oracle_context and example.context_id >= 0) else None
+        c_vec, c_pred = self.infer_context_state(example.spikes, oracle_context=oracle_ctx)
+
+        # Readout prediction
+        feat: Optional[np.ndarray] = None
+        probs: Optional[np.ndarray] = None
+        if self.cfg.readout_mode == "H0_spike_count":
+            if counts[0] == counts[1]:
+                pred = 0 if v_soma_max[0] >= v_soma_max[1] else 1
+            else:
+                pred = int(np.argmax(counts[:2]))
+        elif self.cfg.readout_mode == "H1_branch_tiebreak":
+            if counts[0] == counts[1]:
+                comb0 = 0.5 * v_soma_max[0] + 0.5 * float(np.max(v_dend_max[0]))
+                comb1 = 0.5 * v_soma_max[1] + 0.5 * float(np.max(v_dend_max[1]))
+                pred = 0 if comb0 >= comb1 else 1
+            else:
+                pred = int(np.argmax(counts[:2]))
+        elif self.cfg.readout_mode in ("H3_shared_linear", "H3_branch_concat"):
+            feat = self._build_readout_features(counts, early_counts, late_counts, v_soma_max, v_dend_max)
+            logits = self.ro_W @ feat + self.ro_b
+            z = logits - np.max(logits)
+            e = np.exp(z)
+            probs = e / np.sum(e)
+            pred = int(np.argmax(logits))
+        elif self.cfg.readout_mode == "H3_branch_specific":
+            feat = self._build_readout_features(counts, early_counts, late_counts, v_soma_max, v_dend_max)
+            logits = np.zeros((2,), dtype=np.float64)
+            for m in range(self.num_contexts):
+                logits += c_vec[m] * (self.ro_W[m] @ feat + self.ro_b[m])
+            z = logits - np.max(logits)
+            e = np.exp(z)
+            probs = e / np.sum(e)
+            pred = int(np.argmax(logits))
+        else:
+            raise ValueError(f"Unknown readout mode: {self.cfg.readout_mode}")
+
+        # Online learning updates (strictly when learn=True)
+        if learn:
+            y = int(example.label)
+            if example.context_id >= 0:
+                self._update_context_prototype(example.spikes, example.context_id)
+
+            # 1) A5 STDP synaptic update (unless shared weights are frozen for T3)
+            p_cfg = self.core.config.plasticity
+            if not freeze_shared and p_cfg.a5_enabled:
+                out_map = {nid: ui for ui, nid in enumerate(out_ids)}
+                for ei, edge in enumerate(net.edges):
+                    plast = net.plasticity[ei]
+                    if plast is None:
+                        continue
+                    ui = out_map.get(edge.post_id, 0)
+                    if ui == y:
+                        delta = 1.0 if pred != y else 0.25
+                    else:
+                        delta = -1.0 if (counts[ui] > 0 or pred != y) else -0.15
+                    w_old = float(net.synapses[ei].w.item())
+                    e_eff = float(plast.e.item())
+                    if p_cfg.subthreshold_eligibility and counts[ui] == 0 and delta > 0.0:
+                        v_th = float(net.neurons[edge.post_id].cfg.v_thresh_ais_mV)
+                        dep_frac = max(0.0, min(1.0, (v_soma_max[ui] - p_cfg.v_rest_mV) / max(1.0, v_th - p_cfg.v_rest_mV)))
+                        e_eff = p_cfg.subthreshold_scale * p_peak[ei] * dep_frac
+                    e_eff = max(-p_cfg.e_clip, min(p_cfg.e_clip, e_eff))
+                    dw = p_cfg.eta_eff * delta * e_eff
+                    w_new = max(p_cfg.w_min, min(p_cfg.w_max, w_old + dw))
+                    net.synapses[ei].set_weights(torch.tensor([w_new], dtype=td, device=dev))
+
+            # 2) Online readout update (H3_*)
+            if feat is not None and probs is not None and self.ro_W is not None and self.ro_b is not None:
+                y_oh = np.zeros((2,), dtype=np.float64)
+                y_oh[y] = 1.0
+                err = probs - y_oh  # dL/dlogits for cross-entropy
+                lr = self.cfg.lr_readout
+                l2 = self.cfg.l2_readout
+                if self.cfg.readout_mode == "H3_branch_specific":
+                    for m in range(self.num_contexts):
+                        cm = float(c_vec[m])
+                        if cm > 1e-6:
+                            self.ro_W[m] -= lr * (cm * np.outer(err, feat) + l2 * self.ro_W[m])
+                            self.ro_b[m] -= lr * (cm * err)
+                    np.clip(self.ro_W, -5.0, 5.0, out=self.ro_W)
+                    np.clip(self.ro_b, -5.0, 5.0, out=self.ro_b)
+                else:
+                    self.ro_W -= lr * (np.outer(err, feat) + l2 * self.ro_W)
+                    self.ro_b -= lr * err
+                    np.clip(self.ro_W, -5.0, 5.0, out=self.ro_W)
+                    np.clip(self.ro_b, -5.0, 5.0, out=self.ro_b)
+
+            # 3) Online task-agnostic learned routing update (Q8)
+            if self.routing_logits is not None and not freeze_shared:
+                reward = 1.0 if pred == y else -1.0
+                ch_act = example.spikes.sum(axis=0)
+                ch_act = ch_act / max(1.0, float(np.max(ch_act)))
+                # Reinforce branches with strongest dendritic depolarization on active channels
+                branch_act = np.mean((v_dend_max + 70.0) / 30.0, axis=0)
+                branch_act = branch_act - float(np.mean(branch_act))
+                grad = np.outer(ch_act, branch_act)
+                self.routing_logits += self.cfg.lr_routing * reward * grad - 1e-3 * self.routing_logits
+                np.clip(self.routing_logits, -3.0, 3.0, out=self.routing_logits)
+
+        return {
+            "pred": pred,
+            "correct": int(pred == example.label),
+            "context_pred": c_pred,
+            "context_state": c_vec.tolist(),
+        }
+
+    def evaluate_trials(
+        self,
+        trials: Sequence[TrialExample],
+        *,
+        use_oracle_context: bool = True,
+    ) -> Dict[str, float]:
+        t0 = time.perf_counter()
+        correct = 0
+        ctx_correct = 0
+        ctx_total = 0
+        for ex in trials:
+            r = self.run_trial(ex, learn=False, use_oracle_context=use_oracle_context)
+            correct += r["correct"]
+            if ex.context_id >= 0:
+                ctx_total += 1
+                if r["context_pred"] == ex.context_id:
+                    ctx_correct += 1
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        n = max(1, len(trials))
+        return {
+            "acc": correct / n,
+            "context_id_acc": (ctx_correct / ctx_total) if ctx_total > 0 else 0.0,
+            "ms_per_trial": elapsed_ms / n,
+        }
+
+
+# ---------------------------------------------------------------------------
+# Conventional Baselines (Equivalent Raw Spike-Train Information)
+# ---------------------------------------------------------------------------
+
+
+def _extract_baseline_features(
+    trials: Sequence[TrialExample],
+    mode: str,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    xs: List[np.ndarray] = []
+    ys: List[int] = []
+    for ex in trials:
+        sp = ex.spikes
+        if mode == "count_4":
+            xs.append(sp.sum(axis=0))
+        elif mode == "two_window_8":
+            # Early [0, 35 ms) and Late [35, 120 ms]
+            split = int(round(35.0 / DT_MS))
+            xs.append(np.concatenate([sp[:split].sum(axis=0), sp[split:].sum(axis=0)]))
+        elif mode == "gru_bins_16":
+            # 16 bins of 5 ms (10 steps each) -> shape (16, 4)
+            binned = sp.reshape(16, 10, NUM_CHANNELS).sum(axis=1)
+            xs.append(binned)
+        else:
+            raise ValueError(f"Unknown feature mode: {mode}")
+        ys.append(ex.label)
+    X = torch.tensor(np.asarray(xs, dtype=np.float32), dtype=torch.float32)
+    Y = torch.tensor(np.asarray(ys, dtype=np.int64), dtype=torch.long)
+    return X, Y
+
+
+class _MeanPoolGRU(nn.Module):
+    def __init__(self, in_dim: int = 4, hidden_dim: int = 8, num_classes: int = 2) -> None:
+        super().__init__()
+        self.gru = nn.GRU(in_dim, hidden_dim, batch_first=True)
+        self.head = nn.Linear(hidden_dim, num_classes)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out, _ = self.gru(x)
+        pooled = out.mean(dim=1)
+        return self.head(pooled)
+
+
+def _build_baseline_model(baseline_name: str, seed: int) -> Tuple[nn.Module, str, int, int]:
+    """Return (model, feature_mode, stored_params, functional_dof)."""
+    torch.manual_seed(seed)
+    if baseline_name == "Baseline_Linear_Count_8p":
+        m = nn.Linear(4, 2, bias=False)
+        stored = sum(p.numel() for p in m.parameters())  # 8
+        dof = 4  # binary linear without bias: 4 independent weight differences
+        return m, "count_4", stored, dof
+    if baseline_name == "Baseline_Linear_TwoWindow_16p":
+        m = nn.Linear(8, 2, bias=False)
+        stored = sum(p.numel() for p in m.parameters())  # 16
+        dof = 8
+        return m, "two_window_8", stored, dof
+    if baseline_name == "Baseline_MLP_TwoWindow":
+        m = nn.Sequential(nn.Linear(8, 8), nn.ReLU(), nn.Linear(8, 2))
+        stored = sum(p.numel() for p in m.parameters())  # 90
+        dof = stored - 9  # binary output layer reduces 18 -> 9 independent differences
+        return m, "two_window_8", stored, dof
+    if baseline_name == "Baseline_GRU_MeanPool_Audited":
+        m = _MeanPoolGRU(4, 8, 2)
+        stored = sum(p.numel() for p in m.parameters())  # 354
+        dof = stored - 9
+        return m, "gru_bins_16", stored, dof
+    raise ValueError(f"Unknown baseline: {baseline_name}")
+
+
+def _train_torch_model(
+    model: nn.Module,
+    X: torch.Tensor,
+    Y: torch.Tensor,
+    epochs: int = 50,
+    lr: float = 1e-2,
+    freeze_backbone: bool = False,
+) -> None:
+    if len(X) == 0:
+        return
+    if freeze_backbone:
+        params = list(model.head.parameters()) if hasattr(model, "head") else (
+            list(model[-1].parameters()) if isinstance(model, nn.Sequential) else list(model.parameters())
+        )
+    else:
+        params = list(model.parameters())
+    opt = torch.optim.Adam(params, lr=lr)
+    loss_fn = nn.CrossEntropyLoss()
+    model.train()
+    for _ in range(epochs):
+        opt.zero_grad()
+        loss = loss_fn(model(X), Y)
+        loss.backward()
+        opt.step()
+
+
+def _eval_torch_model(model: nn.Module, X: torch.Tensor, Y: torch.Tensor) -> Tuple[float, float]:
+    model.eval()
+    t0 = time.perf_counter()
+    with torch.no_grad():
+        preds = model(X).argmax(dim=1)
+        acc = float((preds == Y).float().mean().item())
+    ms_per_trial = (time.perf_counter() - t0) * 1000.0 / max(1, len(X))
+    return acc, ms_per_trial
+
+
+# ---------------------------------------------------------------------------
+# Transfer Metrics & Harness
+# ---------------------------------------------------------------------------
+
+
+def compute_examples_to_threshold(curve: Dict[int, float], tau: float) -> Optional[int]:
+    """Smallest checkpoint t >= 10 where Acc_B(t) >= tau and Acc_B(60) >= tau."""
+    if curve.get(60, 0.0) < tau:
+        return None
+    for t in (20, 40, 60):
+        if curve.get(t, 0.0) >= tau:
+            return t
+    return None
+
+
+def compute_aulc(curve: Dict[int, float]) -> float:
+    vals = [curve[t] for t in (20, 40, 60)]
+    return float(np.mean(vals))
+
+
+def run_uan_transfer_seed(
+    cfg: Phase5Config,
+    pair_id: TaskPairId,
+    seeds: SeedBundle,
+) -> Dict[str, Any]:
+    """Run A_to_B, B_from_scratch, A_to_B_reset, A_to_B_frozen_shared, and context suite for one seed."""
+    ds = generate_pair_dataset(pair_id, seeds)
+    t_start = time.perf_counter()
+
+    # 1) A_to_B
+    net_ab = Phase5TransferNetwork(cfg, model_init_seed=seeds.model_init_seed)
+    acc_info = net_ab.accounting()
+    route_before = net_ab.routing_distribution().copy()
+    for ex in ds["train_a"]:
+        net_ab.run_trial(ex, learn=True, use_oracle_context=True)
+    acc_a_before = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=True)["acc"]
+    route_after_a = net_ab.routing_distribution().copy()
+
+    curve_ab: Dict[int, float] = {0: net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
+    for idx, ex in enumerate(ds["train_b"], start=1):
+        net_ab.run_trial(ex, learn=True, use_oracle_context=True)
+        if idx in CHECKPOINTS:
+            curve_ab[idx] = net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+
+    eval_a_after_oracle = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=True)
+    eval_b_final_oracle = net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)
+    eval_a_inferred = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=False)
+    eval_b_inferred = net_ab.evaluate_trials(ds["test_b"], use_oracle_context=False)
+    eval_unknown = net_ab.evaluate_trials(ds["unknown_trials"], use_oracle_context=False)
+    eval_transition = net_ab.evaluate_trials(ds["transition_trials"], use_oracle_context=False)
+
+    route_after_b = net_ab.routing_distribution().copy()
+    route_shift_ab = float(np.mean(np.abs(route_after_b - route_after_a)))
+    route_ent = net_ab.route_entropy()
+
+    # 2) B_from_scratch
+    net_sc = Phase5TransferNetwork(cfg, model_init_seed=seeds.model_init_seed)
+    curve_sc: Dict[int, float] = {0: net_sc.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
+    for idx, ex in enumerate(ds["train_b"], start=1):
+        net_sc.run_trial(ex, learn=True, use_oracle_context=True)
+        if idx in CHECKPOINTS:
+            curve_sc[idx] = net_sc.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+
+    # 3) A_to_B_reset (Q3 control)
+    net_rs = Phase5TransferNetwork(cfg, model_init_seed=seeds.model_init_seed)
+    for ex in ds["train_a"]:
+        net_rs.run_trial(ex, learn=True, use_oracle_context=True)
+    net_rs.reset_learned_representations()
+    curve_rs: Dict[int, float] = {0: net_rs.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
+    for idx, ex in enumerate(ds["train_b"], start=1):
+        net_rs.run_trial(ex, learn=True, use_oracle_context=True)
+        if idx in CHECKPOINTS:
+            curve_rs[idx] = net_rs.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+
+    # 4) A_to_B_frozen_shared (T3 diagnostic)
+    net_fr = Phase5TransferNetwork(cfg, model_init_seed=seeds.model_init_seed)
+    for ex in ds["train_a"]:
+        net_fr.run_trial(ex, learn=True, use_oracle_context=True)
+    curve_fr: Dict[int, float] = {0: net_fr.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
+    for idx, ex in enumerate(ds["train_b"], start=1):
+        net_fr.run_trial(ex, learn=True, freeze_shared=True, use_oracle_context=True)
+        if idx in CHECKPOINTS:
+            curve_fr[idx] = net_fr.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+
+    total_wall_s = time.perf_counter() - t_start
+
+    aulc_ab = compute_aulc(curve_ab)
+    aulc_sc = compute_aulc(curve_sc)
+    aulc_rs = compute_aulc(curve_rs)
+    aulc_fr = compute_aulc(curve_fr)
+    acc_b_ab = curve_ab[60]
+    acc_b_sc = curve_sc[60]
+    acc_a_after = eval_a_after_oracle["acc"]
+    delta_b = acc_b_ab - acc_b_sc
+    delta_aulc = aulc_ab - aulc_sc
+
+    return {
+        "model_family": "UAN_online_float64",
+        "config": cfg.to_dict(),
+        "pair_id": pair_id,
+        "seeds": seeds.to_dict(),
+        "accounting": acc_info.to_dict(),
+        "acc_a_before": acc_a_before,
+        "acc_a_after": acc_a_after,
+        "forgetting": acc_a_before - acc_a_after,
+        "acc_b_ab": acc_b_ab,
+        "acc_b_scratch": acc_b_sc,
+        "acc_b_reset": curve_rs[60],
+        "acc_b_frozen_shared": curve_fr[60],
+        "joint": 0.5 * (acc_a_after + acc_b_ab),
+        "aulc_ab": aulc_ab,
+        "aulc_scratch": aulc_sc,
+        "aulc_reset": aulc_rs,
+        "aulc_frozen_shared": aulc_fr,
+        "delta_b_final": delta_b,
+        "delta_aulc": delta_aulc,
+        "delta_vs_reset_aulc": aulc_ab - aulc_rs,
+        "negative_transfer": bool(delta_b < -0.02 or delta_aulc < -0.02),
+        "e70_ab": compute_examples_to_threshold(curve_ab, 0.70),
+        "e70_scratch": compute_examples_to_threshold(curve_sc, 0.70),
+        "e80_ab": compute_examples_to_threshold(curve_ab, 0.80),
+        "e80_scratch": compute_examples_to_threshold(curve_sc, 0.80),
+        "curve_ab": {str(k): v for k, v in curve_ab.items()},
+        "curve_scratch": {str(k): v for k, v in curve_sc.items()},
+        "curve_reset": {str(k): v for k, v in curve_rs.items()},
+        "curve_frozen_shared": {str(k): v for k, v in curve_fr.items()},
+        "context_eval": {
+            "acc_a_oracle": eval_a_after_oracle["acc"],
+            "acc_b_oracle": eval_b_final_oracle["acc"],
+            "acc_a_inferred": eval_a_inferred["acc"],
+            "acc_b_inferred": eval_b_inferred["acc"],
+            "context_id_acc_a": eval_a_inferred["context_id_acc"],
+            "context_id_acc_b": eval_b_inferred["context_id_acc"],
+            "acc_unknown": eval_unknown["acc"],
+            "acc_transition": eval_transition["acc"],
+            "context_id_acc_transition": eval_transition["context_id_acc"],
+        },
+        "routing_metrics": {
+            "entropy_after_b": route_ent,
+            "l1_shift_a_to_b": route_shift_ab,
+            "init_l1_shift": float(np.mean(np.abs(route_after_a - route_before))),
+        },
+        "runtime": {
+            "training_procedure": "one_pass_online_float64",
+            "precision_mode": cfg.precision_mode,
+            "device": str(net_ab.device),
+            "total_wall_s": total_wall_s,
+            "inference_ms_per_trial": eval_b_final_oracle["ms_per_trial"],
+        },
+    }
+
+
+def run_baseline_transfer_seed(
+    baseline_name: str,
+    pair_id: TaskPairId,
+    seeds: SeedBundle,
+) -> Dict[str, Any]:
+    """Run conventional baseline under identical A_to_B, B_from_scratch, A_to_B_reset, A_to_B_frozen_shared."""
+    ds = generate_pair_dataset(pair_id, seeds)
+    t_start = time.perf_counter()
+
+    m_ab, feat_mode, stored_p, func_dof = _build_baseline_model(baseline_name, seeds.model_init_seed)
+    Xa_tr, Ya_tr = _extract_baseline_features(ds["train_a"], feat_mode)
+    Xa_te, Ya_te = _extract_baseline_features(ds["test_a"], feat_mode)
+    Xb_tr, Yb_tr = _extract_baseline_features(ds["train_b"], feat_mode)
+    Xb_te, Yb_te = _extract_baseline_features(ds["test_b"], feat_mode)
+
+    # 1) A_to_B: train on A, then evaluate B learning curve by fine-tuning from A snapshot at each checkpoint t
+    _train_torch_model(m_ab, Xa_tr, Ya_tr, epochs=50, lr=1e-2)
+    acc_a_before, _ = _eval_torch_model(m_ab, Xa_te, Ya_te)
+    state_after_a = {k: v.clone() for k, v in m_ab.state_dict().items()}
+
+    curve_ab: Dict[int, float] = {}
+    acc_a_after = acc_a_before
+    inf_ms = 0.0
+    for t in CHECKPOINTS:
+        m_tmp, _, _, _ = _build_baseline_model(baseline_name, seeds.model_init_seed)
+        m_tmp.load_state_dict(state_after_a)
+        if t > 0:
+            _train_torch_model(m_tmp, Xb_tr[:t], Yb_tr[:t], epochs=50, lr=1e-2)
+        acc_b_t, ms_t = _eval_torch_model(m_tmp, Xb_te, Yb_te)
+        curve_ab[t] = acc_b_t
+        if t == 60:
+            acc_a_after, _ = _eval_torch_model(m_tmp, Xa_te, Ya_te)
+            inf_ms = ms_t
+
+    # 2) B_from_scratch
+    curve_sc: Dict[int, float] = {}
+    for t in CHECKPOINTS:
+        m_sc, _, _, _ = _build_baseline_model(baseline_name, seeds.model_init_seed)
+        if t > 0:
+            _train_torch_model(m_sc, Xb_tr[:t], Yb_tr[:t], epochs=50, lr=1e-2)
+        curve_sc[t], _ = _eval_torch_model(m_sc, Xb_te, Yb_te)
+
+    # 3) A_to_B_reset (re-initialized to exact initial seed -> matches B_from_scratch)
+    curve_rs = dict(curve_sc)
+
+    # 4) A_to_B_frozen_shared (T3)
+    curve_fr: Dict[int, float] = {}
+    for t in CHECKPOINTS:
+        m_fr, _, _, _ = _build_baseline_model(baseline_name, seeds.model_init_seed)
+        m_fr.load_state_dict(state_after_a)
+        if t > 0:
+            _train_torch_model(m_fr, Xb_tr[:t], Yb_tr[:t], epochs=50, lr=1e-2, freeze_backbone=True)
+        curve_fr[t], _ = _eval_torch_model(m_fr, Xb_te, Yb_te)
+
+    total_wall_s = time.perf_counter() - t_start
+    aulc_ab = compute_aulc(curve_ab)
+    aulc_sc = compute_aulc(curve_sc)
+    delta_b = curve_ab[60] - curve_sc[60]
+    delta_aulc = aulc_ab - aulc_sc
+
+    return {
+        "model_family": "Conventional_fullbatch_float32",
+        "baseline_name": baseline_name,
+        "pair_id": pair_id,
+        "seeds": seeds.to_dict(),
+        "accounting": {
+            "stored_trainable_params": stored_p,
+            "functional_dof": func_dof,
+            "feature_mode": feat_mode,
+        },
+        "acc_a_before": acc_a_before,
+        "acc_a_after": acc_a_after,
+        "forgetting": acc_a_before - acc_a_after,
+        "acc_b_ab": curve_ab[60],
+        "acc_b_scratch": curve_sc[60],
+        "acc_b_reset": curve_rs[60],
+        "acc_b_frozen_shared": curve_fr[60],
+        "joint": 0.5 * (acc_a_after + curve_ab[60]),
+        "aulc_ab": aulc_ab,
+        "aulc_scratch": aulc_sc,
+        "aulc_reset": compute_aulc(curve_rs),
+        "aulc_frozen_shared": compute_aulc(curve_fr),
+        "delta_b_final": delta_b,
+        "delta_aulc": delta_aulc,
+        "delta_vs_reset_aulc": aulc_ab - compute_aulc(curve_rs),
+        "negative_transfer": bool(delta_b < -0.02 or delta_aulc < -0.02),
+        "e70_ab": compute_examples_to_threshold(curve_ab, 0.70),
+        "e70_scratch": compute_examples_to_threshold(curve_sc, 0.70),
+        "e80_ab": compute_examples_to_threshold(curve_ab, 0.80),
+        "e80_scratch": compute_examples_to_threshold(curve_sc, 0.80),
+        "curve_ab": {str(k): v for k, v in curve_ab.items()},
+        "curve_scratch": {str(k): v for k, v in curve_sc.items()},
+        "curve_reset": {str(k): v for k, v in curve_rs.items()},
+        "curve_frozen_shared": {str(k): v for k, v in curve_fr.items()},
+        "runtime": {
+            "training_procedure": "50_epoch_fullbatch_adam_float32",
+            "precision_mode": "cpu_float32",
+            "device": "cpu",
+            "total_wall_s": total_wall_s,
+            "inference_ms_per_trial": inf_ms,
+        },
+    }
