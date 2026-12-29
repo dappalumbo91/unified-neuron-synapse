@@ -1,0 +1,164 @@
+{
+  "reference_file": "docs/validation/V0_8_0_PHASE5_DEV_RESULTS.json",
+  "precision_mode": "cuda_float64",
+  "seeds": [
+    601
+  ],
+  "checked": 21,
+  "all_exact": true,
+  "max_abs_diff": 0.0,
+  "mismatches": [],
+  "per_record": {
+    "P1_NonlinearXOR_TemporalShift::U0_FixedModulo_H0::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.525,
+      "joint": 0.475
+    },
+    "P2_Cap7_PartialConflict_Reuse::U0_FixedModulo_H0::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.9,
+      "joint": 0.95
+    },
+    "P3_TemporalSequence_OrderTransfer::U0_FixedModulo_H0::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.325,
+      "joint": 0.2875
+    },
+    "P1_NonlinearXOR_TemporalShift::U1_FixedK4_H1_BranchTie::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5125
+    },
+    "P2_Cap7_PartialConflict_Reuse::U1_FixedK4_H1_BranchTie::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.95,
+      "joint": 0.925
+    },
+    "P3_TemporalSequence_OrderTransfer::U1_FixedK4_H1_BranchTie::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.325,
+      "joint": 0.35
+    },
+    "P1_NonlinearXOR_TemporalShift::U2_FixedK4_H3_Shared::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P2_Cap7_PartialConflict_Reuse::U2_FixedK4_H3_Shared::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P3_TemporalSequence_OrderTransfer::U2_FixedK4_H3_Shared::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P1_NonlinearXOR_TemporalShift::U3_FixedK4_H3_BranchConcat::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P2_Cap7_PartialConflict_Reuse::U3_FixedK4_H3_BranchConcat::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.925,
+      "joint": 0.875
+    },
+    "P3_TemporalSequence_OrderTransfer::U3_FixedK4_H3_BranchConcat::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P1_NonlinearXOR_TemporalShift::U4_FixedK4_H3_BranchSpecific::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.55
+    },
+    "P2_Cap7_PartialConflict_Reuse::U4_FixedK4_H3_BranchSpecific::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.775,
+      "joint": 0.8500000000000001
+    },
+    "P3_TemporalSequence_OrderTransfer::U4_FixedK4_H3_BranchSpecific::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P1_NonlinearXOR_TemporalShift::U5_RandomK4_H3_BranchConcat::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P2_Cap7_PartialConflict_Reuse::U5_RandomK4_H3_BranchConcat::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.925,
+      "joint": 0.875
+    },
+    "P3_TemporalSequence_OrderTransfer::U5_RandomK4_H3_BranchConcat::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P1_NonlinearXOR_TemporalShift::U6_LearnedK4_H3_BranchSpecific::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P2_Cap7_PartialConflict_Reuse::U6_LearnedK4_H3_BranchSpecific::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    },
+    "P3_TemporalSequence_OrderTransfer::U6_LearnedK4_H3_BranchSpecific::cuda_float64::seed_601": {
+      "max_abs_diff": 0.0,
+      "exact_zero": true,
+      "n_nonzero_fields": 0,
+      "acc_b_ab": 0.5,
+      "joint": 0.5
+    }
+  },
+  "total_wall_s": 2502.8588053999993,
+  "excluded_subtrees": [
+    "runtime"
+  ]
+}
