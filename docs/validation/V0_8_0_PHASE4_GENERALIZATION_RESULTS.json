@@ -1,0 +1,4268 @@
+{
+  "phase": "v0.8.0_phase4_generalization_and_gru_audit",
+  "protocol_file": "docs/validation/V0_8_0_PHASE4_GENERALIZATION_PROTOCOL.md",
+  "protocol_sha256": "7a1357eb7f7a35e65dc14ec91be895878b3b6f0886ab7dd88b1cda80af11b7fa",
+  "precision_mode": "cpu_float64 (UAN) / cpu_float32 (PyTorch baselines on same CPU)",
+  "frozen_threshold": "mean_ood_acc >= 0.80 AND degradation_gap <= ParamMatched_Linear_8p degradation_gap",
+  "ood_order": [
+    "rate_scale_1_5x",
+    "dropout_30pct",
+    "jitter_4ms"
+  ],
+  "stages": {
+    "dev": {
+      "seeds": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ],
+      "conditions": {
+        "ParamMatched_Linear_8p": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.9300000071525574,
+            "sd": 0.04772606632548393,
+            "min": 0.8666666746139526,
+            "max": 1.0
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9933333277702332,
+            "sd": 0.014907132289468765,
+            "min": 0.9666666388511658,
+            "max": 1.0
+          },
+          "mean_ood_acc": {
+            "mean": 0.9744444449742635,
+            "sd": 0.012171608489524602,
+            "min": 0.9555555582046509,
+            "max": 0.9888888796170553
+          },
+          "degradation_gap": {
+            "mean": 0.025555555025736476,
+            "sd": 0.012171608489524602,
+            "min": 0.011111120382944706,
+            "max": 0.04444444179534912
+          },
+          "seeds_ood_ge_080": 5,
+          "total_wall_s": 6.531329899968114,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 1.0,
+                "jitter_4ms": 0.9666666388511658
+              },
+              "mean_ood_acc": 0.9888888796170553,
+              "degradation_gap": 0.011111120382944706,
+              "wall_s": 1.3109554999973625,
+              "device": "cpu (1-thread float32)"
+            },
+            "202": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9333333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9777777791023254,
+              "degradation_gap": 0.02222222089767456,
+              "wall_s": 1.310958899994148,
+              "device": "cpu (1-thread float32)"
+            },
+            "203": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9166666865348816,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9722222288449606,
+              "degradation_gap": 0.027777771155039432,
+              "wall_s": 1.3106550999946194,
+              "device": "cpu (1-thread float32)"
+            },
+            "204": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9333333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9777777791023254,
+              "degradation_gap": 0.02222222089767456,
+              "wall_s": 1.3109581999888178,
+              "device": "cpu (1-thread float32)"
+            },
+            "205": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8666666746139526,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9555555582046509,
+              "degradation_gap": 0.04444444179534912,
+              "wall_s": 1.2878021999931661,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "extra_state": "6 hidden units",
+          "id_acc": {
+            "mean": 0.7399999976158143,
+            "sd": 0.2382225823642723,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.7333333253860473,
+            "sd": 0.23333331942558325,
+            "min": 0.5,
+            "max": 0.9666666388511658
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.6933333277702332,
+            "sd": 0.21232835723686844,
+            "min": 0.5,
+            "max": 0.949999988079071
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.7500000119209289,
+            "sd": 0.24238400147766617,
+            "min": 0.5,
+            "max": 0.9833333492279053
+          },
+          "mean_ood_acc": {
+            "mean": 0.7255555550257365,
+            "sd": 0.22796739693775492,
+            "min": 0.5,
+            "max": 0.9666666587193807
+          },
+          "degradation_gap": {
+            "mean": 0.01444444259007771,
+            "sd": 0.029292059960299977,
+            "min": -0.01666667064030969,
+            "max": 0.05555556217829383
+          },
+          "seeds_ood_ge_080": 2,
+          "total_wall_s": 8.511522700006026,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.949999988079071,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666388511658,
+                "dropout_30pct": 0.949999988079071,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": -0.01666667064030969,
+              "wall_s": 1.7318284000066342,
+              "device": "cpu (1-thread float32)"
+            },
+            "202": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.682911600000807,
+              "device": "cpu (1-thread float32)"
+            },
+            "203": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7036724999925354,
+              "device": "cpu (1-thread float32)"
+            },
+            "204": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666388511658,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9444444378217062,
+              "degradation_gap": 0.05555556217829383,
+              "wall_s": 1.6886469000019133,
+              "device": "cpu (1-thread float32)"
+            },
+            "205": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.75,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7333333492279053,
+                "dropout_30pct": 0.6333333253860474,
+                "jitter_4ms": 0.7833333611488342
+              },
+              "mean_ood_acc": 0.7166666785875956,
+              "degradation_gap": 0.033333321412404415,
+              "wall_s": 1.7044633000041358,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p_MeanPool_Audited": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "extra_state": "6 hidden units (mean-pooled)",
+          "id_acc": {
+            "mean": 0.9800000071525574,
+            "sd": 0.018257425656983746,
+            "min": 0.949999988079071,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9800000071525574,
+            "sd": 0.03613246397474808,
+            "min": 0.9166666865348816,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8699999928474427,
+            "sd": 0.09530652647633914,
+            "min": 0.7166666388511658,
+            "max": 0.9666666388511658
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9633333206176757,
+            "sd": 0.01394434184957705,
+            "min": 0.949999988079071,
+            "max": 0.9833333492279053
+          },
+          "mean_ood_acc": {
+            "mean": 0.9377777735392252,
+            "sd": 0.045030852223180054,
+            "min": 0.8611111044883728,
+            "max": 0.9777777592341105
+          },
+          "degradation_gap": {
+            "mean": 0.042222233613332126,
+            "sd": 0.04915960495554659,
+            "min": 0.005555550257364872,
+            "max": 0.12222224473953247
+          },
+          "seeds_ood_ge_080": 5,
+          "total_wall_s": 17.82093370000075,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9666666388511658,
+                "jitter_4ms": 0.9666666388511658
+              },
+              "mean_ood_acc": 0.9777777592341105,
+              "degradation_gap": 0.005555589993794796,
+              "wall_s": 3.6558872000023257,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.006451107561588287,
+              "train_acc": 1.0
+            },
+            "202": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.949999988079071,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 0.949999988079071
+              },
+              "mean_ood_acc": 0.9444444378217062,
+              "degradation_gap": 0.005555550257364872,
+              "wall_s": 3.3526186999952188,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.005487937945872545,
+              "train_acc": 1.0
+            },
+            "203": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9166666865348816,
+                "jitter_4ms": 0.9666666388511658
+              },
+              "mean_ood_acc": 0.9611111084620158,
+              "degradation_gap": 0.022222240765889523,
+              "wall_s": 3.7399934999994002,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.005708747543394566,
+              "train_acc": 1.0
+            },
+            "204": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8500000238418579,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.944444457689921,
+              "degradation_gap": 0.055555542310078976,
+              "wall_s": 3.6718085000029532,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.007572618313133717,
+              "train_acc": 1.0
+            },
+            "205": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9166666865348816,
+                "dropout_30pct": 0.7166666388511658,
+                "jitter_4ms": 0.949999988079071
+              },
+              "mean_ood_acc": 0.8611111044883728,
+              "degradation_gap": 0.12222224473953247,
+              "wall_s": 3.400625800000853,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.0056732045486569405,
+              "train_acc": 1.0
+            }
+          }
+        },
+        "B0_Integrated_Core_A5": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.9266666666666667,
+            "sd": 0.04801620096962646,
+            "min": 0.85,
+            "max": 0.9666666666666667
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.7333333333333333,
+            "sd": 0.10206207261596578,
+            "min": 0.6333333333333333,
+            "max": 0.9
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8333333333333334,
+            "sd": 0.03726779962499649,
+            "min": 0.7833333333333333,
+            "max": 0.8833333333333333
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.89,
+            "sd": 0.038369548110737776,
+            "min": 0.85,
+            "max": 0.95
+          },
+          "mean_ood_acc": {
+            "mean": 0.818888888888889,
+            "sd": 0.04740162001711457,
+            "min": 0.7555555555555555,
+            "max": 0.888888888888889
+          },
+          "degradation_gap": {
+            "mean": 0.10777777777777775,
+            "sd": 0.025939150066508355,
+            "min": 0.07777777777777772,
+            "max": 0.14444444444444438
+          },
+          "seeds_ood_ge_080": 4,
+          "total_wall_s": 470.5934413000068,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.85,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6333333333333333,
+                "dropout_30pct": 0.7833333333333333,
+                "jitter_4ms": 0.85
+              },
+              "mean_ood_acc": 0.7555555555555555,
+              "degradation_gap": 0.09444444444444444,
+              "wall_s": 93.5815208999993,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.75,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.8222222222222223,
+              "degradation_gap": 0.14444444444444438,
+              "wall_s": 93.89401499999803,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.8666666666666667
+              },
+              "mean_ood_acc": 0.8166666666666668,
+              "degradation_gap": 0.09999999999999987,
+              "wall_s": 95.55604270000185,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6833333333333333,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.811111111111111,
+              "degradation_gap": 0.12222222222222234,
+              "wall_s": 92.64984450000338,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.888888888888889,
+              "degradation_gap": 0.07777777777777772,
+              "wall_s": 94.91201820000424,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "A_TimingTolerant": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.8833333333333334,
+            "sd": 0.06871842709362766,
+            "min": 0.7666666666666667,
+            "max": 0.9333333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.7100000000000001,
+            "sd": 0.0954521404218424,
+            "min": 0.6,
+            "max": 0.8333333333333334
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8099999999999999,
+            "sd": 0.09472181492255215,
+            "min": 0.6833333333333333,
+            "max": 0.9
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.8566666666666667,
+            "sd": 0.10514540197058336,
+            "min": 0.7333333333333333,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.7922222222222223,
+            "sd": 0.09449345133753459,
+            "min": 0.6722222222222222,
+            "max": 0.9
+          },
+          "degradation_gap": {
+            "mean": 0.09111111111111111,
+            "sd": 0.07355605907850485,
+            "min": 0.033333333333333326,
+            "max": 0.21666666666666667
+          },
+          "seeds_ood_ge_080": 3,
+          "total_wall_s": 545.7453553000087,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.7666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6,
+                "dropout_30pct": 0.6833333333333333,
+                "jitter_4ms": 0.7333333333333333
+              },
+              "mean_ood_acc": 0.6722222222222222,
+              "degradation_gap": 0.09444444444444455,
+              "wall_s": 109.20695500000147,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6333333333333333,
+                "dropout_30pct": 0.75,
+                "jitter_4ms": 0.7666666666666667
+              },
+              "mean_ood_acc": 0.7166666666666667,
+              "degradation_gap": 0.21666666666666667,
+              "wall_s": 110.0474172999966,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.8833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7166666666666667,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.8666666666666667
+              },
+              "mean_ood_acc": 0.8277777777777778,
+              "degradation_gap": 0.05555555555555547,
+              "wall_s": 109.34814390000247,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9,
+              "degradation_gap": 0.033333333333333326,
+              "wall_s": 107.86924110000837,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7666666666666667,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.8444444444444444,
+              "degradation_gap": 0.05555555555555558,
+              "wall_s": 109.27359799999977,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "B_RedundantRep": {
+          "trainable_params": 16,
+          "total_params": 16,
+          "directed_edges": 16,
+          "extra_state": "+8 edge STP/elig states, +2 dendrite states/output",
+          "id_acc": {
+            "mean": 0.9366666666666668,
+            "sd": 0.036132472314464655,
+            "min": 0.8833333333333333,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8233333333333335,
+            "sd": 0.10645812948447543,
+            "min": 0.6666666666666666,
+            "max": 0.9666666666666667
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8699999999999999,
+            "sd": 0.039791121287711076,
+            "min": 0.8333333333333334,
+            "max": 0.9333333333333333
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9266666666666667,
+            "sd": 0.030276503540974935,
+            "min": 0.8833333333333333,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.8733333333333333,
+            "sd": 0.05143016360459169,
+            "min": 0.7999999999999999,
+            "max": 0.938888888888889
+          },
+          "degradation_gap": {
+            "mean": 0.06333333333333331,
+            "sd": 0.0474016200171146,
+            "min": 0.016666666666666607,
+            "max": 0.13333333333333341
+          },
+          "seeds_ood_ge_080": 4,
+          "total_wall_s": 507.8507736999891,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge STP/elig states, +2 dendrite states/output",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.8833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8666666666666667,
+              "degradation_gap": 0.016666666666666607,
+              "wall_s": 101.4094863999926,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge STP/elig states, +2 dendrite states/output",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6666666666666666,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.7999999999999999,
+              "degradation_gap": 0.13333333333333341,
+              "wall_s": 102.50889260000258,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge STP/elig states, +2 dendrite states/output",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666666666667,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.938888888888889,
+              "degradation_gap": 0.04444444444444429,
+              "wall_s": 102.51423359999899,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge STP/elig states, +2 dendrite states/output",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.9333333333333333,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.9,
+              "degradation_gap": 0.033333333333333326,
+              "wall_s": 100.08483419999538,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge STP/elig states, +2 dendrite states/output",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8166666666666667,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.861111111111111,
+              "degradation_gap": 0.0888888888888889,
+              "wall_s": 101.33332689999952,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "C_RateNorm": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "1 scalar (r_ref from tr only)",
+          "id_acc": {
+            "mean": 0.93,
+            "sd": 0.03800584750330459,
+            "min": 0.8833333333333333,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8300000000000001,
+            "sd": 0.03613247231446466,
+            "min": 0.7833333333333333,
+            "max": 0.8666666666666667
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8666666666666666,
+            "sd": 0.031180478223116186,
+            "min": 0.8333333333333334,
+            "max": 0.9
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9299999999999999,
+            "sd": 0.039791121287711055,
+            "min": 0.8833333333333333,
+            "max": 0.9833333333333333
+          },
+          "mean_ood_acc": {
+            "mean": 0.8755555555555556,
+            "sd": 0.022429588042429307,
+            "min": 0.85,
+            "max": 0.9
+          },
+          "degradation_gap": {
+            "mean": 0.054444444444444406,
+            "sd": 0.04638140325498178,
+            "min": -0.01666666666666672,
+            "max": 0.09999999999999998
+          },
+          "seeds_ood_ge_080": 5,
+          "total_wall_s": 449.2643908000173,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.925,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.8777777777777778,
+              "degradation_gap": 0.03888888888888886,
+              "wall_s": 89.93041420000372,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.55,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7833333333333333,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.8555555555555555,
+              "degradation_gap": 0.061111111111111116,
+              "wall_s": 90.21688629999699,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.9625,
+              "train_trials_presented": 80,
+              "id_acc": 0.8833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9,
+              "degradation_gap": -0.01666666666666672,
+              "wall_s": 89.97274350000953,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 11.25,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.85,
+              "degradation_gap": 0.09999999999999998,
+              "wall_s": 89.90452209999785,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.8375,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8666666666666667,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.9833333333333333
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.0888888888888888,
+              "wall_s": 89.2398247000092,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "D_TrainAugment": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.8966666666666667,
+            "sd": 0.06810938913900846,
+            "min": 0.8,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.7766666666666666,
+            "sd": 0.0750925355071254,
+            "min": 0.7,
+            "max": 0.8833333333333333
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8299999999999998,
+            "sd": 0.06810938913900849,
+            "min": 0.75,
+            "max": 0.9333333333333333
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.8699999999999999,
+            "sd": 0.07397447007057381,
+            "min": 0.75,
+            "max": 0.95
+          },
+          "mean_ood_acc": {
+            "mean": 0.8255555555555555,
+            "sd": 0.06867349840161083,
+            "min": 0.7333333333333334,
+            "max": 0.9222222222222222
+          },
+          "degradation_gap": {
+            "mean": 0.0711111111111111,
+            "sd": 0.08121378585157614,
+            "min": -0.0444444444444444,
+            "max": 0.18333333333333324
+          },
+          "seeds_ood_ge_080": 3,
+          "total_wall_s": 676.648151299989,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 240,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7,
+                "dropout_30pct": 0.75,
+                "jitter_4ms": 0.75
+              },
+              "mean_ood_acc": 0.7333333333333334,
+              "degradation_gap": 0.18333333333333324,
+              "wall_s": 135.04686769998807,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 240,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8833333333333333,
+                "dropout_30pct": 0.9333333333333333,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9222222222222222,
+              "degradation_gap": 0.061111111111111116,
+              "wall_s": 136.3761802000081,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 240,
+              "id_acc": 0.8,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8166666666666667,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.8666666666666667
+              },
+              "mean_ood_acc": 0.8444444444444444,
+              "degradation_gap": -0.0444444444444444,
+              "wall_s": 136.83653159999812,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 240,
+              "id_acc": 0.8666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7166666666666667,
+                "dropout_30pct": 0.8,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.7999999999999999,
+              "degradation_gap": 0.06666666666666676,
+              "wall_s": 133.31964139999764,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 240,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7666666666666667,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.8277777777777778,
+              "degradation_gap": 0.0888888888888888,
+              "wall_s": 135.06893039999704,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        }
+      }
+    },
+    "dev_comb": {
+      "seeds": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ],
+      "conditions": {
+        "Comb_BC_Redundant_RateNorm": {
+          "trainable_params": 16,
+          "total_params": 16,
+          "directed_edges": 16,
+          "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+          "id_acc": {
+            "mean": 0.9666666666666666,
+            "sd": 0.03118047822311619,
+            "min": 0.9166666666666666,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9533333333333334,
+            "sd": 0.0869226987360353,
+            "min": 0.8,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.9133333333333333,
+            "sd": 0.024720661623652197,
+            "min": 0.8833333333333333,
+            "max": 0.95
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9333333333333332,
+            "sd": 0.0235702260395516,
+            "min": 0.9166666666666666,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.9333333333333332,
+            "sd": 0.038289024311361684,
+            "min": 0.8666666666666667,
+            "max": 0.9611111111111111
+          },
+          "degradation_gap": {
+            "mean": 0.033333333333333395,
+            "sd": 0.02115492529406638,
+            "min": 0.011111111111111294,
+            "max": 0.06111111111111123
+          },
+          "seeds_ood_ge_080": 5,
+          "total_wall_s": 489.3061294000072,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.925,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8666666666666667,
+              "degradation_gap": 0.04999999999999993,
+              "wall_s": 98.22891780000646,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.55,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.9444444444444443,
+              "degradation_gap": 0.022222222222222365,
+              "wall_s": 97.96985429999768,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.9625,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666666666667,
+                "dropout_30pct": 0.95,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9555555555555554,
+              "degradation_gap": 0.011111111111111294,
+              "wall_s": 98.0558646999998,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.25,
+              "train_trials_presented": 80,
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.9388888888888888,
+              "degradation_gap": 0.06111111111111123,
+              "wall_s": 97.2168357000046,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.8375,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9611111111111111,
+              "degradation_gap": 0.022222222222222143,
+              "wall_s": 97.83465689999866,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "Comb_BCD_Redundant_RateNorm_Augment": {
+          "trainable_params": 16,
+          "total_params": 16,
+          "directed_edges": 16,
+          "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+          "id_acc": {
+            "mean": 0.9433333333333334,
+            "sd": 0.009128709291752737,
+            "min": 0.9333333333333333,
+            "max": 0.95
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8800000000000001,
+            "sd": 0.057008771254956875,
+            "min": 0.8,
+            "max": 0.95
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8966666666666667,
+            "sd": 0.02738612787525827,
+            "min": 0.8666666666666667,
+            "max": 0.9166666666666666
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9433333333333334,
+            "sd": 0.034560735588879544,
+            "min": 0.8833333333333333,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.9066666666666666,
+            "sd": 0.03693504475243253,
+            "min": 0.85,
+            "max": 0.9388888888888888
+          },
+          "degradation_gap": {
+            "mean": 0.036666666666666695,
+            "sd": 0.03840974670543019,
+            "min": 0.005555555555555647,
+            "max": 0.09999999999999998
+          },
+          "seeds_ood_ge_080": 5,
+          "total_wall_s": 712.1204541000188,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "201": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.925,
+              "train_trials_presented": 240,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.85,
+              "degradation_gap": 0.09999999999999998,
+              "wall_s": 141.49792340000567,
+              "device": "cpu (1-thread float64)"
+            },
+            "202": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.55,
+              "train_trials_presented": 240,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9277777777777777,
+              "degradation_gap": 0.005555555555555647,
+              "wall_s": 143.7895792000054,
+              "device": "cpu (1-thread float64)"
+            },
+            "203": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.9625,
+              "train_trials_presented": 240,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.95,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9388888888888888,
+              "degradation_gap": 0.011111111111111183,
+              "wall_s": 142.71613070000603,
+              "device": "cpu (1-thread float64)"
+            },
+            "204": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.25,
+              "train_trials_presented": 240,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.888888888888889,
+              "degradation_gap": 0.0444444444444444,
+              "wall_s": 141.83199069999682,
+              "device": "cpu (1-thread float64)"
+            },
+            "205": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.8375,
+              "train_trials_presented": 240,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9277777777777777,
+              "degradation_gap": 0.022222222222222254,
+              "wall_s": 142.2848301000049,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        }
+      }
+    },
+    "confirm": {
+      "seeds": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "conditions": {
+        "ParamMatched_Linear_8p": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.996666669845581,
+            "sd": 0.007027276987523097,
+            "min": 0.9833333492279053,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9916666746139526,
+            "sd": 0.008784096234403871,
+            "min": 0.9833333492279053,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8899999976158142,
+            "sd": 0.032584177474762034,
+            "min": 0.8333333134651184,
+            "max": 0.9333333373069763
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9983333349227905,
+            "sd": 0.005270457740642323,
+            "min": 0.9833333492279053,
+            "max": 1.0
+          },
+          "mean_ood_acc": {
+            "mean": 0.9600000023841856,
+            "sd": 0.011944084841113764,
+            "min": 0.9388888875643412,
+            "max": 0.9777777791023254
+          },
+          "degradation_gap": {
+            "mean": 0.036666667461395276,
+            "sd": 0.011770549740057484,
+            "min": 0.01666669050852454,
+            "max": 0.055555542310078976
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 14.377278199986904,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "301": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": 0.01666669050852454,
+              "wall_s": 1.4937973999913083,
+              "device": "cpu (1-thread float32)"
+            },
+            "302": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9611111084620158,
+              "degradation_gap": 0.03888889153798425,
+              "wall_s": 1.4939998999907402,
+              "device": "cpu (1-thread float32)"
+            },
+            "303": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.9333333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9722222288449606,
+              "degradation_gap": 0.027777771155039432,
+              "wall_s": 1.4683807000110392,
+              "device": "cpu (1-thread float32)"
+            },
+            "304": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9555555582046509,
+              "degradation_gap": 0.04444444179534912,
+              "wall_s": 1.4567951000062749,
+              "device": "cpu (1-thread float32)"
+            },
+            "305": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8333333134651184,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9388888875643412,
+              "degradation_gap": 0.04444446166356408,
+              "wall_s": 1.4506913000077475,
+              "device": "cpu (1-thread float32)"
+            },
+            "306": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8500000238418579,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.944444457689921,
+              "degradation_gap": 0.055555542310078976,
+              "wall_s": 1.4412445000052685,
+              "device": "cpu (1-thread float32)"
+            },
+            "307": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9555555582046509,
+              "degradation_gap": 0.04444444179534912,
+              "wall_s": 1.4049320999911288,
+              "device": "cpu (1-thread float32)"
+            },
+            "308": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9333333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9777777791023254,
+              "degradation_gap": 0.02222222089767456,
+              "wall_s": 1.403967999998713,
+              "device": "cpu (1-thread float32)"
+            },
+            "309": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.9166666865348816,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666785875956,
+              "degradation_gap": 0.033333321412404415,
+              "wall_s": 1.3971247999870684,
+              "device": "cpu (1-thread float32)"
+            },
+            "310": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9611111084620158,
+              "degradation_gap": 0.03888889153798425,
+              "wall_s": 1.3663443999976153,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "extra_state": "6 hidden units",
+          "id_acc": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "mean_ood_acc": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "degradation_gap": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "seeds_ood_ge_080": 0,
+          "total_wall_s": 17.60409989998152,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "301": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7764558000053512,
+              "device": "cpu (1-thread float32)"
+            },
+            "302": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7679925999982515,
+              "device": "cpu (1-thread float32)"
+            },
+            "303": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7975152999861166,
+              "device": "cpu (1-thread float32)"
+            },
+            "304": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7874803000013344,
+              "device": "cpu (1-thread float32)"
+            },
+            "305": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7643669999961276,
+              "device": "cpu (1-thread float32)"
+            },
+            "306": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7752361000020755,
+              "device": "cpu (1-thread float32)"
+            },
+            "307": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7365390999912051,
+              "device": "cpu (1-thread float32)"
+            },
+            "308": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.728314699998009,
+              "device": "cpu (1-thread float32)"
+            },
+            "309": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7524448000040138,
+              "device": "cpu (1-thread float32)"
+            },
+            "310": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7177541999990353,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p_MeanPool_Audited": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "extra_state": "6 hidden units (mean-pooled)",
+          "id_acc": {
+            "mean": 0.9866666674613953,
+            "sd": 0.013146851574692394,
+            "min": 0.9666666388511658,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9950000047683716,
+            "sd": 0.008050757181186459,
+            "min": 0.9833333492279053,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8316666662693024,
+            "sd": 0.0630745145305604,
+            "min": 0.6833333373069763,
+            "max": 0.8999999761581421
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9883333384990692,
+            "sd": 0.015811389278182056,
+            "min": 0.949999988079071,
+            "max": 1.0
+          },
+          "mean_ood_acc": {
+            "mean": 0.9383333365122477,
+            "sd": 0.023047928492585842,
+            "min": 0.8888888955116272,
+            "max": 0.9666666587193807
+          },
+          "degradation_gap": {
+            "mean": 0.048333330949147525,
+            "sd": 0.015724381753550985,
+            "min": 0.033333341280619266,
+            "max": 0.07777774333953857
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 38.76642960002937,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "301": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9666666388511658,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8166666626930237,
+                "jitter_4ms": 0.949999988079071
+              },
+              "mean_ood_acc": 0.9222222169240316,
+              "degradation_gap": 0.04444442192713416,
+              "wall_s": 3.9483102000085637,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.004230845719575882,
+              "train_acc": 1.0
+            },
+            "302": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": 0.033333341280619266,
+              "wall_s": 3.9529208000021754,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.009547872468829155,
+              "train_acc": 1.0
+            },
+            "303": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8166666626930237,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9333333373069763,
+              "degradation_gap": 0.050000011920928955,
+              "wall_s": 3.882505100002163,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.009728904813528061,
+              "train_acc": 1.0
+            },
+            "304": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8500000238418579,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.944444457689921,
+              "degradation_gap": 0.03888889153798425,
+              "wall_s": 3.794367200011038,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.008907104842364788,
+              "train_acc": 1.0
+            },
+            "305": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8166666626930237,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9333333373069763,
+              "degradation_gap": 0.050000011920928955,
+              "wall_s": 3.9020052999985637,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.012128959409892559,
+              "train_acc": 1.0
+            },
+            "306": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.800000011920929,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9277777870496114,
+              "degradation_gap": 0.07222221295038855,
+              "wall_s": 3.832916400002432,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.004042394459247589,
+              "train_acc": 1.0
+            },
+            "307": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8666666746139526,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.950000007947286,
+              "degradation_gap": 0.033333341280619266,
+              "wall_s": 3.9095853000035277,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.011223204433918,
+              "train_acc": 1.0
+            },
+            "308": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8666666746139526,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.950000007947286,
+              "degradation_gap": 0.04999999205271399,
+              "wall_s": 3.84395979999681,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.005685396026819944,
+              "train_acc": 1.0
+            },
+            "309": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": 0.033333341280619266,
+              "wall_s": 3.872860200004652,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.005141048692166805,
+              "train_acc": 1.0
+            },
+            "310": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9666666388511658,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.6833333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.8888888955116272,
+              "degradation_gap": 0.07777774333953857,
+              "wall_s": 3.826999299999443,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.003676802385598421,
+              "train_acc": 1.0
+            }
+          }
+        },
+        "B0_Integrated_Core_A5": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.9383333333333332,
+            "sd": 0.03244178071256984,
+            "min": 0.8666666666666667,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8066666666666666,
+            "sd": 0.06245986365580087,
+            "min": 0.6833333333333333,
+            "max": 0.9
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.845,
+            "sd": 0.0572249190303026,
+            "min": 0.7833333333333333,
+            "max": 0.95
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9099999999999999,
+            "sd": 0.04791968589521737,
+            "min": 0.8,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.8538888888888889,
+            "sd": 0.03250514362589277,
+            "min": 0.8000000000000002,
+            "max": 0.9
+          },
+          "degradation_gap": {
+            "mean": 0.08444444444444442,
+            "sd": 0.03784308081316978,
+            "min": 0.02777777777777779,
+            "max": 0.1333333333333332
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 974.877456999995,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "301": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7333333333333333,
+                "dropout_30pct": 0.8,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.8055555555555555,
+              "degradation_gap": 0.12777777777777788,
+              "wall_s": 97.02239679999184,
+              "device": "cpu (1-thread float64)"
+            },
+            "302": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.8666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.7833333333333333,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.8388888888888889,
+              "degradation_gap": 0.02777777777777779,
+              "wall_s": 97.77990430001228,
+              "device": "cpu (1-thread float64)"
+            },
+            "303": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.95,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9,
+              "degradation_gap": 0.033333333333333326,
+              "wall_s": 97.80350140000519,
+              "device": "cpu (1-thread float64)"
+            },
+            "304": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8722222222222222,
+              "degradation_gap": 0.07777777777777772,
+              "wall_s": 97.23631819999719,
+              "device": "cpu (1-thread float64)"
+            },
+            "305": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.8388888888888889,
+              "degradation_gap": 0.09444444444444444,
+              "wall_s": 97.61161829999764,
+              "device": "cpu (1-thread float64)"
+            },
+            "306": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6833333333333333,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.8
+              },
+              "mean_ood_acc": 0.8000000000000002,
+              "degradation_gap": 0.1333333333333332,
+              "wall_s": 96.92860659999133,
+              "device": "cpu (1-thread float64)"
+            },
+            "307": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8666666666666667,
+              "degradation_gap": 0.04999999999999993,
+              "wall_s": 97.98313539999072,
+              "device": "cpu (1-thread float64)"
+            },
+            "308": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9,
+                "dropout_30pct": 0.8,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.8777777777777779,
+              "degradation_gap": 0.0888888888888888,
+              "wall_s": 97.70714270000462,
+              "device": "cpu (1-thread float64)"
+            },
+            "309": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7833333333333333,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.8777777777777778,
+              "degradation_gap": 0.0888888888888889,
+              "wall_s": 97.59987099999853,
+              "device": "cpu (1-thread float64)"
+            },
+            "310": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.7833333333333333,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.861111111111111,
+              "degradation_gap": 0.12222222222222223,
+              "wall_s": 97.20496230000572,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "C_RateNorm": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "1 scalar (r_ref from tr only)",
+          "id_acc": {
+            "mean": 0.9483333333333333,
+            "sd": 0.03552950434515439,
+            "min": 0.8666666666666667,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8300000000000001,
+            "sd": 0.09155717366423405,
+            "min": 0.6833333333333333,
+            "max": 0.9666666666666667
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8583333333333334,
+            "sd": 0.03535533905932736,
+            "min": 0.8,
+            "max": 0.9
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.925,
+            "sd": 0.04530418452861137,
+            "min": 0.8166666666666667,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.8711111111111112,
+            "sd": 0.04114279726518162,
+            "min": 0.8000000000000002,
+            "max": 0.9277777777777777
+          },
+          "degradation_gap": {
+            "mean": 0.0772222222222222,
+            "sd": 0.038172412276209496,
+            "min": 0.016666666666666607,
+            "max": 0.13888888888888884
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 1007.2267131999979,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "301": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.7875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.8666666666666666,
+              "degradation_gap": 0.06666666666666676,
+              "wall_s": 100.38434000000416,
+              "device": "cpu (1-thread float64)"
+            },
+            "302": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.7125,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8666666666666667,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.888888888888889,
+              "degradation_gap": 0.07777777777777772,
+              "wall_s": 101.44363319998956,
+              "device": "cpu (1-thread float64)"
+            },
+            "303": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.8625,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7166666666666667,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.8555555555555555,
+              "degradation_gap": 0.09444444444444444,
+              "wall_s": 100.18283459999657,
+              "device": "cpu (1-thread float64)"
+            },
+            "304": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.825,
+              "train_trials_presented": 80,
+              "id_acc": 0.8666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.6833333333333333,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.8166666666666667
+              },
+              "mean_ood_acc": 0.8000000000000002,
+              "degradation_gap": 0.06666666666666654,
+              "wall_s": 101.34547499999462,
+              "device": "cpu (1-thread float64)"
+            },
+            "305": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 11.2375,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666666666667,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.9277777777777777,
+              "degradation_gap": 0.05555555555555558,
+              "wall_s": 100.79481239999586,
+              "device": "cpu (1-thread float64)"
+            },
+            "306": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 11.0375,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.85,
+              "degradation_gap": 0.1333333333333333,
+              "wall_s": 99.93972639999993,
+              "device": "cpu (1-thread float64)"
+            },
+            "307": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.85,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.8666666666666667,
+              "degradation_gap": 0.08333333333333326,
+              "wall_s": 101.03464779999922,
+              "device": "cpu (1-thread float64)"
+            },
+            "308": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 11.0875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.95,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9277777777777777,
+              "degradation_gap": 0.03888888888888897,
+              "wall_s": 100.26210859999992,
+              "device": "cpu (1-thread float64)"
+            },
+            "309": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.825,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8666666666666667,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9,
+              "degradation_gap": 0.016666666666666607,
+              "wall_s": 100.89180390001275,
+              "device": "cpu (1-thread float64)"
+            },
+            "310": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.7625,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7666666666666667,
+                "dropout_30pct": 0.8,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8277777777777778,
+              "degradation_gap": 0.13888888888888884,
+              "wall_s": 100.94733130000532,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "Comb_BC_Redundant_RateNorm": {
+          "trainable_params": 16,
+          "total_params": 16,
+          "directed_edges": 16,
+          "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+          "id_acc": {
+            "mean": 0.9466666666666665,
+            "sd": 0.021942686286812774,
+            "min": 0.9166666666666666,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9483333333333333,
+            "sd": 0.07389097741409216,
+            "min": 0.7833333333333333,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.905,
+            "sd": 0.04972144630058764,
+            "min": 0.8333333333333334,
+            "max": 0.95
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9433333333333334,
+            "sd": 0.022498285257018424,
+            "min": 0.9166666666666666,
+            "max": 0.9833333333333333
+          },
+          "mean_ood_acc": {
+            "mean": 0.9322222222222221,
+            "sd": 0.02781479015632379,
+            "min": 0.8777777777777778,
+            "max": 0.9666666666666667
+          },
+          "degradation_gap": {
+            "mean": 0.014444444444444504,
+            "sd": 0.02621531610249829,
+            "min": -0.022222222222222143,
+            "max": 0.05555555555555547
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 1123.3520806000015,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "301": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.7875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.9277777777777777,
+              "degradation_gap": 0.03888888888888897,
+              "wall_s": 111.35816850000992,
+              "device": "cpu (1-thread float64)"
+            },
+            "302": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.7125,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.9388888888888888,
+              "degradation_gap": -0.022222222222222143,
+              "wall_s": 112.54444209999929,
+              "device": "cpu (1-thread float64)"
+            },
+            "303": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.8625,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9333333333333333,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9666666666666667,
+              "degradation_gap": 0.016666666666666607,
+              "wall_s": 112.51169109999319,
+              "device": "cpu (1-thread float64)"
+            },
+            "304": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.825,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7833333333333333,
+                "dropout_30pct": 0.9333333333333333,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8777777777777778,
+              "degradation_gap": 0.03888888888888886,
+              "wall_s": 113.0533252999885,
+              "device": "cpu (1-thread float64)"
+            },
+            "305": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.2375,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.9222222222222222,
+              "degradation_gap": 0.02777777777777779,
+              "wall_s": 112.54914489999646,
+              "device": "cpu (1-thread float64)"
+            },
+            "306": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.0375,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333333333333,
+                "dropout_30pct": 0.95,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.9499999999999998,
+              "degradation_gap": 0.01666666666666683,
+              "wall_s": 112.68738770000346,
+              "device": "cpu (1-thread float64)"
+            },
+            "307": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.85,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333333333333,
+                "dropout_30pct": 0.9333333333333333,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.9499999999999998,
+              "degradation_gap": -0.016666666666666496,
+              "wall_s": 111.97590720000153,
+              "device": "cpu (1-thread float64)"
+            },
+            "308": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.0875,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666666666667,
+                "dropout_30pct": 0.95,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9555555555555554,
+              "degradation_gap": -0.005555555555555425,
+              "wall_s": 111.5428421000106,
+              "device": "cpu (1-thread float64)"
+            },
+            "309": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.825,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8833333333333333,
+                "dropout_30pct": 0.95,
+                "jitter_4ms": 0.9833333333333333
+              },
+              "mean_ood_acc": 0.9388888888888888,
+              "degradation_gap": -0.005555555555555425,
+              "wall_s": 112.74901939999836,
+              "device": "cpu (1-thread float64)"
+            },
+            "310": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.7625,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8833333333333333,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.05555555555555547,
+              "wall_s": 112.38015230000019,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        }
+      }
+    },
+    "historical": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "conditions": {
+        "ParamMatched_Linear_8p": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.9899999976158143,
+            "sd": 0.017916134654716493,
+            "min": 0.949999988079071,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.996666669845581,
+            "sd": 0.007027276987523097,
+            "min": 0.9833333492279053,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8933333277702331,
+            "sd": 0.032584176119762435,
+            "min": 0.8166666626930237,
+            "max": 0.9333333373069763
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.996666669845581,
+            "sd": 0.007027276987523097,
+            "min": 0.9833333492279053,
+            "max": 1.0
+          },
+          "mean_ood_acc": {
+            "mean": 0.9622222224871319,
+            "sd": 0.0130420850345319,
+            "min": 0.9333333373069763,
+            "max": 0.9777777791023254
+          },
+          "degradation_gap": {
+            "mean": 0.027777775128682437,
+            "sd": 0.020116264152086498,
+            "min": -1.9868214962137642e-08,
+            "max": 0.06666666269302368
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 11.747366599971429,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9166666865348816,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9722222288449606,
+              "degradation_gap": 0.027777771155039432,
+              "wall_s": 1.1808789000060642,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8166666626930237,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9333333373069763,
+              "degradation_gap": 0.06666666269302368,
+              "wall_s": 1.1653063999983715,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9555555582046509,
+              "degradation_gap": 0.04444444179534912,
+              "wall_s": 1.1984857999923406,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9166666865348816,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9722222288449606,
+              "degradation_gap": 0.027777771155039432,
+              "wall_s": 1.180938999998034,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": 0.01666669050852454,
+              "wall_s": 1.1824630000046454,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9611111084620158,
+              "degradation_gap": 0.03888889153798425,
+              "wall_s": 1.1606312999938382,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 0.949999988079071,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8666666746139526,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.950000007947286,
+              "degradation_gap": -1.9868214962137642e-08,
+              "wall_s": 1.1789091999962693,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 0.9666666388511658,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": -1.9868214962137642e-08,
+              "wall_s": 1.1683463000081247,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8999999761581421,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9666666587193807,
+              "degradation_gap": 0.033333341280619266,
+              "wall_s": 1.1669921999855433,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9333333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9777777791023254,
+              "degradation_gap": 0.02222222089767456,
+              "wall_s": 1.1644144999881973,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "extra_state": "6 hidden units",
+          "id_acc": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "mean_ood_acc": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "degradation_gap": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "seeds_ood_ge_080": 0,
+          "total_wall_s": 17.90200519998325,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7489522999967448,
+              "device": "cpu (1-thread float32)"
+            },
+            "102": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.8192198000033386,
+              "device": "cpu (1-thread float32)"
+            },
+            "103": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.779050199998892,
+              "device": "cpu (1-thread float32)"
+            },
+            "104": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.8175200999976369,
+              "device": "cpu (1-thread float32)"
+            },
+            "105": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7862764000019524,
+              "device": "cpu (1-thread float32)"
+            },
+            "106": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.8050156999961473,
+              "device": "cpu (1-thread float32)"
+            },
+            "107": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.811286599986488,
+              "device": "cpu (1-thread float32)"
+            },
+            "108": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7915525999997044,
+              "device": "cpu (1-thread float32)"
+            },
+            "109": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7557797000044957,
+              "device": "cpu (1-thread float32)"
+            },
+            "110": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units",
+              "id_acc": 0.5,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.5,
+                "dropout_30pct": 0.5,
+                "jitter_4ms": 0.5
+              },
+              "mean_ood_acc": 0.5,
+              "degradation_gap": 0.0,
+              "wall_s": 1.7873517999978503,
+              "device": "cpu (1-thread float32)"
+            }
+          }
+        },
+        "Conv_GRU_230p_MeanPool_Audited": {
+          "trainable_params": 230,
+          "total_params": 230,
+          "directed_edges": 72,
+          "extra_state": "6 hidden units (mean-pooled)",
+          "id_acc": {
+            "mean": 0.9816666662693023,
+            "sd": 0.019953656965663178,
+            "min": 0.949999988079071,
+            "max": 1.0
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9816666662693023,
+            "sd": 0.02658552300937796,
+            "min": 0.9166666865348816,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8499999940395355,
+            "sd": 0.036004120509475206,
+            "min": 0.8166666626930237,
+            "max": 0.9333333373069763
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9766666710376739,
+            "sd": 0.025092423340575733,
+            "min": 0.9333333373069763,
+            "max": 1.0
+          },
+          "mean_ood_acc": {
+            "mean": 0.9361111104488373,
+            "sd": 0.021476692608172844,
+            "min": 0.9166666467984518,
+            "max": 0.9777777791023254
+          },
+          "degradation_gap": {
+            "mean": 0.045555555820465096,
+            "sd": 0.02368634191189296,
+            "min": 0.011111100514729855,
+            "max": 0.08333335320154822
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 39.82026319997385,
+          "device": "cpu (1-thread float32)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.9333333373069763,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9777777791023254,
+              "degradation_gap": 0.02222222089767456,
+              "wall_s": 4.0225463999959175,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.00888050626963377,
+              "train_acc": 1.0
+            },
+            "102": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666388511658,
+                "dropout_30pct": 0.8166666626930237,
+                "jitter_4ms": 0.9666666388511658
+              },
+              "mean_ood_acc": 0.9166666467984518,
+              "degradation_gap": 0.08333335320154822,
+              "wall_s": 3.903807999988203,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.010782567784190178,
+              "train_acc": 1.0
+            },
+            "103": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8333333134651184,
+                "jitter_4ms": 0.9333333373069763
+              },
+              "mean_ood_acc": 0.9166666666666666,
+              "degradation_gap": 0.08333333333333337,
+              "wall_s": 4.056708099989919,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.004816244821995497,
+              "train_acc": 1.0
+            },
+            "104": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.949999988079071,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8333333134651184,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9388888875643412,
+              "degradation_gap": 0.011111100514729855,
+              "wall_s": 4.047569400005159,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.005344240460544825,
+              "train_acc": 1.0
+            },
+            "105": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9666666388511658,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9166666865348816,
+                "dropout_30pct": 0.8500000238418579,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9166666865348816,
+              "degradation_gap": 0.04999995231628418,
+              "wall_s": 4.002397399992333,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.00425062607973814,
+              "train_acc": 1.0
+            },
+            "106": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 1.0,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8833333253860474,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.9611111084620158,
+              "degradation_gap": 0.03888889153798425,
+              "wall_s": 3.9998174000065774,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.008357766084372997,
+              "train_acc": 1.0
+            },
+            "107": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.949999988079071,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8166666626930237,
+                "jitter_4ms": 0.9333333373069763
+              },
+              "mean_ood_acc": 0.9166666666666666,
+              "degradation_gap": 0.033333321412404415,
+              "wall_s": 3.963932400001795,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.009375316090881824,
+              "train_acc": 1.0
+            },
+            "108": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333492279053,
+                "dropout_30pct": 0.8666666746139526,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.950000007947286,
+              "degradation_gap": 0.033333341280619266,
+              "wall_s": 3.9675367000018014,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.004504457116127014,
+              "train_acc": 1.0
+            },
+            "109": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.8333333134651184,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9388888875643412,
+              "degradation_gap": 0.04444446166356408,
+              "wall_s": 3.9249423000001116,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.003433471079915762,
+              "train_acc": 1.0
+            },
+            "110": {
+              "trainable_params": 230,
+              "total_params": 230,
+              "directed_edges": 72,
+              "extra_state": "6 hidden units (mean-pooled)",
+              "id_acc": 0.9833333492279053,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666388511658,
+                "dropout_30pct": 0.8333333134651184,
+                "jitter_4ms": 0.9833333492279053
+              },
+              "mean_ood_acc": 0.9277777671813965,
+              "degradation_gap": 0.05555558204650879,
+              "wall_s": 3.931005099992035,
+              "device": "cpu (1-thread float32)",
+              "final_loss": 0.0051925405859947205,
+              "train_acc": 1.0
+            }
+          }
+        },
+        "B0_Integrated_Core_A5": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "0",
+          "id_acc": {
+            "mean": 0.9183333333333333,
+            "sd": 0.04677896541115752,
+            "min": 0.8166666666666667,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8033333333333333,
+            "sd": 0.05654671399999766,
+            "min": 0.7,
+            "max": 0.9
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.86,
+            "sd": 0.037018513886572624,
+            "min": 0.8166666666666667,
+            "max": 0.9166666666666666
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.8983333333333332,
+            "sd": 0.04808043671870846,
+            "min": 0.85,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.8538888888888889,
+            "sd": 0.02526268033745919,
+            "min": 0.7999999999999999,
+            "max": 0.8777777777777778
+          },
+          "degradation_gap": {
+            "mean": 0.06444444444444446,
+            "sd": 0.02686142868810182,
+            "min": 0.01666666666666672,
+            "max": 0.10555555555555551
+          },
+          "seeds_ood_ge_080": 9,
+          "total_wall_s": 1000.7118899000052,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8833333333333333,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.861111111111111,
+              "degradation_gap": 0.0722222222222223,
+              "wall_s": 99.95287170000665,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8166666666666667,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.8722222222222221,
+              "degradation_gap": 0.0277777777777779,
+              "wall_s": 99.87456109999039,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.85
+              },
+              "mean_ood_acc": 0.8777777777777778,
+              "degradation_gap": 0.10555555555555551,
+              "wall_s": 99.58161769999424,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.9166666666666666
+              },
+              "mean_ood_acc": 0.8722222222222222,
+              "degradation_gap": 0.061111111111111116,
+              "wall_s": 99.96155310000177,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.8833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7833333333333333,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.85
+              },
+              "mean_ood_acc": 0.8277777777777778,
+              "degradation_gap": 0.05555555555555547,
+              "wall_s": 100.54248050000751,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.8611111111111112,
+              "degradation_gap": 0.07222222222222219,
+              "wall_s": 99.98461970000062,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.8166666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.8666666666666667
+              },
+              "mean_ood_acc": 0.7999999999999999,
+              "degradation_gap": 0.01666666666666672,
+              "wall_s": 99.83368229999905,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7833333333333333,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.85
+              },
+              "mean_ood_acc": 0.85,
+              "degradation_gap": 0.08333333333333337,
+              "wall_s": 100.34412940000766,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7666666666666667,
+                "dropout_30pct": 0.9,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.8777777777777778,
+              "degradation_gap": 0.0888888888888889,
+              "wall_s": 100.31013800000073,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "0",
+              "r_ref": null,
+              "train_trials_presented": 80,
+              "id_acc": 0.9,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.8388888888888889,
+              "degradation_gap": 0.061111111111111116,
+              "wall_s": 100.32623639999656,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "C_RateNorm": {
+          "trainable_params": 8,
+          "total_params": 8,
+          "directed_edges": 8,
+          "extra_state": "1 scalar (r_ref from tr only)",
+          "id_acc": {
+            "mean": 0.9266666666666665,
+            "sd": 0.04245549594342844,
+            "min": 0.85,
+            "max": 0.9833333333333333
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.8233333333333335,
+            "sd": 0.038650060290946836,
+            "min": 0.7666666666666667,
+            "max": 0.8833333333333333
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8616666666666667,
+            "sd": 0.03932297415374753,
+            "min": 0.8166666666666667,
+            "max": 0.9333333333333333
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.915,
+            "sd": 0.07047020209078479,
+            "min": 0.75,
+            "max": 1.0
+          },
+          "mean_ood_acc": {
+            "mean": 0.8666666666666666,
+            "sd": 0.033945005147821054,
+            "min": 0.7888888888888889,
+            "max": 0.9
+          },
+          "degradation_gap": {
+            "mean": 0.059999999999999984,
+            "sd": 0.024679009257715063,
+            "min": 0.005555555555555536,
+            "max": 0.0888888888888888
+          },
+          "seeds_ood_ge_080": 9,
+          "total_wall_s": 1003.2118638000102,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 11.05,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.9166666666666666,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9,
+              "degradation_gap": 0.06666666666666665,
+              "wall_s": 99.37301640000078,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.825,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8166666666666667,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.8777777777777778,
+              "degradation_gap": 0.05555555555555558,
+              "wall_s": 100.8330874999956,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 11.0875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8833333333333333,
+                "dropout_30pct": 0.9333333333333333,
+                "jitter_4ms": 0.8666666666666667
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.005555555555555536,
+              "wall_s": 100.49071610000101,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.6875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 1.0
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.0888888888888888,
+              "wall_s": 100.22037200001068,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.75,
+              "train_trials_presented": 80,
+              "id_acc": 0.8833333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7666666666666667,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.8444444444444444,
+              "degradation_gap": 0.03888888888888886,
+              "wall_s": 100.3749189000082,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.7875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8666666666666667,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.888888888888889,
+              "degradation_gap": 0.07777777777777772,
+              "wall_s": 100.98658419999992,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.8875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8166666666666667,
+                "dropout_30pct": 0.8333333333333334,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.8444444444444444,
+              "degradation_gap": 0.05555555555555558,
+              "wall_s": 99.81606290000491,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.725,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.7666666666666667,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.8611111111111112,
+              "degradation_gap": 0.0888888888888888,
+              "wall_s": 100.78191039999365,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.9125,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.8722222222222221,
+              "degradation_gap": 0.06111111111111123,
+              "wall_s": 100.533674899998,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 8,
+              "total_params": 8,
+              "directed_edges": 8,
+              "extra_state": "1 scalar (r_ref from tr only)",
+              "r_ref": 10.5,
+              "train_trials_presented": 80,
+              "id_acc": 0.85,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8,
+                "dropout_30pct": 0.8166666666666667,
+                "jitter_4ms": 0.75
+              },
+              "mean_ood_acc": 0.7888888888888889,
+              "degradation_gap": 0.061111111111111116,
+              "wall_s": 99.80152049999742,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        },
+        "Comb_BC_Redundant_RateNorm": {
+          "trainable_params": 16,
+          "total_params": 16,
+          "directed_edges": 16,
+          "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+          "id_acc": {
+            "mean": 0.9283333333333333,
+            "sd": 0.031476034387145094,
+            "min": 0.8666666666666667,
+            "max": 0.9666666666666667
+          },
+          "ood_rate_scale_1_5x": {
+            "mean": 0.9233333333333332,
+            "sd": 0.0614636297152859,
+            "min": 0.8333333333333334,
+            "max": 1.0
+          },
+          "ood_dropout_30pct": {
+            "mean": 0.8799999999999999,
+            "sd": 0.02810913475705225,
+            "min": 0.85,
+            "max": 0.95
+          },
+          "ood_jitter_4ms": {
+            "mean": 0.9266666666666665,
+            "sd": 0.036175156880221555,
+            "min": 0.8666666666666667,
+            "max": 0.9666666666666667
+          },
+          "mean_ood_acc": {
+            "mean": 0.9099999999999999,
+            "sd": 0.028060291740556735,
+            "min": 0.8666666666666667,
+            "max": 0.9666666666666667
+          },
+          "degradation_gap": {
+            "mean": 0.018333333333333333,
+            "sd": 0.03713413198895844,
+            "min": -0.061111111111111005,
+            "max": 0.06666666666666665
+          },
+          "seeds_ood_ge_080": 10,
+          "total_wall_s": 1113.3187582000246,
+          "device": "cpu (1-thread float64)",
+          "per_seed": {
+            "101": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.05,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333333333333,
+                "dropout_30pct": 0.95,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.9666666666666667,
+              "degradation_gap": -0.01666666666666672,
+              "wall_s": 111.42095870000776,
+              "device": "cpu (1-thread float64)"
+            },
+            "102": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.825,
+              "train_trials_presented": 80,
+              "id_acc": 0.95,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8833333333333333,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.05555555555555547,
+              "wall_s": 112.11026080000738,
+              "device": "cpu (1-thread float64)"
+            },
+            "103": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 11.0875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9666666666666667,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.8833333333333333
+              },
+              "mean_ood_acc": 0.9055555555555556,
+              "degradation_gap": 0.011111111111111072,
+              "wall_s": 111.34287789999507,
+              "device": "cpu (1-thread float64)"
+            },
+            "104": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.6875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9833333333333333,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.9222222222222222,
+              "degradation_gap": 0.04444444444444451,
+              "wall_s": 111.07591480000701,
+              "device": "cpu (1-thread float64)"
+            },
+            "105": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.75,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8666666666666667,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9333333333333333
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.022222222222222143,
+              "wall_s": 112.03728100001172,
+              "device": "cpu (1-thread float64)"
+            },
+            "106": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.7875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9166666666666666,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.8333333333333334,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.9666666666666667
+              },
+              "mean_ood_acc": 0.8944444444444445,
+              "degradation_gap": 0.022222222222222143,
+              "wall_s": 111.27170810000098,
+              "device": "cpu (1-thread float64)"
+            },
+            "107": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.8875,
+              "train_trials_presented": 80,
+              "id_acc": 0.9,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.9166666666666666,
+                "dropout_30pct": 0.8666666666666667,
+                "jitter_4ms": 0.9
+              },
+              "mean_ood_acc": 0.8944444444444444,
+              "degradation_gap": 0.005555555555555647,
+              "wall_s": 110.51516830000037,
+              "device": "cpu (1-thread float64)"
+            },
+            "108": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.725,
+              "train_trials_presented": 80,
+              "id_acc": 0.8666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.95,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9277777777777777,
+              "degradation_gap": -0.061111111111111005,
+              "wall_s": 111.80068810000375,
+              "device": "cpu (1-thread float64)"
+            },
+            "109": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.9125,
+              "train_trials_presented": 80,
+              "id_acc": 0.9666666666666667,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 1.0,
+                "dropout_30pct": 0.85,
+                "jitter_4ms": 0.95
+              },
+              "mean_ood_acc": 0.9333333333333332,
+              "degradation_gap": 0.03333333333333344,
+              "wall_s": 111.0284427000006,
+              "device": "cpu (1-thread float64)"
+            },
+            "110": {
+              "trainable_params": 16,
+              "total_params": 16,
+              "directed_edges": 16,
+              "extra_state": "+8 edge states, +2 dendrite states/output, 1 scalar r_ref",
+              "r_ref": 10.5,
+              "train_trials_presented": 80,
+              "id_acc": 0.9333333333333333,
+              "ood_by_regime": {
+                "rate_scale_1_5x": 0.85,
+                "dropout_30pct": 0.8833333333333333,
+                "jitter_4ms": 0.8666666666666667
+              },
+              "mean_ood_acc": 0.8666666666666667,
+              "degradation_gap": 0.06666666666666665,
+              "wall_s": 110.71545779998996,
+              "device": "cpu (1-thread float64)"
+            }
+          }
+        }
+      }
+    }
+  },
+  "gru_audit_diagnostic": {
+    "seed": 101,
+    "input_shape": [
+      80,
+      80,
+      4
+    ],
+    "mean_spikes_per_trial": 11.050000190734863,
+    "spikes_in_steps_50_to_79": 0.0,
+    "trailing_zero_steps": 30,
+    "legacy_h_last_35ep_lr003": {
+      "pool_mode": "last",
+      "epochs": 35,
+      "lr": 0.03,
+      "params": 230,
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.76565,
+          "grad_norm": 0.314751,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.090302,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 0.698541,
+          "grad_norm": 0.094545,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.0765,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 20,
+          "loss": 0.694322,
+          "grad_norm": 0.043148,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.073978,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 35,
+          "loss": 0.69351,
+          "grad_norm": 0.023469,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.07281,
+          "hidden_class_sep_step79": 0.0
+        }
+      ]
+    },
+    "legacy_h_last_300ep_lr0005": {
+      "pool_mode": "last",
+      "epochs": 300,
+      "lr": 0.005,
+      "params": 230,
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.76565,
+          "grad_norm": 0.314751,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.09172,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 0.723284,
+          "grad_norm": 0.1976,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.089073,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 20,
+          "loss": 0.700718,
+          "grad_norm": 0.102415,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.086068,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 35,
+          "loss": 0.693261,
+          "grad_norm": 0.013551,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.083008,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 50,
+          "loss": 0.693446,
+          "grad_norm": 0.021909,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.082108,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 100,
+          "loss": 0.693149,
+          "grad_norm": 0.001769,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.081105,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 150,
+          "loss": 0.693147,
+          "grad_norm": 6.7e-05,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.080283,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 300,
+          "loss": 0.693147,
+          "grad_norm": 0.0,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.078872,
+          "hidden_class_sep_step79": 0.0
+        }
+      ]
+    },
+    "audited_meanpool_150ep_lr001": {
+      "pool_mode": "mean",
+      "epochs": 150,
+      "lr": 0.01,
+      "params": 230,
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.766079,
+          "grad_norm": 0.310396,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.082201,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 0.700518,
+          "grad_norm": 0.118495,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.087529,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 20,
+          "loss": 0.68556,
+          "grad_norm": 0.047057,
+          "train_acc": 0.5,
+          "id_test_acc": 0.5,
+          "hidden_class_sep_step45": 0.187487,
+          "hidden_class_sep_step79": 0.0
+        },
+        {
+          "epoch": 35,
+          "loss": 0.668284,
+          "grad_norm": 0.042074,
+          "train_acc": 0.9875,
+          "id_test_acc": 1.0,
+          "hidden_class_sep_step45": 0.409387,
+          "hidden_class_sep_step79": 3e-06
+        },
+        {
+          "epoch": 50,
+          "loss": 0.553119,
+          "grad_norm": 0.2153,
+          "train_acc": 0.9875,
+          "id_test_acc": 1.0,
+          "hidden_class_sep_step45": 1.075866,
+          "hidden_class_sep_step79": 0.042432
+        },
+        {
+          "epoch": 100,
+          "loss": 0.032347,
+          "grad_norm": 0.149002,
+          "train_acc": 1.0,
+          "id_test_acc": 1.0,
+          "hidden_class_sep_step45": 2.701434,
+          "hidden_class_sep_step79": 2.83946
+        },
+        {
+          "epoch": 150,
+          "loss": 0.008881,
+          "grad_norm": 0.030506,
+          "train_acc": 1.0,
+          "id_test_acc": 1.0,
+          "hidden_class_sep_step45": 3.017739,
+          "hidden_class_sep_step79": 3.177226
+        }
+      ]
+    }
+  }
+}
