@@ -1,0 +1,34 @@
+{
+  "phase": "v0.8.0_phase5c_dev_cpu_ref",
+  "timestamp_utc": "2026-12-29T17:43:56.471241+00:00",
+  "checks": [
+    {
+      "key": "P2_Cap7_PartialConflict_Reuse::A_U4_Ref::s801",
+      "cpu_wall_s": 97.60213879999355,
+      "cpu_delta_aulc": -0.016666666666666607,
+      "cpu_joint": 1.0,
+      "max_abs_diff_vs_cuda_f64": 0.0
+    },
+    {
+      "key": "P2_Cap7_PartialConflict_Reuse::D_U4_CtxGatedRouting::s801",
+      "cpu_wall_s": 108.23976639998727,
+      "cpu_delta_aulc": 0.04166666666666663,
+      "cpu_joint": 1.0,
+      "max_abs_diff_vs_cuda_f64": 0.0
+    },
+    {
+      "key": "P3_TemporalSequence_OrderTransfer::E_U4_STCConsolidatedRouting::s801",
+      "cpu_wall_s": 97.4883919999993,
+      "cpu_delta_aulc": 0.008333333333333304,
+      "cpu_joint": 0.7625,
+      "max_abs_diff_vs_cuda_f64": 0.0
+    },
+    {
+      "key": "P3_TemporalSequence_OrderTransfer::G_U6_DCaAP_STCConsolidated::s801",
+      "cpu_wall_s": 94.83076240000082,
+      "cpu_delta_aulc": 0.17500000000000004,
+      "cpu_joint": 0.7375,
+      "max_abs_diff_vs_cuda_f64": 0.0
+    }
+  ]
+}
