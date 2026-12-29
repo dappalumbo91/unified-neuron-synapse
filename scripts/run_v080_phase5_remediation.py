@@ -213,6 +213,20 @@ def declared_remediation_candidates(precision_mode: str) -> List[Phase5Config]:
             routing_init_std=0.25,
             routing_grad_mode="corr_hebbian",
         ),
+        # --- WP4 Unified Candidate: K=2 Gidon dCaAP + BranchSpecific + TwoWindow + WP1 E ---
+        Phase5Config(
+            name="R4C_K2_U4_GidonDCaAP_2W",
+            routing_mode="fixed_modulo",
+            readout_mode="H3_branch_specific",
+            num_dendrites=2,
+            area_conserved=False,
+            precision_mode=precision_mode,
+            lr_readout=0.02,
+            readout_center=True,
+            readout_scale=True,
+            dendritic_mode="gidon_dcaap",
+            temporal_feature_mode="two_window_dend",
+        ),
         # --- WP2 Control: K=4 dCaAP without channel convergence ---
         Phase5Config(
             name="R2D_K4_GidonDCaAP_2W",

@@ -1,45 +1,44 @@
-# v0.8.0 Phase 5 — Proposed Numerical Acceptance Thresholds (DRAFT — NOT ADOPTED)
+# v0.8.0 Phase 5 Acceptance Proposal Draft (**DRAFT — NOT ADOPTED**)
 
-> **STATUS: DRAFT PROPOSAL ONLY — NOT ADOPTED AND NOT FROZEN.**  
-> Per Damian's rules, no acceptance thresholds, gates, or scoring rules are set without Damian's explicit approval.  
-> Confirmation seeds `701–710` remain **UNTOUCHED** and blocked until Damian approves (a) whether to apply the proposed dev-stage fixes to `U2`–`U6` first, and (b) the exact numerical thresholds to freeze in `docs/validation/V0_8_0_PHASE5_ACCEPTANCE_AMENDMENT.md`.
-
-- **Date:** 2026-12-29 (America/Indianapolis, ET)
-- **Grounded In:** `docs/validation/V0_8_0_PHASE5_DEV_REPORT.md` (dev seeds `601–605`, 165 records)
-- **Frozen Protocol Reference:** `docs/validation/V0_8_0_PHASE5_TRANSFER_PROTOCOL.md` (SHA-256 `9ce6afb9b0cc5977e83e5f201078cc2c548d197601449ffd221e03356c47766d`)
+> **STATUS: DRAFT — NOT ADOPTED.**
+> Confirmation seeds `701..710` remain **COMPLETELY LOCKED AND UNTOUCHED**.
+> Do **NOT** create `V0_8_0_PHASE5_ACCEPTANCE_AMENDMENT.md` or run confirmation seeds until Damian explicitly reviews and approves these thresholds and resolves the two open questions below.
 
 ---
 
-## 1. Pre-Freeze Decision Gate (Recommended First)
+## 1. Context & Post-Remediation Basis (Dev Seeds 601..605 ONLY)
 
-Because the development diagnostic (`V0_8_0_PHASE5_DEV_DIAGNOSTIC.json`) proved that `U2`–`U6` suffered from an H3 readout pedestal-overshoot bug (`0/40` constant-class collapse) and a `U6` uniform-routing symmetry trap, **we recommend a bounded dev-stage refinement pass on seeds `601–605`** (fixing H3 feature centering + normalized step size, P3 early/late dendritic voltage features, P1 coincidence capacity, and U6 small symmetry-breaking init) **before** freezing `V0_8_0_PHASE5_ACCEPTANCE_AMENDMENT.md` and running confirmation seeds `701–710`.
+Following Damian's Approval A remediation (`V0_8_0_PHASE5_REMEDIATION_REPORT.md`, 240 dev records across 16 candidates on seeds `601..605`), the H3 readout collapse (WP1), P3 temporal collapse (WP2), and U6 uniform routing trap (WP3) have been diagnosed and remediated via opt-in flags (`V0_8_0_PHASE5_REMEDIATION_AMENDMENT.md`), while preserving original `U0..U6` bit-identically (`max_abs_diff = 0.0`).
 
----
-
-## 2. Proposed Numerical Acceptance Thresholds (Derived from Dev Seeds `601–605`)
-
-All thresholds below are evaluated over the 10 fresh confirmation seeds `701–710` (mean across seeds, plus per-seed floor where noted), **separately per task pair** so a strong result on one pair cannot mask failure on another.
-
-| Metric | Primary Proposal (Pragmatic Scientific Gate) | Strict Alternative | Dev-Data Justification (Seeds `601–605`) |
-|---|---|---|---|
-| **Task Acquisition (`Acc_B_final` under `A->B`)** | `>= 0.75` on P1 & P3; `>= 0.85` on P2 (and `>= 8/10` seeds `>= 0.70`) | `>= 0.80` on P1 & P3; `>= 0.90` on P2 | Conventional nonlinear baselines reach `0.775–0.860` (P1), `0.950–0.970` (P2), `0.955–1.000` (P3), while linear-count chance is `0.465–0.500`. Requiring `>= 0.75` on P1/P3 proves genuine nonlinear/temporal learning well above chance. |
-| **Forward Transfer — Learning Curve (`ΔAULC = AULC(A->B) - AULC(B_scratch)`)** | `>= +0.020` on transfer-positive pairs (P1, P3); `>= -0.010` (non-negative / no severe interference) on partial-conflict pair P2 | `>= +0.030` on P1 & P3; `>= +0.000` on P2 | On P1, MLP achieves `+0.063` and GRU `+0.117`; on P3, GRU achieves `+0.057` (MLP/Linear-2W hit `1.000` ceiling at `t=20`, so `ΔAULC=0.000`). On P2, all conventional baselines suffer negative transfer (`-0.028` to `-0.038`), whereas `U4` achieved `+0.002`. |
-| **Representation-Reset Verification (`ΔvsReset = AULC(A->B) - AULC(A->B_reset)`)** | Must match `ΔAULC` within `±0.005` (i.e., `A->B_reset` reproduces `B_from_scratch`) | Exact `ΔvsReset >= +0.020` on P1 & P3 | Confirms transfer originates from learned representations, not RNG or simulator state (Q3). On dev seeds `601–605`, `B_reset == B_scratch` exactly across all 165 runs. |
-| **Examples to Threshold (`ΔE_tau = E_tau(scratch) - E_tau(A->B)` at `tau=0.70`)** | `>= 0` trials saved on mean (no slowdown) AND `A->B` reaches `tau=0.70` on `>= 8/10` seeds (with `>= +10` trials saved on pairs where `B_scratch` is not already at the `t=20` floor) | `>= +10` trials saved at `tau=0.70` on P1 & P3 | Because checkpoints are spaced by 20 trials (`t ∈ {20, 40, 60}`), tasks solved at `t=20` from scratch (like P2, or P3 for 2-window models) have a mathematical `ΔE_70 = 0` ceiling. On P1, MLP saves ~15–20 trials (`E_70` drops from `20–60/censored` to `20–40`). |
-| **Final Target Transfer (`ΔB_final = B(A->B) - B(scratch)`)** | `>= +0.015` on P1 & P3 (or `>= 0.000` if `B_scratch >= 0.95` ceiling); `>= -0.020` on P2 | `>= +0.030` on P1 & P3; `>= 0.000` on P2 | Prevents claiming transfer solely from an early-checkpoint bump that disappears by `t=60`, while avoiding ceiling-effect false failures when `B_scratch >= 0.95`. |
-| **Source Retention (`Forgetting = A0 - A1` and `A1`)** | `Forgetting <= 0.050` AND `A1 >= 0.75` (P1, P3) / `>= 0.85` (P2) | `Forgetting <= 0.020` AND `A1 >= 0.80` (P1, P3) / `>= 0.90` (P2) | On P2, `U4` achieved `Forgetting = 0.000` (`A0 = A1 = 0.920`), beating MLP (`0.085`) and Linear-2W (`0.075`). On P1, MLP forgot `0.150` (`0.910 -> 0.760`). |
-| **Inferred-Context Accuracy (`Acc_inferred` without external context labels)** | `Acc_inferred >= 0.90 * Acc_oracle` (at most `10%` relative drop from oracle) AND `Context_ID_acc >= 0.80` on P1/P3, `>= 0.70` on P2; `Acc_transition >= 0.70` | `Acc_inferred >= 0.95 * Acc_oracle` AND `Context_ID_acc >= 0.85` on all pairs | On dev seeds, unsupervised prototype `Context_ID_acc` is already `0.875–0.920` (P1) and `0.850–0.905` (P3), while P2 Task A is `0.545` (because `partial_t1` and `partial_t2` share 50% of active channels), causing `U4`'s `A_inferred` to drop from `0.920` (oracle) to `0.800`. |
-| **Negative Transfer Guard** | Negative transfer (`ΔB_final < -0.02` or `ΔAULC < -0.02`) on `<= 2/10` confirmation seeds per pair | `0/10` confirmation seeds | On P2, conventional baselines had `3/5–4/5` negative-transfer seeds, whereas `U4` had only `1/5`. |
+Proposed confirmation candidates for seeds `701..710` (subject to Damian's approval):
+- **Primary UAN:** `R4_U4_BranchSpecific_2W` (`108p / 58 DoF / 80 state / 8 edges`)
+- **Minimal-DoF / Dendritic-XOR Companion:** `R2C_K2_GidonDCaAP_2W` (`42p / 25 DoF / 64 state / 8 edges`)
+- **Learned-Routing Companion:** `R3E_U6_Combined_DCaAP_2W` (`148p / 94 DoF / 96 state / 32 edges`)
+- **Reference Controls:** Original `U1_FixedK4_H1_BranchTie`, `U4_FixedK4_H3_BranchSpecific`, and all four conventional baselines (`Linear_8p`, `Linear_2W_16p`, `MLP_2W`, `GRU`).
 
 ---
 
-## 3. Open Questions for Damian's Decision
+## 2. Proposed Confirmation Thresholds (DRAFT — NOT ADOPTED)
 
-1. **Dev-Stage Refinement Before Confirmation?**  
-   Should we run a bounded dev-stage refinement on seeds `601–605` to fix the diagnosed H3 readout pedestal overshoot, P3 time-collapsed dendritic voltages, P1 XOR coincidence bottleneck, and `U6` routing symmetry trap **before** freezing `V0_8_0_PHASE5_ACCEPTANCE_AMENDMENT.md` and running confirmation seeds `701–710`? *(Recommended: Yes.)*
-2. **Threshold Tier & Pair Gating:**  
-   Do you approve the **Primary Proposal** thresholds above, prefer the **Strict Alternative**, or want specific numbers adjusted? Should passing require clearing all three pairs (`P1`, `P2`, `P3`) simultaneously, or should `P2` (partial-conflict retention) be evaluated alongside `P1/P3` (nonlinear/temporal transfer) with pair-specific gates?
-3. **Role of `T3_FrozenShared` (Protocol Section 8, Open Question 2):**  
-   Should frozen-shared accuracy (`Acc_B_frozen_shared`) remain a **diagnostic metric** alongside `T1/T2`, or become a **required pass gate** (e.g., `Acc_B_frozen_shared >= 0.70` or `>= 80%` of `Acc_B_ab`)? *(Note: on P2, `U4` achieved `B_frozen = 0.865` vs `B_ab = 0.875`, showing strong frozen-shared reuse when the readout does not collapse.)*
-4. **Timing of `mixed_f32_f64` Precision Audit (Protocol Section 8, Open Question 3):**  
-   Should we defer the `mixed_f32_f64` precision audit for the new Phase 5 state (learned routing, trained readout, context state) to a **post-Phase-5 performance pass** while keeping batched `cuda_float64` (with `cpu_float64` reference) authoritative throughout Phase 5, or audit `mixed_f32_f64` before confirmation? *(Recommended: Defer to post-Phase-5, since batched `cuda_float64` already completes all 105 dev runs in ~55 minutes with `0.000e+00` parity against `cpu_float64`.)*
+All thresholds below are evaluated over the **10 locked confirmation seeds `701..710`** (mean across 10 seeds unless stated otherwise):
+
+| Gate ID | Pair / Scope | Proposed Threshold (DRAFT) | Dev 601..605 Reference | Rationale |
+|---|---|---|---|---|
+| **G1 (P2 Capability & Retention)** | P2 (`R4_U4_BranchSpecific_2W`) | `Joint >= 0.930`, `B_ab >= 0.930`, `Forgetting <= 0.030`, negative transfer `<= 3/10` seeds | Dev: `Joint = 0.980`, `B_ab = 0.980`, `Fgt = -0.015`, `neg = 1/5` | Confirms UAN matches/exceeds conventional baselines (`0.943..0.968`) with near-zero forgetting in one online pass. |
+| **G2 (P3 Temporal Order Transfer)** | P3 (`R4_U4_BranchSpecific_2W`) | `Joint >= 0.900`, `A0 >= 0.880`, `B_ab >= 0.920`, `Forgetting <= 0.050` | Dev: `Joint = 0.968`, `A0 = 0.960`, `B_ab = 0.990`, `Fgt = +0.015` | Confirms subthreshold two-window dendritic representation solves temporal order transfer and beats GRU (`0.885`) with 6× fewer DoF. |
+| **G3 (P1 Dendritic XOR Capability — Task A)** | P1 (`R2C_K2_GidonDCaAP_2W`) | `A0 >= 0.700` (strictly above linear baselines `~0.500`), **diagnostic only on Task B** (`B_ab` reported honestly without pass/fail gate) | Dev: `A0 = 0.770` (4/5 seeds `0.775..0.850`), `B_ab = 0.545` | Confirms native single-dendrite `dCaAP` XOR computation under a linear readout while honestly acknowledging that temporally shifted XOR (Task B) remains an open architectural target for a future phase. |
+| **G4 (Learned Routing Specialization)** | P2 & P3 (`R3E_U6_Combined_DCaAP_2W`) | Routing entropy `H <= 1.20` (below uniform `1.386`), `ΔL1 >= 0.04`, P2 `Joint >= 0.880`, P3 `ΔAULC >= +0.030` | Dev: `H = 0.96..1.02`, `ΔL1 = 0.082..0.108`, P2 `Joint = 0.943`, P3 `ΔAULC = +0.110` | Confirms Miehl-2023 symmetry-breaking + competition + stabilization produces real routing specialization and positive transfer. |
+| **G5 (Numerical & Preservation Hygiene)** | All runs | Default-path `U0..U6` parity `max_abs_diff <= 1e-12`, sample `cpu_float64` vs `cuda_float64` parity `<= 1e-12`, zero NaNs, CI green | Verified `0.0` on dev | Preserves reproducibility and scientific reference integrity. |
+
+---
+
+## 3. Open Questions Requiring Damian's Decision Before Confirmation
+
+1. **Is `T3_FrozenShared` (`acc_b_frozen_shared`) a hard confirmation gate or a diagnostic metric?**
+   - On fixed-routing `R4_U4_BranchSpecific_2W`, `B_frz = 0.990` on both P2 and P3 (passes any strict gate easily).
+   - On learned-routing `R3E_U6_Combined_DCaAP_2W`, freezing shared routing + synaptic weights drops `B_frz` to `0.645` (P2) and `0.625` (P3), because learned routing expects to adapt to Task B.
+   - *Recommendation:* Keep `T3_FrozenShared` as a **gate (`>= 0.85`) for fixed-routing `R4`** and as a **diagnostic** for learned-routing `R3E_U6` (or keep it diagnostic across all candidates).
+2. **Timing of the `mixed_f32_f64` precision audit:**
+   - *Recommendation:* Defer the `mixed_f32_f64` precision audit until **after** Phase 5 confirmation (`701..710`) completes on `cuda_float64` / `cpu_float64`, so precision auditing does not confound architectural confirmation.
+3. **P1 Task B scope:**
+   - Confirm whether P1 Task B (temporally shifted XOR, currently `0.545` on single-layer UAN vs `0.775..0.860` on MLP/GRU) should be recorded as an **honest open architectural limit** for v0.8.0 Phase 5 (with G3 gating Task A dendritic XOR `>= 0.700`), deferring temporally shifted XOR to a dedicated follow-up phase (e.g., delay plasticity or 2-layer cortical microcircuit).
