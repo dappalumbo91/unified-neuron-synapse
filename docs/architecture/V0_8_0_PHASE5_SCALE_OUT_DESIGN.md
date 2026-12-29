@@ -246,8 +246,8 @@ New Phase 5 state (consolidation state, routing state, trained readout weights i
 The protocol below follows the Phase 3B structure. It is a proposal until frozen; the seed ranges and selection rule are **OPEN QUESTIONS FOR DAMIAN** (Section 13).
 
 1. **Protocol freeze.** Write `docs/validation/V0_8_0_PHASE5_SCALE_OUT_PROTOCOL.md` listing candidates, budgets, selection rule, and seeds; record its SHA-256 before any candidate is evaluated.
-2. **Stage 1 — development selection.** Evaluate all declared candidates on development seeds that have not been used for selection or confirmation before. Proposed ranges: development `401`–`405`. Apply the frozen selection rule and select one winner before Stage 2.
-3. **Stage 2 — fresh confirmation.** Evaluate the reference configuration, the selected winner, and the parameter-matched baselines on fresh confirmation seeds, proposed `501`–`510`. Also report historical seeds `101`–`110` for comparison only, never for selection. Seeds `201`–`205` and `301`–`310` were used in Phase 3B and are not proposed as fresh confirmation seeds.
+2. **Stage 1 — development selection.** Evaluate all declared candidates on development seeds that have not been used for selection or confirmation before. Proposed ranges: development `401`–`405`. Apply the frozen selection rule and select one winner before Stage 2. **[Note added 2026-12-28: the proposed development seeds 401–405 are superseded by Section 13A.]**
+3. **Stage 2 — fresh confirmation.** Evaluate the reference configuration, the selected winner, and the parameter-matched baselines on fresh confirmation seeds, proposed `501`–`510`. Also report historical seeds `101`–`110` for comparison only, never for selection. Seeds `201`–`205` and `301`–`310` were used in Phase 3B and are not proposed as fresh confirmation seeds. **[Note added 2026-12-28: the proposed confirmation seeds 501–510 are superseded by Section 13A.]**
 4. **Non-regression.** Re-run Cap 3, Cap 4, and Cap 5 on default settings for seeds `101`–`110` and compare with the v0.7.2 baselines, as in Phase 3B; evaluate the winner on those capabilities as well, reported separately.
 5. **No post-hoc changes.** No candidate, hyperparameter, or selection rule changes after confirmation or historical seeds are inspected. Unsuccessful candidates stay in the raw JSON and report.
 
@@ -300,6 +300,32 @@ Each item below is an **OPEN QUESTION FOR DAMIAN**. None is adopted by this docu
 7. **OPEN QUESTION FOR DAMIAN — context signal.** Should evaluations without `context_id` be required for any claim, given that `full_reversal` success currently depends on the discrete context signal?
 8. **OPEN QUESTION FOR DAMIAN — learned routing.** May learned or activity-dependent routing be included as candidates, provided they are declared before selection and fully budget-accounted?
 9. **OPEN QUESTION FOR DAMIAN — GPU use for scientific results.** May `cuda_float64` be used for Phase 5 scientific results after sample-seed agreement with `cpu_float64`, or should all reported results stay on `cpu_float64`?
+
+---
+
+## 13A. Decisions Recorded (2026-12-28)
+
+On 2026-12-28 (10:37 PM ET), Damian Arthur Palumbo made the following decisions. The nine questions in Section 13 are kept word for word as originally written. See also the [Phase 4B review addendum](../validation/V0_8_0_PHASE4B_REVIEW_ADDENDUM.md).
+
+### 13A.1 Answer to Question 1 — Phase 5 seed ranges
+
+- **Development seeds:** `601`–`605` (five seeds for development, debugging, and candidate selection).
+- **Fresh confirmation seeds:** `701`–`710` (ten seeds).
+- Confirmation seeds remain unavailable for configuration selection and tuning until the configurations and evaluation rules are frozen.
+- Record model-initialization, task/data-generation, and environment seeds as separate fields wherever applicable.
+- Phase 4B consumed seeds `401`–`405` and `501`–`510` (not every integer from `401` to `510`). None of these Phase 4B seeds may be reused for Phase 5 confirmation.
+- All previously used seed results are preserved as historical or diagnostic evidence.
+
+Questions 2–9 in Section 13 remain open.
+
+### 13A.2 Reporting requirements
+
+- **Stored parameters and functional degrees of freedom:** Report stored parameter count and effective functional degrees of freedom separately in future comparisons. For example, the Phase 4B binary `nn.Linear(8, 2, bias=False)` baseline stores 16 trainable weights, but only 8 independent weight differences govern its class decision boundary; full feature rank and nonzero gradients do not establish 16 independent decision-function degrees of freedom. See the [Phase 4B review addendum](../validation/V0_8_0_PHASE4B_REVIEW_ADDENDUM.md).
+- **Runtime:** Keep the distinction between training procedures and precision in all runtime reporting. In Phase 4B, the UAN used one-pass online STDP in float64, while the linear and GRU baselines used multi-epoch full-batch Adam in float32. Those measurements are end-to-end implementation costs, not a matched training-budget comparison. See the [Phase 4B review addendum](../validation/V0_8_0_PHASE4B_REVIEW_ADDENDUM.md).
+
+### 13A.3 Research direction
+
+Cap 6 is not the primary proof of compartmental computational advantage. Phase 5 retains its existing research questions and investigates whether compartmental structure and dynamic synaptic learning help on nonlinear, temporally dependent, context-dependent, and transfer-oriented problems. Establish what each task requires, give conventional baselines equivalent information, and do not add arbitrary complexity to make the UAN win.
 
 ---
 
