@@ -1,0 +1,26 @@
+[
+  {
+    "pair": "P3",
+    "cand": "R4_U4_BranchSpecific_2W",
+    "seed": 601,
+    "max_abs_diff": 0.0,
+    "cpu_joint": 0.9375,
+    "gpu_joint": 0.9375
+  },
+  {
+    "pair": "P1",
+    "cand": "R2C_K2_GidonDCaAP_2W",
+    "seed": 601,
+    "max_abs_diff": 0.0,
+    "cpu_joint": 0.5875,
+    "gpu_joint": 0.5875
+  },
+  {
+    "pair": "P2",
+    "cand": "R3E_U6_Combined_DCaAP_2W",
+    "seed": 601,
+    "max_abs_diff": 0.0,
+    "cpu_joint": 1.0,
+    "gpu_joint": 1.0
+  }
+]
