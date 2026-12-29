@@ -247,3 +247,64 @@ def test_phase5_batched_isolation_and_order_invariance() -> None:
         net_rev.run_trial_batch(exs_rev, learn=True, use_oracle_context=True)
     assert float(torch.max(torch.abs(net_a.w - torch.flip(net_rev.w, dims=[0]))).item()) == 0.0
     assert float(np.max(np.abs(net_a.ro_W - net_rev.ro_W[::-1]))) == 0.0
+
+
+def test_phase5_remediation_opt_in_defaults_preserve_original():
+    """Default Phase5Config fields keep all remediation flags off (bit-identical to original U0..U6)."""
+    cfg = Phase5Config(name="U3_DefaultCheck", precision_mode="cpu_float64")
+    assert cfg.readout_center is False
+    assert cfg.readout_scale is False
+    assert cfg.readout_bias_l2 == 0.0
+    assert cfg.dendritic_mode == "linear"
+    assert cfg.temporal_feature_mode == "peak_only"
+    assert cfg.routing_init_std == 0.0
+    assert cfg.routing_grad_mode == "default"
+    net = Phase5TransferNetwork(cfg, model_init_seed=601)
+    assert net.feat_dim == 16
+    assert net.accounting().stored_trainable_params == 42
+    assert net.accounting().functional_dof == 25
+    assert net.accounting().extra_state_scalars == 32
+
+
+def test_phase5_remediation_scalar_vs_batched_parity():
+    """Scalar and batched paths agree on opt-in remediation flags (centering, scaling, 2W, dCaAP, routing)."""
+    from unified_neuron_synapse.network.phase5_transfer_batched import BatchedPhase5TransferNetwork
+
+    cfg = Phase5Config(
+        name="U6_Remed_Parity",
+        routing_mode="learned",
+        readout_mode="H3_branch_specific",
+        num_dendrites=4,
+        area_conserved=True,
+        precision_mode="cpu_float64",
+        lr_readout=0.02,
+        readout_center=True,
+        readout_scale=True,
+        readout_bias_l2=0.01,
+        dendritic_mode="gidon_dcaap",
+        temporal_feature_mode="two_window_dend",
+        routing_init_std=0.25,
+        routing_grad_mode="combined",
+    )
+    sb = SeedBundle.from_sweep_seed(601)
+    ds = generate_pair_dataset("P1_NonlinearXOR_TemporalShift", sb, n_train_a=4, n_test_a=4, n_train_b=4, n_test_b=4)
+
+    s_net = Phase5TransferNetwork(cfg, sb.model_init_seed)
+    b_net = BatchedPhase5TransferNetwork(cfg, [sb.model_init_seed])
+
+    assert s_net.feat_dim == 24
+    assert np.allclose(s_net.routing_logits, b_net.routing_logits[0], atol=0.0)
+
+    for ex in ds["train_a"]:
+        rs = s_net.run_trial(ex, learn=True, freeze_shared=False, use_oracle_context=True)
+        rb = b_net.run_trial_batch([ex], learn=True, freeze_shared=False, use_oracle_context=True)[0]
+        assert rs["pred"] == rb["pred"]
+
+    assert np.allclose(s_net.ro_W, b_net.ro_W[0], atol=1e-11)
+    assert np.allclose(s_net.ro_b, b_net.ro_b[0], atol=1e-11)
+    assert np.allclose(s_net.routing_logits, b_net.routing_logits[0], atol=1e-11)
+    assert np.allclose(s_net.feat_ema_mean, b_net.feat_ema_mean[0], atol=1e-11)
+
+    ev_s = s_net.evaluate_trials(ds["test_a"], use_oracle_context=True)
+    ev_b = b_net.evaluate_trials_batch([ds["test_a"]], use_oracle_context=True)[0]
+    assert ev_s["acc"] == ev_b["acc"]

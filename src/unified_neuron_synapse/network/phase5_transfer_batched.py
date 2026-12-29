@@ -22,6 +22,7 @@ from unified_neuron_synapse.compartments.nonlinearities import dendritic_active_
 from unified_neuron_synapse.network.phase5_transfer import (
     CHECKPOINTS,
     DT_MS,
+    DURATION_MS,
     NUM_CHANNELS,
     Phase5Accounting,
     Phase5Config,
@@ -157,7 +158,9 @@ class BatchedPhase5TransferNetwork:
 
         # Learned routing logits [B, NUM_CHANNELS, K]
         if config.routing_mode == "learned":
-            self.routing_logits: Optional[np.ndarray] = np.zeros((self.B, NUM_CHANNELS, self.K), dtype=np.float64)
+            self.routing_logits: Optional[np.ndarray] = np.stack(
+                [r._init_routing_logits.copy() for r in ref_nets], axis=0
+            )
             self._init_routing_logits: Optional[np.ndarray] = self.routing_logits.copy()
         else:
             self.routing_logits = None
@@ -181,6 +184,9 @@ class BatchedPhase5TransferNetwork:
         self.context_state = np.full((self.B, self.num_contexts), 1.0 / self.num_contexts, dtype=np.float64)
         self.context_prototypes = np.zeros((self.B, self.num_contexts, self.sig_dim), dtype=np.float64)
         self.context_counts = np.zeros((self.B, self.num_contexts), dtype=np.float64)
+        self.feat_ema_mean = np.zeros((self.B, max(1, self.feat_dim)), dtype=np.float64)
+        self.feat_ema_var = np.ones((self.B, max(1, self.feat_dim)), dtype=np.float64)
+        self.feat_seen = np.zeros((self.B,), dtype=np.int64)
 
         # Allocate dynamic trial state tensors on device
         self.reset_trial_state()
@@ -237,6 +243,9 @@ class BatchedPhase5TransferNetwork:
         self.context_state[idxs] = 1.0 / self.num_contexts
         self.context_prototypes[idxs] = 0.0
         self.context_counts[idxs] = 0.0
+        self.feat_ema_mean[idxs] = 0.0
+        self.feat_ema_var[idxs] = 1.0
+        self.feat_seen[idxs] = 0
 
     def routing_distribution(self) -> np.ndarray:
         """Return [B, NUM_CHANNELS, K] routing probability matrices."""
@@ -326,15 +335,52 @@ class BatchedPhase5TransferNetwork:
         late_counts: np.ndarray,
         v_soma_max: np.ndarray,
         v_dend_max: np.ndarray,
+        *,
+        t_peak_dend: Optional[np.ndarray] = None,
+        dur_m55: Optional[np.ndarray] = None,
+        integ_dend: Optional[np.ndarray] = None,
+        v_dend_early: Optional[np.ndarray] = None,
+        v_dend_late: Optional[np.ndarray] = None,
     ) -> np.ndarray:
         c_norm = counts / 5.0
         vs_norm = (v_soma_max + 70.0) / 30.0
         if self.cfg.readout_mode == "H3_shared_linear":
             return np.concatenate([c_norm, vs_norm]).astype(np.float64)
-        vd_norm = ((v_dend_max + 70.0) / 30.0).reshape(-1)
+        mode = self.cfg.temporal_feature_mode
+        if mode == "peak_only":
+            vd_feat = ((v_dend_max + 70.0) / 30.0).reshape(-1)
+        elif mode == "time_to_peak" and t_peak_dend is not None:
+            vd_feat = (t_peak_dend / DURATION_MS).reshape(-1)
+        elif mode == "duration_m55" and dur_m55 is not None:
+            vd_feat = (dur_m55 / DURATION_MS).reshape(-1)
+        elif mode == "integrated" and integ_dend is not None:
+            vd_feat = integ_dend.reshape(-1)
+        elif mode == "two_window_dend" and v_dend_early is not None and v_dend_late is not None:
+            ve = ((v_dend_early + 70.0) / 30.0).reshape(-1)
+            vl = ((v_dend_late + 70.0) / 30.0).reshape(-1)
+            vd_feat = np.concatenate([ve, vl])
+        else:
+            vd_feat = ((v_dend_max + 70.0) / 30.0).reshape(-1)
         e_norm = early_counts / 5.0
         l_norm = late_counts / 5.0
-        return np.concatenate([c_norm, vs_norm, vd_norm, e_norm, l_norm]).astype(np.float64)
+        return np.concatenate([c_norm, vs_norm, vd_feat, e_norm, l_norm]).astype(np.float64)
+
+    def _transform_readout_features_member(self, b: int, feat: np.ndarray, *, learn: bool) -> np.ndarray:
+        if not (self.cfg.readout_center or self.cfg.readout_scale):
+            return feat
+        if learn:
+            self.feat_seen[b] += 1
+            alpha = max(self.cfg.readout_ema_alpha, 1.0 / float(self.feat_seen[b]))
+            delta = feat - self.feat_ema_mean[b]
+            self.feat_ema_mean[b] = self.feat_ema_mean[b] + alpha * delta
+            if self.feat_seen[b] > 1:
+                self.feat_ema_var[b] = (1.0 - alpha) * self.feat_ema_var[b] + alpha * (delta ** 2)
+        out = feat
+        if self.cfg.readout_center:
+            out = out - self.feat_ema_mean[b]
+        if self.cfg.readout_scale:
+            out = out / np.sqrt(np.maximum(self.feat_ema_var[b], 1e-4))
+        return out
 
     def _solve_star_schur(
         self,
@@ -614,6 +660,13 @@ class BatchedPhase5TransferNetwork:
         c_late = torch.zeros((B, self.num_out), dtype=td, device=dev)
         v_s_max = torch.full((B, self.num_out), -1e9, dtype=td, device=dev)
         v_d_max = torch.full((B, self.num_out, self.K), -1e9, dtype=td, device=dev)
+        need_temp = self.cfg.temporal_feature_mode != "peak_only"
+        split35 = int(round(35.0 / DT_MS))
+        t_peak_d = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
+        dur_m55_d = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
+        integ_d = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
+        vd_early_d = torch.full((B, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
+        vd_late_d = torch.full((B, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
         p_peak = torch.zeros((B, self.E), dtype=td, device=dev)
 
         if record_traces:
@@ -711,7 +764,17 @@ class BatchedPhase5TransferNetwork:
             else:
                 c_late = c_late + spk_f
             v_s_max = torch.maximum(v_s_max, self.v_out[:, :, self.soma_idx])
-            v_d_max = torch.maximum(v_d_max, self.v_out[:, :, : self.K])
+            vd_cur = self.v_out[:, :, : self.K]
+            if need_temp:
+                better = vd_cur > v_d_max
+                t_peak_d = torch.where(better, torch.full_like(t_peak_d, float(t_idx) * DT_MS), t_peak_d)
+                dur_m55_d = dur_m55_d + (vd_cur > -55.0).to(td) * DT_MS
+                integ_d = integ_d + torch.clamp(vd_cur + 71.0, min=0.0) * (DT_MS / 1000.0)
+                if t_idx < split35:
+                    vd_early_d = torch.maximum(vd_early_d, vd_cur)
+                else:
+                    vd_late_d = torch.maximum(vd_late_d, vd_cur)
+            v_d_max = torch.maximum(v_d_max, vd_cur)
 
             # --- STEP 3a: Presynaptic STP release & delayed enqueue ---
             pre_spiked = crossed_in[:, self.edge_pre_ch]  # [B, E]
@@ -760,6 +823,11 @@ class BatchedPhase5TransferNetwork:
         counts_np = early_np + late_np
         v_s_max_np = v_s_max.detach().cpu().numpy()
         v_d_max_np = v_d_max.detach().cpu().numpy()
+        t_peak_np = t_peak_d.detach().cpu().numpy() if need_temp else None
+        dur_m55_np = dur_m55_d.detach().cpu().numpy() if need_temp else None
+        integ_np = integ_d.detach().cpu().numpy() if need_temp else None
+        vd_early_np = vd_early_d.detach().cpu().numpy() if need_temp else None
+        vd_late_np = vd_late_d.detach().cpu().numpy() if need_temp else None
         e_np = self.e.detach().cpu().numpy()
         p_peak_np = p_peak.detach().cpu().numpy()
         w_np = self.w.detach().cpu().numpy()
@@ -789,18 +857,30 @@ class BatchedPhase5TransferNetwork:
                 else:
                     pred = int(np.argmax(counts_np[b, :2]))
             elif self.cfg.readout_mode in ("H3_shared_linear", "H3_branch_concat"):
-                feat = self._build_readout_features_member(
-                    counts_np[b], early_np[b], late_np[b], v_s_max_np[b], v_d_max_np[b]
+                raw_feat = self._build_readout_features_member(
+                    counts_np[b], early_np[b], late_np[b], v_s_max_np[b], v_d_max_np[b],
+                    t_peak_dend=t_peak_np[b] if need_temp else None,
+                    dur_m55=dur_m55_np[b] if need_temp else None,
+                    integ_dend=integ_np[b] if need_temp else None,
+                    v_dend_early=vd_early_np[b] if need_temp else None,
+                    v_dend_late=vd_late_np[b] if need_temp else None,
                 )
+                feat = self._transform_readout_features_member(b, raw_feat, learn=learn_flags[b])
                 logits = self.ro_W[b] @ feat + self.ro_b[b]
                 z = logits - np.max(logits)
                 ev = np.exp(z)
                 probs = ev / np.sum(ev)
                 pred = int(np.argmax(logits))
             elif self.cfg.readout_mode == "H3_branch_specific":
-                feat = self._build_readout_features_member(
-                    counts_np[b], early_np[b], late_np[b], v_s_max_np[b], v_d_max_np[b]
+                raw_feat = self._build_readout_features_member(
+                    counts_np[b], early_np[b], late_np[b], v_s_max_np[b], v_d_max_np[b],
+                    t_peak_dend=t_peak_np[b] if need_temp else None,
+                    dur_m55=dur_m55_np[b] if need_temp else None,
+                    integ_dend=integ_np[b] if need_temp else None,
+                    v_dend_early=vd_early_np[b] if need_temp else None,
+                    v_dend_late=vd_late_np[b] if need_temp else None,
                 )
+                feat = self._transform_readout_features_member(b, raw_feat, learn=learn_flags[b])
                 logits = np.zeros((2,), dtype=np.float64)
                 for m in range(self.num_contexts):
                     logits += c_vec[m] * (self.ro_W[b, m] @ feat + self.ro_b[b, m])
@@ -845,30 +925,60 @@ class BatchedPhase5TransferNetwork:
                     y_oh[y] = 1.0
                     err = probs - y_oh
                     lr = self.cfg.lr_readout
+                    if self.cfg.readout_scale:
+                        lr = lr / (1.0 + float(np.dot(feat, feat)) / max(1.0, float(len(feat))))
                     l2 = self.cfg.l2_readout
+                    bl2 = self.cfg.readout_bias_l2
                     if self.cfg.readout_mode == "H3_branch_specific":
                         for m in range(self.num_contexts):
                             cm = float(c_vec[m])
                             if cm > 1e-6:
                                 self.ro_W[b, m] -= lr * (cm * np.outer(err, feat) + l2 * self.ro_W[b, m])
-                                self.ro_b[b, m] -= lr * (cm * err)
+                                self.ro_b[b, m] -= lr * (cm * err + bl2 * self.ro_b[b, m])
                         np.clip(self.ro_W[b], -5.0, 5.0, out=self.ro_W[b])
                         np.clip(self.ro_b[b], -5.0, 5.0, out=self.ro_b[b])
                     else:
                         self.ro_W[b] -= lr * (np.outer(err, feat) + l2 * self.ro_W[b])
-                        self.ro_b[b] -= lr * err
+                        self.ro_b[b] -= lr * (err + bl2 * self.ro_b[b])
                         np.clip(self.ro_W[b], -5.0, 5.0, out=self.ro_W[b])
                         np.clip(self.ro_b[b], -5.0, 5.0, out=self.ro_b[b])
 
-                # 3) Online task-agnostic learned routing update (Q8)
+                # 3) Online task-agnostic learned routing update (Q8 / WP3)
                 if self.routing_logits is not None and (not freeze_flags[b]):
                     reward = 1.0 if pred == y else -1.0
                     ch_act = ex.spikes.sum(axis=0)
                     ch_act = ch_act / max(1.0, float(np.max(ch_act)))
-                    branch_act = np.mean((v_d_max_np[b] + 70.0) / 30.0, axis=0)
-                    branch_act = branch_act - float(np.mean(branch_act))
-                    grad = np.outer(ch_act, branch_act)
-                    self.routing_logits[b] += self.cfg.lr_routing * reward * grad - 1e-3 * self.routing_logits[b]
+                    branch_raw = np.mean((v_d_max_np[b] + 70.0) / 30.0, axis=0)
+                    branch_c = branch_raw - float(np.mean(branch_raw))
+                    rmode = self.cfg.routing_grad_mode
+                    if rmode == "default":
+                        grad = np.outer(ch_act, branch_c)
+                        self.routing_logits[b] += self.cfg.lr_routing * reward * grad - 1e-3 * self.routing_logits[b]
+                    elif rmode == "input_dependent":
+                        b_z = branch_c / (float(np.std(branch_c)) + 1e-3)
+                        grad = np.outer(ch_act, b_z)
+                        self.routing_logits[b] += self.cfg.lr_routing * reward * grad - 1e-3 * self.routing_logits[b]
+                    elif rmode == "competitive_wta":
+                        b_z = branch_c / (float(np.std(branch_c)) + 1e-3)
+                        eb = np.exp((b_z - np.max(b_z)) / 0.5)
+                        wta = eb / np.sum(eb) - (1.0 / self.K)
+                        grad = np.outer(ch_act, wta)
+                        self.routing_logits[b] += self.cfg.lr_routing * reward * grad - 1e-3 * self.routing_logits[b]
+                    elif rmode == "corr_hebbian":
+                        rp = self.routing_distribution()[b]
+                        b_z = branch_c / (float(np.std(branch_c)) + 1e-3)
+                        grad = np.outer(ch_act, b_z) * rp
+                        grad = grad - np.mean(grad, axis=0, keepdims=True)
+                        self.routing_logits[b] += self.cfg.lr_routing * grad - 1e-3 * self.routing_logits[b]
+                    elif rmode == "combined":
+                        b_z = branch_c / (float(np.std(branch_c)) + 1e-3)
+                        eb = np.exp((b_z - np.max(b_z)) / 0.5)
+                        wta = eb / np.sum(eb) - (1.0 / self.K)
+                        ch_c = ch_act - float(np.mean(ch_act))
+                        grad = np.outer(ch_c, wta)
+                        grad = grad - np.mean(grad, axis=0, keepdims=True)
+                        r_eff = 1.0 if pred == y else -0.25
+                        self.routing_logits[b] += self.cfg.lr_routing * (0.5 * grad + 0.5 * r_eff * np.outer(ch_act, wta)) - 2e-3 * self.routing_logits[b]
                     np.clip(self.routing_logits[b], -3.0, 3.0, out=self.routing_logits[b])
 
             rec: Dict[str, Any] = {
@@ -974,6 +1084,13 @@ class BatchedPhase5TransferNetwork:
         c_late = torch.zeros((M, self.num_out), dtype=td, device=dev)
         v_s_max = torch.full((M, self.num_out), -1e9, dtype=td, device=dev)
         v_d_max = torch.full((M, self.num_out, self.K), -1e9, dtype=td, device=dev)
+        need_temp = self.cfg.temporal_feature_mode != "peak_only"
+        split35 = int(round(35.0 / DT_MS))
+        t_peak_d = torch.zeros((M, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
+        dur_m55_d = torch.zeros((M, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
+        integ_d = torch.zeros((M, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
+        vd_early_d = torch.full((M, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
+        vd_late_d = torch.full((M, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
 
         t_cur = 0.0
         for t_idx in range(T):
@@ -1048,7 +1165,17 @@ class BatchedPhase5TransferNetwork:
             else:
                 c_late = c_late + spk_f
             v_s_max = torch.maximum(v_s_max, v_out[:, :, self.soma_idx])
-            v_d_max = torch.maximum(v_d_max, v_out[:, :, : self.K])
+            vd_cur = v_out[:, :, : self.K]
+            if need_temp:
+                better = vd_cur > v_d_max
+                t_peak_d = torch.where(better, torch.full_like(t_peak_d, float(t_idx) * DT_MS), t_peak_d)
+                dur_m55_d = dur_m55_d + (vd_cur > -55.0).to(td) * DT_MS
+                integ_d = integ_d + torch.clamp(vd_cur + 71.0, min=0.0) * (DT_MS / 1000.0)
+                if t_idx < split35:
+                    vd_early_d = torch.maximum(vd_early_d, vd_cur)
+                else:
+                    vd_late_d = torch.maximum(vd_late_d, vd_cur)
+            v_d_max = torch.maximum(v_d_max, vd_cur)
 
             pre_spiked = crossed_in[:, self.edge_pre_ch]
             t_pre_emit = t_emit_in[:, self.edge_pre_ch]
@@ -1076,7 +1203,16 @@ class BatchedPhase5TransferNetwork:
 
         early_np = c_early.detach().cpu().numpy()
         late_np = c_late.detach().cpu().numpy()
-        return early_np, late_np, early_np + late_np, v_s_max.detach().cpu().numpy(), v_d_max.detach().cpu().numpy()
+        extra = None
+        if need_temp:
+            extra = (
+                t_peak_d.detach().cpu().numpy(),
+                dur_m55_d.detach().cpu().numpy(),
+                integ_d.detach().cpu().numpy(),
+                vd_early_d.detach().cpu().numpy(),
+                vd_late_d.detach().cpu().numpy(),
+            )
+        return early_np, late_np, early_np + late_np, v_s_max.detach().cpu().numpy(), v_d_max.detach().cpu().numpy(), extra
 
     def evaluate_trials_batch(
         self,
@@ -1120,10 +1256,16 @@ class BatchedPhase5TransferNetwork:
         counts_all = np.empty((total_pairs, self.num_out), dtype=np.float64)
         vs_all = np.empty((total_pairs, self.num_out), dtype=np.float64)
         vd_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64)
+        need_temp = self.cfg.temporal_feature_mode != "peak_only"
+        tp_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
+        dur_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
+        int_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
+        vde_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
+        vdl_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
 
         for start in range(0, total_pairs, eval_chunk_size):
             end = min(total_pairs, start + eval_chunk_size)
-            e_c, l_c, cnt_c, vs_c, vd_c = self._forward_eval_chunk(
+            e_c, l_c, cnt_c, vs_c, vd_c, extra = self._forward_eval_chunk(
                 flat_members[start:end], flat_exs[start:end]
             )
             early_all[start:end] = e_c
@@ -1131,6 +1273,12 @@ class BatchedPhase5TransferNetwork:
             counts_all[start:end] = cnt_c
             vs_all[start:end] = vs_c
             vd_all[start:end] = vd_c
+            if need_temp and extra is not None:
+                tp_all[start:end] = extra[0]
+                dur_all[start:end] = extra[1]
+                int_all[start:end] = extra[2]
+                vde_all[start:end] = extra[3]
+                vdl_all[start:end] = extra[4]
 
         # Apply exact sequential context inference + readout prediction per member
         correct = np.zeros((self.B,), dtype=np.int64)
@@ -1156,15 +1304,27 @@ class BatchedPhase5TransferNetwork:
                     else:
                         pred = int(np.argmax(counts_all[idx, :2]))
                 elif self.cfg.readout_mode in ("H3_shared_linear", "H3_branch_concat"):
-                    feat = self._build_readout_features_member(
-                        counts_all[idx], early_all[idx], late_all[idx], vs_all[idx], vd_all[idx]
+                    raw_feat = self._build_readout_features_member(
+                        counts_all[idx], early_all[idx], late_all[idx], vs_all[idx], vd_all[idx],
+                        t_peak_dend=tp_all[idx] if need_temp else None,
+                        dur_m55=dur_all[idx] if need_temp else None,
+                        integ_dend=int_all[idx] if need_temp else None,
+                        v_dend_early=vde_all[idx] if need_temp else None,
+                        v_dend_late=vdl_all[idx] if need_temp else None,
                     )
+                    feat = self._transform_readout_features_member(b, raw_feat, learn=False)
                     logits = self.ro_W[b] @ feat + self.ro_b[b]
                     pred = int(np.argmax(logits))
                 elif self.cfg.readout_mode == "H3_branch_specific":
-                    feat = self._build_readout_features_member(
-                        counts_all[idx], early_all[idx], late_all[idx], vs_all[idx], vd_all[idx]
+                    raw_feat = self._build_readout_features_member(
+                        counts_all[idx], early_all[idx], late_all[idx], vs_all[idx], vd_all[idx],
+                        t_peak_dend=tp_all[idx] if need_temp else None,
+                        dur_m55=dur_all[idx] if need_temp else None,
+                        integ_dend=int_all[idx] if need_temp else None,
+                        v_dend_early=vde_all[idx] if need_temp else None,
+                        v_dend_late=vdl_all[idx] if need_temp else None,
                     )
+                    feat = self._transform_readout_features_member(b, raw_feat, learn=False)
                     logits = np.zeros((2,), dtype=np.float64)
                     for m in range(self.num_contexts):
                         logits += c_vec[m] * (self.ro_W[b, m] @ feat + self.ro_b[b, m])
