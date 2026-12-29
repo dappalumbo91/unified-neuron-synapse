@@ -38,7 +38,7 @@ For standard sweep seed `s`, the deterministic mapping is `model_init_seed = s`,
 
 ## 3. Task Suite (Nonlinear, Temporally Dependent, and Context-Dependent Transfer Pairs)
 
-All tasks share the unified 4-channel spike-train interface (`dt = 0.25 ms`, `duration_ms = 120.0`, `480` steps) so UAN variants and conventional baselines receive identical raw temporal inputs.
+All tasks share the unified 4-channel spike-train interface (`dt = 0.5 ms`, `duration_ms = 80.0`, `160` steps, matching the verified Phase 1–4B `SolverConfig(dt_ms=0.5)`) so UAN variants and conventional baselines receive identical raw temporal inputs.
 
 ### 3.1 Pair 1 — `P1_NonlinearXOR_TemporalShift` (Nonlinear Coincidence Reuse)
 - **Why:** Every channel `(0, 1, 2, 3)` has identical marginal firing rate in Class 0 and Class 1. A linear classifier over total channel spike counts has a mathematical 50% chance ceiling.
@@ -46,7 +46,7 @@ All tasks share the unified 4-channel spike-train interface (`dt = 0.25 ms`, `du
   - Class 0: co-active pair `(0, 1)` OR `(2, 3)` firing at `120 Hz` in `[10, 40] ms` (`5 Hz` background on inactive channels).
   - Class 1: co-active pair `(0, 2)` OR `(1, 3)` firing at `120 Hz` in `[10, 40] ms` (`5 Hz` background on inactive channels).
 - **Target Task B (`xor_pair_delayed_noisy`):**
-  - Same pairwise coincidence structure (`(0, 1) | (2, 3)` vs `(0, 2) | (1, 3)`), shifted to `[30, 60] ms` with elevated background noise (`12 Hz`) and `2.0 ms` Gaussian spike-time jitter.
+  - Same pairwise coincidence structure (`(0, 1) | (2, 3)` vs `(0, 2) | (1, 3)`), shifted to `[35, 65] ms` with elevated background noise (`12 Hz`) and `2.0 ms` Gaussian spike-time jitter.
 - **Reuse hypothesis:** Pairwise dendritic coincidence and branch-aware readout representations learned on Task A transfer forward to the delayed, noisier Task B.
 
 ### 3.2 Pair 2 — `P2_Cap7_PartialConflict_Reuse` (Context-Dependent Partial Conflict; T5 & T6)
@@ -71,7 +71,7 @@ All tasks share the unified 4-channel spike-train interface (`dt = 0.25 ms`, `du
 ## 4. Experimental Conditions (Aligned with T1–T6 and Q3, Q5–Q9)
 
 ### 4.1 Transfer Controls (per architecture and task pair)
-1. **`A_to_B` (Forward Transfer; T1/T2):** Train on Source Task A (`60` trials), evaluate A (`40` trials), then train on Target Task B (`60` trials) with held-out B evaluation checkpoints at `t in {0, 10, 20, 30, 40, 50, 60}`, then re-evaluate A (`40` trials) for retention.
+1. **`A_to_B` (Forward Transfer; T1/T2):** Train on Source Task A (`60` trials), evaluate A (`40` trials), then train on Target Task B (`60` trials) with held-out B evaluation checkpoints at `t in {0, 20, 40, 60}`, then re-evaluate A (`40` trials) for retention.
 2. **`B_from_scratch` (Scratch Control; T2):** Identical architecture initialized with the same `model_init_seed`, trained only on Task B (`60` trials) with identical data, order, and checkpoints.
 3. **`A_to_B_reset` (Representation-Reset Control; Q3):** Train on Task A, then explicitly reset/disable the learned A representations (synaptic weights, eligibility, consolidation anchors, learned routing gates, and trained readout weights reset to initial values) before training on Task B. Verifies that any `A_to_B` advantage arises from learned representations rather than simulator or RNG state.
 4. **`A_to_B_frozen_shared` (Frozen-Shared Diagnostic; T3):** Train on Task A, freeze shared synaptic weights, and train only the readout head on Task B. Measures representation reuse fraction without synaptic retraining.
@@ -104,7 +104,7 @@ All baselines receive the exact same train/test trials, data splits, and trial e
 1. **`Baseline_Linear_Count_8p`:** `nn.Linear(4, 2, bias=False)` over per-channel spike counts (`8` stored params, `4` functional DoF for binary decision boundary).
 2. **`Baseline_Linear_TwoWindow_16p`:** `nn.Linear(8, 2, bias=False)` over early `[0, 35) ms` and late `[35, 120] ms` per-channel spike counts (`16` stored params, `8` functional DoF).
 3. **`Baseline_MLP_TwoWindow`:** `Linear(8, 8) -> ReLU -> Linear(8, 2)` (`8*8 + 8 + 8*2 + 2 = 90` stored params; `81` functional DoF after binary output-difference reduction).
-4. **`Baseline_GRU_MeanPool_Audited`:** Single-layer `GRU(4, 8)` over 24 temporal bins (`5 ms` each) with mean pooling over time + `Linear(8, 2)` (`354` stored params; audited mean-pool architecture per Phase 4).
+4. **`Baseline_GRU_MeanPool_Audited`:** Single-layer `GRU(4, 8)` over 16 temporal bins (`5 ms` each) with mean pooling over time + `Linear(8, 2)` (`354` stored params; audited mean-pool architecture per Phase 4).
 
 Baselines are evaluated under the exact same `A_to_B`, `B_from_scratch`, `A_to_B_reset`, and `A_to_B_frozen_shared` protocols using predeclared hyperparameters: `Adam(lr=1e-2)`, `50` full-batch epochs per checkpoint, `float32`, deterministic seed.
 
@@ -113,7 +113,7 @@ Baselines are evaluated under the exact same `A_to_B`, `B_from_scratch`, `A_to_B
 ## 5. Predeclared Budgets, Hyperparameters, and Stopping Rules
 
 - **Trial budgets:** `N_train_A = 60`, `N_test_A = 40`, `N_train_B = 60`, `N_test_B = 40` (balanced 50/50 classes).
-- **Learning-curve checkpoints (Target Task B):** `t in {0, 10, 20, 30, 40, 50, 60}` training trials.
+- **Learning-curve checkpoints (Target Task B):** `t in {0, 20, 40, 60}` training trials.
 - **Stopping rule:** Fixed trial budget (`60` online trials for UAN; `50` epochs on the `t` available trials for conventional baselines). No early stopping on test or confirmation data.
 - **UAN online learning:** One-pass online A5 three-factor STDP (`eta = 0.05` default) + online delta-rule readout (`lr_readout = 0.05`, L2 decay `1e-3`, bounded weights `[-5, 5]`) + online learned routing (`lr_route = 0.05`, softmax temperature `1.0`) in `float64`.
 - **Precision policy (Q9):**
@@ -126,9 +126,9 @@ Baselines are evaluated under the exact same `A_to_B`, `B_from_scratch`, `A_to_B
 ## 6. Metrics and Learning-Curve Threshold Method
 
 For every candidate, baseline, task pair, and seed:
-- **Target learning curve:** `Acc_B(t)` at `t in {0, 10, 20, 30, 40, 50, 60}`.
-- **Area Under Learning Curve (`AULC_B`):** Mean of `Acc_B(t)` over `t in {10, 20, 30, 40, 50, 60}`.
-- **Examples to threshold (`E_tau`):** Smallest `t in {10, 20, 30, 40, 50, 60}` such that `Acc_B(t) >= tau` and `Acc_B(60) >= tau`, reported at `tau = 0.70` and `tau = 0.80` (recorded as `null` / censored if not reached).
+- **Target learning curve:** `Acc_B(t)` at `t in {0, 20, 40, 60}`.
+- **Area Under Learning Curve (`AULC_B`):** Mean of `Acc_B(t)` over `t in {20, 40, 60}`.
+- **Examples to threshold (`E_tau`):** Smallest `t in {20, 40, 60}` such that `Acc_B(t) >= tau` and `Acc_B(60) >= tau`, reported at `tau = 0.70` and `tau = 0.80` (recorded as `null` / censored if not reached).
 - **Forward transfer:** `Delta_B_final = Acc_B(A->B) - Acc_B(B_scratch)`, `Delta_AULC = AULC_B(A->B) - AULC_B(B_scratch)`, and `Delta_E_tau = E_tau(B_scratch) - E_tau(A->B)`.
 - **Representation-reset check:** `Delta_vs_Reset = AULC_B(A->B) - AULC_B(A->B_reset)`.
 - **Source retention & backward transfer:** `Acc_A_before`, `Acc_A_after`, `Forgetting = Acc_A_before - Acc_A_after`.
