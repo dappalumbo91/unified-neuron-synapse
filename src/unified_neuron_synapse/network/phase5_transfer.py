@@ -63,7 +63,15 @@ DT_MS = 0.5
 DURATION_MS = 80.0
 NUM_STEPS = int(round(DURATION_MS / DT_MS))  # 160
 NUM_CHANNELS = 4
+RoutingConsolidationMode = Literal["none", "stc_tag_capture"]
 CHECKPOINTS = (0, 20, 40, 60)
+LADDER_CHECKPOINTS: Tuple[int, ...] = (0, 2, 4, 6, 8, 10, 12, 20, 30, 40, 60)
+LADDER_BUDGETS: Dict[str, Tuple[int, int, int]] = {
+    "very_limited": (2, 4, 6),
+    "limited": (4, 8, 12),
+    "moderate": (10, 20, 30),
+    "full": (20, 40, 60),
+}
 
 
 @dataclass(frozen=True)
@@ -261,6 +269,12 @@ class Phase5Config:
     temporal_feature_mode: TemporalFeatureMode = "peak_only"
     routing_init_std: float = 0.0
     routing_grad_mode: RoutingGradMode = "default"
+    # Opt-in Phase 5C flags (defaults preserve Phase 5 bit-identically)
+    routing_context_gating: bool = False
+    routing_ctx_split: float = 0.5
+    routing_consolidation_mode: RoutingConsolidationMode = "none"
+    routing_cons_lambda: float = 0.08
+    routing_cons_damp: float = 0.65
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -387,6 +401,29 @@ class Phase5TransferNetwork:
             self.routing_logits = None
             self._init_routing_logits = None
 
+        # Phase 5C opt-in context-gated routing modulation & STC consolidation state
+        if self.routing_logits is not None and config.routing_context_gating:
+            self.ctx_routing_logits: Optional[np.ndarray] = np.zeros(
+                (self.num_contexts, NUM_CHANNELS, self.K), dtype=np.float64
+            )
+            self._init_ctx_routing_logits: Optional[np.ndarray] = self.ctx_routing_logits.copy()
+        else:
+            self.ctx_routing_logits = None
+            self._init_ctx_routing_logits = None
+
+        if self.routing_logits is not None and config.routing_consolidation_mode != "none":
+            self.routing_importance: Optional[np.ndarray] = np.zeros((NUM_CHANNELS, self.K), dtype=np.float64)
+            self.routing_anchor: Optional[np.ndarray] = None
+            self.routing_omega: Optional[np.ndarray] = None
+            self.ctx_routing_anchor: Optional[np.ndarray] = None
+            self.routing_consolidated: bool = False
+        else:
+            self.routing_importance = None
+            self.routing_anchor = None
+            self.routing_omega = None
+            self.ctx_routing_anchor = None
+            self.routing_consolidated = False
+
         # Readout feature dimension per output neuron:
         # H3_shared_linear: [spike_count, v_soma_norm] -> 2 per neuron
         # H3_branch_concat / H3_branch_specific: [spike_count, v_soma_norm, v_dend_0..K-1_norm, early, late] -> (4 + K) per neuron
@@ -459,11 +496,19 @@ class Phase5TransferNetwork:
 
         if self.routing_logits is not None:
             route_p = int(self.routing_logits.size)
-            # Softmax over K branches per channel has (K - 1) independent degrees of freedom per channel
             route_dof = int(NUM_CHANNELS * (self.K - 1))
+            if self.ctx_routing_logits is not None:
+                route_p += int(self.ctx_routing_logits.size)
+                route_dof += int(self.num_contexts * NUM_CHANNELS * (self.K - 1))
         else:
             route_p = 0
             route_dof = 0
+
+        cons_state = 0
+        if self.routing_importance is not None:
+            cons_state = int(2 * self.routing_importance.size)
+            if self.ctx_routing_logits is not None:
+                cons_state += int(self.ctx_routing_logits.size)
 
         stored = syn_p + ro_p + route_p
         func_dof = syn_p + ro_dof + route_dof
@@ -478,7 +523,7 @@ class Phase5TransferNetwork:
             directed_edges=core_acc.directed_edges,
             compartments=core_acc.total_compartments,
             context_state_scalars=ctx_scalars,
-            extra_state_scalars=ctx_scalars + route_p + (
+            extra_state_scalars=ctx_scalars + route_p + cons_state + (
                 (self.feat_dim if self.cfg.readout_center else 0)
                 + (self.feat_dim if self.cfg.readout_scale else 0)
             ),
@@ -491,6 +536,14 @@ class Phase5TransferNetwork:
         self.core.reset_trial_state()
         if self.routing_logits is not None and self._init_routing_logits is not None:
             self.routing_logits = self._init_routing_logits.copy()
+        if self.ctx_routing_logits is not None and self._init_ctx_routing_logits is not None:
+            self.ctx_routing_logits = self._init_ctx_routing_logits.copy()
+        if self.routing_importance is not None:
+            self.routing_importance.fill(0.0)
+            self.routing_anchor = None
+            self.routing_omega = None
+            self.ctx_routing_anchor = None
+            self.routing_consolidated = False
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W = self._init_ro_W.copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -502,10 +555,28 @@ class Phase5TransferNetwork:
         self.feat_ema_var.fill(1.0)
         self.feat_seen = 0
 
-    def routing_distribution(self) -> np.ndarray:
-        """Return (NUM_CHANNELS, K) routing probability matrix for telemetry."""
+    def consolidate_routing(self) -> None:
+        """Synaptic Tagging & Capture (STC) routing consolidation at task boundary."""
+        if self.routing_logits is None or self.cfg.routing_consolidation_mode == "none":
+            return
+        self.routing_anchor = self.routing_logits.copy()
+        if self.ctx_routing_logits is not None:
+            self.ctx_routing_anchor = self.ctx_routing_logits.copy()
+        imp = self.routing_importance if self.routing_importance is not None else np.zeros_like(self.routing_logits)
+        max_imp = float(np.max(imp))
+        if max_imp > 1e-12:
+            self.routing_omega = (imp / max_imp).astype(np.float64)
+        else:
+            self.routing_omega = np.zeros_like(self.routing_logits)
+        self.routing_consolidated = True
+
+    def routing_distribution(self, c_vec: Optional[np.ndarray] = None) -> np.ndarray:
+        """Return (NUM_CHANNELS, K) routing probability matrix (optionally context-gated)."""
         if self.routing_logits is not None:
-            z = self.routing_logits / max(1e-6, self.cfg.routing_temp)
+            z_raw = self.routing_logits
+            if self.ctx_routing_logits is not None and c_vec is not None:
+                z_raw = z_raw + np.tensordot(c_vec, self.ctx_routing_logits, axes=(0, 0))
+            z = z_raw / max(1e-6, self.cfg.routing_temp)
             z = z - np.max(z, axis=1, keepdims=True)
             e = np.exp(z)
             return e / np.sum(e, axis=1, keepdims=True)
@@ -654,8 +725,15 @@ class Phase5TransferNetwork:
         dev = self.device
         td = self.dtype
 
+        # If context-gated routing is enabled, infer distributed context state from input spikes before routing
+        pre_c_vec: Optional[np.ndarray] = None
+        pre_c_pred: Optional[int] = None
+        if self.ctx_routing_logits is not None:
+            oracle_ctx_pre = example.context_id if (use_oracle_context and example.context_id >= 0) else None
+            pre_c_vec, pre_c_pred = self.infer_context_state(example.spikes, oracle_context=oracle_ctx_pre)
+
         # Apply learned routing gains (if routing_mode == "learned") by scaling effective synaptic weight during forward pass
-        route_p = self.routing_distribution() if self.routing_logits is not None else None
+        route_p = self.routing_distribution(pre_c_vec) if self.routing_logits is not None else None
         saved_w: Optional[List[float]] = None
         if route_p is not None:
             saved_w = [float(s.w.item()) for s in net.synapses]
@@ -751,8 +829,11 @@ class Phase5TransferNetwork:
                 net.synapses[ei].set_weights(torch.tensor([w_orig], dtype=td, device=dev))
 
         # Context state (oracle or inferred)
-        oracle_ctx = example.context_id if (use_oracle_context and example.context_id >= 0) else None
-        c_vec, c_pred = self.infer_context_state(example.spikes, oracle_context=oracle_ctx)
+        if pre_c_vec is not None and pre_c_pred is not None:
+            c_vec, c_pred = pre_c_vec, pre_c_pred
+        else:
+            oracle_ctx = example.context_id if (use_oracle_context and example.context_id >= 0) else None
+            c_vec, c_pred = self.infer_context_state(example.spikes, oracle_context=oracle_ctx)
 
         # Readout prediction
         feat: Optional[np.ndarray] = None
@@ -889,7 +970,35 @@ class Phase5TransferNetwork:
                     grad = np.outer(ch_c, wta)
                     grad = grad - np.mean(grad, axis=0, keepdims=True)
                     r_eff = 1.0 if pred == y else -0.25
-                    self.routing_logits += self.cfg.lr_routing * (0.5 * grad + 0.5 * r_eff * np.outer(ch_act, wta)) - 2e-3 * self.routing_logits
+                    raw_step = self.cfg.lr_routing * (0.5 * grad + 0.5 * r_eff * np.outer(ch_act, wta))
+                    if self.ctx_routing_logits is None and self.cfg.routing_consolidation_mode == "none":
+                        self.routing_logits += raw_step - 2e-3 * self.routing_logits
+                    else:
+                        if self.routing_importance is not None and (not self.routing_consolidated) and pred == y:
+                            self.routing_importance += raw_step * raw_step
+                        split = float(self.cfg.routing_ctx_split) if self.ctx_routing_logits is not None else 0.0
+                        shared_step = (1.0 - split) * raw_step
+                        if self.routing_consolidated and self.routing_omega is not None and self.routing_anchor is not None:
+                            damp = 1.0 - float(self.cfg.routing_cons_damp) * self.routing_omega
+                            restore = float(self.cfg.routing_cons_lambda) * self.routing_omega * (
+                                self.routing_logits - self.routing_anchor
+                            )
+                            self.routing_logits += damp * shared_step - restore - 2e-3 * self.routing_logits
+                        else:
+                            self.routing_logits += shared_step - 2e-3 * self.routing_logits
+                        if self.ctx_routing_logits is not None:
+                            for m in range(self.num_contexts):
+                                cm = float(c_vec[m])
+                                if cm > 1e-6:
+                                    c_step = cm * split * raw_step
+                                    if self.routing_consolidated and self.routing_omega is not None and self.ctx_routing_anchor is not None:
+                                        c_restore = float(self.cfg.routing_cons_lambda) * self.routing_omega * (
+                                            self.ctx_routing_logits[m] - self.ctx_routing_anchor[m]
+                                        )
+                                        self.ctx_routing_logits[m] += c_step - c_restore - 2e-3 * self.ctx_routing_logits[m]
+                                    else:
+                                        self.ctx_routing_logits[m] += c_step - 2e-3 * self.ctx_routing_logits[m]
+                            np.clip(self.ctx_routing_logits, -3.0, 3.0, out=self.ctx_routing_logits)
                 np.clip(self.routing_logits, -3.0, 3.0, out=self.routing_logits)
 
         return {
@@ -1045,17 +1154,63 @@ def compute_examples_to_threshold(curve: Dict[int, float], tau: float) -> Option
     return None
 
 
-def compute_aulc(curve: Dict[int, float]) -> float:
-    vals = [curve[t] for t in (20, 40, 60)]
+def compute_aulc(curve: Dict[int, float], checkpoints: Tuple[int, ...] = (20, 40, 60)) -> float:
+    vals = [curve[t] for t in checkpoints]
     return float(np.mean(vals))
+
+
+def compute_routing_telemetry(
+    route_before: np.ndarray,
+    route_after_a: np.ndarray,
+    route_after_b: np.ndarray,
+) -> Dict[str, float]:
+    """Compute WP4 routing specialization, utilization, and stability metrics."""
+    def _row_ent(p: np.ndarray) -> float:
+        ps = np.clip(p, 1e-12, 1.0)
+        return float(np.mean(-np.sum(ps * np.log(ps), axis=1)))
+
+    def _util(p: np.ndarray) -> Tuple[float, int]:
+        marg = np.mean(p, axis=0)
+        ms = np.clip(marg, 1e-12, 1.0)
+        h_col = float(-np.sum(ms * np.log(ms)))
+        return float(np.exp(h_col)), int(np.sum(marg >= 0.10))
+
+    def _cos(a: np.ndarray, b: np.ndarray) -> float:
+        fa, fb = a.ravel(), b.ravel()
+        na, nb = float(np.linalg.norm(fa)), float(np.linalg.norm(fb))
+        if na < 1e-12 or nb < 1e-12:
+            return 1.0
+        return float(np.dot(fa, fb) / (na * nb))
+
+    eff_a, act_a = _util(route_after_a)
+    eff_b, act_b = _util(route_after_b)
+    top1_a = np.argmax(route_after_a, axis=1)
+    top1_b = np.argmax(route_after_b, axis=1)
+    return {
+        "entropy_after_a": _row_ent(route_after_a),
+        "entropy_after_b": _row_ent(route_after_b),
+        "max_concentration_after_a": float(np.mean(np.max(route_after_a, axis=1))),
+        "max_concentration_after_b": float(np.mean(np.max(route_after_b, axis=1))),
+        "effective_branches_after_a": eff_a,
+        "effective_branches_after_b": eff_b,
+        "active_branches_after_a": float(act_a),
+        "active_branches_after_b": float(act_b),
+        "init_l1_shift": float(np.mean(np.abs(route_after_a - route_before))),
+        "l1_shift_a_to_b": float(np.mean(np.abs(route_after_b - route_after_a))),
+        "cosine_stability_a_to_b": _cos(route_after_a, route_after_b),
+        "top1_preservation_a_to_b": float(np.mean(top1_a == top1_b)),
+    }
 
 
 def run_uan_transfer_seed(
     cfg: Phase5Config,
     pair_id: TaskPairId,
     seeds: SeedBundle,
+    ladder: bool = False,
 ) -> Dict[str, Any]:
     """Run A_to_B, B_from_scratch, A_to_B_reset, A_to_B_frozen_shared, and context suite for one seed."""
+    ckpts = LADDER_CHECKPOINTS if ladder else CHECKPOINTS
+    ladder_endpoints = {6, 12, 30, 60} if ladder else set()
     ds = generate_pair_dataset(pair_id, seeds)
     t_start = time.perf_counter()
 
@@ -1067,12 +1222,22 @@ def run_uan_transfer_seed(
         net_ab.run_trial(ex, learn=True, use_oracle_context=True)
     acc_a_before = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=True)["acc"]
     route_after_a = net_ab.routing_distribution().copy()
+    net_ab.consolidate_routing()
 
     curve_ab: Dict[int, float] = {0: net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
+    ladder_a_after: Dict[int, float] = {}
+    ladder_route_snap: Dict[int, np.ndarray] = {}
     for idx, ex in enumerate(ds["train_b"], start=1):
         net_ab.run_trial(ex, learn=True, use_oracle_context=True)
-        if idx in CHECKPOINTS:
+        if idx in ckpts:
+            saved_c = net_ab.context_state.copy()
             curve_ab[idx] = net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+            if idx in ladder_endpoints:
+                net_ab.context_state = saved_c.copy()
+                ladder_a_after[idx] = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=True)["acc"]
+                ladder_route_snap[idx] = net_ab.routing_distribution().copy()
+            if ladder:
+                net_ab.context_state = saved_c
 
     eval_a_after_oracle = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=True)
     eval_b_final_oracle = net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)
@@ -1090,8 +1255,11 @@ def run_uan_transfer_seed(
     curve_sc: Dict[int, float] = {0: net_sc.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
     for idx, ex in enumerate(ds["train_b"], start=1):
         net_sc.run_trial(ex, learn=True, use_oracle_context=True)
-        if idx in CHECKPOINTS:
+        if idx in ckpts:
+            saved_c = net_sc.context_state.copy()
             curve_sc[idx] = net_sc.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+            if ladder:
+                net_sc.context_state = saved_c
 
     # 3) A_to_B_reset (Q3 control)
     net_rs = Phase5TransferNetwork(cfg, model_init_seed=seeds.model_init_seed)
@@ -1101,18 +1269,25 @@ def run_uan_transfer_seed(
     curve_rs: Dict[int, float] = {0: net_rs.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
     for idx, ex in enumerate(ds["train_b"], start=1):
         net_rs.run_trial(ex, learn=True, use_oracle_context=True)
-        if idx in CHECKPOINTS:
+        if idx in ckpts:
+            saved_c = net_rs.context_state.copy()
             curve_rs[idx] = net_rs.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+            if ladder:
+                net_rs.context_state = saved_c
 
     # 4) A_to_B_frozen_shared (T3 diagnostic)
     net_fr = Phase5TransferNetwork(cfg, model_init_seed=seeds.model_init_seed)
     for ex in ds["train_a"]:
         net_fr.run_trial(ex, learn=True, use_oracle_context=True)
+    net_fr.consolidate_routing()
     curve_fr: Dict[int, float] = {0: net_fr.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
     for idx, ex in enumerate(ds["train_b"], start=1):
         net_fr.run_trial(ex, learn=True, freeze_shared=True, use_oracle_context=True)
-        if idx in CHECKPOINTS:
+        if idx in ckpts:
+            saved_c = net_fr.context_state.copy()
             curve_fr[idx] = net_fr.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]
+            if ladder:
+                net_fr.context_state = saved_c
 
     total_wall_s = time.perf_counter() - t_start
 
@@ -1167,11 +1342,33 @@ def run_uan_transfer_seed(
             "acc_transition": eval_transition["acc"],
             "context_id_acc_transition": eval_transition["context_id_acc"],
         },
-        "routing_metrics": {
-            "entropy_after_b": route_ent,
-            "l1_shift_a_to_b": route_shift_ab,
-            "init_l1_shift": float(np.mean(np.abs(route_after_a - route_before))),
-        },
+        "routing_metrics": compute_routing_telemetry(route_before, route_after_a, route_after_b),
+        **({
+            "ladder": {
+                tier: {
+                    "budget": int(t_pts[-1]),
+                    "checkpoints": list(t_pts),
+                    "aulc_ab": compute_aulc(curve_ab, t_pts),
+                    "aulc_scratch": compute_aulc(curve_sc, t_pts),
+                    "aulc_frozen_shared": compute_aulc(curve_fr, t_pts),
+                    "delta_aulc": compute_aulc(curve_ab, t_pts) - compute_aulc(curve_sc, t_pts),
+                    "delta_aulc_frozen_shared": compute_aulc(curve_fr, t_pts) - compute_aulc(curve_sc, t_pts),
+                    "acc_b_ab": curve_ab[t_pts[-1]],
+                    "acc_b_scratch": curve_sc[t_pts[-1]],
+                    "acc_b_frozen_shared": curve_fr[t_pts[-1]],
+                    "delta_b_final": curve_ab[t_pts[-1]] - curve_sc[t_pts[-1]],
+                    "acc_a_after": ladder_a_after[t_pts[-1]],
+                    "forgetting": acc_a_before - ladder_a_after[t_pts[-1]],
+                    "joint": 0.5 * (ladder_a_after[t_pts[-1]] + curve_ab[t_pts[-1]]),
+                    "negative_transfer": bool(
+                        (curve_ab[t_pts[-1]] - curve_sc[t_pts[-1]]) < -0.02
+                        or (compute_aulc(curve_ab, t_pts) - compute_aulc(curve_sc, t_pts)) < -0.02
+                    ),
+                    "routing_telemetry": compute_routing_telemetry(route_before, route_after_a, ladder_route_snap[t_pts[-1]]),
+                }
+                for tier, t_pts in LADDER_BUDGETS.items()
+            }
+        } if ladder else {}),
         "runtime": {
             "training_procedure": "one_pass_online_float64",
             "precision_mode": cfg.precision_mode,
@@ -1186,8 +1383,11 @@ def run_baseline_transfer_seed(
     baseline_name: str,
     pair_id: TaskPairId,
     seeds: SeedBundle,
+    ladder: bool = False,
 ) -> Dict[str, Any]:
     """Run conventional baseline under identical A_to_B, B_from_scratch, A_to_B_reset, A_to_B_frozen_shared."""
+    ckpts = LADDER_CHECKPOINTS if ladder else CHECKPOINTS
+    ladder_endpoints = {6, 12, 30, 60} if ladder else set()
     ds = generate_pair_dataset(pair_id, seeds)
     t_start = time.perf_counter()
 
@@ -1203,22 +1403,25 @@ def run_baseline_transfer_seed(
     state_after_a = {k: v.clone() for k, v in m_ab.state_dict().items()}
 
     curve_ab: Dict[int, float] = {}
+    ladder_a_after: Dict[int, float] = {}
     acc_a_after = acc_a_before
     inf_ms = 0.0
-    for t in CHECKPOINTS:
+    for t in ckpts:
         m_tmp, _, _, _ = _build_baseline_model(baseline_name, seeds.model_init_seed)
         m_tmp.load_state_dict(state_after_a)
         if t > 0:
             _train_torch_model(m_tmp, Xb_tr[:t], Yb_tr[:t], epochs=50, lr=1e-2)
         acc_b_t, ms_t = _eval_torch_model(m_tmp, Xb_te, Yb_te)
         curve_ab[t] = acc_b_t
+        if t in ladder_endpoints:
+            ladder_a_after[t], _ = _eval_torch_model(m_tmp, Xa_te, Ya_te)
         if t == 60:
-            acc_a_after, _ = _eval_torch_model(m_tmp, Xa_te, Ya_te)
+            acc_a_after = ladder_a_after[60] if 60 in ladder_a_after else _eval_torch_model(m_tmp, Xa_te, Ya_te)[0]
             inf_ms = ms_t
 
     # 2) B_from_scratch
     curve_sc: Dict[int, float] = {}
-    for t in CHECKPOINTS:
+    for t in ckpts:
         m_sc, _, _, _ = _build_baseline_model(baseline_name, seeds.model_init_seed)
         if t > 0:
             _train_torch_model(m_sc, Xb_tr[:t], Yb_tr[:t], epochs=50, lr=1e-2)
@@ -1229,7 +1432,7 @@ def run_baseline_transfer_seed(
 
     # 4) A_to_B_frozen_shared (T3)
     curve_fr: Dict[int, float] = {}
-    for t in CHECKPOINTS:
+    for t in ckpts:
         m_fr, _, _, _ = _build_baseline_model(baseline_name, seeds.model_init_seed)
         m_fr.load_state_dict(state_after_a)
         if t > 0:
@@ -1276,6 +1479,31 @@ def run_baseline_transfer_seed(
         "curve_scratch": {str(k): v for k, v in curve_sc.items()},
         "curve_reset": {str(k): v for k, v in curve_rs.items()},
         "curve_frozen_shared": {str(k): v for k, v in curve_fr.items()},
+        **({
+            "ladder": {
+                tier: {
+                    "budget": int(t_pts[-1]),
+                    "checkpoints": list(t_pts),
+                    "aulc_ab": compute_aulc(curve_ab, t_pts),
+                    "aulc_scratch": compute_aulc(curve_sc, t_pts),
+                    "aulc_frozen_shared": compute_aulc(curve_fr, t_pts),
+                    "delta_aulc": compute_aulc(curve_ab, t_pts) - compute_aulc(curve_sc, t_pts),
+                    "delta_aulc_frozen_shared": compute_aulc(curve_fr, t_pts) - compute_aulc(curve_sc, t_pts),
+                    "acc_b_ab": curve_ab[t_pts[-1]],
+                    "acc_b_scratch": curve_sc[t_pts[-1]],
+                    "acc_b_frozen_shared": curve_fr[t_pts[-1]],
+                    "delta_b_final": curve_ab[t_pts[-1]] - curve_sc[t_pts[-1]],
+                    "acc_a_after": ladder_a_after[t_pts[-1]],
+                    "forgetting": acc_a_before - ladder_a_after[t_pts[-1]],
+                    "joint": 0.5 * (ladder_a_after[t_pts[-1]] + curve_ab[t_pts[-1]]),
+                    "negative_transfer": bool(
+                        (curve_ab[t_pts[-1]] - curve_sc[t_pts[-1]]) < -0.02
+                        or (compute_aulc(curve_ab, t_pts) - compute_aulc(curve_sc, t_pts)) < -0.02
+                    ),
+                }
+                for tier, t_pts in LADDER_BUDGETS.items()
+            }
+        } if ladder else {}),
         "runtime": {
             "training_procedure": "50_epoch_fullbatch_adam_float32",
             "precision_mode": "cpu_float32",

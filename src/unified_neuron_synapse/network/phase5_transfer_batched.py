@@ -23,6 +23,8 @@ from unified_neuron_synapse.network.phase5_transfer import (
     CHECKPOINTS,
     DT_MS,
     DURATION_MS,
+    LADDER_BUDGETS,
+    LADDER_CHECKPOINTS,
     NUM_CHANNELS,
     Phase5Accounting,
     Phase5Config,
@@ -32,6 +34,7 @@ from unified_neuron_synapse.network.phase5_transfer import (
     TrialExample,
     compute_aulc,
     compute_examples_to_threshold,
+    compute_routing_telemetry,
     generate_pair_dataset,
 )
 from unified_neuron_synapse.precision import PrecisionPolicy, PrecisionPolicyError
@@ -166,6 +169,33 @@ class BatchedPhase5TransferNetwork:
             self.routing_logits = None
             self._init_routing_logits = None
 
+        # Phase 5C opt-in context-gated routing & STC consolidation state [B, ...]
+        if self.routing_logits is not None and config.routing_context_gating:
+            self.ctx_routing_logits: Optional[np.ndarray] = np.zeros(
+                (self.B, self.num_contexts, NUM_CHANNELS, self.K), dtype=np.float64
+            )
+            self._init_ctx_routing_logits: Optional[np.ndarray] = self.ctx_routing_logits.copy()
+        else:
+            self.ctx_routing_logits = None
+            self._init_ctx_routing_logits = None
+
+        if self.routing_logits is not None and config.routing_consolidation_mode != "none":
+            self.routing_importance: Optional[np.ndarray] = np.zeros((self.B, NUM_CHANNELS, self.K), dtype=np.float64)
+            self.routing_anchor: Optional[np.ndarray] = np.zeros((self.B, NUM_CHANNELS, self.K), dtype=np.float64)
+            self.routing_omega: Optional[np.ndarray] = np.zeros((self.B, NUM_CHANNELS, self.K), dtype=np.float64)
+            self.ctx_routing_anchor: Optional[np.ndarray] = (
+                np.zeros((self.B, self.num_contexts, NUM_CHANNELS, self.K), dtype=np.float64)
+                if self.ctx_routing_logits is not None
+                else None
+            )
+            self.routing_consolidated: np.ndarray = np.zeros((self.B,), dtype=bool)
+        else:
+            self.routing_importance = None
+            self.routing_anchor = None
+            self.routing_omega = None
+            self.ctx_routing_anchor = None
+            self.routing_consolidated = np.zeros((self.B,), dtype=bool)
+
         # Readout parameters [B, ...]
         self.feat_dim = ref0.feat_dim
         if config.readout_mode in ("H3_shared_linear", "H3_branch_concat", "H3_branch_specific"):
@@ -236,6 +266,15 @@ class BatchedPhase5TransferNetwork:
             self.reset_trial_state()
         if self.routing_logits is not None and self._init_routing_logits is not None:
             self.routing_logits[idxs] = self._init_routing_logits[idxs].copy()
+        if self.ctx_routing_logits is not None and self._init_ctx_routing_logits is not None:
+            self.ctx_routing_logits[idxs] = self._init_ctx_routing_logits[idxs].copy()
+        if self.routing_importance is not None:
+            self.routing_importance[idxs] = 0.0
+            self.routing_anchor[idxs] = 0.0
+            self.routing_omega[idxs] = 0.0
+            if self.ctx_routing_anchor is not None:
+                self.ctx_routing_anchor[idxs] = 0.0
+            self.routing_consolidated[idxs] = False
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W[idxs] = self._init_ro_W[idxs].copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -247,10 +286,30 @@ class BatchedPhase5TransferNetwork:
         self.feat_ema_var[idxs] = 1.0
         self.feat_seen[idxs] = 0
 
-    def routing_distribution(self) -> np.ndarray:
-        """Return [B, NUM_CHANNELS, K] routing probability matrices."""
+    def consolidate_routing(self, member_indices: Optional[Sequence[int]] = None) -> None:
+        """STC routing consolidation for selected (or all) batch members."""
+        if self.routing_logits is None or self.cfg.routing_consolidation_mode == "none":
+            return
+        idxs = list(range(self.B)) if member_indices is None else [int(i) for i in member_indices]
+        for b in idxs:
+            self.routing_anchor[b] = self.routing_logits[b].copy()
+            if self.ctx_routing_logits is not None and self.ctx_routing_anchor is not None:
+                self.ctx_routing_anchor[b] = self.ctx_routing_logits[b].copy()
+            imp = self.routing_importance[b]
+            max_imp = float(np.max(imp))
+            if max_imp > 1e-12:
+                self.routing_omega[b] = (imp / max_imp).astype(np.float64)
+            else:
+                self.routing_omega[b] = 0.0
+            self.routing_consolidated[b] = True
+
+    def routing_distribution(self, c_vecs: Optional[np.ndarray] = None) -> np.ndarray:
+        """Return [B, NUM_CHANNELS, K] routing probability matrices (optionally context-gated)."""
         if self.routing_logits is not None:
-            z = self.routing_logits / max(1e-6, self.cfg.routing_temp)
+            z_raw = self.routing_logits
+            if self.ctx_routing_logits is not None and c_vecs is not None:
+                z_raw = z_raw + np.einsum("bm,bmck->bck", c_vecs, self.ctx_routing_logits)
+            z = z_raw / max(1e-6, self.cfg.routing_temp)
             z = z - np.max(z, axis=2, keepdims=True)
             e = np.exp(z)
             return e / np.sum(e, axis=2, keepdims=True)
@@ -613,9 +672,21 @@ class BatchedPhase5TransferNetwork:
 
         self.reset_trial_state()
 
+        pre_c_vecs: Optional[np.ndarray] = None
+        pre_c_preds: Optional[List[int]] = None
+        if self.ctx_routing_logits is not None:
+            pre_c_vecs = np.zeros((B, self.num_contexts), dtype=np.float64)
+            pre_c_preds = []
+            for b in range(B):
+                ex_b = examples[b]
+                octx = ex_b.context_id if (oracle_flags[b] and ex_b.context_id >= 0) else None
+                cv, cp = self._infer_context_member(b, ex_b.spikes, oracle_context=octx)
+                pre_c_vecs[b] = cv
+                pre_c_preds.append(cp)
+
         # Effective weights for learned routing (saved_w restored after trial)
         if self.routing_logits is not None:
-            route_p = self.routing_distribution()  # [B, 4, K]
+            route_p = self.routing_distribution(pre_c_vecs)  # [B, 4, K]
             gain_np = self.K * route_p[:, self._edge_pre_ch_np, self._edge_dend_idx_np]  # [B, E]
             gain_t = torch.tensor(gain_np, dtype=td, device=dev)
             w_eff = self.w * gain_t
@@ -839,8 +910,11 @@ class BatchedPhase5TransferNetwork:
 
         for b in range(B):
             ex = examples[b]
-            oracle_ctx = ex.context_id if (oracle_flags[b] and ex.context_id >= 0) else None
-            c_vec, c_pred = self._infer_context_member(b, ex.spikes, oracle_context=oracle_ctx)
+            if pre_c_vecs is not None and pre_c_preds is not None:
+                c_vec, c_pred = pre_c_vecs[b], pre_c_preds[b]
+            else:
+                oracle_ctx = ex.context_id if (oracle_flags[b] and ex.context_id >= 0) else None
+                c_vec, c_pred = self._infer_context_member(b, ex.spikes, oracle_context=oracle_ctx)
 
             feat: Optional[np.ndarray] = None
             probs: Optional[np.ndarray] = None
@@ -978,7 +1052,35 @@ class BatchedPhase5TransferNetwork:
                         grad = np.outer(ch_c, wta)
                         grad = grad - np.mean(grad, axis=0, keepdims=True)
                         r_eff = 1.0 if pred == y else -0.25
-                        self.routing_logits[b] += self.cfg.lr_routing * (0.5 * grad + 0.5 * r_eff * np.outer(ch_act, wta)) - 2e-3 * self.routing_logits[b]
+                        raw_step = self.cfg.lr_routing * (0.5 * grad + 0.5 * r_eff * np.outer(ch_act, wta))
+                        if self.ctx_routing_logits is None and self.cfg.routing_consolidation_mode == "none":
+                            self.routing_logits[b] += raw_step - 2e-3 * self.routing_logits[b]
+                        else:
+                            if self.routing_importance is not None and (not bool(self.routing_consolidated[b])) and pred == y:
+                                self.routing_importance[b] += raw_step * raw_step
+                            split = float(self.cfg.routing_ctx_split) if self.ctx_routing_logits is not None else 0.0
+                            shared_step = (1.0 - split) * raw_step
+                            if bool(self.routing_consolidated[b]) and self.routing_omega is not None and self.routing_anchor is not None:
+                                damp = 1.0 - float(self.cfg.routing_cons_damp) * self.routing_omega[b]
+                                restore = float(self.cfg.routing_cons_lambda) * self.routing_omega[b] * (
+                                    self.routing_logits[b] - self.routing_anchor[b]
+                                )
+                                self.routing_logits[b] += damp * shared_step - restore - 2e-3 * self.routing_logits[b]
+                            else:
+                                self.routing_logits[b] += shared_step - 2e-3 * self.routing_logits[b]
+                            if self.ctx_routing_logits is not None:
+                                for m in range(self.num_contexts):
+                                    cm = float(c_vec[m])
+                                    if cm > 1e-6:
+                                        c_step = cm * split * raw_step
+                                        if bool(self.routing_consolidated[b]) and self.routing_omega is not None and self.ctx_routing_anchor is not None:
+                                            c_restore = float(self.cfg.routing_cons_lambda) * self.routing_omega[b] * (
+                                                self.ctx_routing_logits[b, m] - self.ctx_routing_anchor[b, m]
+                                            )
+                                            self.ctx_routing_logits[b, m] += c_step - c_restore - 2e-3 * self.ctx_routing_logits[b, m]
+                                        else:
+                                            self.ctx_routing_logits[b, m] += c_step - 2e-3 * self.ctx_routing_logits[b, m]
+                                np.clip(self.ctx_routing_logits[b], -3.0, 3.0, out=self.ctx_routing_logits[b])
                     np.clip(self.routing_logits[b], -3.0, 3.0, out=self.routing_logits[b])
 
             rec: Dict[str, Any] = {
@@ -1007,6 +1109,7 @@ class BatchedPhase5TransferNetwork:
         self,
         member_indices: Sequence[int],
         examples: Sequence[TrialExample],
+        c_vecs: Optional[np.ndarray] = None,
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """Run M independent learn=False forward trials in one lockstep GPU pass.
 
@@ -1024,7 +1127,15 @@ class BatchedPhase5TransferNetwork:
         m_idx_t = torch.tensor(member_indices, dtype=torch.long, device=dev)
         w_base = self.w[m_idx_t]  # [M, E]
         if self.routing_logits is not None:
-            route_p = self.routing_distribution()[list(member_indices)]  # [M, 4, K]
+            if self.ctx_routing_logits is not None and c_vecs is not None:
+                m_list = list(member_indices)
+                z_raw = self.routing_logits[m_list] + np.einsum("im,imck->ick", c_vecs, self.ctx_routing_logits[m_list])
+                z = z_raw / max(1e-6, self.cfg.routing_temp)
+                z = z - np.max(z, axis=2, keepdims=True)
+                e_z = np.exp(z)
+                route_p = e_z / np.sum(e_z, axis=2, keepdims=True)
+            else:
+                route_p = self.routing_distribution()[list(member_indices)]  # [M, 4, K]
             gain_np = self.K * route_p[:, self._edge_pre_ch_np, self._edge_dend_idx_np]
             w_eff = w_base * torch.tensor(gain_np, dtype=td, device=dev)
         else:
@@ -1263,10 +1374,26 @@ class BatchedPhase5TransferNetwork:
         vde_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
         vdl_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
 
+        pre_eval_c_vecs: Optional[np.ndarray] = None
+        pre_eval_c_preds: Optional[np.ndarray] = None
+        if self.ctx_routing_logits is not None:
+            pre_eval_c_vecs = np.zeros((total_pairs, self.num_contexts), dtype=np.float64)
+            pre_eval_c_preds = np.zeros((total_pairs,), dtype=np.int64)
+            for ti in range(n_trials):
+                for b in range(self.B):
+                    idx = ti * self.B + b
+                    ex = trials_per_member[b][ti]
+                    oracle_ctx = ex.context_id if (oracle_flags[b] and ex.context_id >= 0) else None
+                    cv, cp = self._infer_context_member(b, ex.spikes, oracle_context=oracle_ctx)
+                    pre_eval_c_vecs[idx] = cv
+                    pre_eval_c_preds[idx] = cp
+
         for start in range(0, total_pairs, eval_chunk_size):
             end = min(total_pairs, start + eval_chunk_size)
             e_c, l_c, cnt_c, vs_c, vd_c, extra = self._forward_eval_chunk(
-                flat_members[start:end], flat_exs[start:end]
+                flat_members[start:end],
+                flat_exs[start:end],
+                c_vecs=pre_eval_c_vecs[start:end] if pre_eval_c_vecs is not None else None,
             )
             early_all[start:end] = e_c
             late_all[start:end] = l_c
@@ -1288,8 +1415,11 @@ class BatchedPhase5TransferNetwork:
             for b in range(self.B):
                 idx = ti * self.B + b
                 ex = trials_per_member[b][ti]
-                oracle_ctx = ex.context_id if (oracle_flags[b] and ex.context_id >= 0) else None
-                c_vec, c_pred = self._infer_context_member(b, ex.spikes, oracle_context=oracle_ctx)
+                if pre_eval_c_vecs is not None and pre_eval_c_preds is not None:
+                    c_vec, c_pred = pre_eval_c_vecs[idx], int(pre_eval_c_preds[idx])
+                else:
+                    oracle_ctx = ex.context_id if (oracle_flags[b] and ex.context_id >= 0) else None
+                    c_vec, c_pred = self._infer_context_member(b, ex.spikes, oracle_context=oracle_ctx)
 
                 if self.cfg.readout_mode == "H0_spike_count":
                     if counts_all[idx, 0] == counts_all[idx, 1]:
@@ -1354,6 +1484,7 @@ class BatchedPhase5TransferNetwork:
 def run_uan_transfer_batch(
     cfg: Phase5Config,
     items: Sequence[Tuple[TaskPairId, SeedBundle]],
+    ladder: bool = False,
 ) -> List[Dict[str, Any]]:
     """Run M independent (pair_id, seeds) UAN transfer experiments in batched mode.
 
@@ -1405,26 +1536,43 @@ def run_uan_transfer_batch(
     net.context_state[M:] = saved_ctx
     acc_a_before = [eval_a_before[i]["acc"] for i in range(M)]
     route_after_a = net.routing_distribution()[:M].copy()
+    net.consolidate_routing(list(range(M)) + list(range(3 * M, 4 * M)))
+
+    ckpts = LADDER_CHECKPOINTS if ladder else CHECKPOINTS
+    ladder_endpoints = {6, 12, 30, 60} if ladder else set()
 
     # Phase 2: Task B learning curves for ALL 4 conditions simultaneously (batch size 4*M)
     test_b_all = [ds["test_b"] for ds in datasets] * 4
+    test_a_all = [ds["test_a"] for ds in datasets] * 4
     ev0 = net.evaluate_trials_batch(test_b_all, use_oracle_context=True)
     curves_ab: List[Dict[int, float]] = [{0: ev0[i]["acc"]} for i in range(M)]
     curves_sc: List[Dict[int, float]] = [{0: ev0[M + i]["acc"]} for i in range(M)]
     curves_rs: List[Dict[int, float]] = [{0: ev0[2 * M + i]["acc"]} for i in range(M)]
     curves_fr: List[Dict[int, float]] = [{0: ev0[3 * M + i]["acc"]} for i in range(M)]
+    ladder_a_after: List[Dict[int, float]] = [{} for _ in range(M)]
+    ladder_route_snap: List[Dict[int, np.ndarray]] = [{} for _ in range(M)]
 
     freeze_b_mask = ([False] * (3 * M)) + ([True] * M)
     for idx in range(1, n_train_b + 1):
         ex_b = [datasets[i]["train_b"][idx - 1] for i in range(M)]
         net.run_trial_batch(ex_b * 4, learn=True, freeze_shared=freeze_b_mask, use_oracle_context=True)
-        if idx in CHECKPOINTS:
+        if idx in ckpts:
+            saved_c = net.context_state.copy()
             ev_c = net.evaluate_trials_batch(test_b_all, use_oracle_context=True)
             for i in range(M):
                 curves_ab[i][idx] = ev_c[i]["acc"]
                 curves_sc[i][idx] = ev_c[M + i]["acc"]
                 curves_rs[i][idx] = ev_c[2 * M + i]["acc"]
                 curves_fr[i][idx] = ev_c[3 * M + i]["acc"]
+            if idx in ladder_endpoints:
+                net.context_state = saved_c.copy()
+                ev_a_ep = net.evaluate_trials_batch(test_a_all, use_oracle_context=True)
+                r_snap = net.routing_distribution()[:M].copy()
+                for i in range(M):
+                    ladder_a_after[i][idx] = ev_a_ep[i]["acc"]
+                    ladder_route_snap[i][idx] = r_snap[i]
+            if ladder:
+                net.context_state = saved_c
 
     # Phase 3: Final context suite on A_to_B (run on a clean M-sized view by copying A_to_B state,
     # or running on net — running on net with [0..M-1] is exact and super fast!)
@@ -1501,11 +1649,33 @@ def run_uan_transfer_batch(
                     "acc_transition": eval_transition[i]["acc"],
                     "context_id_acc_transition": eval_transition[i]["context_id_acc"],
                 },
-                "routing_metrics": {
-                    "entropy_after_b": float(route_ent_all[i]),
-                    "l1_shift_a_to_b": route_shift_ab,
-                    "init_l1_shift": init_l1_shift,
-                },
+                "routing_metrics": compute_routing_telemetry(route_before[i], route_after_a[i], route_after_b[i]),
+                **({
+                    "ladder": {
+                        tier: {
+                            "budget": int(t_pts[-1]),
+                            "checkpoints": list(t_pts),
+                            "aulc_ab": compute_aulc(curve_ab, t_pts),
+                            "aulc_scratch": compute_aulc(curve_sc, t_pts),
+                            "aulc_frozen_shared": compute_aulc(curve_fr, t_pts),
+                            "delta_aulc": compute_aulc(curve_ab, t_pts) - compute_aulc(curve_sc, t_pts),
+                            "delta_aulc_frozen_shared": compute_aulc(curve_fr, t_pts) - compute_aulc(curve_sc, t_pts),
+                            "acc_b_ab": curve_ab[t_pts[-1]],
+                            "acc_b_scratch": curve_sc[t_pts[-1]],
+                            "acc_b_frozen_shared": curve_fr[t_pts[-1]],
+                            "delta_b_final": curve_ab[t_pts[-1]] - curve_sc[t_pts[-1]],
+                            "acc_a_after": ladder_a_after[i][t_pts[-1]],
+                            "forgetting": acc_a_before[i] - ladder_a_after[i][t_pts[-1]],
+                            "joint": 0.5 * (ladder_a_after[i][t_pts[-1]] + curve_ab[t_pts[-1]]),
+                            "negative_transfer": bool(
+                                (curve_ab[t_pts[-1]] - curve_sc[t_pts[-1]]) < -0.02
+                                or (compute_aulc(curve_ab, t_pts) - compute_aulc(curve_sc, t_pts)) < -0.02
+                            ),
+                            "routing_telemetry": compute_routing_telemetry(route_before[i], route_after_a[i], ladder_route_snap[i][t_pts[-1]]),
+                        }
+                        for tier, t_pts in LADDER_BUDGETS.items()
+                    }
+                } if ladder else {}),
                 "runtime": {
                     "training_procedure": "one_pass_online_float64_batched",
                     "precision_mode": cfg.precision_mode,
