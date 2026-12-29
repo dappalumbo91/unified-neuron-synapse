@@ -329,8 +329,46 @@ Cap 6 is not the primary proof of compartmental computational advantage. Phase 5
 
 ---
 
+## 13B. Decisions on Questions 2–9 (2026-12-28)
+
+On 2026-12-28 (10:54 PM ET), Damian Arthur Palumbo resolved Questions 2–9 in Section 13 and authorized proceeding with Phase 5 (Track A: transferable learning) in parallel with the adaptive maintenance and structural refinement research design (Track B). All nine original questions in Section 13 remain word for word as originally written.
+
+### 13B.1 Governing objective
+
+Continue development toward a unified general-purpose AI architecture capable of learning, transferring knowledge, adapting, retaining information, and ultimately providing an alternative to conventional neural-network architectures. Biological mechanisms inform the computational design; the ultimate objective remains general-purpose intelligence.
+
+### 13B.2 Answers to Questions 2–9
+
+- **Question 2 — Mechanism selection:** Use development seeds `601`–`605` for candidate selection and reserve fresh confirmation seeds `701`–`710` for final evaluation only. Select the simplest combination of mechanisms that meets the required task, transfer, retention, and generalization gates, using Pareto comparisons across capability, parameter count, state, computation, and memory. Never tune against the confirmation seeds.
+- **Question 3 — Transfer criterion:** Measure forward transfer. Train on source task A, then introduce target task B. Compare against an identical architecture trained on B from scratch, against a control where the learned A representations are disabled or reset, and against an appropriate conventional baseline. Measure:
+  - target learning curves and the number of examples required to reach a predefined threshold;
+  - target final performance;
+  - source-task retention;
+  - joint performance;
+  - negative transfer;
+  - computational and parameter cost.
+  A transfer benefit must be reproducible and must not depend on supplying more target-task information. Freeze numerical acceptance criteria from development experiments before confirmation.
+- **Question 4 — Release with partial-conflict failure:** A research release may proceed with Cap 7 marked `Refine` or `Fail`, provided software verification, reproducibility, documentation, and release requirements pass. Never describe continual learning as solved while `partial_conflict` acquisition fails. Preserve negative results and known limitations.
+- **Question 5 — Trained branch readout:** Test a trainable branch-aware readout alongside the existing shared and fixed readouts. Compare branch concatenation, shared readout, and branch-specific alternatives. Document routing, feature construction, and information access. Count all learned readout parameters and include them in baseline comparisons. Never hand-encode target classes into dendritic branch assignments.
+- **Question 6 — Contexts beyond columns:** Treat context as a separate internal network state rather than permanently assigning one task to one column. Allow context representations to coordinate distributed populations, columns, and pathways while preserving shared computation across contexts.
+- **Question 7 — Evaluation without context labels:** Evaluation must include conditions with no externally supplied context label. Retain oracle-context evaluation only as an upper-bound diagnostic. Test inferred context, unknown context, and transitions between contexts.
+- **Question 8 — Learned routing:** Compare fixed routing, randomized routing, and trainable routing as separate experimental configurations. Measure route utilization, stability, transfer, task acquisition, parameter and state overhead, and generalization. Avoid fixed input-class-to-branch assignments; test whether routing can be learned from data and task feedback.
+- **Question 9 — GPU precision:** Use `cuda_float64` as the primary Phase 5 learning execution mode, with `cpu_float64` as the scientific reference. Allow verified mixed-precision execution as a separate performance configuration only. Audit all new consolidation, routing, and context state before assuming the Phase 1 mixed-precision verification generalizes to them. Do not enable pure float32 online plasticity without a separate successful precision gate.
+
+### 13B.3 Carry-forward accounting and research direction
+
+Carried forward from Section 13A and the [Phase 4B review addendum](../validation/V0_8_0_PHASE4B_REVIEW_ADDENDUM.md):
+
+- Report **stored parameter count** and **effective functional degrees of freedom** separately in all comparisons.
+- Report UAN **one-pass online float64** runtime separately from conventional **multi-epoch full-batch float32** runtime.
+- Cap 6 is not the primary proof of compartmental computational advantage. Phase 5 targets genuinely nonlinear, temporally dependent, context-dependent, and transfer-oriented problems, with conventional baselines given equivalent information.
+- Do not add arbitrary complexity to make the UAN win.
+
+---
+
 ## 14. Next Steps
 
 - Wait for Phase 4 results and fill the **[PHASE 4 PENDING]** items from its report.
 - Present Section 13 to Damian for decisions.
 - After decisions, freeze the Phase 5 protocol, then implement and evaluate the declared candidates.
+
