@@ -120,6 +120,25 @@ def build_phase5c_configs(precision: str = "cuda_float64") -> Dict[str, Phase5Co
             routing_cons_damp=0.65,
             **common_learned,
         ),
+        # Post-hoc dev-only additions (added after 2x2 WP1 interaction finding: dCaAP x learned routing)
+        "G_U6_DCaAP_STCConsolidated": Phase5Config(
+            name="G_U6_DCaAP_STCConsolidated",
+            dendritic_mode="gidon_dcaap",
+            routing_consolidation_mode="stc_tag_capture",
+            routing_cons_lambda=0.08,
+            routing_cons_damp=0.65,
+            **common_learned,
+        ),
+        "H_U6_DCaAP_CtxGated_STCConsolidated": Phase5Config(
+            name="H_U6_DCaAP_CtxGated_STCConsolidated",
+            dendritic_mode="gidon_dcaap",
+            routing_context_gating=True,
+            routing_ctx_split=0.5,
+            routing_consolidation_mode="stc_tag_capture",
+            routing_cons_lambda=0.08,
+            routing_cons_damp=0.65,
+            **common_learned,
+        ),
         # WP1 Factor-Isolating Ablations
         "W1_U4_DCaAP": Phase5Config(
             name="W1_U4_DCaAP",
@@ -199,9 +218,9 @@ def main() -> int:
         cfgs = build_phase5c_configs("cpu_float64")
         samples = [
             ("P2_Cap7_PartialConflict_Reuse", "A_U4_Ref", 801),
-            ("P3_TemporalSequence_OrderTransfer", "C_U4_LearnedRouting", 801),
             ("P2_Cap7_PartialConflict_Reuse", "D_U4_CtxGatedRouting", 801),
             ("P3_TemporalSequence_OrderTransfer", "E_U4_STCConsolidatedRouting", 801),
+            ("P3_TemporalSequence_OrderTransfer", "G_U6_DCaAP_STCConsolidated", 801),
         ]
         dev_recs = {}
         if OUT_DEV.exists():
@@ -209,7 +228,7 @@ def main() -> int:
         checks = []
         for pair_id, mname, seed in samples:
             t0 = time.perf_counter()
-            rec_cpu = run_uan_transfer_seed(cfgs[mname], pair_id, SeedBundle.from_sweep_seed(seed), ladder=True)
+            rec_cpu = run_uan_transfer_batch(cfgs[mname], [(pair_id, SeedBundle.from_sweep_seed(seed))], ladder=True)[0]
             dt_s = time.perf_counter() - t0
             key = _rec_key(pair_id, mname, seed)
             max_diff = None
@@ -273,7 +292,7 @@ def main() -> int:
             records[_rec_key(pair_id, mname, sb.sweep_seed)] = rec
         meta["updated_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
         _save_atomic(OUT_DEV, {"meta": meta, "records": records})
-        print(f"[done] {mname}: {len(pending)} runs in {time.perf_counter()-t0:.1f}s (total={len(records)}/160)", flush=True)
+        print(f"[done] {mname}: {len(pending)} runs in {time.perf_counter()-t0:.1f}s (total={len(records)}/180)", flush=True)
 
     # 2. Run conventional baselines on CPU float32 with identical 4-tier ladder
     for bname in BASELINES:
@@ -289,11 +308,11 @@ def main() -> int:
         if ran:
             meta["updated_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
             _save_atomic(OUT_DEV, {"meta": meta, "records": records})
-            print(f"[done] {bname}: {ran} runs in {time.perf_counter()-t0:.1f}s (total={len(records)}/160)", flush=True)
+            print(f"[done] {bname}: {ran} runs in {time.perf_counter()-t0:.1f}s (total={len(records)}/180)", flush=True)
         else:
             print(f"[skip] {bname}", flush=True)
 
-    print(f"COMPLETE: {len(records)}/160 dev records in {OUT_DEV}", flush=True)
+    print(f"COMPLETE: {len(records)}/180 dev records in {OUT_DEV}", flush=True)
     return 0
 
 
