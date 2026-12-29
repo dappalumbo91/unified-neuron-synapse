@@ -15,6 +15,7 @@ from typing import Any, Dict, List
 
 import numpy as np
 
+from unified_neuron_synapse.network.phase5_transfer_batched import run_uan_transfer_batch
 from unified_neuron_synapse.network.phase5_transfer import (
     Phase5Config,
     SeedBundle,
@@ -121,6 +122,8 @@ def main() -> int:
     parser.add_argument("--pairs", nargs="*", default=ALL_PAIRS)
     parser.add_argument("--candidates", nargs="*", default=None, help="Subset of UAN candidate names to run")
     parser.add_argument("--baselines-only", action="store_true")
+    parser.add_argument("--batched", action="store_true", help="Use opt-in batched CUDA/CPU float64 execution across independent experiments")
+    parser.add_argument("--batch-size", type=int, default=15, help="Number of (pair, seed) experiments per GPU batch when --batched is set")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out", type=str, default=str(DEV_OUT))
     args = parser.parse_args()
@@ -167,23 +170,50 @@ def main() -> int:
         wanted = set(args.candidates)
         cands = [c for c in cands if c.name in wanted]
 
-    for pair_id in args.pairs:
+    if args.batched:
+        bs = max(1, int(args.batch_size))
         for cfg in cands:
-            for s in seeds:
-                key = f"{pair_id}::{cfg.name}::{cfg.precision_mode}::seed_{s}"
-                if key in records:
-                    continue
+            pending = []
+            for pair_id in args.pairs:
+                for s in seeds:
+                    key = f"{pair_id}::{cfg.name}::{cfg.precision_mode}::seed_{s}"
+                    if key not in records:
+                        pending.append((key, pair_id, s))
+            for start in range(0, len(pending), bs):
+                chunk = pending[start : start + bs]
+                items = [(pair_id, SeedBundle.from_sweep_seed(s)) for _, pair_id, s in chunk]
                 t0 = time.perf_counter()
-                rec = run_uan_transfer_seed(cfg, pair_id, SeedBundle.from_sweep_seed(s))
-                records[key] = rec
+                recs = run_uan_transfer_batch(cfg, items)
+                wall = time.perf_counter() - t0
+                for (key, pair_id, s), rec in zip(chunk, recs):
+                    records[key] = rec
                 _save_checkpoint(out_path, payload)
-                print(
-                    f"[UAN DONE] {pair_id} | {cfg.name} | seed {s} | "
-                    f"B_ab={rec['acc_b_ab']:.3f} B_sc={rec['acc_b_scratch']:.3f} "
-                    f"dAULC={rec['delta_aulc']:+.3f} Joint={rec['joint']:.3f} "
-                    f"wall={time.perf_counter()-t0:.1f}s",
-                    flush=True,
-                )
+                for (key, pair_id, s), rec in zip(chunk, recs):
+                    print(
+                        f"[UAN BATCH DONE] {pair_id} | {cfg.name} | seed {s} | "
+                        f"B_ab={rec['acc_b_ab']:.3f} B_sc={rec['acc_b_scratch']:.3f} "
+                        f"dAULC={rec['delta_aulc']:+.3f} Joint={rec['joint']:.3f} "
+                        f"batch_wall={wall:.1f}s ({wall/len(chunk):.1f}s/exp)",
+                        flush=True,
+                    )
+    else:
+        for pair_id in args.pairs:
+            for cfg in cands:
+                for s in seeds:
+                    key = f"{pair_id}::{cfg.name}::{cfg.precision_mode}::seed_{s}"
+                    if key in records:
+                        continue
+                    t0 = time.perf_counter()
+                    rec = run_uan_transfer_seed(cfg, pair_id, SeedBundle.from_sweep_seed(s))
+                    records[key] = rec
+                    _save_checkpoint(out_path, payload)
+                    print(
+                        f"[UAN DONE] {pair_id} | {cfg.name} | seed {s} | "
+                        f"B_ab={rec['acc_b_ab']:.3f} B_sc={rec['acc_b_scratch']:.3f} "
+                        f"dAULC={rec['delta_aulc']:+.3f} Joint={rec['joint']:.3f} "
+                        f"wall={time.perf_counter()-t0:.1f}s",
+                        flush=True,
+                    )
 
     return 0
 

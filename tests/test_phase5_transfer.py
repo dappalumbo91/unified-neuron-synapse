@@ -143,3 +143,107 @@ def test_phase5_baseline_runner_smoke() -> None:
     assert res["accounting"]["stored_trainable_params"] == 8
     assert res["accounting"]["functional_dof"] == 4
     assert "60" in res["curve_ab"]
+
+
+def test_phase5_batched_rejects_float32_online_learning() -> None:
+    from unified_neuron_synapse.network.phase5_transfer_batched import BatchedPhase5TransferNetwork
+
+    cfg = Phase5Config(name="bad_batched_f32", precision_mode="float32_inference_only")
+    with pytest.raises(PrecisionPolicyError):
+        BatchedPhase5TransferNetwork(cfg, model_init_seeds=[601, 602])
+
+
+def test_phase5_batched_parity_cpu_and_eval_chunk() -> None:
+    from unified_neuron_synapse.network.phase5_transfer_batched import BatchedPhase5TransferNetwork
+
+    cfg = Phase5Config(
+        name="batched_parity_cpu",
+        routing_mode="learned",
+        readout_mode="H3_branch_specific",
+        num_dendrites=4,
+        area_conserved=True,
+        precision_mode="cpu_float64",
+    )
+    seeds = [SeedBundle.from_sweep_seed(s) for s in (601, 602)]
+    dsets = [
+        generate_pair_dataset("P1_NonlinearXOR_TemporalShift", s, n_train_a=2, n_test_a=3, n_train_b=2, n_test_b=3)
+        for s in seeds
+    ]
+    ms = [s.model_init_seed for s in seeds]
+
+    sc = [Phase5TransferNetwork(cfg, model_init_seed=m) for m in ms]
+    bt = BatchedPhase5TransferNetwork(cfg, model_init_seeds=ms)
+
+    for ti in range(2):
+        exs = [dsets[b]["train_a"][ti] for b in range(2)]
+        rb = bt.run_trial_batch(exs, learn=True, use_oracle_context=True)
+        for b in range(2):
+            rs = sc[b].run_trial(exs[b], learn=True, use_oracle_context=True)
+            assert rs["pred"] == rb[b]["pred"]
+
+    for ti in range(2):
+        exs = [dsets[b]["train_b"][ti] for b in range(2)]
+        rb = bt.run_trial_batch(exs, learn=True, use_oracle_context=True)
+        for b in range(2):
+            rs = sc[b].run_trial(exs[b], learn=True, use_oracle_context=True)
+            assert rs["pred"] == rb[b]["pred"]
+
+    # Check chunked evaluate_trials_batch under inferred context (non-oracle EMA)
+    ev_bt = bt.evaluate_trials_batch([d["test_b"] for d in dsets], use_oracle_context=False, eval_chunk_size=3)
+    for b in range(2):
+        ev_sc = sc[b].evaluate_trials(dsets[b]["test_b"], use_oracle_context=False)
+        assert ev_sc["acc"] == ev_bt[b]["acc"]
+        assert ev_sc["context_id_acc"] == ev_bt[b]["context_id_acc"]
+
+    w_sc = np.stack([[float(s.w.item()) for s in sc[b].core.net.synapses] for b in range(2)])
+    w_bt = bt.w.detach().cpu().numpy()
+    assert float(np.max(np.abs(w_sc - w_bt))) < 1e-12
+    assert float(np.max(np.abs(np.stack([sc[b].ro_W for b in range(2)]) - bt.ro_W))) < 1e-12
+    assert float(np.max(np.abs(np.stack([sc[b].routing_logits for b in range(2)]) - bt.routing_logits))) < 1e-12
+    assert float(np.max(np.abs(np.stack([sc[b].context_state for b in range(2)]) - bt.context_state))) < 1e-12
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available for batched cuda_float64 audit")
+def test_phase5_batched_isolation_and_order_invariance() -> None:
+    from unified_neuron_synapse.network.phase5_transfer_batched import BatchedPhase5TransferNetwork
+
+    cfg = Phase5Config(
+        name="batched_iso_cuda",
+        routing_mode="learned",
+        readout_mode="H3_branch_specific",
+        num_dendrites=4,
+        area_conserved=True,
+        precision_mode="cuda_float64",
+    )
+    seeds = [SeedBundle.from_sweep_seed(s) for s in (601, 602, 603)]
+    dsets = [
+        generate_pair_dataset("P2_Cap7_PartialConflict_Reuse", s, n_train_a=3, n_test_a=2, n_train_b=3, n_test_b=2)
+        for s in seeds
+    ]
+    ms = [s.model_init_seed for s in seeds]
+
+    net_a = BatchedPhase5TransferNetwork(cfg, model_init_seeds=ms)
+    net_b = BatchedPhase5TransferNetwork(cfg, model_init_seeds=ms)
+    net_b.w[0] = torch.full_like(net_b.w[0], 1.95)
+    net_b.routing_logits[0] = 2.0
+
+    for ti in range(3):
+        exs_a = [dsets[b]["train_a"][ti] for b in range(3)]
+        exs_b = [dsets[2]["train_b"][ti], dsets[1]["train_a"][ti], dsets[2]["train_a"][ti]]
+        net_a.run_trial_batch(exs_a, learn=True, use_oracle_context=True)
+        net_b.run_trial_batch(exs_b, learn=True, use_oracle_context=True)
+
+    # Exact 0.0 cross-member contamination
+    assert float(torch.max(torch.abs(net_a.w[1:] - net_b.w[1:])).item()) == 0.0
+    assert float(torch.max(torch.abs(net_a.v_out[1:] - net_b.v_out[1:])).item()) == 0.0
+    assert float(np.max(np.abs(net_a.ro_W[1:] - net_b.ro_W[1:]))) == 0.0
+    assert float(np.max(np.abs(net_a.routing_logits[1:] - net_b.routing_logits[1:]))) == 0.0
+    assert float(np.max(np.abs(net_a.context_state[1:] - net_b.context_state[1:]))) == 0.0
+
+    # Batch-order invariance
+    net_rev = BatchedPhase5TransferNetwork(cfg, model_init_seeds=list(reversed(ms)))
+    for ti in range(3):
+        exs_rev = [dsets[b]["train_a"][ti] for b in reversed(range(3))]
+        net_rev.run_trial_batch(exs_rev, learn=True, use_oracle_context=True)
+    assert float(torch.max(torch.abs(net_a.w - torch.flip(net_rev.w, dims=[0]))).item()) == 0.0
+    assert float(np.max(np.abs(net_a.ro_W - net_rev.ro_W[::-1]))) == 0.0
