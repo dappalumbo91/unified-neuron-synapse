@@ -47,7 +47,8 @@ from ..plasticity.consolidation import (
 from .microcircuit import DirectedEdge, MicrocircuitNetworkV1
 
 RoutingPattern = Literal["all_to_all", "one_to_one", "feed_forward", "lateral", "recurrent", "skip"]
-ReadoutMode = Literal["spike_count", "rate", "membrane_peak", "linear_projection"]
+DendriteRoutingMode = Literal["modulo", "one_per_dendrite", "all_dendrites"]
+ReadoutMode = Literal["spike_count", "rate", "membrane_peak", "linear_projection", "branch_aware_spike_count"]
 
 
 # ---------------------------------------------------------------------------
@@ -263,8 +264,11 @@ class RoutingConnectionConfig:
     delays_ms: Tuple[float, ...] = (1.0,)
     plastic: bool = True
     target_compartments: Tuple[str, ...] = ("dend_0", "dend_1")
+    dendrite_routing: DendriteRoutingMode = "modulo"
 
     def __post_init__(self) -> None:
+        if self.dendrite_routing not in ("modulo", "one_per_dendrite", "all_dendrites"):
+            raise ValueError(f"Unsupported dendrite_routing={self.dendrite_routing!r}")
         if self.src_layer < -1:
             raise ValueError(f"src_layer must be >= -1, got {self.src_layer}")
         if self.dst_layer < 0:
@@ -290,8 +294,11 @@ class ReadoutHeadConfig:
     tie_break_membrane: bool = True
     window_start_step: Optional[int] = None
     window_end_step: Optional[int] = None
+    branch_weight: float = 0.5
 
     def __post_init__(self) -> None:
+        if not (0.0 <= self.branch_weight <= 1.0):
+            raise ValueError(f"branch_weight must be in [0, 1], got {self.branch_weight}")
         if not self.name:
             raise ValueError("Readout head name must be non-empty")
         if self.source_layer < 0:
@@ -446,6 +453,7 @@ class IntegratedNetworkConfig:
                 delays_ms=tuple(float(d) for d in r["delays_ms"]),
                 plastic=bool(r["plastic"]),
                 target_compartments=tuple(r["target_compartments"]),
+                dendrite_routing=r.get("dendrite_routing", "modulo"),
             )
             for r in data.get("routing", ())
         )
@@ -459,6 +467,7 @@ class IntegratedNetworkConfig:
                 tie_break_membrane=bool(r.get("tie_break_membrane", True)),
                 window_start_step=r.get("window_start_step"),
                 window_end_step=r.get("window_end_step"),
+                branch_weight=float(r.get("branch_weight", 0.5)),
             )
             for r in data["readouts"]
         )
@@ -741,6 +750,11 @@ class IntegratedNetworkConfig:
         op4a_enabled: bool = False,
         op4b_enabled: bool = False,
         consolidation: Optional[ConsolidationHookConfig] = None,
+        num_dendrites: int = 2,
+        dendrite_routing: DendriteRoutingMode = "modulo",
+        readout_mode: ReadoutMode = "spike_count",
+        branch_weight: float = 0.5,
+        conserve_dendritic_area: bool = False,
         precision_policy: str = DEFAULT_PRECISION_MODE,
     ) -> "IntegratedNetworkConfig":
         """Configuration matching the v0.7.2 Cap 7 continual-learning task.
@@ -751,6 +765,9 @@ class IntegratedNetworkConfig:
         """
         if num_columns < 1:
             raise ValueError("num_columns must be >= 1")
+        k_dend = num_dendrites if compartmental else 0
+        target_comps = tuple(f"dend_{k}" for k in range(k_dend)) if compartmental else ("soma",)
+        area_scale = (2.0 / float(k_dend)) if (compartmental and conserve_dendritic_area and k_dend > 0) else 1.0
         routing = tuple(
             RoutingConnectionConfig(
                 src_layer=-1,
@@ -760,6 +777,8 @@ class IntegratedNetworkConfig:
                 pattern="all_to_all",
                 delays_ms=(1.0,),
                 plastic=a5_enabled,
+                target_compartments=target_comps,
+                dendrite_routing=dendrite_routing,
             )
             for ci in range(num_columns)
         )
@@ -767,22 +786,24 @@ class IntegratedNetworkConfig:
             readouts = (
                 ReadoutHeadConfig(
                     name="cap7_stab",
-                    mode="spike_count",
+                    mode=readout_mode,
                     source_layer=0,
                     source_columns=(0,),
                     num_outputs=2,
                     tie_break_membrane=True,
+                    branch_weight=branch_weight,
                 ),
             )
         else:
             readouts = tuple(
                 ReadoutHeadConfig(
                     name=f"col_{ci}",
-                    mode="spike_count",
+                    mode=readout_mode,
                     source_layer=0,
                     source_columns=(ci,),
                     num_outputs=2,
                     tie_break_membrane=True,
+                    branch_weight=branch_weight,
                 )
                 for ci in range(num_columns)
             )
@@ -794,7 +815,10 @@ class IntegratedNetworkConfig:
                     units_per_column=2,
                     unit=UnitMechanismConfig(
                         compartmental=compartmental,
-                        num_dendrites=2 if compartmental else 0,
+                        num_dendrites=k_dend,
+                        c_dend_pF=35.0 * area_scale,
+                        g_leak_dend_nS=2.0 * area_scale,
+                        g_axial_dend_soma_nS=12.0 * area_scale,
                         spike_mode="adex",
                         adex_adaptation=adex_enabled,
                         v_thresh_ais_mV=-44.0,
@@ -905,6 +929,7 @@ class ModularReadoutHead:
         spike_counts: np.ndarray,
         membrane_peaks_mV: np.ndarray,
         duration_ms: float,
+        dendrite_peaks_mV: Optional[Sequence[np.ndarray]] = None,
     ) -> ReadoutOutput:
         counts = np.asarray(spike_counts, dtype=np.float64)
         v_peaks = np.asarray(membrane_peaks_mV, dtype=np.float64)
@@ -912,6 +937,20 @@ class ModularReadoutHead:
             scores = counts[: self.cfg.num_outputs]
             if self.cfg.num_outputs == 2 and self.cfg.tie_break_membrane and scores[0] == scores[1]:
                 pred = 0 if v_peaks[0] >= v_peaks[1] else 1
+            else:
+                pred = int(np.argmax(scores))
+        elif self.cfg.mode == "branch_aware_spike_count":
+            scores = counts[: self.cfg.num_outputs]
+            if self.cfg.num_outputs == 2 and self.cfg.tie_break_membrane and scores[0] == scores[1]:
+                bw = float(self.cfg.branch_weight)
+                comb = np.empty((2,), dtype=np.float64)
+                for idx in range(2):
+                    if dendrite_peaks_mV is not None and idx < len(dendrite_peaks_mV) and len(dendrite_peaks_mV[idx]) > 0:
+                        vd_max = float(np.max(dendrite_peaks_mV[idx]))
+                        comb[idx] = (1.0 - bw) * float(v_peaks[idx]) + bw * vd_max
+                    else:
+                        comb[idx] = float(v_peaks[idx])
+                pred = 0 if comb[0] >= comb[1] else 1
             else:
                 pred = int(np.argmax(scores))
         elif self.cfg.mode == "rate":
@@ -1170,33 +1209,58 @@ class IntegratedLearningNetwork:
         dst_is_point: bool,
         post_cfg: NeuronConfig,
     ) -> None:
-        w0 = float(rng.uniform(self.config.plasticity.w_init_low, self.config.plasticity.w_init_high))
-        syn_cfg = self.config.adaptation.to_synapse_config(delay_ms=d_ms, w_init=w0)
         plast_cfg = self.config.plasticity.to_plasticity_config() if conn.plastic else None
         if dst_is_point:
-            target_comp = "soma"
+            target_comps = ["soma"]
+            g_scale = 1.0
         else:
-            # Match v0.7.2 compartment routing: dend_0 if d_idx == 0 and pre_local % 2 == 0 else dend_1
             comps = [c for c in conn.target_compartments if c in post_cfg.compartment_names]
             if not comps:
-                target_comp = "soma"
+                target_comps = ["soma"]
+                g_scale = 1.0
+            elif conn.dendrite_routing == "all_dendrites":
+                target_comps = list(comps)
+                g_scale = 1.0 / float(len(target_comps))
+            elif conn.dendrite_routing == "one_per_dendrite":
+                target_comps = [comps[pre_local % len(comps)]]
+                g_scale = 1.0
             elif len(comps) == 1:
-                target_comp = comps[0]
+                target_comps = [comps[0]]
+                g_scale = 1.0
             else:
-                target_comp = comps[0] if (d_idx == 0 and pre_local % 2 == 0) else comps[1]
-        edges.append(
-            DirectedEdge(
-                pre_id=pre_id,
-                post_id=post_id,
-                target_compartment=target_comp,
-                synapse_config=syn_cfg,
-                plasticity_config=plast_cfg,
-                is_sst_output=False,
+                # Match v0.7.2 compartment routing: dend_0 if d_idx == 0 and pre_local % 2 == 0 else dend_1
+                target_comps = [comps[0] if (d_idx == 0 and pre_local % 2 == 0) else comps[1]]
+                g_scale = 1.0
+
+        for target_comp in target_comps:
+            w0 = float(rng.uniform(self.config.plasticity.w_init_low, self.config.plasticity.w_init_high))
+            syn_cfg = self.config.adaptation.to_synapse_config(delay_ms=d_ms, w_init=w0)
+            if g_scale != 1.0:
+                syn_cfg = SynapseConfig(
+                    receptor=syn_cfg.receptor,
+                    g_bar_nS=syn_cfg.g_bar_nS * g_scale,
+                    delay_ms=syn_cfg.delay_ms,
+                    u_baseline=syn_cfg.u_baseline,
+                    tau_d_ms=syn_cfg.tau_d_ms,
+                    tau_f_ms=syn_cfg.tau_f_ms,
+                    facilitation_enabled=syn_cfg.facilitation_enabled,
+                    tau_decay_ms=syn_cfg.tau_decay_ms,
+                    tau_rise_ms=syn_cfg.tau_rise_ms,
+                    w_init=syn_cfg.w_init,
+                )
+            edges.append(
+                DirectedEdge(
+                    pre_id=pre_id,
+                    post_id=post_id,
+                    target_compartment=target_comp,
+                    synapse_config=syn_cfg,
+                    plasticity_config=plast_cfg,
+                    is_sst_output=False,
+                )
             )
-        )
-        self.edge_is_coordination.append(False)
-        self.edge_dst_layer.append(conn.dst_layer)
-        self.edge_dst_local_idx.append(post_local)
+            self.edge_is_coordination.append(False)
+            self.edge_dst_layer.append(conn.dst_layer)
+            self.edge_dst_local_idx.append(post_local)
 
     def accounting(self) -> NetworkAccounting:
         """Return explicit neuron, compartment, edge, and parameter accounting."""
@@ -1286,6 +1350,17 @@ class IntegratedLearningNetwork:
 
         counts_all = [0] * n_neurons
         v_max_all = [-1e9] * n_neurons
+        need_dend_peaks = any(h.cfg.mode == "branch_aware_spike_count" for h in self.readouts.values())
+        v_dend_max_t: Optional[List[Optional[torch.Tensor]]] = (
+            [
+                torch.full((self.net.neurons[nid].cfg.num_dendrites,), -1e9, dtype=td, device=dev)
+                if self.net.neurons[nid].cfg.num_dendrites > 0
+                else None
+                for nid in range(n_neurons)
+            ]
+            if need_dend_peaks
+            else None
+        )
         p_peak_per_edge = [0.0] * len(self.net.edges)
 
         # Windowed counts per readout if window_start/end specified
@@ -1326,6 +1401,9 @@ class IntegratedLearningNetwork:
                 v_soma = float(o.v_mV[0, self.net.neurons[nid].soma_idx].item())
                 if v_soma > v_max_all[nid]:
                     v_max_all[nid] = v_soma
+                if v_dend_max_t is not None and v_dend_max_t[nid] is not None:
+                    kd = self.net.neurons[nid].cfg.num_dendrites
+                    v_dend_max_t[nid] = torch.maximum(v_dend_max_t[nid], o.v_mV[0, :kd])
 
             for ei, pl in enumerate(self.net.plasticity):
                 if pl is not None:
@@ -1342,7 +1420,17 @@ class IntegratedLearningNetwork:
             else:
                 h_counts = np.array([counts_all[nid] for nid in head.source_neuron_ids], dtype=np.float64)
             h_vpeaks = np.array([v_max_all[nid] for nid in head.source_neuron_ids], dtype=np.float64)
-            all_readouts[name] = head.evaluate(h_counts, h_vpeaks, duration_ms)
+            h_vdend = (
+                [
+                    v_dend_max_t[nid].detach().cpu().numpy()
+                    if v_dend_max_t[nid] is not None
+                    else np.empty((0,), dtype=np.float64)
+                    for nid in head.source_neuron_ids
+                ]
+                if v_dend_max_t is not None
+                else None
+            )
+            all_readouts[name] = head.evaluate(h_counts, h_vpeaks, duration_ms, dendrite_peaks_mV=h_vdend)
 
         active_ro = all_readouts[r_name]
         pred = active_ro.pred
