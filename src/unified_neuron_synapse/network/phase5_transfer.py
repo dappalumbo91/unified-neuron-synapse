@@ -57,6 +57,10 @@ TaskPairId = Literal[
     "P1_NonlinearXOR_TemporalShift",
     "P2_Cap7_PartialConflict_Reuse",
     "P3_TemporalSequence_OrderTransfer",
+    "P3_Hard_TemporalOrder",
+    "P3H_Dev_L1",
+    "P3H_Dev_L2",
+    "P3H_Dev_L3",
 ]
 
 DT_MS = 0.5
@@ -64,6 +68,7 @@ DURATION_MS = 80.0
 NUM_STEPS = int(round(DURATION_MS / DT_MS))  # 160
 NUM_CHANNELS = 4
 RoutingConsolidationMode = Literal["none", "stc_tag_capture"]
+WeightConsolidationMode = Literal["none", "stc_fast_slow", "stc_ctx_fast_slow"]
 CHECKPOINTS = (0, 20, 40, 60)
 LADDER_CHECKPOINTS: Tuple[int, ...] = (0, 2, 4, 6, 8, 10, 12, 20, 30, 40, 60)
 LADDER_BUDGETS: Dict[str, Tuple[int, int, int]] = {
@@ -180,6 +185,33 @@ def _make_task_examples(
             sp1 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, first, 10.0, 30.0, 120.0, 5.0, 0.0)
             sp2 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, second, 35.0, 55.0, 120.0, 0.0, 0.0)
             sp = np.clip(sp1 + sp2, 0.0, 1.0)
+        elif task_name.startswith("seq_hard_"):
+            parts = task_name.split("_")
+            lvl = parts[2]
+            is_b = (parts[3] == "b")
+            params = {
+                "l1": dict(t1a=(8.0, 24.0), t1b=(14.0, 30.0), dur=15.0, gap=(8.0, 16.0), bg=10.0, jit=1.5, n_dist=1, dist_hz=90.0, dist_dur=10.0),
+                "l2": dict(t1a=(6.0, 28.0), t1b=(12.0, 32.0), dur=14.0, gap=(6.0, 18.0), bg=12.0, jit=2.0, n_dist=1, dist_hz=100.0, dist_dur=12.0),
+                "l3": dict(t1a=(5.0, 30.0), t1b=(10.0, 34.0), dur=12.0, gap=(5.0, 16.0), bg=16.0, jit=2.5, n_dist=2, dist_hz=100.0, dist_dur=12.0),
+            }[lvl]
+            lo, hi = params["t1b"] if is_b else params["t1a"]
+            t1 = float(data_rng.uniform(lo, hi))
+            gap = float(data_rng.uniform(params["gap"][0], params["gap"][1]))
+            dur = float(params["dur"])
+            t2 = min(DURATION_MS - dur - 2.0, t1 + dur + gap)
+            if is_b:
+                first, second = ((0, 2), (1, 3)) if y == 0 else ((1, 3), (0, 2))
+            else:
+                first, second = ((0,), (1,)) if y == 0 else ((1,), (0,))
+            sp1 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, first, t1, t1 + dur, 120.0, params["bg"], params["jit"])
+            sp2 = _poisson_burst(data_rng, NUM_STEPS, DT_MS, second, t2, t2 + dur, 120.0, 0.0, params["jit"])
+            sp = sp1 + sp2
+            for _ in range(int(params["n_dist"])):
+                td = float(data_rng.uniform(6.0, DURATION_MS - params["dist_dur"] - 4.0))
+                d_chs = (int(data_rng.choice([2, 3])),) if not is_b else (int(data_rng.choice([0, 1, 2, 3])),)
+                sp_d = _poisson_burst(data_rng, NUM_STEPS, DT_MS, d_chs, td, td + params["dist_dur"], params["dist_hz"], 0.0, params["jit"])
+                sp = sp + sp_d
+            sp = np.clip(sp, 0.0, 1.0)
         else:
             raise ValueError(f"Unknown Phase 5 task: {task_name}")
         out.append(TrialExample(spikes=sp, label=y, context_id=context_id, task_name=task_name))
@@ -199,6 +231,10 @@ def generate_pair_dataset(
         "P1_NonlinearXOR_TemporalShift": ("xor_pair_early", "xor_pair_delayed_noisy"),
         "P2_Cap7_PartialConflict_Reuse": ("partial_t1", "partial_t2"),
         "P3_TemporalSequence_OrderTransfer": ("seq_order_pair01", "seq_order_coupled_4ch"),
+        "P3_Hard_TemporalOrder": ("seq_hard_l2_a", "seq_hard_l2_b"),
+        "P3H_Dev_L1": ("seq_hard_l1_a", "seq_hard_l1_b"),
+        "P3H_Dev_L2": ("seq_hard_l2_a", "seq_hard_l2_b"),
+        "P3H_Dev_L3": ("seq_hard_l3_a", "seq_hard_l3_b"),
     }
     task_a, task_b = pair_tasks[pair_id]
     data_rng_a_tr = np.random.default_rng(seeds.data_gen_seed * 17 + 1)
@@ -275,6 +311,13 @@ class Phase5Config:
     routing_consolidation_mode: RoutingConsolidationMode = "none"
     routing_cons_lambda: float = 0.08
     routing_cons_damp: float = 0.65
+    # Opt-in Phase 5C.2 synaptic weight consolidation flags (defaults preserve Phase 5/5C bit-identically)
+    weight_consolidation_mode: WeightConsolidationMode = "none"
+    weight_cons_lambda: float = 0.0
+    weight_cons_damp: float = 0.0
+    weight_fast_split: float = 0.0
+    weight_fast_decay: float = 0.0
+    weight_fast_clip: float = 0.5
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -462,6 +505,31 @@ class Phase5TransferNetwork:
 
         # Snapshot initial synaptic weights for exact A_to_B_reset control
         self._init_syn_weights = [float(s.w.item()) for s in self.core.net.synapses]
+        n_syn = len(self._init_syn_weights)
+        if config.weight_consolidation_mode != "none":
+            self.w_slow: Optional[np.ndarray] = np.asarray(self._init_syn_weights, dtype=np.float64)
+            self.w_fast: Optional[np.ndarray] = (
+                np.zeros((n_syn,), dtype=np.float64)
+                if config.weight_consolidation_mode == "stc_fast_slow"
+                else None
+            )
+            self.w_ctx: Optional[np.ndarray] = (
+                np.zeros((self.num_contexts, n_syn), dtype=np.float64)
+                if config.weight_consolidation_mode == "stc_ctx_fast_slow"
+                else None
+            )
+            self.w_tag: Optional[np.ndarray] = np.zeros((n_syn,), dtype=np.float64)
+            self.w_anchor: Optional[np.ndarray] = None
+            self.w_omega: Optional[np.ndarray] = None
+            self.w_consolidated: bool = False
+        else:
+            self.w_slow = None
+            self.w_fast = None
+            self.w_ctx = None
+            self.w_tag = None
+            self.w_anchor = None
+            self.w_omega = None
+            self.w_consolidated = False
 
         # Distributed internal context state vector c in R^M (Q6 & Q7)
         # Signature dim: 4 early channel counts + 4 late channel counts + 4*4 pairwise co-activity = 24? Keep compact: 8 (early+late) + 6 pairwise = 14
@@ -509,9 +577,16 @@ class Phase5TransferNetwork:
             cons_state = int(2 * self.routing_importance.size)
             if self.ctx_routing_logits is not None:
                 cons_state += int(self.ctx_routing_logits.size)
+        w_ctx_p = 0
+        if self.w_slow is not None:
+            cons_state += int(3 * self.w_slow.size)
+            if self.w_fast is not None:
+                cons_state += int(self.w_fast.size)
+            if self.w_ctx is not None:
+                w_ctx_p = int(self.w_ctx.size)
 
-        stored = syn_p + ro_p + route_p
-        func_dof = syn_p + ro_dof + route_dof
+        stored = syn_p + w_ctx_p + ro_p + route_p
+        func_dof = syn_p + w_ctx_p + ro_dof + route_dof
         ctx_scalars = int(self.context_state.size + self.context_prototypes.size + self.context_counts.size)
         core_acc = self.core.accounting()
         return Phase5Accounting(
@@ -544,6 +619,17 @@ class Phase5TransferNetwork:
             self.routing_omega = None
             self.ctx_routing_anchor = None
             self.routing_consolidated = False
+        if self.w_slow is not None:
+            self.w_slow = np.asarray(self._init_syn_weights, dtype=np.float64)
+            if self.w_fast is not None:
+                self.w_fast.fill(0.0)
+            if self.w_ctx is not None:
+                self.w_ctx.fill(0.0)
+            if self.w_tag is not None:
+                self.w_tag.fill(0.0)
+            self.w_anchor = None
+            self.w_omega = None
+            self.w_consolidated = False
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W = self._init_ro_W.copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -569,6 +655,41 @@ class Phase5TransferNetwork:
         else:
             self.routing_omega = np.zeros_like(self.routing_logits)
         self.routing_consolidated = True
+
+    def consolidate_weights(self) -> None:
+        """Synaptic Tagging & Capture (STC) weight consolidation at task boundary (Benna-Fusi / Frey-Morris)."""
+        if self.w_slow is None or self.cfg.weight_consolidation_mode == "none":
+            return
+        p_cfg = self.core.net.plasticity[0].cfg if (self.core.net.plasticity and self.core.net.plasticity[0] is not None) else None
+        w_min = float(p_cfg.w_min) if p_cfg is not None else 0.0
+        w_max = float(p_cfg.w_max) if p_cfg is not None else 2.0
+        if self.w_fast is not None:
+            self.w_slow = np.clip(self.w_slow + self.w_fast, w_min, w_max)
+            self.w_fast.fill(0.0)
+        self.w_anchor = self.w_slow.copy()
+        tag = self.w_tag if self.w_tag is not None else np.zeros_like(self.w_slow)
+        max_tag = float(np.max(tag))
+        if max_tag > 1e-12:
+            self.w_omega = (tag / max_tag).astype(np.float64)
+        else:
+            self.w_omega = np.zeros_like(self.w_slow)
+        self.w_consolidated = True
+        for ei, syn in enumerate(self.core.net.synapses):
+            syn.set_weights(torch.tensor([float(self.w_slow[ei])], dtype=self.dtype, device=self.device))
+
+    def effective_base_weights(self, c_vec: Optional[np.ndarray] = None) -> np.ndarray:
+        """Return effective pre-routing synaptic weights [E]."""
+        if self.w_slow is None:
+            return np.asarray([float(s.w.item()) for s in self.core.net.synapses], dtype=np.float64)
+        p_cfg = self.core.net.plasticity[0].cfg if (self.core.net.plasticity and self.core.net.plasticity[0] is not None) else None
+        w_min = float(p_cfg.w_min) if p_cfg is not None else 0.0
+        w_max = float(p_cfg.w_max) if p_cfg is not None else 2.0
+        w_eff = self.w_slow.copy()
+        if self.w_fast is not None:
+            w_eff = w_eff + self.w_fast
+        if self.w_ctx is not None and c_vec is not None:
+            w_eff = w_eff + np.tensordot(c_vec, self.w_ctx, axes=(0, 0))
+        return np.clip(w_eff, w_min, w_max)
 
     def routing_distribution(self, c_vec: Optional[np.ndarray] = None) -> np.ndarray:
         """Return (NUM_CHANNELS, K) routing probability matrix (optionally context-gated)."""
@@ -728,20 +849,23 @@ class Phase5TransferNetwork:
         # If context-gated routing is enabled, infer distributed context state from input spikes before routing
         pre_c_vec: Optional[np.ndarray] = None
         pre_c_pred: Optional[int] = None
-        if self.ctx_routing_logits is not None:
+        if self.ctx_routing_logits is not None or self.w_ctx is not None:
             oracle_ctx_pre = example.context_id if (use_oracle_context and example.context_id >= 0) else None
             pre_c_vec, pre_c_pred = self.infer_context_state(example.spikes, oracle_context=oracle_ctx_pre)
 
-        # Apply learned routing gains (if routing_mode == "learned") by scaling effective synaptic weight during forward pass
+        # Apply learned routing gains (and/or opt-in fast-slow / context-gated synaptic weights) during forward pass
         route_p = self.routing_distribution(pre_c_vec) if self.routing_logits is not None else None
         saved_w: Optional[List[float]] = None
-        if route_p is not None:
+        if route_p is not None or self.w_slow is not None:
             saved_w = [float(s.w.item()) for s in net.synapses]
+            base_w = self.effective_base_weights(pre_c_vec) if self.w_slow is not None else saved_w
             for ei, item in enumerate(self._edge_ch_dend):
-                if item is not None:
+                if route_p is not None and item is not None:
                     ch, d_idx = item
-                    w_eff = saved_w[ei] * (self.K * float(route_p[ch, d_idx]))
+                    w_eff = float(base_w[ei]) * (self.K * float(route_p[ch, d_idx]))
                     net.synapses[ei].set_weights(torch.tensor([w_eff], dtype=td, device=dev))
+                elif self.w_slow is not None:
+                    net.synapses[ei].set_weights(torch.tensor([float(base_w[ei])], dtype=td, device=dev))
 
         out_ids = list(self.core.column_neuron_ids[(0, 0)][: self.num_out])
         in_ids = list(self.core.input_neuron_ids)
@@ -906,8 +1030,37 @@ class Phase5TransferNetwork:
                         e_eff = p_cfg.subthreshold_scale * p_peak[ei] * dep_frac
                     e_eff = max(-p_cfg.e_clip, min(p_cfg.e_clip, e_eff))
                     dw = p_cfg.eta_eff * delta * e_eff
-                    w_new = max(p_cfg.w_min, min(p_cfg.w_max, w_old + dw))
-                    net.synapses[ei].set_weights(torch.tensor([w_new], dtype=td, device=dev))
+                    if self.w_slow is None:
+                        w_new = max(p_cfg.w_min, min(p_cfg.w_max, w_old + dw))
+                        net.synapses[ei].set_weights(torch.tensor([w_new], dtype=td, device=dev))
+                    else:
+                        if self.w_tag is not None and (not self.w_consolidated) and pred == y:
+                            self.w_tag[ei] += dw * dw
+                        if not self.w_consolidated:
+                            self.w_slow[ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[ei]) + dw))
+                            net.synapses[ei].set_weights(torch.tensor([float(self.w_slow[ei])], dtype=td, device=dev))
+                        else:
+                            omega_e = float(self.w_omega[ei]) if self.w_omega is not None else 0.0
+                            anch_e = float(self.w_anchor[ei]) if self.w_anchor is not None else float(self.w_slow[ei])
+                            split = float(self.cfg.weight_fast_split)
+                            damp = 1.0 - float(self.cfg.weight_cons_damp) * omega_e
+                            restore = float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[ei]) - anch_e)
+                            dw_slow = damp * (1.0 - split) * dw - restore
+                            self.w_slow[ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[ei]) + dw_slow))
+                            fclip = float(self.cfg.weight_fast_clip)
+                            if self.w_fast is not None:
+                                dec = 1.0 - float(self.cfg.weight_fast_decay)
+                                self.w_fast[ei] = max(-fclip, min(fclip, dec * float(self.w_fast[ei]) + split * dw))
+                                w_sync = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[ei]) + float(self.w_fast[ei])))
+                            elif self.w_ctx is not None:
+                                for m in range(self.num_contexts):
+                                    cm = float(c_vec[m])
+                                    if cm > 1e-6:
+                                        self.w_ctx[m, ei] = max(-fclip, min(fclip, float(self.w_ctx[m, ei]) + cm * split * dw))
+                                w_sync = float(self.w_slow[ei])
+                            else:
+                                w_sync = float(self.w_slow[ei])
+                            net.synapses[ei].set_weights(torch.tensor([w_sync], dtype=td, device=dev))
 
             # 2) Online readout update (H3_*)
             if feat is not None and probs is not None and self.ro_W is not None and self.ro_b is not None:
@@ -1163,6 +1316,11 @@ def compute_routing_telemetry(
     route_before: np.ndarray,
     route_after_a: np.ndarray,
     route_after_b: np.ndarray,
+    *,
+    route_a_before: Optional[np.ndarray] = None,
+    route_a_after: Optional[np.ndarray] = None,
+    route_b_after: Optional[np.ndarray] = None,
+    omega: Optional[np.ndarray] = None,
 ) -> Dict[str, float]:
     """Compute WP4 routing specialization, utilization, and stability metrics."""
     def _row_ent(p: np.ndarray) -> float:
@@ -1186,7 +1344,7 @@ def compute_routing_telemetry(
     eff_b, act_b = _util(route_after_b)
     top1_a = np.argmax(route_after_a, axis=1)
     top1_b = np.argmax(route_after_b, axis=1)
-    return {
+    out_dict: Dict[str, float] = {
         "entropy_after_a": _row_ent(route_after_a),
         "entropy_after_b": _row_ent(route_after_b),
         "max_concentration_after_a": float(np.mean(np.max(route_after_a, axis=1))),
@@ -1199,6 +1357,53 @@ def compute_routing_telemetry(
         "l1_shift_a_to_b": float(np.mean(np.abs(route_after_b - route_after_a))),
         "cosine_stability_a_to_b": _cos(route_after_a, route_after_b),
         "top1_preservation_a_to_b": float(np.mean(top1_a == top1_b)),
+    }
+    if route_a_before is not None and route_a_after is not None and route_b_after is not None:
+        diff_a = np.abs(route_a_after - route_a_before)
+        if omega is not None and float(np.sum(omega)) > 1e-12:
+            prot_l1 = float(np.sum(omega * diff_a) / np.sum(omega))
+        else:
+            prot_l1 = float(np.mean(diff_a))
+        task_b_adapt = float(np.mean(np.abs(route_b_after - route_a_before)))
+        out_dict["protected_l1_drift_a"] = prot_l1
+        out_dict["protected_cosine_a"] = _cos(route_a_before, route_a_after)
+        out_dict["task_b_adaptation_l1"] = task_b_adapt
+        out_dict["selectivity_ratio"] = float(task_b_adapt / max(1e-6, prot_l1))
+    return out_dict
+
+
+def compute_weight_telemetry(
+    w_after_a: np.ndarray,
+    w_after_b: np.ndarray,
+    *,
+    w_omega: Optional[np.ndarray] = None,
+    w_fast: Optional[np.ndarray] = None,
+    w_ctx: Optional[np.ndarray] = None,
+    w_min: float = 0.0,
+    w_max: float = 2.0,
+) -> Dict[str, float]:
+    """Compute WP1 synaptic-weight drift, selective protection, and saturation telemetry."""
+    diff = np.abs(w_after_b - w_after_a)
+    span = max(1e-9, w_max - w_min)
+    sat = float(np.mean((w_after_b <= w_min + 0.02 * span) | (w_after_b >= w_max - 0.02 * span)))
+    if w_omega is not None and float(np.sum(w_omega)) > 1e-12:
+        prot_d = float(np.sum(w_omega * diff) / np.sum(w_omega))
+        inv = 1.0 - w_omega
+        unprot_d = float(np.sum(inv * diff) / np.sum(inv)) if float(np.sum(inv)) > 1e-12 else 0.0
+    else:
+        prot_d = float(np.mean(diff))
+        unprot_d = prot_d
+    fast_norm = 0.0
+    if w_fast is not None:
+        fast_norm = float(np.linalg.norm(w_fast))
+    elif w_ctx is not None:
+        fast_norm = float(np.linalg.norm(w_ctx))
+    return {
+        "w_l1_drift_ab": float(np.mean(diff)),
+        "w_protected_drift": prot_d,
+        "w_unprotected_drift": unprot_d,
+        "w_saturation_frac": sat,
+        "w_fast_norm": fast_norm,
     }
 
 
@@ -1221,8 +1426,15 @@ def run_uan_transfer_seed(
     for ex in ds["train_a"]:
         net_ab.run_trial(ex, learn=True, use_oracle_context=True)
     acc_a_before = net_ab.evaluate_trials(ds["test_a"], use_oracle_context=True)["acc"]
+    c_a_oh = np.zeros((cfg.num_contexts,), dtype=np.float64)
+    c_a_oh[0] = 1.0
+    c_b_oh = np.zeros((cfg.num_contexts,), dtype=np.float64)
+    c_b_oh[min(1, cfg.num_contexts - 1)] = 1.0
     route_after_a = net_ab.routing_distribution().copy()
+    route_a_before = net_ab.routing_distribution(c_a_oh).copy()
     net_ab.consolidate_routing()
+    net_ab.consolidate_weights()
+    w_after_a = net_ab.w_slow.copy() if net_ab.w_slow is not None else np.asarray([float(s.w.item()) for s in net_ab.core.net.synapses], dtype=np.float64)
 
     curve_ab: Dict[int, float] = {0: net_ab.evaluate_trials(ds["test_b"], use_oracle_context=True)["acc"]}
     ladder_a_after: Dict[int, float] = {}
@@ -1342,7 +1554,28 @@ def run_uan_transfer_seed(
             "acc_transition": eval_transition["acc"],
             "context_id_acc_transition": eval_transition["context_id_acc"],
         },
-        "routing_metrics": compute_routing_telemetry(route_before, route_after_a, route_after_b),
+        "routing_metrics": (
+            compute_routing_telemetry(
+                route_before,
+                route_after_a,
+                route_after_b,
+                route_a_before=route_a_before,
+                route_a_after=net_ab.routing_distribution(c_a_oh).copy(),
+                route_b_after=net_ab.routing_distribution(c_b_oh).copy(),
+                omega=net_ab.routing_omega,
+            )
+            if (ladder or cfg.weight_consolidation_mode != "none")
+            else compute_routing_telemetry(route_before, route_after_a, route_after_b)
+        ),
+        **({
+            "weight_metrics": compute_weight_telemetry(
+                w_after_a,
+                net_ab.w_slow.copy() if net_ab.w_slow is not None else np.asarray([float(s.w.item()) for s in net_ab.core.net.synapses], dtype=np.float64),
+                w_omega=net_ab.w_omega,
+                w_fast=net_ab.w_fast,
+                w_ctx=net_ab.w_ctx,
+            ),
+        } if (ladder or cfg.weight_consolidation_mode != "none") else {}),
         **({
             "ladder": {
                 tier: {

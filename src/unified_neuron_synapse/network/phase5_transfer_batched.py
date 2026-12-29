@@ -35,6 +35,7 @@ from unified_neuron_synapse.network.phase5_transfer import (
     compute_aulc,
     compute_examples_to_threshold,
     compute_routing_telemetry,
+    compute_weight_telemetry,
     generate_pair_dataset,
 )
 from unified_neuron_synapse.precision import PrecisionPolicy, PrecisionPolicyError
@@ -158,6 +159,30 @@ class BatchedPhase5TransferNetwork:
         init_w = np.asarray([r._init_syn_weights for r in ref_nets], dtype=np.float64)
         self._init_w = torch.tensor(init_w, dtype=self.dtype, device=self.device)
         self.w = self._init_w.clone()
+        if config.weight_consolidation_mode != "none":
+            self.w_slow: Optional[np.ndarray] = init_w.copy()
+            self.w_fast: Optional[np.ndarray] = (
+                np.zeros((self.B, self.E), dtype=np.float64)
+                if config.weight_consolidation_mode == "stc_fast_slow"
+                else None
+            )
+            self.w_ctx: Optional[np.ndarray] = (
+                np.zeros((self.B, self.num_contexts, self.E), dtype=np.float64)
+                if config.weight_consolidation_mode == "stc_ctx_fast_slow"
+                else None
+            )
+            self.w_tag: Optional[np.ndarray] = np.zeros((self.B, self.E), dtype=np.float64)
+            self.w_anchor: Optional[np.ndarray] = np.zeros((self.B, self.E), dtype=np.float64)
+            self.w_omega: Optional[np.ndarray] = np.zeros((self.B, self.E), dtype=np.float64)
+            self.w_consolidated: np.ndarray = np.zeros((self.B,), dtype=bool)
+        else:
+            self.w_slow = None
+            self.w_fast = None
+            self.w_ctx = None
+            self.w_tag = None
+            self.w_anchor = None
+            self.w_omega = None
+            self.w_consolidated = np.zeros((self.B,), dtype=bool)
 
         # Learned routing logits [B, NUM_CHANNELS, K]
         if config.routing_mode == "learned":
@@ -275,6 +300,20 @@ class BatchedPhase5TransferNetwork:
             if self.ctx_routing_anchor is not None:
                 self.ctx_routing_anchor[idxs] = 0.0
             self.routing_consolidated[idxs] = False
+        if self.w_slow is not None:
+            init_w_np = self._init_w.detach().cpu().numpy()
+            self.w_slow[idxs] = init_w_np[idxs].copy()
+            if self.w_fast is not None:
+                self.w_fast[idxs] = 0.0
+            if self.w_ctx is not None:
+                self.w_ctx[idxs] = 0.0
+            if self.w_tag is not None:
+                self.w_tag[idxs] = 0.0
+            if self.w_anchor is not None:
+                self.w_anchor[idxs] = 0.0
+            if self.w_omega is not None:
+                self.w_omega[idxs] = 0.0
+            self.w_consolidated[idxs] = False
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W[idxs] = self._init_ro_W[idxs].copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -302,6 +341,29 @@ class BatchedPhase5TransferNetwork:
             else:
                 self.routing_omega[b] = 0.0
             self.routing_consolidated[b] = True
+
+    def consolidate_weights(self, member_indices: Optional[Sequence[int]] = None) -> None:
+        """STC synaptic weight consolidation for selected (or all) batch members."""
+        if self.w_slow is None or self.cfg.weight_consolidation_mode == "none":
+            return
+        idxs = list(range(self.B)) if member_indices is None else [int(i) for i in member_indices]
+        w_min = float(self.plast_cfg.w_min) if self.plast_cfg is not None else 0.0
+        w_max = float(self.plast_cfg.w_max) if self.plast_cfg is not None else 2.0
+        w_np = self.w.detach().cpu().numpy()
+        for b in idxs:
+            if self.w_fast is not None:
+                self.w_slow[b] = np.clip(self.w_slow[b] + self.w_fast[b], w_min, w_max)
+                self.w_fast[b] = 0.0
+            self.w_anchor[b] = self.w_slow[b].copy()
+            tag = self.w_tag[b]
+            max_tag = float(np.max(tag))
+            if max_tag > 1e-12:
+                self.w_omega[b] = (tag / max_tag).astype(np.float64)
+            else:
+                self.w_omega[b] = 0.0
+            self.w_consolidated[b] = True
+            w_np[b] = self.w_slow[b]
+        self.w = torch.tensor(w_np, dtype=self.dtype, device=self.device)
 
     def routing_distribution(self, c_vecs: Optional[np.ndarray] = None) -> np.ndarray:
         """Return [B, NUM_CHANNELS, K] routing probability matrices (optionally context-gated)."""
@@ -674,7 +736,7 @@ class BatchedPhase5TransferNetwork:
 
         pre_c_vecs: Optional[np.ndarray] = None
         pre_c_preds: Optional[List[int]] = None
-        if self.ctx_routing_logits is not None:
+        if self.ctx_routing_logits is not None or self.w_ctx is not None:
             pre_c_vecs = np.zeros((B, self.num_contexts), dtype=np.float64)
             pre_c_preds = []
             for b in range(B):
@@ -684,14 +746,27 @@ class BatchedPhase5TransferNetwork:
                 pre_c_vecs[b] = cv
                 pre_c_preds.append(cp)
 
+        if self.w_slow is not None:
+            w_min = float(self.plast_cfg.w_min) if self.plast_cfg is not None else 0.0
+            w_max = float(self.plast_cfg.w_max) if self.plast_cfg is not None else 2.0
+            w_base_np = self.w_slow.copy()
+            if self.w_fast is not None:
+                w_base_np = w_base_np + self.w_fast
+            if self.w_ctx is not None and pre_c_vecs is not None:
+                w_base_np = w_base_np + np.einsum("bm,bme->be", pre_c_vecs, self.w_ctx)
+            w_base_np = np.clip(w_base_np, w_min, w_max)
+            w_base_t = torch.tensor(w_base_np, dtype=td, device=dev)
+        else:
+            w_base_t = self.w
+
         # Effective weights for learned routing (saved_w restored after trial)
         if self.routing_logits is not None:
             route_p = self.routing_distribution(pre_c_vecs)  # [B, 4, K]
             gain_np = self.K * route_p[:, self._edge_pre_ch_np, self._edge_dend_idx_np]  # [B, E]
             gain_t = torch.tensor(gain_np, dtype=td, device=dev)
-            w_eff = self.w * gain_t
+            w_eff = w_base_t * gain_t
         else:
-            w_eff = self.w
+            w_eff = w_base_t
 
         # Permute each member's input spikes according to its own channel_perm and transfer ONCE to device
         sp_perm_np = np.zeros((B, T, NUM_CHANNELS), dtype=np.float64)
@@ -990,7 +1065,35 @@ class BatchedPhase5TransferNetwork:
                             e_eff = p_cfg.subthreshold_scale * float(p_peak_np[b, ei]) * dep_frac
                         e_eff = max(-p_cfg.e_clip, min(p_cfg.e_clip, e_eff))
                         dw = p_cfg.eta_eff * delta * e_eff
-                        w_np[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, w_old + dw))
+                        if self.w_slow is None:
+                            w_np[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, w_old + dw))
+                        else:
+                            if self.w_tag is not None and (not self.w_consolidated[b]) and pred == y:
+                                self.w_tag[b, ei] += dw * dw
+                            if not self.w_consolidated[b]:
+                                self.w_slow[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[b, ei]) + dw))
+                                w_np[b, ei] = float(self.w_slow[b, ei])
+                            else:
+                                omega_e = float(self.w_omega[b, ei]) if self.w_omega is not None else 0.0
+                                anch_e = float(self.w_anchor[b, ei]) if self.w_anchor is not None else float(self.w_slow[b, ei])
+                                split = float(self.cfg.weight_fast_split)
+                                damp = 1.0 - float(self.cfg.weight_cons_damp) * omega_e
+                                restore = float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[b, ei]) - anch_e)
+                                dw_slow = damp * (1.0 - split) * dw - restore
+                                self.w_slow[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[b, ei]) + dw_slow))
+                                fclip = float(self.cfg.weight_fast_clip)
+                                if self.w_fast is not None:
+                                    dec = 1.0 - float(self.cfg.weight_fast_decay)
+                                    self.w_fast[b, ei] = max(-fclip, min(fclip, dec * float(self.w_fast[b, ei]) + split * dw))
+                                    w_np[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[b, ei]) + float(self.w_fast[b, ei])))
+                                elif self.w_ctx is not None:
+                                    for m in range(self.num_contexts):
+                                        cm = float(c_vec[m])
+                                        if cm > 1e-6:
+                                            self.w_ctx[b, m, ei] = max(-fclip, min(fclip, float(self.w_ctx[b, m, ei]) + cm * split * dw))
+                                    w_np[b, ei] = float(self.w_slow[b, ei])
+                                else:
+                                    w_np[b, ei] = float(self.w_slow[b, ei])
                     w_updated = True
 
                 # 2) Online readout update (H3_*)
@@ -1125,7 +1228,19 @@ class BatchedPhase5TransferNetwork:
         E, Q = self.E, self.Q
 
         m_idx_t = torch.tensor(member_indices, dtype=torch.long, device=dev)
-        w_base = self.w[m_idx_t]  # [M, E]
+        if self.w_slow is not None:
+            m_list_w = list(member_indices)
+            w_min = float(self.plast_cfg.w_min) if self.plast_cfg is not None else 0.0
+            w_max = float(self.plast_cfg.w_max) if self.plast_cfg is not None else 2.0
+            wb_np = self.w_slow[m_list_w].copy()
+            if self.w_fast is not None:
+                wb_np = wb_np + self.w_fast[m_list_w]
+            if self.w_ctx is not None and c_vecs is not None:
+                wb_np = wb_np + np.einsum("im,ime->ie", c_vecs, self.w_ctx[m_list_w])
+            wb_np = np.clip(wb_np, w_min, w_max)
+            w_base = torch.tensor(wb_np, dtype=td, device=dev)
+        else:
+            w_base = self.w[m_idx_t]  # [M, E]
         if self.routing_logits is not None:
             if self.ctx_routing_logits is not None and c_vecs is not None:
                 m_list = list(member_indices)
@@ -1376,7 +1491,7 @@ class BatchedPhase5TransferNetwork:
 
         pre_eval_c_vecs: Optional[np.ndarray] = None
         pre_eval_c_preds: Optional[np.ndarray] = None
-        if self.ctx_routing_logits is not None:
+        if self.ctx_routing_logits is not None or self.w_ctx is not None:
             pre_eval_c_vecs = np.zeros((total_pairs, self.num_contexts), dtype=np.float64)
             pre_eval_c_preds = np.zeros((total_pairs,), dtype=np.int64)
             for ti in range(n_trials):
@@ -1535,8 +1650,15 @@ def run_uan_transfer_batch(
     eval_a_before = net.evaluate_trials_batch([ds["test_a"] for ds in datasets] * 4, use_oracle_context=True)
     net.context_state[M:] = saved_ctx
     acc_a_before = [eval_a_before[i]["acc"] for i in range(M)]
+    c_a_batch = np.zeros((net.B, cfg.num_contexts), dtype=np.float64)
+    c_a_batch[:, 0] = 1.0
+    c_b_batch = np.zeros((net.B, cfg.num_contexts), dtype=np.float64)
+    c_b_batch[:, min(1, cfg.num_contexts - 1)] = 1.0
     route_after_a = net.routing_distribution()[:M].copy()
+    route_a_before = net.routing_distribution(c_a_batch)[:M].copy()
     net.consolidate_routing(list(range(M)) + list(range(3 * M, 4 * M)))
+    net.consolidate_weights(list(range(M)) + list(range(3 * M, 4 * M)))
+    w_after_a = net.w_slow[:M].copy() if net.w_slow is not None else net.w[:M].detach().cpu().numpy().copy()
 
     ckpts = LADDER_CHECKPOINTS if ladder else CHECKPOINTS
     ladder_endpoints = {6, 12, 30, 60} if ladder else set()
@@ -1649,7 +1771,28 @@ def run_uan_transfer_batch(
                     "acc_transition": eval_transition[i]["acc"],
                     "context_id_acc_transition": eval_transition[i]["context_id_acc"],
                 },
-                "routing_metrics": compute_routing_telemetry(route_before[i], route_after_a[i], route_after_b[i]),
+                "routing_metrics": (
+                    compute_routing_telemetry(
+                        route_before[i],
+                        route_after_a[i],
+                        route_after_b[i],
+                        route_a_before=route_a_before[i],
+                        route_a_after=net.routing_distribution(c_a_batch)[i].copy(),
+                        route_b_after=net.routing_distribution(c_b_batch)[i].copy(),
+                        omega=net.routing_omega[i] if net.routing_omega is not None else None,
+                    )
+                    if (ladder or cfg.weight_consolidation_mode != "none")
+                    else compute_routing_telemetry(route_before[i], route_after_a[i], route_after_b[i])
+                ),
+                **({
+                    "weight_metrics": compute_weight_telemetry(
+                        w_after_a[i],
+                        net.w_slow[i].copy() if net.w_slow is not None else net.w[i].detach().cpu().numpy().copy(),
+                        w_omega=net.w_omega[i] if net.w_omega is not None else None,
+                        w_fast=net.w_fast[i] if net.w_fast is not None else None,
+                        w_ctx=net.w_ctx[i] if net.w_ctx is not None else None,
+                    ),
+                } if (ladder or cfg.weight_consolidation_mode != "none") else {}),
                 **({
                     "ladder": {
                         tier: {
