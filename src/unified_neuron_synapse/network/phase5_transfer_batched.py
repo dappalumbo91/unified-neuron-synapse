@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 import torch
 
-from unified_neuron_synapse.compartments.nonlinearities import dendritic_active_current, nmda_mg_block
+from unified_neuron_synapse.compartments.nonlinearities import dcaap_has_kinetics, dcaap_kinetic_step, dendritic_active_current, nmda_mg_block
 from unified_neuron_synapse.network.phase5_transfer import (
     CHECKPOINTS,
     DT_MS,
@@ -175,6 +175,7 @@ class BatchedPhase5TransferNetwork:
             self.w_anchor: Optional[np.ndarray] = np.zeros((self.B, self.E), dtype=np.float64)
             self.w_omega: Optional[np.ndarray] = np.zeros((self.B, self.E), dtype=np.float64)
             self.w_consolidated: np.ndarray = np.zeros((self.B,), dtype=bool)
+            self._w_post_cons_trials: np.ndarray = np.zeros((self.B,), dtype=np.int64)
         else:
             self.w_slow = None
             self.w_fast = None
@@ -183,6 +184,7 @@ class BatchedPhase5TransferNetwork:
             self.w_anchor = None
             self.w_omega = None
             self.w_consolidated = np.zeros((self.B,), dtype=bool)
+            self._w_post_cons_trials = np.zeros((self.B,), dtype=np.int64)
 
         # Learned routing logits [B, NUM_CHANNELS, K]
         if config.routing_mode == "learned":
@@ -261,6 +263,10 @@ class BatchedPhase5TransferNetwork:
         self.w_a_out = torch.zeros((B, self.num_out), dtype=td, device=dev)
         self.ref_out = torch.zeros((B, self.num_out), dtype=td, device=dev)
         self.soma_ap_g = torch.zeros((B, self.num_out), dtype=td, device=dev)
+        self.dcaap_m = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev)
+        self.dcaap_h = torch.ones((B, self.num_out, self.K), dtype=td, device=dev)
+        self.dcaap_r = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev)
+        self.dcaap_ref = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev)
 
         self.u = torch.full((B, E), self.syn_cfg.u_baseline, dtype=td, device=dev)
         self.x = torch.ones((B, E), dtype=td, device=dev)
@@ -314,6 +320,7 @@ class BatchedPhase5TransferNetwork:
             if self.w_omega is not None:
                 self.w_omega[idxs] = 0.0
             self.w_consolidated[idxs] = False
+            self._w_post_cons_trials[idxs] = 0
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W[idxs] = self._init_ro_W[idxs].copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -358,10 +365,21 @@ class BatchedPhase5TransferNetwork:
             tag = self.w_tag[b]
             max_tag = float(np.max(tag))
             if max_tag > 1e-12:
-                self.w_omega[b] = (tag / max_tag).astype(np.float64)
+                q_floor = float(self.cfg.weight_tag_quantile_floor)
+                if q_floor > 0.0:
+                    thresh = float(np.quantile(tag, min(0.99, q_floor)))
+                    denom = max(1e-12, max_tag - thresh)
+                    om = np.clip((tag - thresh) / denom, 0.0, 1.0)
+                else:
+                    om = np.clip(tag / max_tag, 0.0, 1.0)
+                pwr = float(self.cfg.weight_tag_sharpen_power)
+                if abs(pwr - 1.0) > 1e-9:
+                    om = np.power(om, pwr)
+                self.w_omega[b] = om.astype(np.float64)
             else:
                 self.w_omega[b] = 0.0
             self.w_consolidated[b] = True
+            self._w_post_cons_trials[b] = 0
             w_np[b] = self.w_slow[b]
         self.w = torch.tensor(w_np, dtype=self.dtype, device=self.device)
 
@@ -895,7 +913,23 @@ class BatchedPhase5TransferNetwork:
 
             if self.out_cfg.dendritic_mode != "linear":
                 i_act = torch.zeros_like(v_flat)
-                i_act[:, : self.K] = dendritic_active_current(v_flat[:, : self.K], self.out_cfg)
+                if dcaap_has_kinetics(self.out_cfg):
+                    ia, dm, dh, dr, dref = dcaap_kinetic_step(
+                        v_flat[:, : self.K],
+                        self.dcaap_m.view(B * self.num_out, self.K),
+                        self.dcaap_h.view(B * self.num_out, self.K),
+                        self.dcaap_r.view(B * self.num_out, self.K),
+                        self.dcaap_ref.view(B * self.num_out, self.K),
+                        self.out_cfg,
+                        dt,
+                    )
+                    self.dcaap_m = dm.view(B, self.num_out, self.K)
+                    self.dcaap_h = dh.view(B, self.num_out, self.K)
+                    self.dcaap_r = dr.view(B, self.num_out, self.K)
+                    self.dcaap_ref = dref.view(B, self.num_out, self.K)
+                    i_act[:, : self.K] = ia
+                else:
+                    i_act[:, : self.K] = dendritic_active_current(v_flat[:, : self.K], self.out_cfg)
                 rhs_const = self.g_L_E_L_out.unsqueeze(0) - i_act
             else:
                 rhs_const = self.g_L_E_L_out.unsqueeze(0)
@@ -1101,24 +1135,29 @@ class BatchedPhase5TransferNetwork:
                             else:
                                 omega_e = float(self.w_omega[b, ei]) if self.w_omega is not None else 0.0
                                 anch_e = float(self.w_anchor[b, ei]) if self.w_anchor is not None else float(self.w_slow[b, ei])
+                                delay_n = int(self.cfg.weight_cons_delay_trials)
+                                ramp = 1.0 if delay_n <= 0 else min(1.0, float(self._w_post_cons_trials[b]) / float(delay_n))
                                 split = float(self.cfg.weight_fast_split)
-                                damp = 1.0 - float(self.cfg.weight_cons_damp) * omega_e
-                                restore = float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[b, ei]) - anch_e)
+                                damp = 1.0 - ramp * float(self.cfg.weight_cons_damp) * omega_e
+                                restore = ramp * float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[b, ei]) - anch_e)
                                 dw_slow = damp * (1.0 - split) * dw - restore
                                 self.w_slow[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[b, ei]) + dw_slow))
                                 fclip = float(self.cfg.weight_fast_clip)
+                                fast_gain = (1.0 - damp * (1.0 - split)) if self.cfg.weight_ctx_full_plasticity else split
                                 if self.w_fast is not None:
                                     dec = 1.0 - float(self.cfg.weight_fast_decay)
-                                    self.w_fast[b, ei] = max(-fclip, min(fclip, dec * float(self.w_fast[b, ei]) + split * dw))
+                                    self.w_fast[b, ei] = max(-fclip, min(fclip, dec * float(self.w_fast[b, ei]) + fast_gain * dw))
                                     w_np[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[b, ei]) + float(self.w_fast[b, ei])))
                                 elif self.w_ctx is not None:
                                     for m in range(self.num_contexts):
                                         cm = float(c_vec[m])
                                         if cm > 1e-6:
-                                            self.w_ctx[b, m, ei] = max(-fclip, min(fclip, float(self.w_ctx[b, m, ei]) + cm * split * dw))
+                                            self.w_ctx[b, m, ei] = max(-fclip, min(fclip, float(self.w_ctx[b, m, ei]) + cm * fast_gain * dw))
                                     w_np[b, ei] = float(self.w_slow[b, ei])
                                 else:
                                     w_np[b, ei] = float(self.w_slow[b, ei])
+                    if self.w_slow is not None and self.w_consolidated[b]:
+                        self._w_post_cons_trials[b] += 1
                     w_updated = True
 
                 # 2) Online readout update (H3_*)
@@ -1300,6 +1339,10 @@ class BatchedPhase5TransferNetwork:
         w_a_out = torch.zeros((M, self.num_out), dtype=td, device=dev)
         ref_out = torch.zeros((M, self.num_out), dtype=td, device=dev)
         soma_ap_g = torch.zeros((M, self.num_out), dtype=td, device=dev)
+        dcaap_m_e = torch.zeros((M * self.num_out, self.K), dtype=td, device=dev)
+        dcaap_h_e = torch.ones((M * self.num_out, self.K), dtype=td, device=dev)
+        dcaap_r_e = torch.zeros((M * self.num_out, self.K), dtype=td, device=dev)
+        dcaap_ref_e = torch.zeros((M * self.num_out, self.K), dtype=td, device=dev)
 
         u = torch.full((M, E), self.syn_cfg.u_baseline, dtype=td, device=dev)
         x = torch.ones((M, E), dtype=td, device=dev)
@@ -1397,7 +1440,13 @@ class BatchedPhase5TransferNetwork:
                 sap_flat = sap_flat * exp_soma_ap
             if self.out_cfg.dendritic_mode != "linear":
                 i_act = torch.zeros_like(v_flat)
-                i_act[:, : self.K] = dendritic_active_current(v_flat[:, : self.K], self.out_cfg)
+                if dcaap_has_kinetics(self.out_cfg):
+                    ia, dcaap_m_e, dcaap_h_e, dcaap_r_e, dcaap_ref_e = dcaap_kinetic_step(
+                        v_flat[:, : self.K], dcaap_m_e, dcaap_h_e, dcaap_r_e, dcaap_ref_e, self.out_cfg, dt
+                    )
+                    i_act[:, : self.K] = ia
+                else:
+                    i_act[:, : self.K] = dendritic_active_current(v_flat[:, : self.K], self.out_cfg)
                 rhs_const = self.g_L_E_L_out.unsqueeze(0) - i_act
             else:
                 rhs_const = self.g_L_E_L_out.unsqueeze(0)

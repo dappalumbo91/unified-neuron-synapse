@@ -1,0 +1,559 @@
+{
+  "results": {
+    "WPC_P3H_2w_H_SelTag_static": {
+      "label": "WPC_P3H_2w_H_SelTag_static",
+      "pair": "P3H_Dev_L1",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 280
+      },
+      "a0": 0.57,
+      "a1": 0.6,
+      "forgetting": -0.03,
+      "b60_tr": 0.615,
+      "b60_sc": 0.545,
+      "b_tr": {
+        "6": 0.625,
+        "12": 0.525,
+        "30": 0.55,
+        "60": 0.615
+      },
+      "b_sc": {
+        "6": 0.53,
+        "12": 0.49,
+        "30": 0.59,
+        "60": 0.545
+      },
+      "joint": 0.6075,
+      "daulc_mean": 0.04,
+      "daulc_ci95": [
+        -0.0099,
+        0.0899
+      ],
+      "daulc_pos_seeds": 4,
+      "low_budget_daulc_mean": 0.03,
+      "low_budget_ci95_lo": -0.0618,
+      "low_budget_pos_seeds": 4,
+      "inf_gap_a": -0.045,
+      "inf_gap_b": 0.005,
+      "route_cos_ab": 0.9969,
+      "elapsed_s": 139.99
+    },
+    "WPC_P3H_2w_H_SelTag_dcaapM": {
+      "label": "WPC_P3H_2w_H_SelTag_dcaapM",
+      "pair": "P3H_Dev_L1",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 288
+      },
+      "a0": 0.565,
+      "a1": 0.565,
+      "forgetting": 0.0,
+      "b60_tr": 0.59,
+      "b60_sc": 0.54,
+      "b_tr": {
+        "6": 0.605,
+        "12": 0.525,
+        "30": 0.53,
+        "60": 0.59
+      },
+      "b_sc": {
+        "6": 0.525,
+        "12": 0.535,
+        "30": 0.555,
+        "60": 0.54
+      },
+      "joint": 0.5775,
+      "daulc_mean": 0.0238,
+      "daulc_ci95": [
+        -0.0429,
+        0.0904
+      ],
+      "daulc_pos_seeds": 3,
+      "low_budget_daulc_mean": 0.015,
+      "low_budget_ci95_lo": -0.0695,
+      "low_budget_pos_seeds": 3,
+      "inf_gap_a": -0.005,
+      "inf_gap_b": 0.005,
+      "route_cos_ab": 0.9975,
+      "elapsed_s": 140.02
+    },
+    "WPC_P3H_2w_H_FullPlast_SelTag_dcaapM": {
+      "label": "WPC_P3H_2w_H_FullPlast_SelTag_dcaapM",
+      "pair": "P3H_Dev_L1",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 288
+      },
+      "a0": 0.565,
+      "a1": 0.57,
+      "forgetting": -0.005,
+      "b60_tr": 0.585,
+      "b60_sc": 0.54,
+      "b_tr": {
+        "6": 0.605,
+        "12": 0.53,
+        "30": 0.565,
+        "60": 0.585
+      },
+      "b_sc": {
+        "6": 0.525,
+        "12": 0.535,
+        "30": 0.555,
+        "60": 0.54
+      },
+      "joint": 0.5775,
+      "daulc_mean": 0.0325,
+      "daulc_ci95": [
+        -0.0188,
+        0.0838
+      ],
+      "daulc_pos_seeds": 4,
+      "low_budget_daulc_mean": 0.0283,
+      "low_budget_ci95_lo": -0.0314,
+      "low_budget_pos_seeds": 3,
+      "inf_gap_a": -0.02,
+      "inf_gap_b": 0.055,
+      "route_cos_ab": 0.9974,
+      "elapsed_s": 140.94
+    },
+    "WPC_P2_H_SelTag_dcaapM": {
+      "label": "WPC_P2_H_SelTag_dcaapM",
+      "pair": "P2_Cap7_PartialConflict_Reuse",
+      "seeds": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 288
+      },
+      "a0": 0.9625,
+      "a1": 0.95,
+      "forgetting": 0.0125,
+      "b60_tr": 0.965,
+      "b60_sc": 0.975,
+      "b_tr": {
+        "6": 0.6425,
+        "12": 0.7775,
+        "30": 0.8975,
+        "60": 0.965
+      },
+      "b_sc": {
+        "6": 0.52,
+        "12": 0.6775,
+        "30": 0.9425,
+        "60": 0.975
+      },
+      "joint": 0.9575,
+      "daulc_mean": 0.0419,
+      "daulc_ci95": [
+        -0.0173,
+        0.101
+      ],
+      "daulc_pos_seeds": 7,
+      "low_budget_daulc_mean": 0.0592,
+      "low_budget_ci95_lo": -0.016,
+      "low_budget_pos_seeds": 6,
+      "inf_gap_a": 0.015,
+      "inf_gap_b": 0.0125,
+      "route_cos_ab": 0.9987,
+      "elapsed_s": 144.39
+    },
+    "WPC_P2_H_FullPlast_SelTag_dcaapM": {
+      "label": "WPC_P2_H_FullPlast_SelTag_dcaapM",
+      "pair": "P2_Cap7_PartialConflict_Reuse",
+      "seeds": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 288
+      },
+      "a0": 0.9625,
+      "a1": 0.95,
+      "forgetting": 0.0125,
+      "b60_tr": 0.9825,
+      "b60_sc": 0.975,
+      "b_tr": {
+        "6": 0.65,
+        "12": 0.79,
+        "30": 0.9125,
+        "60": 0.9825
+      },
+      "b_sc": {
+        "6": 0.52,
+        "12": 0.6775,
+        "30": 0.9425,
+        "60": 0.975
+      },
+      "joint": 0.9662,
+      "daulc_mean": 0.055,
+      "daulc_ci95": [
+        0.0071,
+        0.1029
+      ],
+      "daulc_pos_seeds": 8,
+      "low_budget_daulc_mean": 0.0708,
+      "low_budget_ci95_lo": 0.0093,
+      "low_budget_pos_seeds": 7,
+      "inf_gap_a": 0.01,
+      "inf_gap_b": 0.0,
+      "route_cos_ab": 0.9986,
+      "elapsed_s": 145.68
+    },
+    "WPC_P2_G_FullPlast_SelTag_dcaapM": {
+      "label": "WPC_P2_G_FullPlast_SelTag_dcaapM",
+      "pair": "P2_Cap7_PartialConflict_Reuse",
+      "seeds": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 16,
+        "stored_trainable_params": 212,
+        "functional_dof": 158,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 224
+      },
+      "a0": 0.9625,
+      "a1": 0.945,
+      "forgetting": 0.0175,
+      "b60_tr": 0.9775,
+      "b60_sc": 0.975,
+      "b_tr": {
+        "6": 0.6675,
+        "12": 0.76,
+        "30": 0.91,
+        "60": 0.9775
+      },
+      "b_sc": {
+        "6": 0.52,
+        "12": 0.68,
+        "30": 0.9425,
+        "60": 0.975
+      },
+      "joint": 0.9613,
+      "daulc_mean": 0.0494,
+      "daulc_ci95": [
+        -0.0023,
+        0.101
+      ],
+      "daulc_pos_seeds": 7,
+      "low_budget_daulc_mean": 0.065,
+      "low_budget_ci95_lo": -0.0012,
+      "low_budget_pos_seeds": 7,
+      "inf_gap_a": 0.02,
+      "inf_gap_b": 0.005,
+      "route_cos_ab": 0.9943,
+      "elapsed_s": 146.69
+    },
+    "WPC_P3H_4w_H_FullPlast_SelTag_dcaapM": {
+      "label": "WPC_P3H_4w_H_FullPlast_SelTag_dcaapM",
+      "pair": "P3H_Dev_L1",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "four_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 164,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 308,
+        "functional_dof": 214,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 320
+      },
+      "a0": 0.525,
+      "a1": 0.59,
+      "forgetting": -0.065,
+      "b60_tr": 0.61,
+      "b60_sc": 0.625,
+      "b_tr": {
+        "6": 0.5,
+        "12": 0.455,
+        "30": 0.515,
+        "60": 0.61
+      },
+      "b_sc": {
+        "6": 0.52,
+        "12": 0.455,
+        "30": 0.525,
+        "60": 0.625
+      },
+      "joint": 0.6,
+      "daulc_mean": -0.0113,
+      "daulc_ci95": [
+        -0.0783,
+        0.0558
+      ],
+      "daulc_pos_seeds": 2,
+      "low_budget_daulc_mean": -0.01,
+      "low_budget_ci95_lo": -0.1041,
+      "low_budget_pos_seeds": 2,
+      "inf_gap_a": -0.02,
+      "inf_gap_b": -0.005,
+      "route_cos_ab": 0.9973,
+      "elapsed_s": 134.25
+    },
+    "WPC_P3rep_2w_H_FullPlast_SelTag_dcaapM": {
+      "label": "WPC_P3rep_2w_H_FullPlast_SelTag_dcaapM",
+      "pair": "P3_TemporalSequence_OrderTransfer",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 288
+      },
+      "a0": 0.635,
+      "a1": 0.795,
+      "forgetting": -0.16,
+      "b60_tr": 0.95,
+      "b60_sc": 0.935,
+      "b_tr": {
+        "6": 0.605,
+        "12": 0.675,
+        "30": 0.83,
+        "60": 0.95
+      },
+      "b_sc": {
+        "6": 0.535,
+        "12": 0.495,
+        "30": 0.665,
+        "60": 0.935
+      },
+      "joint": 0.8725,
+      "daulc_mean": 0.1075,
+      "daulc_ci95": [
+        -0.0623,
+        0.2773
+      ],
+      "daulc_pos_seeds": 3,
+      "low_budget_daulc_mean": 0.1383,
+      "low_budget_ci95_lo": -0.0818,
+      "low_budget_pos_seeds": 3,
+      "inf_gap_a": -0.16,
+      "inf_gap_b": 0.015,
+      "route_cos_ab": 0.9933,
+      "elapsed_s": 130.71
+    },
+    "WPC_P3H_4w_H_SelTag_dcaapM": {
+      "label": "WPC_P3H_4w_H_SelTag_dcaapM",
+      "pair": "P3H_Dev_L1",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "four_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 164,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 308,
+        "functional_dof": 214,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 320
+      },
+      "a0": 0.525,
+      "a1": 0.615,
+      "forgetting": -0.09,
+      "b60_tr": 0.65,
+      "b60_sc": 0.625,
+      "b_tr": {
+        "6": 0.495,
+        "12": 0.44,
+        "30": 0.53,
+        "60": 0.65
+      },
+      "b_sc": {
+        "6": 0.52,
+        "12": 0.455,
+        "30": 0.525,
+        "60": 0.625
+      },
+      "joint": 0.6325,
+      "daulc_mean": -0.0025,
+      "daulc_ci95": [
+        -0.0845,
+        0.0795
+      ],
+      "daulc_pos_seeds": 2,
+      "low_budget_daulc_mean": -0.0117,
+      "low_budget_ci95_lo": -0.099,
+      "low_budget_pos_seeds": 2,
+      "inf_gap_a": -0.03,
+      "inf_gap_b": -0.015,
+      "route_cos_ab": 0.9972,
+      "elapsed_s": 136.26
+    },
+    "WPC_P3rep_2w_H_SelTag_dcaapM": {
+      "label": "WPC_P3rep_2w_H_SelTag_dcaapM",
+      "pair": "P3_TemporalSequence_OrderTransfer",
+      "seeds": [
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "temporal_feature_mode": "two_window_dend",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 100,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 244,
+        "functional_dof": 182,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 24,
+        "extra_state_scalars": 288
+      },
+      "a0": 0.635,
+      "a1": 0.745,
+      "forgetting": -0.11,
+      "b60_tr": 0.945,
+      "b60_sc": 0.935,
+      "b_tr": {
+        "6": 0.575,
+        "12": 0.62,
+        "30": 0.835,
+        "60": 0.945
+      },
+      "b_sc": {
+        "6": 0.535,
+        "12": 0.495,
+        "30": 0.665,
+        "60": 0.935
+      },
+      "joint": 0.845,
+      "daulc_mean": 0.0863,
+      "daulc_ci95": [
+        -0.0765,
+        0.249
+      ],
+      "daulc_pos_seeds": 3,
+      "low_budget_daulc_mean": 0.1117,
+      "low_budget_ci95_lo": -0.1115,
+      "low_budget_pos_seeds": 3,
+      "inf_gap_a": -0.145,
+      "inf_gap_b": 0.0,
+      "route_cos_ab": 0.9937,
+      "elapsed_s": 135.47
+    }
+  }
+}

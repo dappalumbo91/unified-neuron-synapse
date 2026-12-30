@@ -1,0 +1,2004 @@
+{
+  "evidence_attribution": {
+    "primary_human_reference": "Gidon et al. (2020), Science 367:83-87 (PMID 31896716) \u2014 human L2/3 pyramidal apical dCaAP; graded anti-coincidence (XOR-like) activation with ~ms rise and finite transient duration (does NOT permanently latch).",
+    "separate_mechanism_not_conflated": "Gooch et al. (2022) \u2014 fast Na+ dendritic spikes (distinct ion channel & kinetics; kept separate).",
+    "component_evidence": {
+      "m_kinetics": "Supported qualitatively by Gidon 2020 finite dCaAP rise kinetics (~1-3 ms activation); first-order tau_m parameterization is a minimal biophysical approximation.",
+      "h_inactivation": "Supported qualitatively by Gidon 2020 finite dCaAP transient duration and Ca2+ channel voltage-dependent inactivation (comparative rodent cortical pyramidal VGCC inactivation; exact human L2/3 VGCC subunit kinetics remain under-constrained).",
+      "repol_current": "ENGINEERING HYPOTHESIS \u2014 no specific K+ or SK repolarization channel identity is established for human L2/3 dCaAP; parameterized as an explicit opt-in repolarizing conductance.",
+      "refractory": "Supported qualitatively by Gidon 2020 repeated-pulse attenuation / recovery dynamics; explicit scalar refractory state ref_d(t) is an engineering hypothesis."
+    }
+  },
+  "core_variants": [
+    {
+      "name": "static_gidon_ref",
+      "params": {},
+      "t_act_ms": 11.4,
+      "v_peak_mV": -22.56,
+      "amp_peak_mV": 48.44,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 88.6,
+      "fwhm_ms": 88.8,
+      "t_repol_ms": null,
+      "v_end_mV": -31.2,
+      "latched": true,
+      "h_min": 1.0,
+      "t_h_min_ms": 0.0,
+      "v_sim16_peak_mV": -15.3,
+      "xor_ratio_8_vs_16": 0.87,
+      "rec_50_ms": null,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -22.56,
+          "trough_mV": -37.72,
+          "p2_mV": -19.23,
+          "p2_prominence_mV": 18.49,
+          "p2_over_p1": 1.069
+        },
+        "ipi_25": {
+          "p1_mV": -22.56,
+          "trough_mV": -37.87,
+          "p2_mV": -18.83,
+          "p2_prominence_mV": 19.04,
+          "p2_over_p1": 1.077
+        },
+        "ipi_40": {
+          "p1_mV": -22.56,
+          "trough_mV": -37.87,
+          "p2_mV": -18.36,
+          "p2_prominence_mV": 19.51,
+          "p2_over_p1": 1.087
+        },
+        "ipi_60": {
+          "p1_mV": -22.56,
+          "trough_mV": -37.87,
+          "p2_mV": -18.12,
+          "p2_prominence_mV": 19.75,
+          "p2_over_p1": 1.092
+        }
+      },
+      "order_sep_peak_mV": 5.365,
+      "order_sep_w2_mV": 1.073,
+      "order_sep_2w_mV": 30.514,
+      "seq_vs_sim_sep_mV": 27.479
+    },
+    {
+      "name": "m_only",
+      "params": {
+        "dcaap_use_m_kinetics": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -25.36,
+      "amp_peak_mV": 45.64,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 16.0,
+      "fwhm_ms": 17.6,
+      "t_repol_ms": 16.2,
+      "v_end_mV": -70.86,
+      "latched": false,
+      "h_min": 1.0,
+      "t_h_min_ms": 0.0,
+      "v_sim16_peak_mV": -15.53,
+      "xor_ratio_8_vs_16": 0.823,
+      "rec_50_ms": 25.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -25.36,
+          "trough_mV": -41.6,
+          "p2_mV": -18.96,
+          "p2_prominence_mV": 22.64,
+          "p2_over_p1": 1.14
+        },
+        "ipi_25": {
+          "p1_mV": -25.36,
+          "trough_mV": -60.93,
+          "p2_mV": -21.85,
+          "p2_prominence_mV": 39.08,
+          "p2_over_p1": 1.077
+        },
+        "ipi_40": {
+          "p1_mV": -25.36,
+          "trough_mV": -67.15,
+          "p2_mV": -23.75,
+          "p2_prominence_mV": 43.39,
+          "p2_over_p1": 1.035
+        },
+        "ipi_60": {
+          "p1_mV": -25.36,
+          "trough_mV": -69.72,
+          "p2_mV": -24.83,
+          "p2_prominence_mV": 44.89,
+          "p2_over_p1": 1.012
+        }
+      },
+      "order_sep_peak_mV": 6.639,
+      "order_sep_w2_mV": 35.03,
+      "order_sep_2w_mV": 43.655,
+      "seq_vs_sim_sep_mV": 41.299
+    },
+    {
+      "name": "h_only",
+      "params": {
+        "dcaap_use_h_inactivation": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -24.52,
+      "amp_peak_mV": 46.48,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 6.8,
+      "fwhm_ms": 7.6,
+      "t_repol_ms": 5.2,
+      "v_end_mV": -70.96,
+      "latched": false,
+      "h_min": 0.534,
+      "t_h_min_ms": 17.8,
+      "v_sim16_peak_mV": -16.71,
+      "xor_ratio_8_vs_16": 0.856,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -24.52,
+          "trough_mV": -63.51,
+          "p2_mV": -24.98,
+          "p2_prominence_mV": 38.53,
+          "p2_over_p1": 0.99
+        },
+        "ipi_25": {
+          "p1_mV": -24.52,
+          "trough_mV": -67.2,
+          "p2_mV": -24.92,
+          "p2_prominence_mV": 42.27,
+          "p2_over_p1": 0.991
+        },
+        "ipi_40": {
+          "p1_mV": -24.52,
+          "trough_mV": -69.28,
+          "p2_mV": -24.82,
+          "p2_prominence_mV": 44.46,
+          "p2_over_p1": 0.993
+        },
+        "ipi_60": {
+          "p1_mV": -24.52,
+          "trough_mV": -70.45,
+          "p2_mV": -24.71,
+          "p2_prominence_mV": 45.74,
+          "p2_over_p1": 0.996
+        }
+      },
+      "order_sep_peak_mV": 2.187,
+      "order_sep_w2_mV": 6.845,
+      "order_sep_2w_mV": 13.044,
+      "seq_vs_sim_sep_mV": 15.266
+    },
+    {
+      "name": "repol_only",
+      "params": {
+        "dcaap_use_repol_current": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -24.68,
+      "amp_peak_mV": 46.32,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 6.8,
+      "fwhm_ms": 7.4,
+      "t_repol_ms": 4.6,
+      "v_end_mV": -70.98,
+      "latched": false,
+      "h_min": 1.0,
+      "t_h_min_ms": 0.0,
+      "v_sim16_peak_mV": -17.25,
+      "xor_ratio_8_vs_16": 0.862,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -24.68,
+          "trough_mV": -66.19,
+          "p2_mV": -24.9,
+          "p2_prominence_mV": 41.29,
+          "p2_over_p1": 0.995
+        },
+        "ipi_25": {
+          "p1_mV": -24.68,
+          "trough_mV": -68.47,
+          "p2_mV": -24.53,
+          "p2_prominence_mV": 43.94,
+          "p2_over_p1": 1.003
+        },
+        "ipi_40": {
+          "p1_mV": -24.68,
+          "trough_mV": -69.8,
+          "p2_mV": -24.51,
+          "p2_prominence_mV": 45.29,
+          "p2_over_p1": 1.004
+        },
+        "ipi_60": {
+          "p1_mV": -24.68,
+          "trough_mV": -70.62,
+          "p2_mV": -24.61,
+          "p2_prominence_mV": 46.01,
+          "p2_over_p1": 1.001
+        }
+      },
+      "order_sep_peak_mV": 1.719,
+      "order_sep_w2_mV": 5.699,
+      "order_sep_2w_mV": 10.892,
+      "seq_vs_sim_sep_mV": 13.844
+    },
+    {
+      "name": "ref_only",
+      "params": {
+        "dcaap_use_refractory": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -25.2,
+      "amp_peak_mV": 45.8,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 6.2,
+      "fwhm_ms": 7.2,
+      "t_repol_ms": 4.8,
+      "v_end_mV": -70.96,
+      "latched": false,
+      "h_min": 1.0,
+      "t_h_min_ms": 0.0,
+      "v_sim16_peak_mV": -17.14,
+      "xor_ratio_8_vs_16": 0.85,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -25.2,
+          "trough_mV": -64.05,
+          "p2_mV": -25.73,
+          "p2_prominence_mV": 38.32,
+          "p2_over_p1": 0.989
+        },
+        "ipi_25": {
+          "p1_mV": -25.2,
+          "trough_mV": -67.41,
+          "p2_mV": -25.69,
+          "p2_prominence_mV": 41.73,
+          "p2_over_p1": 0.989
+        },
+        "ipi_40": {
+          "p1_mV": -25.2,
+          "trough_mV": -69.38,
+          "p2_mV": -25.48,
+          "p2_prominence_mV": 43.9,
+          "p2_over_p1": 0.994
+        },
+        "ipi_60": {
+          "p1_mV": -25.2,
+          "trough_mV": -70.48,
+          "p2_mV": -25.47,
+          "p2_prominence_mV": 45.01,
+          "p2_over_p1": 0.994
+        }
+      },
+      "order_sep_peak_mV": 2.011,
+      "order_sep_w2_mV": 6.107,
+      "order_sep_2w_mV": 11.817,
+      "seq_vs_sim_sep_mV": 13.535
+    },
+    {
+      "name": "m_plus_h",
+      "params": {
+        "dcaap_use_m_kinetics": true,
+        "dcaap_use_h_inactivation": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -26.98,
+      "amp_peak_mV": 44.02,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 6.6,
+      "fwhm_ms": 8.0,
+      "t_repol_ms": 6.2,
+      "v_end_mV": -70.95,
+      "latched": false,
+      "h_min": 0.569,
+      "t_h_min_ms": 17.6,
+      "v_sim16_peak_mV": -16.99,
+      "xor_ratio_8_vs_16": 0.815,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -26.98,
+          "trough_mV": -62.23,
+          "p2_mV": -26.11,
+          "p2_prominence_mV": 36.11,
+          "p2_over_p1": 1.02
+        },
+        "ipi_25": {
+          "p1_mV": -26.98,
+          "trough_mV": -67.01,
+          "p2_mV": -26.56,
+          "p2_prominence_mV": 40.46,
+          "p2_over_p1": 1.01
+        },
+        "ipi_40": {
+          "p1_mV": -26.98,
+          "trough_mV": -69.22,
+          "p2_mV": -26.86,
+          "p2_prominence_mV": 42.36,
+          "p2_over_p1": 1.003
+        },
+        "ipi_60": {
+          "p1_mV": -26.98,
+          "trough_mV": -70.42,
+          "p2_mV": -27.02,
+          "p2_prominence_mV": 43.41,
+          "p2_over_p1": 0.999
+        }
+      },
+      "order_sep_peak_mV": 3.312,
+      "order_sep_w2_mV": 7.533,
+      "order_sep_2w_mV": 14.198,
+      "seq_vs_sim_sep_mV": 15.72
+    },
+    {
+      "name": "m_plus_repol",
+      "params": {
+        "dcaap_use_m_kinetics": true,
+        "dcaap_use_repol_current": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -26.44,
+      "amp_peak_mV": 44.56,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 7.4,
+      "fwhm_ms": 8.6,
+      "t_repol_ms": 6.4,
+      "v_end_mV": -70.98,
+      "latched": false,
+      "h_min": 1.0,
+      "t_h_min_ms": 0.0,
+      "v_sim16_peak_mV": -16.89,
+      "xor_ratio_8_vs_16": 0.823,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -26.44,
+          "trough_mV": -63.79,
+          "p2_mV": -26.36,
+          "p2_prominence_mV": 37.43,
+          "p2_over_p1": 1.002
+        },
+        "ipi_25": {
+          "p1_mV": -26.44,
+          "trough_mV": -68.17,
+          "p2_mV": -26.04,
+          "p2_prominence_mV": 42.13,
+          "p2_over_p1": 1.009
+        },
+        "ipi_40": {
+          "p1_mV": -26.44,
+          "trough_mV": -69.66,
+          "p2_mV": -26.09,
+          "p2_prominence_mV": 43.57,
+          "p2_over_p1": 1.008
+        },
+        "ipi_60": {
+          "p1_mV": -26.44,
+          "trough_mV": -70.57,
+          "p2_mV": -26.31,
+          "p2_prominence_mV": 44.25,
+          "p2_over_p1": 1.003
+        }
+      },
+      "order_sep_peak_mV": 3.253,
+      "order_sep_w2_mV": 7.6,
+      "order_sep_2w_mV": 14.061,
+      "seq_vs_sim_sep_mV": 16.725
+    },
+    {
+      "name": "h_plus_repol",
+      "params": {
+        "dcaap_use_h_inactivation": true,
+        "dcaap_use_repol_current": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -26.68,
+      "amp_peak_mV": 44.32,
+      "t_peak_ms": 14.6,
+      "dur_above_m45_ms": 5.6,
+      "fwhm_ms": 6.4,
+      "t_repol_ms": 3.6,
+      "v_end_mV": -70.99,
+      "latched": false,
+      "h_min": 0.583,
+      "t_h_min_ms": 16.8,
+      "v_sim16_peak_mV": -18.5,
+      "xor_ratio_8_vs_16": 0.844,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -26.68,
+          "trough_mV": -66.96,
+          "p2_mV": -28.63,
+          "p2_prominence_mV": 38.33,
+          "p2_over_p1": 0.956
+        },
+        "ipi_25": {
+          "p1_mV": -26.68,
+          "trough_mV": -68.78,
+          "p2_mV": -27.74,
+          "p2_prominence_mV": 41.04,
+          "p2_over_p1": 0.976
+        },
+        "ipi_40": {
+          "p1_mV": -26.68,
+          "trough_mV": -69.95,
+          "p2_mV": -27.19,
+          "p2_prominence_mV": 42.77,
+          "p2_over_p1": 0.989
+        },
+        "ipi_60": {
+          "p1_mV": -26.68,
+          "trough_mV": -70.67,
+          "p2_mV": -26.91,
+          "p2_prominence_mV": 43.75,
+          "p2_over_p1": 0.995
+        }
+      },
+      "order_sep_peak_mV": 1.461,
+      "order_sep_w2_mV": 3.8,
+      "order_sep_2w_mV": 7.802,
+      "seq_vs_sim_sep_mV": 9.653
+    },
+    {
+      "name": "m_h_repol",
+      "params": {
+        "dcaap_use_m_kinetics": true,
+        "dcaap_use_h_inactivation": true,
+        "dcaap_use_repol_current": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -28.04,
+      "amp_peak_mV": 42.96,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 5.8,
+      "fwhm_ms": 7.0,
+      "t_repol_ms": 4.4,
+      "v_end_mV": -70.98,
+      "latched": false,
+      "h_min": 0.599,
+      "t_h_min_ms": 16.8,
+      "v_sim16_peak_mV": -18.37,
+      "xor_ratio_8_vs_16": 0.816,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -28.04,
+          "trough_mV": -65.99,
+          "p2_mV": -29.4,
+          "p2_prominence_mV": 36.59,
+          "p2_over_p1": 0.968
+        },
+        "ipi_25": {
+          "p1_mV": -28.04,
+          "trough_mV": -68.66,
+          "p2_mV": -28.63,
+          "p2_prominence_mV": 40.03,
+          "p2_over_p1": 0.986
+        },
+        "ipi_40": {
+          "p1_mV": -28.04,
+          "trough_mV": -69.9,
+          "p2_mV": -28.27,
+          "p2_prominence_mV": 41.62,
+          "p2_over_p1": 0.995
+        },
+        "ipi_60": {
+          "p1_mV": -28.04,
+          "trough_mV": -70.65,
+          "p2_mV": -28.16,
+          "p2_prominence_mV": 42.48,
+          "p2_over_p1": 0.997
+        }
+      },
+      "order_sep_peak_mV": 2.251,
+      "order_sep_w2_mV": 4.811,
+      "order_sep_2w_mV": 9.675,
+      "seq_vs_sim_sep_mV": 11.012
+    },
+    {
+      "name": "m_h_ref",
+      "params": {
+        "dcaap_use_m_kinetics": true,
+        "dcaap_use_h_inactivation": true,
+        "dcaap_use_refractory": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -28.2,
+      "amp_peak_mV": 42.8,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 5.6,
+      "fwhm_ms": 7.0,
+      "t_repol_ms": 4.6,
+      "v_end_mV": -70.96,
+      "latched": false,
+      "h_min": 0.602,
+      "t_h_min_ms": 16.8,
+      "v_sim16_peak_mV": -18.05,
+      "xor_ratio_8_vs_16": 0.808,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -28.2,
+          "trough_mV": -64.08,
+          "p2_mV": -28.22,
+          "p2_prominence_mV": 35.86,
+          "p2_over_p1": 0.999
+        },
+        "ipi_25": {
+          "p1_mV": -28.2,
+          "trough_mV": -67.6,
+          "p2_mV": -28.34,
+          "p2_prominence_mV": 39.26,
+          "p2_over_p1": 0.997
+        },
+        "ipi_40": {
+          "p1_mV": -28.2,
+          "trough_mV": -69.47,
+          "p2_mV": -28.42,
+          "p2_prominence_mV": 41.05,
+          "p2_over_p1": 0.995
+        },
+        "ipi_60": {
+          "p1_mV": -28.2,
+          "trough_mV": -70.51,
+          "p2_mV": -28.31,
+          "p2_prominence_mV": 42.2,
+          "p2_over_p1": 0.997
+        }
+      },
+      "order_sep_peak_mV": 2.514,
+      "order_sep_w2_mV": 5.627,
+      "order_sep_2w_mV": 11.082,
+      "seq_vs_sim_sep_mV": 12.324
+    },
+    {
+      "name": "all_four",
+      "params": {
+        "dcaap_use_m_kinetics": true,
+        "dcaap_use_h_inactivation": true,
+        "dcaap_use_repol_current": true,
+        "dcaap_use_refractory": true
+      },
+      "t_act_ms": 11.4,
+      "v_peak_mV": -29.26,
+      "amp_peak_mV": 41.74,
+      "t_peak_ms": 14.8,
+      "dur_above_m45_ms": 5.2,
+      "fwhm_ms": 6.4,
+      "t_repol_ms": 3.4,
+      "v_end_mV": -70.99,
+      "latched": false,
+      "h_min": 0.622,
+      "t_h_min_ms": 16.4,
+      "v_sim16_peak_mV": -19.3,
+      "xor_ratio_8_vs_16": 0.807,
+      "rec_50_ms": 15.0,
+      "burst": {
+        "ipi_15": {
+          "p1_mV": -29.26,
+          "trough_mV": -66.83,
+          "p2_mV": -31.12,
+          "p2_prominence_mV": 35.72,
+          "p2_over_p1": 0.956
+        },
+        "ipi_25": {
+          "p1_mV": -29.26,
+          "trough_mV": -68.91,
+          "p2_mV": -30.27,
+          "p2_prominence_mV": 38.65,
+          "p2_over_p1": 0.976
+        },
+        "ipi_40": {
+          "p1_mV": -29.26,
+          "trough_mV": -70.02,
+          "p2_mV": -29.66,
+          "p2_prominence_mV": 40.36,
+          "p2_over_p1": 0.991
+        },
+        "ipi_60": {
+          "p1_mV": -29.26,
+          "trough_mV": -70.69,
+          "p2_mV": -29.44,
+          "p2_prominence_mV": 41.25,
+          "p2_over_p1": 0.996
+        }
+      },
+      "order_sep_peak_mV": 1.644,
+      "order_sep_w2_mV": 3.727,
+      "order_sep_2w_mV": 7.765,
+      "seq_vs_sim_sep_mV": 9.189
+    }
+  ],
+  "one_at_a_time_sweeps": {
+    "tau_m_ms": [
+      {
+        "name": "tau_m=0.5",
+        "params": {
+          "dcaap_use_m_kinetics": true,
+          "dcaap_tau_m_ms": 0.5
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -22.67,
+        "amp_peak_mV": 48.33,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 88.6,
+        "fwhm_ms": 88.8,
+        "t_repol_ms": null,
+        "v_end_mV": -31.2,
+        "latched": true,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -15.23,
+        "xor_ratio_8_vs_16": 0.867,
+        "rec_50_ms": null,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -22.67,
+            "trough_mV": -37.91,
+            "p2_mV": -19.16,
+            "p2_prominence_mV": 18.76,
+            "p2_over_p1": 1.073
+          },
+          "ipi_25": {
+            "p1_mV": -22.67,
+            "trough_mV": -38.18,
+            "p2_mV": -18.79,
+            "p2_prominence_mV": 19.39,
+            "p2_over_p1": 1.08
+          },
+          "ipi_40": {
+            "p1_mV": -22.67,
+            "trough_mV": -38.18,
+            "p2_mV": -18.32,
+            "p2_prominence_mV": 19.86,
+            "p2_over_p1": 1.09
+          },
+          "ipi_60": {
+            "p1_mV": -22.67,
+            "trough_mV": -38.18,
+            "p2_mV": -18.06,
+            "p2_prominence_mV": 20.12,
+            "p2_over_p1": 1.095
+          }
+        },
+        "order_sep_peak_mV": 5.624,
+        "order_sep_w2_mV": 1.065,
+        "order_sep_2w_mV": 30.226,
+        "seq_vs_sim_sep_mV": 27.435
+      },
+      {
+        "name": "tau_m=1.0",
+        "params": {
+          "dcaap_use_m_kinetics": true,
+          "dcaap_tau_m_ms": 1.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -23.41,
+        "amp_peak_mV": 47.59,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 31.6,
+        "fwhm_ms": 32.4,
+        "t_repol_ms": 31.4,
+        "v_end_mV": -70.52,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -15.15,
+        "xor_ratio_8_vs_16": 0.852,
+        "rec_50_ms": 40.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -23.41,
+            "trough_mV": -38.34,
+            "p2_mV": -18.99,
+            "p2_prominence_mV": 19.35,
+            "p2_over_p1": 1.093
+          },
+          "ipi_25": {
+            "p1_mV": -23.41,
+            "trough_mV": -39.69,
+            "p2_mV": -18.7,
+            "p2_prominence_mV": 20.99,
+            "p2_over_p1": 1.099
+          },
+          "ipi_40": {
+            "p1_mV": -23.41,
+            "trough_mV": -60.53,
+            "p2_mV": -20.23,
+            "p2_prominence_mV": 40.3,
+            "p2_over_p1": 1.067
+          },
+          "ipi_60": {
+            "p1_mV": -23.41,
+            "trough_mV": -67.77,
+            "p2_mV": -22.26,
+            "p2_prominence_mV": 45.52,
+            "p2_over_p1": 1.024
+          }
+        },
+        "order_sep_peak_mV": 6.381,
+        "order_sep_w2_mV": 1.128,
+        "order_sep_2w_mV": 29.759,
+        "seq_vs_sim_sep_mV": 27.397
+      },
+      {
+        "name": "tau_m=2.0",
+        "params": {
+          "dcaap_use_m_kinetics": true,
+          "dcaap_tau_m_ms": 2.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.36,
+        "amp_peak_mV": 45.64,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 16.0,
+        "fwhm_ms": 17.6,
+        "t_repol_ms": 16.2,
+        "v_end_mV": -70.86,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -15.53,
+        "xor_ratio_8_vs_16": 0.823,
+        "rec_50_ms": 25.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.36,
+            "trough_mV": -41.6,
+            "p2_mV": -18.96,
+            "p2_prominence_mV": 22.64,
+            "p2_over_p1": 1.14
+          },
+          "ipi_25": {
+            "p1_mV": -25.36,
+            "trough_mV": -60.93,
+            "p2_mV": -21.85,
+            "p2_prominence_mV": 39.08,
+            "p2_over_p1": 1.077
+          },
+          "ipi_40": {
+            "p1_mV": -25.36,
+            "trough_mV": -67.15,
+            "p2_mV": -23.75,
+            "p2_prominence_mV": 43.39,
+            "p2_over_p1": 1.035
+          },
+          "ipi_60": {
+            "p1_mV": -25.36,
+            "trough_mV": -69.72,
+            "p2_mV": -24.83,
+            "p2_prominence_mV": 44.89,
+            "p2_over_p1": 1.012
+          }
+        },
+        "order_sep_peak_mV": 6.639,
+        "order_sep_w2_mV": 35.03,
+        "order_sep_2w_mV": 43.655,
+        "seq_vs_sim_sep_mV": 41.299
+      },
+      {
+        "name": "tau_m=4.0",
+        "params": {
+          "dcaap_use_m_kinetics": true,
+          "dcaap_tau_m_ms": 4.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -27.76,
+        "amp_peak_mV": 43.24,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 8.4,
+        "fwhm_ms": 10.8,
+        "t_repol_ms": 9.8,
+        "v_end_mV": -70.92,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -16.63,
+        "xor_ratio_8_vs_16": 0.795,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -27.76,
+            "trough_mV": -55.66,
+            "p2_mV": -23.06,
+            "p2_prominence_mV": 32.6,
+            "p2_over_p1": 1.109
+          },
+          "ipi_25": {
+            "p1_mV": -27.76,
+            "trough_mV": -64.93,
+            "p2_mV": -25.37,
+            "p2_prominence_mV": 39.56,
+            "p2_over_p1": 1.055
+          },
+          "ipi_40": {
+            "p1_mV": -27.76,
+            "trough_mV": -68.51,
+            "p2_mV": -26.7,
+            "p2_prominence_mV": 41.81,
+            "p2_over_p1": 1.025
+          },
+          "ipi_60": {
+            "p1_mV": -27.76,
+            "trough_mV": -70.19,
+            "p2_mV": -27.43,
+            "p2_prominence_mV": 42.76,
+            "p2_over_p1": 1.007
+          }
+        },
+        "order_sep_peak_mV": 4.851,
+        "order_sep_w2_mV": 33.824,
+        "order_sep_2w_mV": 37.805,
+        "seq_vs_sim_sep_mV": 44.144
+      },
+      {
+        "name": "tau_m=8.0",
+        "params": {
+          "dcaap_use_m_kinetics": true,
+          "dcaap_tau_m_ms": 8.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -29.64,
+        "amp_peak_mV": 41.36,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.0,
+        "fwhm_ms": 8.4,
+        "t_repol_ms": 6.8,
+        "v_end_mV": -70.91,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.87,
+        "xor_ratio_8_vs_16": 0.778,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -29.64,
+            "trough_mV": -58.79,
+            "p2_mV": -25.39,
+            "p2_prominence_mV": 33.39,
+            "p2_over_p1": 1.103
+          },
+          "ipi_25": {
+            "p1_mV": -29.64,
+            "trough_mV": -64.77,
+            "p2_mV": -27.31,
+            "p2_prominence_mV": 37.46,
+            "p2_over_p1": 1.057
+          },
+          "ipi_40": {
+            "p1_mV": -29.64,
+            "trough_mV": -68.41,
+            "p2_mV": -28.64,
+            "p2_prominence_mV": 39.77,
+            "p2_over_p1": 1.024
+          },
+          "ipi_60": {
+            "p1_mV": -29.64,
+            "trough_mV": -70.18,
+            "p2_mV": -29.34,
+            "p2_prominence_mV": 40.84,
+            "p2_over_p1": 1.007
+          }
+        },
+        "order_sep_peak_mV": 3.908,
+        "order_sep_w2_mV": 9.792,
+        "order_sep_2w_mV": 16.61,
+        "seq_vs_sim_sep_mV": 17.447
+      }
+    ],
+    "tau_h_inact_ms": [
+      {
+        "name": "tau_h_inact=3.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_inact_ms": 3.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -26.84,
+        "amp_peak_mV": 44.16,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 5.6,
+        "fwhm_ms": 6.6,
+        "t_repol_ms": 4.0,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.282,
+        "t_h_min_ms": 16.2,
+        "v_sim16_peak_mV": -18.18,
+        "xor_ratio_8_vs_16": 0.836,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -26.84,
+            "trough_mV": -64.73,
+            "p2_mV": -27.38,
+            "p2_prominence_mV": 37.34,
+            "p2_over_p1": 0.988
+          },
+          "ipi_25": {
+            "p1_mV": -26.84,
+            "trough_mV": -67.71,
+            "p2_mV": -27.26,
+            "p2_prominence_mV": 40.45,
+            "p2_over_p1": 0.99
+          },
+          "ipi_40": {
+            "p1_mV": -26.84,
+            "trough_mV": -69.52,
+            "p2_mV": -27.12,
+            "p2_prominence_mV": 42.4,
+            "p2_over_p1": 0.994
+          },
+          "ipi_60": {
+            "p1_mV": -26.84,
+            "trough_mV": -70.52,
+            "p2_mV": -27.0,
+            "p2_prominence_mV": 43.53,
+            "p2_over_p1": 0.996
+          }
+        },
+        "order_sep_peak_mV": 1.818,
+        "order_sep_w2_mV": 5.156,
+        "order_sep_2w_mV": 10.212,
+        "seq_vs_sim_sep_mV": 11.861
+      },
+      {
+        "name": "tau_h_inact=5.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_inact_ms": 5.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.47,
+        "amp_peak_mV": 45.53,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.2,
+        "fwhm_ms": 7.0,
+        "t_repol_ms": 4.6,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.415,
+        "t_h_min_ms": 16.8,
+        "v_sim16_peak_mV": -17.35,
+        "xor_ratio_8_vs_16": 0.849,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.47,
+            "trough_mV": -64.18,
+            "p2_mV": -26.15,
+            "p2_prominence_mV": 38.02,
+            "p2_over_p1": 0.985
+          },
+          "ipi_25": {
+            "p1_mV": -25.47,
+            "trough_mV": -67.47,
+            "p2_mV": -26.0,
+            "p2_prominence_mV": 41.47,
+            "p2_over_p1": 0.988
+          },
+          "ipi_40": {
+            "p1_mV": -25.47,
+            "trough_mV": -69.41,
+            "p2_mV": -25.83,
+            "p2_prominence_mV": 43.58,
+            "p2_over_p1": 0.992
+          },
+          "ipi_60": {
+            "p1_mV": -25.47,
+            "trough_mV": -70.49,
+            "p2_mV": -25.68,
+            "p2_prominence_mV": 44.81,
+            "p2_over_p1": 0.995
+          }
+        },
+        "order_sep_peak_mV": 1.976,
+        "order_sep_w2_mV": 5.907,
+        "order_sep_2w_mV": 11.51,
+        "seq_vs_sim_sep_mV": 13.329
+      },
+      {
+        "name": "tau_h_inact=8.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_inact_ms": 8.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.52,
+        "amp_peak_mV": 46.48,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.6,
+        "t_repol_ms": 5.2,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.534,
+        "t_h_min_ms": 17.8,
+        "v_sim16_peak_mV": -16.71,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.52,
+            "trough_mV": -63.51,
+            "p2_mV": -24.98,
+            "p2_prominence_mV": 38.53,
+            "p2_over_p1": 0.99
+          },
+          "ipi_25": {
+            "p1_mV": -24.52,
+            "trough_mV": -67.2,
+            "p2_mV": -24.92,
+            "p2_prominence_mV": 42.27,
+            "p2_over_p1": 0.991
+          },
+          "ipi_40": {
+            "p1_mV": -24.52,
+            "trough_mV": -69.28,
+            "p2_mV": -24.82,
+            "p2_prominence_mV": 44.46,
+            "p2_over_p1": 0.993
+          },
+          "ipi_60": {
+            "p1_mV": -24.52,
+            "trough_mV": -70.45,
+            "p2_mV": -24.71,
+            "p2_prominence_mV": 45.74,
+            "p2_over_p1": 0.996
+          }
+        },
+        "order_sep_peak_mV": 2.187,
+        "order_sep_w2_mV": 6.845,
+        "order_sep_2w_mV": 13.044,
+        "seq_vs_sim_sep_mV": 15.266
+      },
+      {
+        "name": "tau_h_inact=15.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_inact_ms": 15.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -23.66,
+        "amp_peak_mV": 47.34,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 7.6,
+        "fwhm_ms": 8.2,
+        "t_repol_ms": 6.2,
+        "v_end_mV": -70.95,
+        "latched": false,
+        "h_min": 0.672,
+        "t_h_min_ms": 19.0,
+        "v_sim16_peak_mV": -16.11,
+        "xor_ratio_8_vs_16": 0.862,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -23.66,
+            "trough_mV": -62.31,
+            "p2_mV": -23.56,
+            "p2_prominence_mV": 38.76,
+            "p2_over_p1": 1.002
+          },
+          "ipi_25": {
+            "p1_mV": -23.66,
+            "trough_mV": -66.76,
+            "p2_mV": -23.72,
+            "p2_prominence_mV": 43.03,
+            "p2_over_p1": 0.999
+          },
+          "ipi_40": {
+            "p1_mV": -23.66,
+            "trough_mV": -69.09,
+            "p2_mV": -23.8,
+            "p2_prominence_mV": 45.29,
+            "p2_over_p1": 0.997
+          },
+          "ipi_60": {
+            "p1_mV": -23.66,
+            "trough_mV": -70.38,
+            "p2_mV": -23.8,
+            "p2_prominence_mV": 46.59,
+            "p2_over_p1": 0.997
+          }
+        },
+        "order_sep_peak_mV": 2.503,
+        "order_sep_w2_mV": 8.595,
+        "order_sep_2w_mV": 15.637,
+        "seq_vs_sim_sep_mV": 19.534
+      },
+      {
+        "name": "tau_h_inact=30.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_inact_ms": 30.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -23.13,
+        "amp_peak_mV": 47.87,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 9.0,
+        "fwhm_ms": 9.6,
+        "t_repol_ms": 7.6,
+        "v_end_mV": -70.94,
+        "latched": false,
+        "h_min": 0.788,
+        "t_h_min_ms": 20.8,
+        "v_sim16_peak_mV": -15.73,
+        "xor_ratio_8_vs_16": 0.866,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -23.13,
+            "trough_mV": -60.35,
+            "p2_mV": -22.29,
+            "p2_prominence_mV": 38.06,
+            "p2_over_p1": 1.018
+          },
+          "ipi_25": {
+            "p1_mV": -23.13,
+            "trough_mV": -66.16,
+            "p2_mV": -22.72,
+            "p2_prominence_mV": 43.44,
+            "p2_over_p1": 1.008
+          },
+          "ipi_40": {
+            "p1_mV": -23.13,
+            "trough_mV": -68.82,
+            "p2_mV": -23.03,
+            "p2_prominence_mV": 45.79,
+            "p2_over_p1": 1.002
+          },
+          "ipi_60": {
+            "p1_mV": -23.13,
+            "trough_mV": -70.3,
+            "p2_mV": -23.17,
+            "p2_prominence_mV": 47.12,
+            "p2_over_p1": 0.999
+          }
+        },
+        "order_sep_peak_mV": 2.887,
+        "order_sep_w2_mV": 11.686,
+        "order_sep_2w_mV": 19.492,
+        "seq_vs_sim_sep_mV": 27.024
+      }
+    ],
+    "tau_h_rec_ms": [
+      {
+        "name": "tau_h_rec=10.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_rec_ms": 10.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.52,
+        "amp_peak_mV": 46.48,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.6,
+        "t_repol_ms": 5.2,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.534,
+        "t_h_min_ms": 17.8,
+        "v_sim16_peak_mV": -16.71,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.52,
+            "trough_mV": -63.51,
+            "p2_mV": -24.27,
+            "p2_prominence_mV": 39.24,
+            "p2_over_p1": 1.005
+          },
+          "ipi_25": {
+            "p1_mV": -24.52,
+            "trough_mV": -67.2,
+            "p2_mV": -24.06,
+            "p2_prominence_mV": 43.14,
+            "p2_over_p1": 1.01
+          },
+          "ipi_40": {
+            "p1_mV": -24.52,
+            "trough_mV": -69.28,
+            "p2_mV": -24.2,
+            "p2_prominence_mV": 45.08,
+            "p2_over_p1": 1.007
+          },
+          "ipi_60": {
+            "p1_mV": -24.52,
+            "trough_mV": -70.45,
+            "p2_mV": -24.41,
+            "p2_prominence_mV": 46.04,
+            "p2_over_p1": 1.002
+          }
+        },
+        "order_sep_peak_mV": 2.187,
+        "order_sep_w2_mV": 6.846,
+        "order_sep_2w_mV": 13.044,
+        "seq_vs_sim_sep_mV": 15.267
+      },
+      {
+        "name": "tau_h_rec=20.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_rec_ms": 20.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.52,
+        "amp_peak_mV": 46.48,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.6,
+        "t_repol_ms": 5.2,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.534,
+        "t_h_min_ms": 17.8,
+        "v_sim16_peak_mV": -16.71,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.52,
+            "trough_mV": -63.51,
+            "p2_mV": -24.83,
+            "p2_prominence_mV": 38.68,
+            "p2_over_p1": 0.993
+          },
+          "ipi_25": {
+            "p1_mV": -24.52,
+            "trough_mV": -67.2,
+            "p2_mV": -24.7,
+            "p2_prominence_mV": 42.49,
+            "p2_over_p1": 0.996
+          },
+          "ipi_40": {
+            "p1_mV": -24.52,
+            "trough_mV": -69.28,
+            "p2_mV": -24.62,
+            "p2_prominence_mV": 44.67,
+            "p2_over_p1": 0.998
+          },
+          "ipi_60": {
+            "p1_mV": -24.52,
+            "trough_mV": -70.45,
+            "p2_mV": -24.58,
+            "p2_prominence_mV": 45.87,
+            "p2_over_p1": 0.999
+          }
+        },
+        "order_sep_peak_mV": 2.187,
+        "order_sep_w2_mV": 6.845,
+        "order_sep_2w_mV": 13.044,
+        "seq_vs_sim_sep_mV": 15.266
+      },
+      {
+        "name": "tau_h_rec=25.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_rec_ms": 25.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.52,
+        "amp_peak_mV": 46.48,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.6,
+        "t_repol_ms": 5.2,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.534,
+        "t_h_min_ms": 17.8,
+        "v_sim16_peak_mV": -16.71,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.52,
+            "trough_mV": -63.51,
+            "p2_mV": -24.98,
+            "p2_prominence_mV": 38.53,
+            "p2_over_p1": 0.99
+          },
+          "ipi_25": {
+            "p1_mV": -24.52,
+            "trough_mV": -67.2,
+            "p2_mV": -24.92,
+            "p2_prominence_mV": 42.27,
+            "p2_over_p1": 0.991
+          },
+          "ipi_40": {
+            "p1_mV": -24.52,
+            "trough_mV": -69.28,
+            "p2_mV": -24.82,
+            "p2_prominence_mV": 44.46,
+            "p2_over_p1": 0.993
+          },
+          "ipi_60": {
+            "p1_mV": -24.52,
+            "trough_mV": -70.45,
+            "p2_mV": -24.71,
+            "p2_prominence_mV": 45.74,
+            "p2_over_p1": 0.996
+          }
+        },
+        "order_sep_peak_mV": 2.187,
+        "order_sep_w2_mV": 6.845,
+        "order_sep_2w_mV": 13.044,
+        "seq_vs_sim_sep_mV": 15.266
+      },
+      {
+        "name": "tau_h_rec=40.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_rec_ms": 40.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.52,
+        "amp_peak_mV": 46.48,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.6,
+        "t_repol_ms": 5.2,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.534,
+        "t_h_min_ms": 17.8,
+        "v_sim16_peak_mV": -16.71,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.52,
+            "trough_mV": -63.51,
+            "p2_mV": -25.22,
+            "p2_prominence_mV": 38.29,
+            "p2_over_p1": 0.985
+          },
+          "ipi_25": {
+            "p1_mV": -24.52,
+            "trough_mV": -67.2,
+            "p2_mV": -25.34,
+            "p2_prominence_mV": 41.85,
+            "p2_over_p1": 0.982
+          },
+          "ipi_40": {
+            "p1_mV": -24.52,
+            "trough_mV": -69.28,
+            "p2_mV": -25.3,
+            "p2_prominence_mV": 43.99,
+            "p2_over_p1": 0.983
+          },
+          "ipi_60": {
+            "p1_mV": -24.52,
+            "trough_mV": -70.45,
+            "p2_mV": -25.11,
+            "p2_prominence_mV": 45.34,
+            "p2_over_p1": 0.987
+          }
+        },
+        "order_sep_peak_mV": 2.187,
+        "order_sep_w2_mV": 6.845,
+        "order_sep_2w_mV": 13.044,
+        "seq_vs_sim_sep_mV": 15.266
+      },
+      {
+        "name": "tau_h_rec=60.0",
+        "params": {
+          "dcaap_use_h_inactivation": true,
+          "dcaap_tau_h_rec_ms": 60.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.52,
+        "amp_peak_mV": 46.48,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.6,
+        "t_repol_ms": 5.2,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 0.534,
+        "t_h_min_ms": 17.8,
+        "v_sim16_peak_mV": -16.71,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.52,
+            "trough_mV": -63.51,
+            "p2_mV": -25.37,
+            "p2_prominence_mV": 38.14,
+            "p2_over_p1": 0.982
+          },
+          "ipi_25": {
+            "p1_mV": -24.52,
+            "trough_mV": -67.2,
+            "p2_mV": -25.64,
+            "p2_prominence_mV": 41.55,
+            "p2_over_p1": 0.976
+          },
+          "ipi_40": {
+            "p1_mV": -24.52,
+            "trough_mV": -69.28,
+            "p2_mV": -25.7,
+            "p2_prominence_mV": 43.59,
+            "p2_over_p1": 0.975
+          },
+          "ipi_60": {
+            "p1_mV": -24.52,
+            "trough_mV": -70.45,
+            "p2_mV": -25.52,
+            "p2_prominence_mV": 44.92,
+            "p2_over_p1": 0.978
+          }
+        },
+        "order_sep_peak_mV": 2.187,
+        "order_sep_w2_mV": 6.845,
+        "order_sep_2w_mV": 13.044,
+        "seq_vs_sim_sep_mV": 15.266
+      }
+    ],
+    "g_repol_nS": [
+      {
+        "name": "g_repol=1.0",
+        "params": {
+          "dcaap_use_repol_current": true,
+          "dcaap_g_repol_nS": 1.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -23.09,
+        "amp_peak_mV": 47.91,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 10.0,
+        "fwhm_ms": 10.4,
+        "t_repol_ms": 8.4,
+        "v_end_mV": -70.94,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -15.79,
+        "xor_ratio_8_vs_16": 0.868,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -23.09,
+            "trough_mV": -59.78,
+            "p2_mV": -21.64,
+            "p2_prominence_mV": 38.14,
+            "p2_over_p1": 1.03
+          },
+          "ipi_25": {
+            "p1_mV": -23.09,
+            "trough_mV": -66.32,
+            "p2_mV": -22.09,
+            "p2_prominence_mV": 44.23,
+            "p2_over_p1": 1.021
+          },
+          "ipi_40": {
+            "p1_mV": -23.09,
+            "trough_mV": -68.86,
+            "p2_mV": -22.58,
+            "p2_prominence_mV": 46.27,
+            "p2_over_p1": 1.011
+          },
+          "ipi_60": {
+            "p1_mV": -23.09,
+            "trough_mV": -70.3,
+            "p2_mV": -22.93,
+            "p2_prominence_mV": 47.38,
+            "p2_over_p1": 1.003
+          }
+        },
+        "order_sep_peak_mV": 2.981,
+        "order_sep_w2_mV": 15.791,
+        "order_sep_2w_mV": 23.017,
+        "seq_vs_sim_sep_mV": 45.657
+      },
+      {
+        "name": "g_repol=2.0",
+        "params": {
+          "dcaap_use_repol_current": true,
+          "dcaap_g_repol_nS": 2.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -23.62,
+        "amp_peak_mV": 47.38,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 8.2,
+        "fwhm_ms": 8.8,
+        "t_repol_ms": 6.4,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -16.27,
+        "xor_ratio_8_vs_16": 0.866,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -23.62,
+            "trough_mV": -63.43,
+            "p2_mV": -22.94,
+            "p2_prominence_mV": 40.49,
+            "p2_over_p1": 1.014
+          },
+          "ipi_25": {
+            "p1_mV": -23.62,
+            "trough_mV": -67.39,
+            "p2_mV": -23.01,
+            "p2_prominence_mV": 44.38,
+            "p2_over_p1": 1.013
+          },
+          "ipi_40": {
+            "p1_mV": -23.62,
+            "trough_mV": -69.32,
+            "p2_mV": -23.28,
+            "p2_prominence_mV": 46.05,
+            "p2_over_p1": 1.007
+          },
+          "ipi_60": {
+            "p1_mV": -23.62,
+            "trough_mV": -70.46,
+            "p2_mV": -23.51,
+            "p2_prominence_mV": 46.95,
+            "p2_over_p1": 1.002
+          }
+        },
+        "order_sep_peak_mV": 2.377,
+        "order_sep_w2_mV": 9.189,
+        "order_sep_2w_mV": 15.971,
+        "seq_vs_sim_sep_mV": 25.518
+      },
+      {
+        "name": "g_repol=4.0",
+        "params": {
+          "dcaap_use_repol_current": true,
+          "dcaap_g_repol_nS": 4.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -24.68,
+        "amp_peak_mV": 46.32,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.8,
+        "fwhm_ms": 7.4,
+        "t_repol_ms": 4.6,
+        "v_end_mV": -70.98,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.25,
+        "xor_ratio_8_vs_16": 0.862,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -24.68,
+            "trough_mV": -66.19,
+            "p2_mV": -24.9,
+            "p2_prominence_mV": 41.29,
+            "p2_over_p1": 0.995
+          },
+          "ipi_25": {
+            "p1_mV": -24.68,
+            "trough_mV": -68.47,
+            "p2_mV": -24.53,
+            "p2_prominence_mV": 43.94,
+            "p2_over_p1": 1.003
+          },
+          "ipi_40": {
+            "p1_mV": -24.68,
+            "trough_mV": -69.8,
+            "p2_mV": -24.51,
+            "p2_prominence_mV": 45.29,
+            "p2_over_p1": 1.004
+          },
+          "ipi_60": {
+            "p1_mV": -24.68,
+            "trough_mV": -70.62,
+            "p2_mV": -24.61,
+            "p2_prominence_mV": 46.01,
+            "p2_over_p1": 1.001
+          }
+        },
+        "order_sep_peak_mV": 1.719,
+        "order_sep_w2_mV": 5.699,
+        "order_sep_2w_mV": 10.892,
+        "seq_vs_sim_sep_mV": 13.844
+      },
+      {
+        "name": "g_repol=6.0",
+        "params": {
+          "dcaap_use_repol_current": true,
+          "dcaap_g_repol_nS": 6.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.72,
+        "amp_peak_mV": 45.28,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.0,
+        "fwhm_ms": 6.8,
+        "t_repol_ms": 3.8,
+        "v_end_mV": -71.0,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -18.12,
+        "xor_ratio_8_vs_16": 0.856,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.72,
+            "trough_mV": -67.64,
+            "p2_mV": -26.56,
+            "p2_prominence_mV": 41.07,
+            "p2_over_p1": 0.981
+          },
+          "ipi_25": {
+            "p1_mV": -25.72,
+            "trough_mV": -69.13,
+            "p2_mV": -25.88,
+            "p2_prominence_mV": 43.26,
+            "p2_over_p1": 0.997
+          },
+          "ipi_40": {
+            "p1_mV": -25.72,
+            "trough_mV": -70.09,
+            "p2_mV": -25.66,
+            "p2_prominence_mV": 44.43,
+            "p2_over_p1": 1.001
+          },
+          "ipi_60": {
+            "p1_mV": -25.72,
+            "trough_mV": -70.71,
+            "p2_mV": -25.69,
+            "p2_prominence_mV": 45.03,
+            "p2_over_p1": 1.001
+          }
+        },
+        "order_sep_peak_mV": 1.357,
+        "order_sep_w2_mV": 4.069,
+        "order_sep_2w_mV": 8.115,
+        "seq_vs_sim_sep_mV": 10.386
+      },
+      {
+        "name": "g_repol=10.0",
+        "params": {
+          "dcaap_use_repol_current": true,
+          "dcaap_g_repol_nS": 10.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -27.54,
+        "amp_peak_mV": 43.46,
+        "t_peak_ms": 14.2,
+        "dur_above_m45_ms": 5.2,
+        "fwhm_ms": 6.0,
+        "t_repol_ms": 3.2,
+        "v_end_mV": -71.01,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -19.48,
+        "xor_ratio_8_vs_16": 0.844,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -27.54,
+            "trough_mV": -69.37,
+            "p2_mV": -29.2,
+            "p2_prominence_mV": 40.17,
+            "p2_over_p1": 0.962
+          },
+          "ipi_25": {
+            "p1_mV": -27.54,
+            "trough_mV": -70.01,
+            "p2_mV": -28.06,
+            "p2_prominence_mV": 41.95,
+            "p2_over_p1": 0.988
+          },
+          "ipi_40": {
+            "p1_mV": -27.54,
+            "trough_mV": -70.49,
+            "p2_mV": -27.6,
+            "p2_prominence_mV": 42.89,
+            "p2_over_p1": 0.999
+          },
+          "ipi_60": {
+            "p1_mV": -27.54,
+            "trough_mV": -70.84,
+            "p2_mV": -27.53,
+            "p2_prominence_mV": 43.31,
+            "p2_over_p1": 1.0
+          }
+        },
+        "order_sep_peak_mV": 1.097,
+        "order_sep_w2_mV": 2.208,
+        "order_sep_2w_mV": 4.681,
+        "seq_vs_sim_sep_mV": 6.839
+      }
+    ],
+    "tau_ref_ms": [
+      {
+        "name": "tau_ref=8.0",
+        "params": {
+          "dcaap_use_refractory": true,
+          "dcaap_tau_ref_ms": 8.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.2,
+        "amp_peak_mV": 45.8,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.2,
+        "fwhm_ms": 7.2,
+        "t_repol_ms": 4.8,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.14,
+        "xor_ratio_8_vs_16": 0.85,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.2,
+            "trough_mV": -64.05,
+            "p2_mV": -24.74,
+            "p2_prominence_mV": 39.31,
+            "p2_over_p1": 1.01
+          },
+          "ipi_25": {
+            "p1_mV": -25.2,
+            "trough_mV": -67.41,
+            "p2_mV": -24.78,
+            "p2_prominence_mV": 42.63,
+            "p2_over_p1": 1.009
+          },
+          "ipi_40": {
+            "p1_mV": -25.2,
+            "trough_mV": -69.38,
+            "p2_mV": -24.95,
+            "p2_prominence_mV": 44.43,
+            "p2_over_p1": 1.005
+          },
+          "ipi_60": {
+            "p1_mV": -25.2,
+            "trough_mV": -70.48,
+            "p2_mV": -25.26,
+            "p2_prominence_mV": 45.22,
+            "p2_over_p1": 0.999
+          }
+        },
+        "order_sep_peak_mV": 2.011,
+        "order_sep_w2_mV": 6.107,
+        "order_sep_2w_mV": 11.817,
+        "seq_vs_sim_sep_mV": 13.535
+      },
+      {
+        "name": "tau_ref=15.0",
+        "params": {
+          "dcaap_use_refractory": true,
+          "dcaap_tau_ref_ms": 15.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.2,
+        "amp_peak_mV": 45.8,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.2,
+        "fwhm_ms": 7.2,
+        "t_repol_ms": 4.8,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.14,
+        "xor_ratio_8_vs_16": 0.85,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.2,
+            "trough_mV": -64.05,
+            "p2_mV": -25.44,
+            "p2_prominence_mV": 38.61,
+            "p2_over_p1": 0.995
+          },
+          "ipi_25": {
+            "p1_mV": -25.2,
+            "trough_mV": -67.41,
+            "p2_mV": -25.36,
+            "p2_prominence_mV": 42.05,
+            "p2_over_p1": 0.997
+          },
+          "ipi_40": {
+            "p1_mV": -25.2,
+            "trough_mV": -69.38,
+            "p2_mV": -25.23,
+            "p2_prominence_mV": 44.15,
+            "p2_over_p1": 0.999
+          },
+          "ipi_60": {
+            "p1_mV": -25.2,
+            "trough_mV": -70.48,
+            "p2_mV": -25.35,
+            "p2_prominence_mV": 45.13,
+            "p2_over_p1": 0.997
+          }
+        },
+        "order_sep_peak_mV": 2.011,
+        "order_sep_w2_mV": 6.107,
+        "order_sep_2w_mV": 11.817,
+        "seq_vs_sim_sep_mV": 13.535
+      },
+      {
+        "name": "tau_ref=20.0",
+        "params": {
+          "dcaap_use_refractory": true,
+          "dcaap_tau_ref_ms": 20.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.2,
+        "amp_peak_mV": 45.8,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.2,
+        "fwhm_ms": 7.2,
+        "t_repol_ms": 4.8,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.14,
+        "xor_ratio_8_vs_16": 0.85,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.2,
+            "trough_mV": -64.05,
+            "p2_mV": -25.73,
+            "p2_prominence_mV": 38.32,
+            "p2_over_p1": 0.989
+          },
+          "ipi_25": {
+            "p1_mV": -25.2,
+            "trough_mV": -67.41,
+            "p2_mV": -25.69,
+            "p2_prominence_mV": 41.73,
+            "p2_over_p1": 0.989
+          },
+          "ipi_40": {
+            "p1_mV": -25.2,
+            "trough_mV": -69.38,
+            "p2_mV": -25.48,
+            "p2_prominence_mV": 43.9,
+            "p2_over_p1": 0.994
+          },
+          "ipi_60": {
+            "p1_mV": -25.2,
+            "trough_mV": -70.48,
+            "p2_mV": -25.47,
+            "p2_prominence_mV": 45.01,
+            "p2_over_p1": 0.994
+          }
+        },
+        "order_sep_peak_mV": 2.011,
+        "order_sep_w2_mV": 6.107,
+        "order_sep_2w_mV": 11.817,
+        "seq_vs_sim_sep_mV": 13.535
+      },
+      {
+        "name": "tau_ref=35.0",
+        "params": {
+          "dcaap_use_refractory": true,
+          "dcaap_tau_ref_ms": 35.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.2,
+        "amp_peak_mV": 45.8,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.2,
+        "fwhm_ms": 7.2,
+        "t_repol_ms": 4.8,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.14,
+        "xor_ratio_8_vs_16": 0.85,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.2,
+            "trough_mV": -64.05,
+            "p2_mV": -26.17,
+            "p2_prominence_mV": 37.88,
+            "p2_over_p1": 0.979
+          },
+          "ipi_25": {
+            "p1_mV": -25.2,
+            "trough_mV": -67.41,
+            "p2_mV": -26.31,
+            "p2_prominence_mV": 41.1,
+            "p2_over_p1": 0.976
+          },
+          "ipi_40": {
+            "p1_mV": -25.2,
+            "trough_mV": -69.38,
+            "p2_mV": -26.12,
+            "p2_prominence_mV": 43.26,
+            "p2_over_p1": 0.98
+          },
+          "ipi_60": {
+            "p1_mV": -25.2,
+            "trough_mV": -70.48,
+            "p2_mV": -25.94,
+            "p2_prominence_mV": 44.54,
+            "p2_over_p1": 0.984
+          }
+        },
+        "order_sep_peak_mV": 2.011,
+        "order_sep_w2_mV": 6.107,
+        "order_sep_2w_mV": 11.817,
+        "seq_vs_sim_sep_mV": 13.535
+      },
+      {
+        "name": "tau_ref=50.0",
+        "params": {
+          "dcaap_use_refractory": true,
+          "dcaap_tau_ref_ms": 50.0
+        },
+        "t_act_ms": 11.4,
+        "v_peak_mV": -25.2,
+        "amp_peak_mV": 45.8,
+        "t_peak_ms": 14.8,
+        "dur_above_m45_ms": 6.2,
+        "fwhm_ms": 7.2,
+        "t_repol_ms": 4.8,
+        "v_end_mV": -70.96,
+        "latched": false,
+        "h_min": 1.0,
+        "t_h_min_ms": 0.0,
+        "v_sim16_peak_mV": -17.14,
+        "xor_ratio_8_vs_16": 0.85,
+        "rec_50_ms": 15.0,
+        "burst": {
+          "ipi_15": {
+            "p1_mV": -25.2,
+            "trough_mV": -64.05,
+            "p2_mV": -26.38,
+            "p2_prominence_mV": 37.68,
+            "p2_over_p1": 0.974
+          },
+          "ipi_25": {
+            "p1_mV": -25.2,
+            "trough_mV": -67.41,
+            "p2_mV": -26.65,
+            "p2_prominence_mV": 40.77,
+            "p2_over_p1": 0.968
+          },
+          "ipi_40": {
+            "p1_mV": -25.2,
+            "trough_mV": -69.38,
+            "p2_mV": -26.55,
+            "p2_prominence_mV": 42.83,
+            "p2_over_p1": 0.971
+          },
+          "ipi_60": {
+            "p1_mV": -25.2,
+            "trough_mV": -70.48,
+            "p2_mV": -26.35,
+            "p2_prominence_mV": 44.13,
+            "p2_over_p1": 0.975
+          }
+        },
+        "order_sep_peak_mV": 2.011,
+        "order_sep_w2_mV": 6.107,
+        "order_sep_2w_mV": 11.817,
+        "seq_vs_sim_sep_mV": 13.535
+      }
+    ]
+  },
+  "elapsed_s": 56.3
+}

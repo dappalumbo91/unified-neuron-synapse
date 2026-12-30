@@ -83,6 +83,20 @@ class UnitMechanismConfig:
     a_ais_nS: float = 1.0
     b_ais_pA: float = 20.0
     tau_w_ais_ms: float = 80.0
+    dcaap_use_m_kinetics: bool = False
+    dcaap_tau_m_ms: float = 2.0
+    dcaap_use_h_inactivation: bool = False
+    dcaap_tau_h_inact_ms: float = 8.0
+    dcaap_tau_h_rec_ms: float = 25.0
+    dcaap_h_v_half_mV: float = -42.0
+    dcaap_h_slope_mV: float = 4.0
+    dcaap_use_repol_current: bool = False
+    dcaap_g_repol_nS: float = 4.0
+    dcaap_tau_r_ms: float = 10.0
+    dcaap_e_repol_mV: float = -80.0
+    dcaap_use_refractory: bool = False
+    dcaap_tau_ref_ms: float = 20.0
+    dcaap_ref_gain: float = 0.8
 
     def __post_init__(self) -> None:
         if self.compartmental and self.num_dendrites not in (1, 2, 4):
@@ -96,6 +110,20 @@ class UnitMechanismConfig:
             point_neuron=not self.compartmental,
             num_dendrites=self.num_dendrites if self.compartmental else 0,
             dendritic_mode=self.dendritic_mode,
+            dcaap_use_m_kinetics=self.dcaap_use_m_kinetics,
+            dcaap_tau_m_ms=self.dcaap_tau_m_ms,
+            dcaap_use_h_inactivation=self.dcaap_use_h_inactivation,
+            dcaap_tau_h_inact_ms=self.dcaap_tau_h_inact_ms,
+            dcaap_tau_h_rec_ms=self.dcaap_tau_h_rec_ms,
+            dcaap_h_v_half_mV=self.dcaap_h_v_half_mV,
+            dcaap_h_slope_mV=self.dcaap_h_slope_mV,
+            dcaap_use_repol_current=self.dcaap_use_repol_current,
+            dcaap_g_repol_nS=self.dcaap_g_repol_nS,
+            dcaap_tau_r_ms=self.dcaap_tau_r_ms,
+            dcaap_e_repol_mV=self.dcaap_e_repol_mV,
+            dcaap_use_refractory=self.dcaap_use_refractory,
+            dcaap_tau_ref_ms=self.dcaap_tau_ref_ms,
+            dcaap_ref_gain=self.dcaap_ref_gain,
             spike_mode=self.spike_mode,
             c_dend_pF=self.c_dend_pF,
             c_soma_pF=self.c_soma_pF,

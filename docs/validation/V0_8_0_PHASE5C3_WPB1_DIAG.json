@@ -1,0 +1,180 @@
+{
+  "pair": "P2_Cap7_PartialConflict_Reuse",
+  "seeds": [
+    801,
+    802,
+    803,
+    804,
+    805
+  ],
+  "diagnostics": [
+    {
+      "label": "G_routing_only",
+      "a0": 0.975,
+      "a1": 0.91,
+      "forgetting": 0.065,
+      "b0_zeroshot": 0.39,
+      "b_tr": {
+        "6": 0.62,
+        "12": 0.715,
+        "30": 0.94,
+        "60": 0.98
+      },
+      "b_sc": {
+        "6": 0.535,
+        "12": 0.69,
+        "30": 0.905,
+        "60": 0.975
+      },
+      "joint": 0.945,
+      "daulc": 0.0375,
+      "daulc_pos": 4,
+      "daulc_seeds": [
+        0.0313,
+        0.0563,
+        0.0812,
+        -0.0437,
+        0.0625
+      ],
+      "omega_mean": null,
+      "omega_gt02_frac": null,
+      "omega_gt05_frac": null,
+      "w_slow_drift_l2": null,
+      "w_ctx0_norm": null,
+      "w_ctx1_norm": null,
+      "w_ctx1_clip_frac": null,
+      "w_eff_tr_change_l2": 3.0217,
+      "w_eff_sc_change_l2": 2.3848,
+      "plasticity_ratio_tr_over_sc": 1.2671,
+      "ctx_acc_during_b": 1.0,
+      "route_cos_ab": 0.9939,
+      "elapsed_s": 121.19
+    },
+    {
+      "label": "H_routing_only",
+      "a0": 0.975,
+      "a1": 0.915,
+      "forgetting": 0.06,
+      "b0_zeroshot": 0.39,
+      "b_tr": {
+        "6": 0.58,
+        "12": 0.79,
+        "30": 0.945,
+        "60": 0.96
+      },
+      "b_sc": {
+        "6": 0.535,
+        "12": 0.69,
+        "30": 0.905,
+        "60": 0.975
+      },
+      "joint": 0.9375,
+      "daulc": 0.0425,
+      "daulc_pos": 4,
+      "daulc_seeds": [
+        0.0688,
+        0.0688,
+        0.0437,
+        -0.0562,
+        0.0875
+      ],
+      "omega_mean": null,
+      "omega_gt02_frac": null,
+      "omega_gt05_frac": null,
+      "w_slow_drift_l2": null,
+      "w_ctx0_norm": null,
+      "w_ctx1_norm": null,
+      "w_ctx1_clip_frac": null,
+      "w_eff_tr_change_l2": 3.0515,
+      "w_eff_sc_change_l2": 2.3848,
+      "plasticity_ratio_tr_over_sc": 1.2796,
+      "ctx_acc_during_b": 1.0,
+      "route_cos_ab": 0.9987,
+      "elapsed_s": 119.97
+    },
+    {
+      "label": "G_WC_CtxFastSlow_PairT005",
+      "a0": 0.975,
+      "a1": 0.99,
+      "forgetting": -0.015,
+      "b0_zeroshot": 0.39,
+      "b_tr": {
+        "6": 0.64,
+        "12": 0.72,
+        "30": 0.885,
+        "60": 0.97
+      },
+      "b_sc": {
+        "6": 0.535,
+        "12": 0.69,
+        "30": 0.905,
+        "60": 0.975
+      },
+      "joint": 0.98,
+      "daulc": 0.0275,
+      "daulc_pos": 4,
+      "daulc_seeds": [
+        0.0188,
+        0.05,
+        0.0563,
+        -0.05,
+        0.0625
+      ],
+      "omega_mean": 0.6508,
+      "omega_gt02_frac": 0.95,
+      "omega_gt05_frac": 0.7,
+      "w_slow_drift_l2": 0.2493,
+      "w_ctx0_norm": 0.0,
+      "w_ctx1_norm": 1.9731,
+      "w_ctx1_clip_frac": 0.025,
+      "w_eff_tr_change_l2": 2.1588,
+      "w_eff_sc_change_l2": 2.3848,
+      "plasticity_ratio_tr_over_sc": 0.9052,
+      "ctx_acc_during_b": 1.0,
+      "route_cos_ab": 0.9937,
+      "elapsed_s": 120.27
+    },
+    {
+      "label": "H_WC_CtxFastSlow_PairT005",
+      "a0": 0.975,
+      "a1": 0.975,
+      "forgetting": 0.0,
+      "b0_zeroshot": 0.39,
+      "b_tr": {
+        "6": 0.58,
+        "12": 0.695,
+        "30": 0.92,
+        "60": 0.96
+      },
+      "b_sc": {
+        "6": 0.535,
+        "12": 0.69,
+        "30": 0.905,
+        "60": 0.975
+      },
+      "joint": 0.9675,
+      "daulc": 0.0125,
+      "daulc_pos": 4,
+      "daulc_seeds": [
+        0.0625,
+        0.0563,
+        0.0125,
+        -0.15,
+        0.0812
+      ],
+      "omega_mean": 0.6508,
+      "omega_gt02_frac": 0.95,
+      "omega_gt05_frac": 0.7,
+      "w_slow_drift_l2": 0.2455,
+      "w_ctx0_norm": 0.0,
+      "w_ctx1_norm": 1.9372,
+      "w_ctx1_clip_frac": 0.075,
+      "w_eff_tr_change_l2": 2.1182,
+      "w_eff_sc_change_l2": 2.3848,
+      "plasticity_ratio_tr_over_sc": 0.8882,
+      "ctx_acc_during_b": 1.0,
+      "route_cos_ab": 0.9986,
+      "elapsed_s": 121.94
+    }
+  ]
+}

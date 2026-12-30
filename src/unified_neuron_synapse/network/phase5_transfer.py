@@ -325,6 +325,26 @@ class Phase5Config:
     context_signature_mode: ContextSignatureMode = "default"
     context_infer_temp: float = 0.15
     context_entropy_gate: bool = False
+    # Opt-in Phase 5C.3 WP-A kinetic dCaAP flags (all False = unchanged static gidon_dcaap)
+    dcaap_use_m_kinetics: bool = False
+    dcaap_tau_m_ms: float = 2.0
+    dcaap_use_h_inactivation: bool = False
+    dcaap_tau_h_inact_ms: float = 8.0
+    dcaap_tau_h_rec_ms: float = 25.0
+    dcaap_h_v_half_mV: float = -42.0
+    dcaap_h_slope_mV: float = 4.0
+    dcaap_use_repol_current: bool = False
+    dcaap_g_repol_nS: float = 4.0
+    dcaap_tau_r_ms: float = 10.0
+    dcaap_e_repol_mV: float = -80.0
+    dcaap_use_refractory: bool = False
+    dcaap_tau_ref_ms: float = 20.0
+    dcaap_ref_gain: float = 0.8
+    # Opt-in Phase 5C.3 WP-B transfer-preserving consolidation refinements (defaults = exact Phase 5C.2 parity)
+    weight_tag_sharpen_power: float = 1.0
+    weight_tag_quantile_floor: float = 0.0
+    weight_ctx_full_plasticity: bool = False
+    weight_cons_delay_trials: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -373,6 +393,20 @@ class Phase5TransferNetwork:
         out_unit = UnitMechanismConfig(
             num_dendrites=self.K,
             dendritic_mode=config.dendritic_mode,
+            dcaap_use_m_kinetics=config.dcaap_use_m_kinetics,
+            dcaap_tau_m_ms=config.dcaap_tau_m_ms,
+            dcaap_use_h_inactivation=config.dcaap_use_h_inactivation,
+            dcaap_tau_h_inact_ms=config.dcaap_tau_h_inact_ms,
+            dcaap_tau_h_rec_ms=config.dcaap_tau_h_rec_ms,
+            dcaap_h_v_half_mV=config.dcaap_h_v_half_mV,
+            dcaap_h_slope_mV=config.dcaap_h_slope_mV,
+            dcaap_use_repol_current=config.dcaap_use_repol_current,
+            dcaap_g_repol_nS=config.dcaap_g_repol_nS,
+            dcaap_tau_r_ms=config.dcaap_tau_r_ms,
+            dcaap_e_repol_mV=config.dcaap_e_repol_mV,
+            dcaap_use_refractory=config.dcaap_use_refractory,
+            dcaap_tau_ref_ms=config.dcaap_tau_ref_ms,
+            dcaap_ref_gain=config.dcaap_ref_gain,
             c_dend_pF=35.0 * scale,
             g_leak_dend_nS=2.0 * scale,
             g_axial_dend_soma_nS=12.0 * scale,
@@ -544,6 +578,7 @@ class Phase5TransferNetwork:
             self.w_anchor = None
             self.w_omega = None
             self.w_consolidated = False
+        self._w_post_cons_trials: int = 0
 
         # Distributed internal context state vector c in R^M (Q6 & Q7)
         # Signature dim: 4 early channel counts + 4 late channel counts + 4*4 pairwise co-activity = 24? Keep compact: 8 (early+late) + 6 pairwise = 14
@@ -602,6 +637,8 @@ class Phase5TransferNetwork:
         stored = syn_p + w_ctx_p + ro_p + route_p
         func_dof = syn_p + w_ctx_p + ro_dof + route_dof
         ctx_scalars = int(self.context_state.size + self.context_prototypes.size + self.context_counts.size)
+        n_kin_vars = int(self.cfg.dcaap_use_m_kinetics) + int(self.cfg.dcaap_use_h_inactivation) + int(self.cfg.dcaap_use_repol_current) + int(self.cfg.dcaap_use_refractory)
+        cons_state += int(n_kin_vars * self.num_out * self.K)
         core_acc = self.core.accounting()
         return Phase5Accounting(
             synaptic_trainable_params=syn_p,
@@ -644,6 +681,7 @@ class Phase5TransferNetwork:
             self.w_anchor = None
             self.w_omega = None
             self.w_consolidated = False
+        self._w_post_cons_trials: int = 0
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W = self._init_ro_W.copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -684,10 +722,21 @@ class Phase5TransferNetwork:
         tag = self.w_tag if self.w_tag is not None else np.zeros_like(self.w_slow)
         max_tag = float(np.max(tag))
         if max_tag > 1e-12:
-            self.w_omega = (tag / max_tag).astype(np.float64)
+            q_floor = float(self.cfg.weight_tag_quantile_floor)
+            if q_floor > 0.0:
+                thresh = float(np.quantile(tag, min(0.99, q_floor)))
+                denom = max(1e-12, max_tag - thresh)
+                om = np.clip((tag - thresh) / denom, 0.0, 1.0)
+            else:
+                om = np.clip(tag / max_tag, 0.0, 1.0)
+            pwr = float(self.cfg.weight_tag_sharpen_power)
+            if abs(pwr - 1.0) > 1e-9:
+                om = np.power(om, pwr)
+            self.w_omega = om.astype(np.float64)
         else:
             self.w_omega = np.zeros_like(self.w_slow)
         self.w_consolidated = True
+        self._w_post_cons_trials = 0
         for ei, syn in enumerate(self.core.net.synapses):
             syn.set_weights(torch.tensor([float(self.w_slow[ei])], dtype=self.dtype, device=self.device))
 
@@ -1081,25 +1130,31 @@ class Phase5TransferNetwork:
                         else:
                             omega_e = float(self.w_omega[ei]) if self.w_omega is not None else 0.0
                             anch_e = float(self.w_anchor[ei]) if self.w_anchor is not None else float(self.w_slow[ei])
+                            delay_n = int(self.cfg.weight_cons_delay_trials)
+                            ramp = 1.0 if delay_n <= 0 else min(1.0, float(self._w_post_cons_trials) / float(delay_n))
                             split = float(self.cfg.weight_fast_split)
-                            damp = 1.0 - float(self.cfg.weight_cons_damp) * omega_e
-                            restore = float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[ei]) - anch_e)
+                            damp = 1.0 - ramp * float(self.cfg.weight_cons_damp) * omega_e
+                            restore = ramp * float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[ei]) - anch_e)
                             dw_slow = damp * (1.0 - split) * dw - restore
                             self.w_slow[ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[ei]) + dw_slow))
                             fclip = float(self.cfg.weight_fast_clip)
+                            fast_gain = (1.0 - damp * (1.0 - split)) if self.cfg.weight_ctx_full_plasticity else split
                             if self.w_fast is not None:
                                 dec = 1.0 - float(self.cfg.weight_fast_decay)
-                                self.w_fast[ei] = max(-fclip, min(fclip, dec * float(self.w_fast[ei]) + split * dw))
+                                self.w_fast[ei] = max(-fclip, min(fclip, dec * float(self.w_fast[ei]) + fast_gain * dw))
                                 w_sync = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[ei]) + float(self.w_fast[ei])))
                             elif self.w_ctx is not None:
                                 for m in range(self.num_contexts):
                                     cm = float(c_vec[m])
                                     if cm > 1e-6:
-                                        self.w_ctx[m, ei] = max(-fclip, min(fclip, float(self.w_ctx[m, ei]) + cm * split * dw))
+                                        self.w_ctx[m, ei] = max(-fclip, min(fclip, float(self.w_ctx[m, ei]) + cm * fast_gain * dw))
                                 w_sync = float(self.w_slow[ei])
                             else:
                                 w_sync = float(self.w_slow[ei])
                             net.synapses[ei].set_weights(torch.tensor([w_sync], dtype=td, device=dev))
+
+                if self.w_slow is not None and self.w_consolidated:
+                    self._w_post_cons_trials += 1
 
             # 2) Online readout update (H3_*)
             if feat is not None and probs is not None and self.ro_W is not None and self.ro_b is not None:

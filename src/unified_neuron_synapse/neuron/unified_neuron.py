@@ -17,7 +17,7 @@ from typing import Dict, Optional, Tuple
 
 import torch
 
-from ..compartments.nonlinearities import dendritic_active_current, nmda_mg_block
+from ..compartments.nonlinearities import dcaap_has_kinetics, dcaap_kinetic_step, dendritic_active_current, nmda_mg_block
 from ..config import NeuronConfig, SolverConfig
 from ..precision import coerce_precision_policy
 
@@ -101,6 +101,11 @@ class UnifiedNeuronV1:
         self.w_a = torch.zeros((self.batch_size,), dtype=self.dtype, device=self.device)
         self.ref_remaining_ms = torch.zeros((self.batch_size,), dtype=self.dtype, device=self.device)
         self.soma_ap_g = torch.zeros((self.batch_size,), dtype=self.dtype, device=self.device)
+        k_d = max(1, self.cfg.num_dendrites)
+        self.dcaap_m = torch.zeros((self.batch_size, k_d), dtype=self.dtype, device=self.device)
+        self.dcaap_h = torch.ones((self.batch_size, k_d), dtype=self.dtype, device=self.device)
+        self.dcaap_r = torch.zeros((self.batch_size, k_d), dtype=self.dtype, device=self.device)
+        self.dcaap_ref = torch.zeros((self.batch_size, k_d), dtype=self.dtype, device=self.device)
         self.t_ms: float = 0.0
 
     def axial_currents_pA(self, v_mV: Optional[torch.Tensor] = None) -> torch.Tensor:
@@ -180,7 +185,13 @@ class UnifiedNeuronV1:
 
         i_active = self._zero_comp()
         if not self.cfg.point_neuron and self.cfg.num_dendrites > 0 and self.cfg.dendritic_mode != "linear":
-            i_active[:, : self.cfg.num_dendrites] = dendritic_active_current(self.v[:, : self.cfg.num_dendrites], self.cfg)
+            if dcaap_has_kinetics(self.cfg):
+                ia, self.dcaap_m, self.dcaap_h, self.dcaap_r, self.dcaap_ref = dcaap_kinetic_step(
+                    self.v[:, : self.cfg.num_dendrites], self.dcaap_m, self.dcaap_h, self.dcaap_r, self.dcaap_ref, self.cfg, dt
+                )
+                i_active[:, : self.cfg.num_dendrites] = ia
+            else:
+                i_active[:, : self.cfg.num_dendrites] = dendritic_active_current(self.v[:, : self.cfg.num_dendrites], self.cfg)
 
         has_soma_ap = (not self.cfg.point_neuron) and (self.cfg.soma_ap_pulse_g_nS > 0.0)
         if has_soma_ap:
@@ -347,7 +358,13 @@ class UnifiedNeuronV1:
         # Active dendritic current (outward-positive, subtracted in C dV/dt)
         i_active = self._zero_comp()
         if not self.cfg.point_neuron and self.cfg.num_dendrites > 0 and self.cfg.dendritic_mode != "linear":
-            i_active[:, : self.cfg.num_dendrites] = dendritic_active_current(self.v[:, : self.cfg.num_dendrites], self.cfg)
+            if dcaap_has_kinetics(self.cfg):
+                ia, self.dcaap_m, self.dcaap_h, self.dcaap_r, self.dcaap_ref = dcaap_kinetic_step(
+                    self.v[:, : self.cfg.num_dendrites], self.dcaap_m, self.dcaap_h, self.dcaap_r, self.dcaap_ref, self.cfg, dt
+                )
+                i_active[:, : self.cfg.num_dendrites] = ia
+            else:
+                i_active[:, : self.cfg.num_dendrites] = dendritic_active_current(self.v[:, : self.cfg.num_dendrites], self.cfg)
 
         # Optional calibrated somatic AP propagation conductance pulse (decays exponentially)
         if not self.cfg.point_neuron and self.cfg.soma_ap_pulse_g_nS > 0.0:
