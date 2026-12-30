@@ -1,0 +1,498 @@
+{
+  "pair": "P3H_Dev_L1",
+  "seeds": [
+    811,
+    812,
+    813,
+    814,
+    815
+  ],
+  "results": {
+    "A_U4_Ref": {
+      "existing_1pass": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.8150000000000001,
+        "acc_a_after": 0.795,
+        "acc_b_scratch": 0.8150000000000001,
+        "acc_b_ab": 0.8099999999999999,
+        "joint": 0.8025,
+        "forgetting": 0.020000000000000018,
+        "delta_aulc": -0.009999999999999986,
+        "pos_seeds": 1,
+        "per_seed_b_ab": [
+          0.8,
+          0.8,
+          0.825,
+          0.825,
+          0.8
+        ],
+        "per_seed_b_sc": [
+          0.775,
+          0.825,
+          0.875,
+          0.8,
+          0.8
+        ],
+        "per_seed_delta_aulc": [
+          -0.0083,
+          -0.025,
+          -0.025,
+          0.0083,
+          0.0
+        ]
+      },
+      "prog_temporal_interval": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.875,
+        "acc_a_after": 0.8400000000000001,
+        "acc_b_scratch": 0.8699999999999999,
+        "acc_b_ab": 0.8699999999999999,
+        "joint": 0.8550000000000001,
+        "forgetting": 0.03500000000000001,
+        "delta_aulc": -0.011666666666666603,
+        "pos_seeds": 1,
+        "per_seed_b_ab": [
+          0.85,
+          0.925,
+          0.875,
+          0.825,
+          0.875
+        ],
+        "per_seed_b_sc": [
+          0.85,
+          0.975,
+          0.875,
+          0.8,
+          0.85
+        ],
+        "per_seed_delta_aulc": [
+          -0.0167,
+          -0.0333,
+          -0.0167,
+          0.0083,
+          0.0
+        ]
+      },
+      "prog_distractor_density": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.825,
+        "acc_a_after": 0.8400000000000001,
+        "acc_b_scratch": 0.85,
+        "acc_b_ab": 0.8400000000000001,
+        "joint": 0.8400000000000001,
+        "forgetting": -0.015000000000000013,
+        "delta_aulc": -0.005000000000000027,
+        "pos_seeds": 2,
+        "per_seed_b_ab": [
+          0.825,
+          0.875,
+          0.875,
+          0.85,
+          0.775
+        ],
+        "per_seed_b_sc": [
+          0.825,
+          0.875,
+          0.875,
+          0.9,
+          0.775
+        ],
+        "per_seed_delta_aulc": [
+          -0.0083,
+          -0.0083,
+          0.0083,
+          -0.0417,
+          0.025
+        ]
+      },
+      "combined_curriculum": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.86,
+        "acc_a_after": 0.825,
+        "acc_b_scratch": 0.845,
+        "acc_b_ab": 0.8300000000000001,
+        "joint": 0.8275,
+        "forgetting": 0.03499999999999999,
+        "delta_aulc": -0.006666666666666665,
+        "pos_seeds": 2,
+        "per_seed_b_ab": [
+          0.9,
+          0.775,
+          0.85,
+          0.8,
+          0.825
+        ],
+        "per_seed_b_sc": [
+          0.9,
+          0.75,
+          0.875,
+          0.85,
+          0.85
+        ],
+        "per_seed_delta_aulc": [
+          0.0083,
+          0.025,
+          -0.025,
+          -0.0417,
+          0.0
+        ]
+      },
+      "fixed_target_3pass": {
+        "n_train_steps_b": 180,
+        "acc_a_before": 0.835,
+        "acc_a_after": 0.795,
+        "acc_b_scratch": 0.845,
+        "acc_b_ab": 0.825,
+        "joint": 0.8100000000000002,
+        "forgetting": 0.040000000000000015,
+        "delta_aulc": -0.018333333333333333,
+        "pos_seeds": 1,
+        "per_seed_b_ab": [
+          0.775,
+          0.8,
+          0.875,
+          0.85,
+          0.825
+        ],
+        "per_seed_b_sc": [
+          0.825,
+          0.8,
+          0.9,
+          0.85,
+          0.85
+        ],
+        "per_seed_delta_aulc": [
+          -0.05,
+          -0.0167,
+          -0.0167,
+          0.0083,
+          -0.0167
+        ]
+      }
+    },
+    "G_U6_DCaAP_STCConsolidated": {
+      "existing_1pass": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.575,
+        "acc_a_after": 0.5900000000000001,
+        "acc_b_scratch": 0.5399999999999999,
+        "acc_b_ab": 0.625,
+        "joint": 0.6075,
+        "forgetting": -0.015000000000000013,
+        "delta_aulc": 0.09833333333333329,
+        "pos_seeds": 5,
+        "per_seed_b_ab": [
+          0.6,
+          0.55,
+          0.825,
+          0.675,
+          0.475
+        ],
+        "per_seed_b_sc": [
+          0.425,
+          0.525,
+          0.75,
+          0.575,
+          0.425
+        ],
+        "per_seed_delta_aulc": [
+          0.15,
+          0.05,
+          0.1083,
+          0.0917,
+          0.0917
+        ]
+      },
+      "prog_temporal_interval": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.51,
+        "acc_a_after": 0.5,
+        "acc_b_scratch": 0.6799999999999999,
+        "acc_b_ab": 0.65,
+        "joint": 0.575,
+        "forgetting": 0.009999999999999998,
+        "delta_aulc": 0.015000000000000013,
+        "pos_seeds": 3,
+        "per_seed_b_ab": [
+          0.575,
+          0.8,
+          0.75,
+          0.575,
+          0.55
+        ],
+        "per_seed_b_sc": [
+          0.475,
+          0.775,
+          0.65,
+          0.725,
+          0.775
+        ],
+        "per_seed_delta_aulc": [
+          0.0333,
+          0.0917,
+          0.05,
+          -0.0417,
+          -0.0583
+        ]
+      },
+      "prog_distractor_density": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.595,
+        "acc_a_after": 0.6050000000000001,
+        "acc_b_scratch": 0.575,
+        "acc_b_ab": 0.705,
+        "joint": 0.655,
+        "forgetting": -0.009999999999999986,
+        "delta_aulc": 0.058333333333333334,
+        "pos_seeds": 4,
+        "per_seed_b_ab": [
+          0.65,
+          0.7,
+          0.825,
+          0.6,
+          0.75
+        ],
+        "per_seed_b_sc": [
+          0.475,
+          0.575,
+          0.75,
+          0.625,
+          0.45
+        ],
+        "per_seed_delta_aulc": [
+          0.1,
+          0.0083,
+          0.0417,
+          -0.025,
+          0.1667
+        ]
+      },
+      "combined_curriculum": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.5599999999999999,
+        "acc_a_after": 0.58,
+        "acc_b_scratch": 0.7150000000000001,
+        "acc_b_ab": 0.7350000000000001,
+        "joint": 0.6575000000000001,
+        "forgetting": -0.020000000000000007,
+        "delta_aulc": 0.026666666666666682,
+        "pos_seeds": 3,
+        "per_seed_b_ab": [
+          0.775,
+          0.575,
+          0.725,
+          0.725,
+          0.875
+        ],
+        "per_seed_b_sc": [
+          0.875,
+          0.575,
+          0.775,
+          0.675,
+          0.675
+        ],
+        "per_seed_delta_aulc": [
+          0.0583,
+          -0.05,
+          -0.1,
+          0.1083,
+          0.1167
+        ]
+      },
+      "fixed_target_3pass": {
+        "n_train_steps_b": 180,
+        "acc_a_before": 0.675,
+        "acc_a_after": 0.75,
+        "acc_b_scratch": 0.73,
+        "acc_b_ab": 0.7849999999999999,
+        "joint": 0.7675000000000001,
+        "forgetting": -0.07500000000000002,
+        "delta_aulc": 0.07499999999999996,
+        "pos_seeds": 4,
+        "per_seed_b_ab": [
+          0.7,
+          0.725,
+          0.8,
+          0.875,
+          0.825
+        ],
+        "per_seed_b_sc": [
+          0.675,
+          0.725,
+          0.9,
+          0.6,
+          0.75
+        ],
+        "per_seed_delta_aulc": [
+          0.1167,
+          0.0083,
+          -0.0917,
+          0.15,
+          0.1917
+        ]
+      }
+    },
+    "H_WC_CtxFastSlow": {
+      "existing_1pass": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.575,
+        "acc_a_after": 0.545,
+        "acc_b_scratch": 0.5399999999999999,
+        "acc_b_ab": 0.615,
+        "joint": 0.5800000000000001,
+        "forgetting": 0.02999999999999998,
+        "delta_aulc": 0.07499999999999997,
+        "pos_seeds": 5,
+        "per_seed_b_ab": [
+          0.4,
+          0.65,
+          0.85,
+          0.675,
+          0.5
+        ],
+        "per_seed_b_sc": [
+          0.425,
+          0.525,
+          0.75,
+          0.575,
+          0.425
+        ],
+        "per_seed_delta_aulc": [
+          0.0583,
+          0.0167,
+          0.1333,
+          0.075,
+          0.0917
+        ]
+      },
+      "prog_temporal_interval": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.51,
+        "acc_a_after": 0.545,
+        "acc_b_scratch": 0.6799999999999999,
+        "acc_b_ab": 0.6599999999999999,
+        "joint": 0.6025,
+        "forgetting": -0.03499999999999999,
+        "delta_aulc": 0.010000000000000031,
+        "pos_seeds": 2,
+        "per_seed_b_ab": [
+          0.475,
+          0.775,
+          0.575,
+          0.675,
+          0.8
+        ],
+        "per_seed_b_sc": [
+          0.475,
+          0.775,
+          0.65,
+          0.725,
+          0.775
+        ],
+        "per_seed_delta_aulc": [
+          -0.025,
+          0.0917,
+          -0.025,
+          0.0333,
+          -0.025
+        ]
+      },
+      "prog_distractor_density": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.595,
+        "acc_a_after": 0.585,
+        "acc_b_scratch": 0.575,
+        "acc_b_ab": 0.765,
+        "joint": 0.675,
+        "forgetting": 0.010000000000000009,
+        "delta_aulc": 0.08333333333333327,
+        "pos_seeds": 5,
+        "per_seed_b_ab": [
+          0.775,
+          0.825,
+          0.775,
+          0.725,
+          0.725
+        ],
+        "per_seed_b_sc": [
+          0.475,
+          0.575,
+          0.75,
+          0.625,
+          0.45
+        ],
+        "per_seed_delta_aulc": [
+          0.1167,
+          0.0167,
+          0.0083,
+          0.05,
+          0.225
+        ]
+      },
+      "combined_curriculum": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.5599999999999999,
+        "acc_a_after": 0.57,
+        "acc_b_scratch": 0.7150000000000001,
+        "acc_b_ab": 0.7449999999999999,
+        "joint": 0.6575,
+        "forgetting": -0.009999999999999998,
+        "delta_aulc": 0.016666666666666653,
+        "pos_seeds": 3,
+        "per_seed_b_ab": [
+          0.775,
+          0.525,
+          0.75,
+          0.875,
+          0.8
+        ],
+        "per_seed_b_sc": [
+          0.875,
+          0.575,
+          0.775,
+          0.675,
+          0.675
+        ],
+        "per_seed_delta_aulc": [
+          0.0083,
+          -0.1,
+          -0.0583,
+          0.125,
+          0.1083
+        ]
+      },
+      "fixed_target_3pass": {
+        "n_train_steps_b": 180,
+        "acc_a_before": 0.6799999999999999,
+        "acc_a_after": 0.655,
+        "acc_b_scratch": 0.7449999999999999,
+        "acc_b_ab": 0.7550000000000001,
+        "joint": 0.7049999999999998,
+        "forgetting": 0.025,
+        "delta_aulc": 0.08333333333333333,
+        "pos_seeds": 4,
+        "per_seed_b_ab": [
+          0.725,
+          0.775,
+          0.725,
+          0.75,
+          0.8
+        ],
+        "per_seed_b_sc": [
+          0.675,
+          0.725,
+          0.9,
+          0.675,
+          0.75
+        ],
+        "per_seed_delta_aulc": [
+          0.1333,
+          0.0917,
+          -0.0917,
+          0.0833,
+          0.2
+        ]
+      }
+    }
+  }
+}

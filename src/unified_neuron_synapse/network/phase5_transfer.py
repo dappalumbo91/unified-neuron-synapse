@@ -45,7 +45,10 @@ TemporalFeatureMode = Literal[
     "duration_m55",
     "integrated",
     "two_window_dend",
+    "two_window_plus_tpeak",
+    "four_window_dend",
 ]
+ContextSignatureMode = Literal["default", "pair_focused"]
 RoutingGradMode = Literal[
     "default",
     "input_dependent",
@@ -318,6 +321,10 @@ class Phase5Config:
     weight_fast_split: float = 0.0
     weight_fast_decay: float = 0.0
     weight_fast_clip: float = 0.5
+    # Opt-in Phase 5C.2 WP-B context inference flags (defaults preserve Phase 5/5C/5C.2 bit-identically)
+    context_signature_mode: ContextSignatureMode = "default"
+    context_infer_temp: float = 0.15
+    context_entropy_gate: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -473,7 +480,14 @@ class Phase5TransferNetwork:
         if config.readout_mode == "H3_shared_linear":
             self.feat_dim = self.num_out * 2
         elif config.readout_mode in ("H3_branch_concat", "H3_branch_specific"):
-            dend_feat_per_out = (2 * self.K) if config.temporal_feature_mode == "two_window_dend" else self.K
+            if config.temporal_feature_mode == "four_window_dend":
+                dend_feat_per_out = 4 * self.K
+            elif config.temporal_feature_mode == "two_window_plus_tpeak":
+                dend_feat_per_out = 3 * self.K
+            elif config.temporal_feature_mode == "two_window_dend":
+                dend_feat_per_out = 2 * self.K
+            else:
+                dend_feat_per_out = self.K
             self.feat_dim = self.num_out * (4 + dend_feat_per_out)
         else:
             self.feat_dim = 0
@@ -533,7 +547,7 @@ class Phase5TransferNetwork:
 
         # Distributed internal context state vector c in R^M (Q6 & Q7)
         # Signature dim: 4 early channel counts + 4 late channel counts + 4*4 pairwise co-activity = 24? Keep compact: 8 (early+late) + 6 pairwise = 14
-        self.sig_dim = 14
+        self.sig_dim = 10 if config.context_signature_mode == "pair_focused" else 14
         self.context_state = np.full((self.num_contexts,), 1.0 / self.num_contexts, dtype=np.float64)
         self.context_prototypes = np.zeros((self.num_contexts, self.sig_dim), dtype=np.float64)
         self.context_counts = np.zeros((self.num_contexts,), dtype=np.float64)
@@ -688,7 +702,12 @@ class Phase5TransferNetwork:
         if self.w_fast is not None:
             w_eff = w_eff + self.w_fast
         if self.w_ctx is not None and c_vec is not None:
-            w_eff = w_eff + np.tensordot(c_vec, self.w_ctx, axes=(0, 0))
+            conf = 1.0
+            if self.cfg.context_entropy_gate and self.num_contexts > 1:
+                cp = np.clip(c_vec, 1e-12, 1.0)
+                ent = -float(np.sum(cp * np.log(cp)))
+                conf = max(0.0, min(1.0, 1.0 - ent / math.log(float(self.num_contexts))))
+            w_eff = w_eff + conf * np.tensordot(c_vec, self.w_ctx, axes=(0, 0))
         return np.clip(w_eff, w_min, w_max)
 
     def routing_distribution(self, c_vec: Optional[np.ndarray] = None) -> np.ndarray:
@@ -724,7 +743,10 @@ class Phase5TransferNetwork:
         for i in range(NUM_CHANNELS):
             for j in range(i + 1, NUM_CHANNELS):
                 pairs.append(total[i] * total[j])
-        sig = np.concatenate([early, late, np.asarray(pairs, dtype=np.float64)])
+        if self.cfg.context_signature_mode == "pair_focused":
+            sig = np.concatenate([2.0 * np.asarray(pairs, dtype=np.float64), 0.5 * (late - early)])
+        else:
+            sig = np.concatenate([early, late, np.asarray(pairs, dtype=np.float64)])
         norm = float(np.linalg.norm(sig))
         if norm > 1e-9:
             sig = sig / norm
@@ -752,8 +774,8 @@ class Phase5TransferNetwork:
                 pnorm = float(np.linalg.norm(proto))
                 sims[m] = float(np.dot(sig, proto) / max(1e-9, pnorm))
 
-        # Softmax over cosine similarity with temperature 0.15; if max sim < 0.5, pull toward uniform
-        temp = 0.15
+        # Softmax over cosine similarity with configured temperature (default 0.15)
+        temp = float(self.cfg.context_infer_temp)
         z = (sims - np.max(sims)) / temp
         e = np.exp(z) * active.astype(np.float64)
         c_inst = e / max(1e-12, float(np.sum(e)))
@@ -787,6 +809,7 @@ class Phase5TransferNetwork:
         integ_dend: Optional[np.ndarray] = None,
         v_dend_early: Optional[np.ndarray] = None,
         v_dend_late: Optional[np.ndarray] = None,
+        v_dend_q4: Optional[np.ndarray] = None,
     ) -> np.ndarray:
         """Build standardized readout feature vector from solver internal state (no test leakage)."""
         c_norm = counts / 5.0
@@ -806,6 +829,13 @@ class Phase5TransferNetwork:
             ve = ((v_dend_early + 70.0) / 30.0).reshape(-1)
             vl = ((v_dend_late + 70.0) / 30.0).reshape(-1)
             vd_feat = np.concatenate([ve, vl])
+        elif mode == "two_window_plus_tpeak" and v_dend_early is not None and v_dend_late is not None and t_peak_dend is not None:
+            ve = ((v_dend_early + 70.0) / 30.0).reshape(-1)
+            vl = ((v_dend_late + 70.0) / 30.0).reshape(-1)
+            tp = (t_peak_dend / DURATION_MS).reshape(-1)
+            vd_feat = np.concatenate([ve, vl, tp])
+        elif mode == "four_window_dend" and v_dend_q4 is not None:
+            vd_feat = ((v_dend_q4 + 70.0) / 30.0).reshape(-1)
         else:
             vd_feat = ((v_dend_max + 70.0) / 30.0).reshape(-1)
         e_norm = early_counts / 5.0
@@ -888,6 +918,9 @@ class Phase5TransferNetwork:
         integ_t = [torch.zeros((self.K,), dtype=td, device=dev) for _ in out_ids] if need_temp else None
         vd_early_t = [torch.full((self.K,), -1e9, dtype=td, device=dev) for _ in out_ids] if need_temp else None
         vd_late_t = [torch.full((self.K,), -1e9, dtype=td, device=dev) for _ in out_ids] if need_temp else None
+        need_q4 = self.cfg.temporal_feature_mode == "four_window_dend"
+        q4_len = max(1, T // 4)
+        vd_q4_t = [torch.full((4, self.K), -1e9, dtype=td, device=dev) for _ in out_ids] if need_q4 else None
         c_early_t = [torch.zeros((1,), dtype=td, device=dev) for _ in out_ids]
         c_late_t = [torch.zeros((1,), dtype=td, device=dev) for _ in out_ids]
         p_peak_t = [torch.zeros((1,), dtype=td, device=dev) for _ in net.edges]
@@ -919,6 +952,9 @@ class Phase5TransferNetwork:
                         vd_early_t[ui] = torch.maximum(vd_early_t[ui], vd_cur)
                     else:
                         vd_late_t[ui] = torch.maximum(vd_late_t[ui], vd_cur)
+                    if need_q4:
+                        qi = min(3, t_idx // q4_len)
+                        vd_q4_t[ui][qi] = torch.maximum(vd_q4_t[ui][qi], vd_cur)
                 v_d_max_t[ui] = torch.maximum(v_d_max_t[ui], vd_cur)
             if learn and not freeze_shared:
                 for ei, plast in enumerate(net.plasticity):
@@ -931,6 +967,7 @@ class Phase5TransferNetwork:
         integ_np = np.zeros((self.num_out, self.K), dtype=np.float64) if need_temp else None
         vd_early_np = np.zeros((self.num_out, self.K), dtype=np.float64) if need_temp else None
         vd_late_np = np.zeros((self.num_out, self.K), dtype=np.float64) if need_temp else None
+        vd_q4_np = np.zeros((self.num_out, 4, self.K), dtype=np.float64) if need_q4 else None
         for ui in range(self.num_out):
             early_counts[ui] = float(c_early_t[ui].item())
             late_counts[ui] = float(c_late_t[ui].item())
@@ -943,6 +980,8 @@ class Phase5TransferNetwork:
                 integ_np[ui] = integ_t[ui].detach().cpu().numpy()
                 vd_early_np[ui] = vd_early_t[ui].detach().cpu().numpy()
                 vd_late_np[ui] = vd_late_t[ui].detach().cpu().numpy()
+                if need_q4:
+                    vd_q4_np[ui] = vd_q4_t[ui].detach().cpu().numpy()
         if learn and not freeze_shared:
             for ei in range(len(net.edges)):
                 p_peak[ei] = float(p_peak_t[ei].item())
@@ -978,7 +1017,7 @@ class Phase5TransferNetwork:
             raw_feat = self._build_readout_features(
                 counts, early_counts, late_counts, v_soma_max, v_dend_max,
                 t_peak_dend=t_peak_np, dur_m55=dur_m55_np, integ_dend=integ_np,
-                v_dend_early=vd_early_np, v_dend_late=vd_late_np,
+                v_dend_early=vd_early_np, v_dend_late=vd_late_np, v_dend_q4=vd_q4_np,
             )
             feat = self._transform_readout_features(raw_feat, learn=learn)
             logits = self.ro_W @ feat + self.ro_b
@@ -990,7 +1029,7 @@ class Phase5TransferNetwork:
             raw_feat = self._build_readout_features(
                 counts, early_counts, late_counts, v_soma_max, v_dend_max,
                 t_peak_dend=t_peak_np, dur_m55=dur_m55_np, integ_dend=integ_np,
-                v_dend_early=vd_early_np, v_dend_late=vd_late_np,
+                v_dend_early=vd_early_np, v_dend_late=vd_late_np, v_dend_q4=vd_q4_np,
             )
             feat = self._transform_readout_features(raw_feat, learn=learn)
             logits = np.zeros((2,), dtype=np.float64)
@@ -1206,6 +1245,9 @@ def _extract_baseline_features(
             # Early [0, 35 ms) and Late [35, 120 ms]
             split = int(round(35.0 / DT_MS))
             xs.append(np.concatenate([sp[:split].sum(axis=0), sp[split:].sum(axis=0)]))
+        elif mode == "four_window_16":
+            qlen = sp.shape[0] // 4
+            xs.append(np.concatenate([sp[q * qlen : (q + 1) * qlen].sum(axis=0) for q in range(4)]))
         elif mode == "gru_bins_16":
             # 16 bins of 5 ms (10 steps each) -> shape (16, 4)
             binned = sp.reshape(16, 10, NUM_CHANNELS).sum(axis=1)
@@ -1243,6 +1285,11 @@ def _build_baseline_model(baseline_name: str, seed: int) -> Tuple[nn.Module, str
         stored = sum(p.numel() for p in m.parameters())  # 16
         dof = 8
         return m, "two_window_8", stored, dof
+    if baseline_name == "Baseline_Linear_FourWindow_32p":
+        m = nn.Linear(16, 2, bias=False)
+        stored = sum(p.numel() for p in m.parameters())  # 32
+        dof = 16
+        return m, "four_window_16", stored, dof
     if baseline_name == "Baseline_MLP_TwoWindow":
         m = nn.Sequential(nn.Linear(8, 8), nn.ReLU(), nn.Linear(8, 2))
         stored = sum(p.numel() for p in m.parameters())  # 90

@@ -235,7 +235,7 @@ class BatchedPhase5TransferNetwork:
             self._init_ro_b = None
 
         # Distributed internal context state per member
-        self.sig_dim = 14
+        self.sig_dim = 10 if config.context_signature_mode == "pair_focused" else 14
         self.context_state = np.full((self.B, self.num_contexts), 1.0 / self.num_contexts, dtype=np.float64)
         self.context_prototypes = np.zeros((self.B, self.num_contexts, self.sig_dim), dtype=np.float64)
         self.context_counts = np.zeros((self.B, self.num_contexts), dtype=np.float64)
@@ -388,8 +388,7 @@ class BatchedPhase5TransferNetwork:
         ent = -np.sum(p_safe * np.log(p_safe), axis=2)
         return np.mean(ent, axis=1)
 
-    @staticmethod
-    def _trial_signature(spikes: np.ndarray) -> np.ndarray:
+    def _trial_signature(self, spikes: np.ndarray) -> np.ndarray:
         mid = spikes.shape[0] // 2
         early = spikes[:mid].sum(axis=0) / 10.0
         late = spikes[mid:].sum(axis=0) / 10.0
@@ -398,7 +397,10 @@ class BatchedPhase5TransferNetwork:
         for i in range(NUM_CHANNELS):
             for j in range(i + 1, NUM_CHANNELS):
                 pairs.append(total[i] * total[j])
-        sig = np.concatenate([early, late, np.asarray(pairs, dtype=np.float64)])
+        if self.cfg.context_signature_mode == "pair_focused":
+            sig = np.concatenate([2.0 * np.asarray(pairs, dtype=np.float64), 0.5 * (late - early)])
+        else:
+            sig = np.concatenate([early, late, np.asarray(pairs, dtype=np.float64)])
         norm = float(np.linalg.norm(sig))
         if norm > 1e-9:
             sig = sig / norm
@@ -427,7 +429,7 @@ class BatchedPhase5TransferNetwork:
                 pnorm = float(np.linalg.norm(proto))
                 sims[m] = float(np.dot(sig, proto) / max(1e-9, pnorm))
 
-        temp = 0.15
+        temp = float(self.cfg.context_infer_temp)
         z = (sims - np.max(sims)) / temp
         e = np.exp(z) * active.astype(np.float64)
         c_inst = e / max(1e-12, float(np.sum(e)))
@@ -462,6 +464,7 @@ class BatchedPhase5TransferNetwork:
         integ_dend: Optional[np.ndarray] = None,
         v_dend_early: Optional[np.ndarray] = None,
         v_dend_late: Optional[np.ndarray] = None,
+        v_dend_q4: Optional[np.ndarray] = None,
     ) -> np.ndarray:
         c_norm = counts / 5.0
         vs_norm = (v_soma_max + 70.0) / 30.0
@@ -480,6 +483,13 @@ class BatchedPhase5TransferNetwork:
             ve = ((v_dend_early + 70.0) / 30.0).reshape(-1)
             vl = ((v_dend_late + 70.0) / 30.0).reshape(-1)
             vd_feat = np.concatenate([ve, vl])
+        elif mode == "two_window_plus_tpeak" and v_dend_early is not None and v_dend_late is not None and t_peak_dend is not None:
+            ve = ((v_dend_early + 70.0) / 30.0).reshape(-1)
+            vl = ((v_dend_late + 70.0) / 30.0).reshape(-1)
+            tp = (t_peak_dend / DURATION_MS).reshape(-1)
+            vd_feat = np.concatenate([ve, vl, tp])
+        elif mode == "four_window_dend" and v_dend_q4 is not None:
+            vd_feat = ((v_dend_q4 + 70.0) / 30.0).reshape(-1)
         else:
             vd_feat = ((v_dend_max + 70.0) / 30.0).reshape(-1)
         e_norm = early_counts / 5.0
@@ -753,7 +763,13 @@ class BatchedPhase5TransferNetwork:
             if self.w_fast is not None:
                 w_base_np = w_base_np + self.w_fast
             if self.w_ctx is not None and pre_c_vecs is not None:
-                w_base_np = w_base_np + np.einsum("bm,bme->be", pre_c_vecs, self.w_ctx)
+                eff_c = pre_c_vecs
+                if self.cfg.context_entropy_gate and self.num_contexts > 1:
+                    cp = np.clip(pre_c_vecs, 1e-12, 1.0)
+                    ent = -np.sum(cp * np.log(cp), axis=1, keepdims=True)
+                    conf = np.clip(1.0 - ent / math.log(float(self.num_contexts)), 0.0, 1.0)
+                    eff_c = pre_c_vecs * conf
+                w_base_np = w_base_np + np.einsum("bm,bme->be", eff_c, self.w_ctx)
             w_base_np = np.clip(w_base_np, w_min, w_max)
             w_base_t = torch.tensor(w_base_np, dtype=td, device=dev)
         else:
@@ -813,6 +829,9 @@ class BatchedPhase5TransferNetwork:
         integ_d = torch.zeros((B, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
         vd_early_d = torch.full((B, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
         vd_late_d = torch.full((B, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
+        need_q4 = self.cfg.temporal_feature_mode == "four_window_dend"
+        q4_len = max(1, T // 4)
+        vd_q4_d = torch.full((B, self.num_out, 4, self.K), -1e9, dtype=td, device=dev) if need_q4 else None
         p_peak = torch.zeros((B, self.E), dtype=td, device=dev)
 
         if record_traces:
@@ -920,6 +939,9 @@ class BatchedPhase5TransferNetwork:
                     vd_early_d = torch.maximum(vd_early_d, vd_cur)
                 else:
                     vd_late_d = torch.maximum(vd_late_d, vd_cur)
+                if need_q4:
+                    qi = min(3, t_idx // q4_len)
+                    vd_q4_d[:, :, qi, :] = torch.maximum(vd_q4_d[:, :, qi, :], vd_cur)
             v_d_max = torch.maximum(v_d_max, vd_cur)
 
             # --- STEP 3a: Presynaptic STP release & delayed enqueue ---
@@ -974,6 +996,7 @@ class BatchedPhase5TransferNetwork:
         integ_np = integ_d.detach().cpu().numpy() if need_temp else None
         vd_early_np = vd_early_d.detach().cpu().numpy() if need_temp else None
         vd_late_np = vd_late_d.detach().cpu().numpy() if need_temp else None
+        vd_q4_np = vd_q4_d.detach().cpu().numpy() if need_q4 else None
         e_np = self.e.detach().cpu().numpy()
         p_peak_np = p_peak.detach().cpu().numpy()
         w_np = self.w.detach().cpu().numpy()
@@ -1013,6 +1036,7 @@ class BatchedPhase5TransferNetwork:
                     integ_dend=integ_np[b] if need_temp else None,
                     v_dend_early=vd_early_np[b] if need_temp else None,
                     v_dend_late=vd_late_np[b] if need_temp else None,
+                    v_dend_q4=vd_q4_np[b] if need_q4 else None,
                 )
                 feat = self._transform_readout_features_member(b, raw_feat, learn=learn_flags[b])
                 logits = self.ro_W[b] @ feat + self.ro_b[b]
@@ -1028,6 +1052,7 @@ class BatchedPhase5TransferNetwork:
                     integ_dend=integ_np[b] if need_temp else None,
                     v_dend_early=vd_early_np[b] if need_temp else None,
                     v_dend_late=vd_late_np[b] if need_temp else None,
+                    v_dend_q4=vd_q4_np[b] if need_q4 else None,
                 )
                 feat = self._transform_readout_features_member(b, raw_feat, learn=learn_flags[b])
                 logits = np.zeros((2,), dtype=np.float64)
@@ -1236,7 +1261,13 @@ class BatchedPhase5TransferNetwork:
             if self.w_fast is not None:
                 wb_np = wb_np + self.w_fast[m_list_w]
             if self.w_ctx is not None and c_vecs is not None:
-                wb_np = wb_np + np.einsum("im,ime->ie", c_vecs, self.w_ctx[m_list_w])
+                eff_c = c_vecs
+                if self.cfg.context_entropy_gate and self.num_contexts > 1:
+                    cp = np.clip(c_vecs, 1e-12, 1.0)
+                    ent = -np.sum(cp * np.log(cp), axis=1, keepdims=True)
+                    conf = np.clip(1.0 - ent / math.log(float(self.num_contexts)), 0.0, 1.0)
+                    eff_c = c_vecs * conf
+                wb_np = wb_np + np.einsum("im,ime->ie", eff_c, self.w_ctx[m_list_w])
             wb_np = np.clip(wb_np, w_min, w_max)
             w_base = torch.tensor(wb_np, dtype=td, device=dev)
         else:
@@ -1317,6 +1348,9 @@ class BatchedPhase5TransferNetwork:
         integ_d = torch.zeros((M, self.num_out, self.K), dtype=td, device=dev) if need_temp else None
         vd_early_d = torch.full((M, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
         vd_late_d = torch.full((M, self.num_out, self.K), -1e9, dtype=td, device=dev) if need_temp else None
+        need_q4 = self.cfg.temporal_feature_mode == "four_window_dend"
+        q4_len = max(1, T // 4)
+        vd_q4_d = torch.full((M, self.num_out, 4, self.K), -1e9, dtype=td, device=dev) if need_q4 else None
 
         t_cur = 0.0
         for t_idx in range(T):
@@ -1401,6 +1435,9 @@ class BatchedPhase5TransferNetwork:
                     vd_early_d = torch.maximum(vd_early_d, vd_cur)
                 else:
                     vd_late_d = torch.maximum(vd_late_d, vd_cur)
+                if need_q4:
+                    qi = min(3, t_idx // q4_len)
+                    vd_q4_d[:, :, qi, :] = torch.maximum(vd_q4_d[:, :, qi, :], vd_cur)
             v_d_max = torch.maximum(v_d_max, vd_cur)
 
             pre_spiked = crossed_in[:, self.edge_pre_ch]
@@ -1437,6 +1474,7 @@ class BatchedPhase5TransferNetwork:
                 integ_d.detach().cpu().numpy(),
                 vd_early_d.detach().cpu().numpy(),
                 vd_late_d.detach().cpu().numpy(),
+                vd_q4_d.detach().cpu().numpy() if need_q4 else None,
             )
         return early_np, late_np, early_np + late_np, v_s_max.detach().cpu().numpy(), v_d_max.detach().cpu().numpy(), extra
 
@@ -1488,6 +1526,8 @@ class BatchedPhase5TransferNetwork:
         int_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
         vde_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
         vdl_all = np.empty((total_pairs, self.num_out, self.K), dtype=np.float64) if need_temp else None
+        need_q4 = self.cfg.temporal_feature_mode == "four_window_dend"
+        vdq4_all = np.empty((total_pairs, self.num_out, 4, self.K), dtype=np.float64) if need_q4 else None
 
         pre_eval_c_vecs: Optional[np.ndarray] = None
         pre_eval_c_preds: Optional[np.ndarray] = None
@@ -1521,6 +1561,8 @@ class BatchedPhase5TransferNetwork:
                 int_all[start:end] = extra[2]
                 vde_all[start:end] = extra[3]
                 vdl_all[start:end] = extra[4]
+                if need_q4 and extra[5] is not None:
+                    vdq4_all[start:end] = extra[5]
 
         # Apply exact sequential context inference + readout prediction per member
         correct = np.zeros((self.B,), dtype=np.int64)
@@ -1556,6 +1598,7 @@ class BatchedPhase5TransferNetwork:
                         integ_dend=int_all[idx] if need_temp else None,
                         v_dend_early=vde_all[idx] if need_temp else None,
                         v_dend_late=vdl_all[idx] if need_temp else None,
+                        v_dend_q4=vdq4_all[idx] if need_q4 else None,
                     )
                     feat = self._transform_readout_features_member(b, raw_feat, learn=False)
                     logits = self.ro_W[b] @ feat + self.ro_b[b]
@@ -1568,6 +1611,7 @@ class BatchedPhase5TransferNetwork:
                         integ_dend=int_all[idx] if need_temp else None,
                         v_dend_early=vde_all[idx] if need_temp else None,
                         v_dend_late=vdl_all[idx] if need_temp else None,
+                        v_dend_q4=vdq4_all[idx] if need_q4 else None,
                     )
                     feat = self._transform_readout_features_member(b, raw_feat, learn=False)
                     logits = np.zeros((2,), dtype=np.float64)

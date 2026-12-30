@@ -1,0 +1,791 @@
+{
+  "pair": "P3H_Dev_L1",
+  "seeds": [
+    811,
+    812,
+    813,
+    814,
+    815
+  ],
+  "baselines": {
+    "Baseline_Linear_Count_8p": {
+      "stored_trainable_params": 8,
+      "functional_dof": 4,
+      "acc_a_before": 0.5049999952316284,
+      "acc_a_after": 0.5099999904632568,
+      "acc_b_scratch": 0.49999998807907103,
+      "acc_b_ab": 0.4949999928474426,
+      "joint": 0.5024999916553498,
+      "forgetting": -0.004999995231628418,
+      "delta_aulc": 0.01000000238418578,
+      "pos_seeds": 4
+    },
+    "Baseline_Linear_TwoWindow_16p": {
+      "stored_trainable_params": 16,
+      "functional_dof": 8,
+      "acc_a_before": 0.9700000047683716,
+      "acc_a_after": 0.8650000095367432,
+      "acc_b_scratch": 0.8899999976158142,
+      "acc_b_ab": 0.9350000023841858,
+      "joint": 0.9000000059604645,
+      "forgetting": 0.10499999523162842,
+      "delta_aulc": 0.0033333341280619377,
+      "pos_seeds": 2
+    },
+    "Baseline_Linear_FourWindow_32p": {
+      "stored_trainable_params": 32,
+      "functional_dof": 16,
+      "acc_a_before": 0.9200000047683716,
+      "acc_a_after": 0.85,
+      "acc_b_scratch": 0.9800000071525574,
+      "acc_b_ab": 0.9350000023841858,
+      "joint": 0.8925000011920929,
+      "forgetting": 0.07000000476837158,
+      "delta_aulc": -0.025000003973643013,
+      "pos_seeds": 1
+    },
+    "Baseline_MLP_TwoWindow": {
+      "stored_trainable_params": 90,
+      "functional_dof": 81,
+      "acc_a_before": 0.9550000071525574,
+      "acc_a_after": 0.7700000047683716,
+      "acc_b_scratch": 0.8600000143051147,
+      "acc_b_ab": 0.8299999952316284,
+      "joint": 0.8,
+      "forgetting": 0.1850000023841858,
+      "delta_aulc": 0.009999994436899829,
+      "pos_seeds": 3
+    },
+    "Baseline_GRU_MeanPool_Audited": {
+      "stored_trainable_params": 354,
+      "functional_dof": 345,
+      "acc_a_before": 0.5100000023841857,
+      "acc_a_after": 0.5,
+      "acc_b_scratch": 0.5149999976158142,
+      "acc_b_ab": 0.5149999976158142,
+      "joint": 0.5074999988079071,
+      "forgetting": 0.010000002384185792,
+      "delta_aulc": -0.0033333341280619377,
+      "pos_seeds": 0
+    }
+  },
+  "models": {
+    "A_U4_Ref": {
+      "two_window_dend": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.8150000000000001,
+        "acc_a_after": 0.795,
+        "acc_b_scratch": 0.8150000000000001,
+        "acc_b_ab": 0.8099999999999999,
+        "joint": 0.8025,
+        "forgetting": 0.020000000000000018,
+        "delta_aulc": -0.009999999999999986,
+        "pos_seeds": 1,
+        "per_seed_b_ab": [
+          0.8,
+          0.8,
+          0.825,
+          0.825,
+          0.8
+        ],
+        "per_seed_b_sc": [
+          0.775,
+          0.825,
+          0.875,
+          0.8,
+          0.8
+        ],
+        "per_seed_delta_aulc": [
+          -0.0083,
+          -0.025,
+          -0.025,
+          0.0083,
+          0.0
+        ],
+        "temporal_feature_mode": "two_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 8,
+          "readout_trainable_params": 100,
+          "routing_trainable_params": 0,
+          "stored_trainable_params": 108,
+          "functional_dof": 58,
+          "directed_edges": 8,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 80
+        }
+      },
+      "four_window_dend": {
+        "temporal_feature_mode": "four_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 8,
+          "readout_trainable_params": 164,
+          "routing_trainable_params": 0,
+          "stored_trainable_params": 172,
+          "functional_dof": 90,
+          "directed_edges": 8,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 112
+        },
+        "acc_a_before": 0.865,
+        "acc_a_after": 0.875,
+        "acc_b_scratch": 0.945,
+        "acc_b_ab": 0.9400000000000001,
+        "joint": 0.9075,
+        "forgetting": -0.009999999999999964,
+        "delta_aulc": -0.0033333333333333214,
+        "pos_seeds": 2,
+        "per_seed_b_ab": [
+          0.925,
+          0.925,
+          0.9,
+          0.975,
+          0.975
+        ],
+        "per_seed_joint": [
+          0.925,
+          0.875,
+          0.9,
+          0.925,
+          0.9125
+        ],
+        "per_seed_delta_aulc": [
+          -0.025,
+          -0.025,
+          0.0167,
+          0.0,
+          0.0167
+        ]
+      },
+      "peak_only": {
+        "temporal_feature_mode": "peak_only",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 8,
+          "readout_trainable_params": 68,
+          "routing_trainable_params": 0,
+          "stored_trainable_params": 76,
+          "functional_dof": 42,
+          "directed_edges": 8,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 64
+        },
+        "acc_a_before": 0.4699999999999999,
+        "acc_a_after": 0.5549999999999999,
+        "acc_b_scratch": 0.6249999999999999,
+        "acc_b_ab": 0.63,
+        "joint": 0.5925,
+        "forgetting": -0.08499999999999996,
+        "delta_aulc": -0.0016666666666666607,
+        "pos_seeds": 3,
+        "per_seed_b_ab": [
+          0.525,
+          0.625,
+          0.75,
+          0.6,
+          0.65
+        ],
+        "per_seed_joint": [
+          0.525,
+          0.6,
+          0.6625,
+          0.55,
+          0.625
+        ],
+        "per_seed_delta_aulc": [
+          0.0,
+          0.0167,
+          0.0167,
+          -0.05,
+          0.0083
+        ]
+      }
+    },
+    "G_U6_DCaAP_STCConsolidated": {
+      "two_window_dend": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.575,
+        "acc_a_after": 0.5900000000000001,
+        "acc_b_scratch": 0.5399999999999999,
+        "acc_b_ab": 0.625,
+        "joint": 0.6075,
+        "forgetting": -0.015000000000000013,
+        "delta_aulc": 0.09833333333333329,
+        "pos_seeds": 5,
+        "per_seed_b_ab": [
+          0.6,
+          0.55,
+          0.825,
+          0.675,
+          0.475
+        ],
+        "per_seed_b_sc": [
+          0.425,
+          0.525,
+          0.75,
+          0.575,
+          0.425
+        ],
+        "per_seed_delta_aulc": [
+          0.15,
+          0.05,
+          0.1083,
+          0.0917,
+          0.0917
+        ],
+        "temporal_feature_mode": "two_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 100,
+          "routing_trainable_params": 16,
+          "stored_trainable_params": 148,
+          "functional_dof": 94,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 128
+        }
+      },
+      "four_window_dend": {
+        "temporal_feature_mode": "four_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 164,
+          "routing_trainable_params": 16,
+          "stored_trainable_params": 212,
+          "functional_dof": 126,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 160
+        },
+        "acc_a_before": 0.52,
+        "acc_a_after": 0.55,
+        "acc_b_scratch": 0.66,
+        "acc_b_ab": 0.6799999999999999,
+        "joint": 0.615,
+        "forgetting": -0.030000000000000027,
+        "delta_aulc": 0.06166666666666667,
+        "pos_seeds": 4,
+        "per_seed_b_ab": [
+          0.65,
+          0.6,
+          0.9,
+          0.65,
+          0.6
+        ],
+        "per_seed_joint": [
+          0.5375,
+          0.625,
+          0.7625,
+          0.6625,
+          0.4875
+        ],
+        "per_seed_delta_aulc": [
+          0.1333,
+          0.05,
+          0.1833,
+          -0.075,
+          0.0167
+        ]
+      },
+      "two_window_plus_tpeak": {
+        "temporal_feature_mode": "two_window_plus_tpeak",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 132,
+          "routing_trainable_params": 16,
+          "stored_trainable_params": 180,
+          "functional_dof": 110,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 144
+        },
+        "acc_a_before": 0.54,
+        "acc_a_after": 0.525,
+        "acc_b_scratch": 0.5900000000000001,
+        "acc_b_ab": 0.665,
+        "joint": 0.595,
+        "forgetting": 0.015000000000000024,
+        "delta_aulc": 0.08833333333333328,
+        "pos_seeds": 4,
+        "per_seed_b_ab": [
+          0.65,
+          0.725,
+          0.75,
+          0.65,
+          0.55
+        ],
+        "per_seed_joint": [
+          0.525,
+          0.6375,
+          0.6625,
+          0.5875,
+          0.5625
+        ],
+        "per_seed_delta_aulc": [
+          0.1833,
+          0.175,
+          0.05,
+          -0.0167,
+          0.05
+        ]
+      },
+      "time_to_peak": {
+        "temporal_feature_mode": "time_to_peak",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 68,
+          "routing_trainable_params": 16,
+          "stored_trainable_params": 116,
+          "functional_dof": 78,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 112
+        },
+        "acc_a_before": 0.485,
+        "acc_a_after": 0.44000000000000006,
+        "acc_b_scratch": 0.51,
+        "acc_b_ab": 0.595,
+        "joint": 0.5174999999999998,
+        "forgetting": 0.045,
+        "delta_aulc": 0.08666666666666668,
+        "pos_seeds": 5,
+        "per_seed_b_ab": [
+          0.45,
+          0.55,
+          0.7,
+          0.625,
+          0.65
+        ],
+        "per_seed_joint": [
+          0.375,
+          0.525,
+          0.5625,
+          0.575,
+          0.55
+        ],
+        "per_seed_delta_aulc": [
+          0.075,
+          0.0583,
+          0.2,
+          0.0333,
+          0.0667
+        ]
+      },
+      "peak_only": {
+        "temporal_feature_mode": "peak_only",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 68,
+          "routing_trainable_params": 16,
+          "stored_trainable_params": 116,
+          "functional_dof": 78,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 112
+        },
+        "acc_a_before": 0.475,
+        "acc_a_after": 0.475,
+        "acc_b_scratch": 0.54,
+        "acc_b_ab": 0.48500000000000004,
+        "joint": 0.48,
+        "forgetting": 1.1102230246251566e-17,
+        "delta_aulc": -0.011666666666666659,
+        "pos_seeds": 1,
+        "per_seed_b_ab": [
+          0.55,
+          0.525,
+          0.45,
+          0.45,
+          0.45
+        ],
+        "per_seed_joint": [
+          0.5,
+          0.5125,
+          0.4875,
+          0.4625,
+          0.4375
+        ],
+        "per_seed_delta_aulc": [
+          0.1167,
+          -0.025,
+          -0.05,
+          -0.0583,
+          -0.0417
+        ]
+      }
+    },
+    "H_WC_CtxFastSlow": {
+      "two_window_dend": {
+        "n_train_steps_b": 60,
+        "acc_a_before": 0.575,
+        "acc_a_after": 0.545,
+        "acc_b_scratch": 0.5399999999999999,
+        "acc_b_ab": 0.615,
+        "joint": 0.5800000000000001,
+        "forgetting": 0.02999999999999998,
+        "delta_aulc": 0.07499999999999997,
+        "pos_seeds": 5,
+        "per_seed_b_ab": [
+          0.4,
+          0.65,
+          0.85,
+          0.675,
+          0.5
+        ],
+        "per_seed_b_sc": [
+          0.425,
+          0.525,
+          0.75,
+          0.575,
+          0.425
+        ],
+        "per_seed_delta_aulc": [
+          0.0583,
+          0.0167,
+          0.1333,
+          0.075,
+          0.0917
+        ],
+        "temporal_feature_mode": "two_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 100,
+          "routing_trainable_params": 48,
+          "stored_trainable_params": 244,
+          "functional_dof": 182,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 288
+        }
+      },
+      "four_window_dend": {
+        "temporal_feature_mode": "four_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 32,
+          "readout_trainable_params": 164,
+          "routing_trainable_params": 48,
+          "stored_trainable_params": 308,
+          "functional_dof": 214,
+          "directed_edges": 32,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 320
+        },
+        "acc_a_before": 0.52,
+        "acc_a_after": 0.5199999999999999,
+        "acc_b_scratch": 0.66,
+        "acc_b_ab": 0.645,
+        "joint": 0.5825,
+        "forgetting": -1.1102230246251566e-17,
+        "delta_aulc": 0.02666666666666666,
+        "pos_seeds": 3,
+        "per_seed_b_ab": [
+          0.475,
+          0.65,
+          0.95,
+          0.65,
+          0.5
+        ],
+        "per_seed_joint": [
+          0.45,
+          0.6125,
+          0.7875,
+          0.6,
+          0.4625
+        ],
+        "per_seed_delta_aulc": [
+          0.0333,
+          0.025,
+          0.1083,
+          -0.0083,
+          -0.025
+        ]
+      }
+    },
+    "CTRL_U4_Linear_LearnedRoute": {
+      "two_window_dend": {
+        "temporal_feature_mode": "two_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 8,
+          "readout_trainable_params": 100,
+          "routing_trainable_params": 0,
+          "stored_trainable_params": 108,
+          "functional_dof": 58,
+          "directed_edges": 8,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 80
+        },
+        "acc_a_before": 0.745,
+        "acc_a_after": 0.775,
+        "acc_b_scratch": 0.7849999999999999,
+        "acc_b_ab": 0.7899999999999999,
+        "joint": 0.7825000000000001,
+        "forgetting": -0.030000000000000027,
+        "delta_aulc": -0.01499999999999999,
+        "pos_seeds": 1,
+        "per_seed_b_ab": [
+          0.775,
+          0.775,
+          0.8,
+          0.825,
+          0.775
+        ],
+        "per_seed_joint": [
+          0.8125,
+          0.725,
+          0.8,
+          0.85,
+          0.725
+        ],
+        "per_seed_delta_aulc": [
+          -0.05,
+          -0.0083,
+          0.0,
+          -0.025,
+          0.0083
+        ]
+      },
+      "four_window_dend": {
+        "temporal_feature_mode": "four_window_dend",
+        "schedule": "existing_1pass",
+        "accounting": {
+          "synaptic_trainable_params": 8,
+          "readout_trainable_params": 164,
+          "routing_trainable_params": 0,
+          "stored_trainable_params": 172,
+          "functional_dof": 90,
+          "directed_edges": 8,
+          "compartments": 16,
+          "context_state_scalars": 32,
+          "extra_state_scalars": 112
+        },
+        "acc_a_before": 0.76,
+        "acc_a_after": 0.77,
+        "acc_b_scratch": 0.9400000000000001,
+        "acc_b_ab": 0.925,
+        "joint": 0.8474999999999999,
+        "forgetting": -0.010000000000000009,
+        "delta_aulc": -0.016666666666666673,
+        "pos_seeds": 0,
+        "per_seed_b_ab": [
+          0.95,
+          0.85,
+          0.875,
+          0.975,
+          0.975
+        ],
+        "per_seed_joint": [
+          0.8875,
+          0.7625,
+          0.825,
+          0.9125,
+          0.85
+        ],
+        "per_seed_delta_aulc": [
+          -0.0167,
+          -0.0167,
+          -0.0167,
+          -0.025,
+          -0.0083
+        ]
+      }
+    }
+  },
+  "schedule_interactions": {
+    "G_U6_DCaAP_STCConsolidated__four_window_dend__prog_distractor_density": {
+      "temporal_feature_mode": "four_window_dend",
+      "schedule": "prog_distractor_density",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 164,
+        "routing_trainable_params": 16,
+        "stored_trainable_params": 212,
+        "functional_dof": 126,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 32,
+        "extra_state_scalars": 160
+      },
+      "acc_a_before": 0.655,
+      "acc_a_after": 0.6199999999999999,
+      "acc_b_scratch": 0.595,
+      "acc_b_ab": 0.8099999999999999,
+      "joint": 0.7150000000000001,
+      "forgetting": 0.03500000000000001,
+      "delta_aulc": 0.14666666666666667,
+      "pos_seeds": 5,
+      "per_seed_b_ab": [
+        0.75,
+        0.825,
+        0.825,
+        0.825,
+        0.825
+      ],
+      "per_seed_joint": [
+        0.6625,
+        0.65,
+        0.8,
+        0.725,
+        0.7375
+      ],
+      "per_seed_delta_aulc": [
+        0.1583,
+        0.2083,
+        0.0833,
+        0.0667,
+        0.2167
+      ]
+    },
+    "G_U6_DCaAP_STCConsolidated__four_window_dend__combined_curriculum": {
+      "temporal_feature_mode": "four_window_dend",
+      "schedule": "combined_curriculum",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 164,
+        "routing_trainable_params": 16,
+        "stored_trainable_params": 212,
+        "functional_dof": 126,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 32,
+        "extra_state_scalars": 160
+      },
+      "acc_a_before": 0.5,
+      "acc_a_after": 0.59,
+      "acc_b_scratch": 0.765,
+      "acc_b_ab": 0.74,
+      "joint": 0.6649999999999999,
+      "forgetting": -0.09000000000000002,
+      "delta_aulc": 0.01333333333333333,
+      "pos_seeds": 3,
+      "per_seed_b_ab": [
+        0.9,
+        0.625,
+        0.625,
+        0.75,
+        0.8
+      ],
+      "per_seed_joint": [
+        0.75,
+        0.5875,
+        0.5625,
+        0.7625,
+        0.6625
+      ],
+      "per_seed_delta_aulc": [
+        0.0,
+        0.0667,
+        -0.05,
+        0.0167,
+        0.0333
+      ]
+    },
+    "H_WC_CtxFastSlow__four_window_dend__prog_distractor_density": {
+      "temporal_feature_mode": "four_window_dend",
+      "schedule": "prog_distractor_density",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 164,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 308,
+        "functional_dof": 214,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 32,
+        "extra_state_scalars": 320
+      },
+      "acc_a_before": 0.655,
+      "acc_a_after": 0.5800000000000001,
+      "acc_b_scratch": 0.595,
+      "acc_b_ab": 0.77,
+      "joint": 0.6749999999999999,
+      "forgetting": 0.07500000000000001,
+      "delta_aulc": 0.14166666666666672,
+      "pos_seeds": 5,
+      "per_seed_b_ab": [
+        0.55,
+        0.875,
+        0.9,
+        0.675,
+        0.85
+      ],
+      "per_seed_joint": [
+        0.575,
+        0.6625,
+        0.775,
+        0.65,
+        0.7125
+      ],
+      "per_seed_delta_aulc": [
+        0.075,
+        0.2417,
+        0.1083,
+        0.0417,
+        0.2417
+      ]
+    },
+    "H_WC_CtxFastSlow__four_window_dend__combined_curriculum": {
+      "temporal_feature_mode": "four_window_dend",
+      "schedule": "combined_curriculum",
+      "accounting": {
+        "synaptic_trainable_params": 32,
+        "readout_trainable_params": 164,
+        "routing_trainable_params": 48,
+        "stored_trainable_params": 308,
+        "functional_dof": 214,
+        "directed_edges": 32,
+        "compartments": 16,
+        "context_state_scalars": 32,
+        "extra_state_scalars": 320
+      },
+      "acc_a_before": 0.5,
+      "acc_a_after": 0.53,
+      "acc_b_scratch": 0.765,
+      "acc_b_ab": 0.775,
+      "joint": 0.6525,
+      "forgetting": -0.030000000000000006,
+      "delta_aulc": 0.011666666666666648,
+      "pos_seeds": 3,
+      "per_seed_b_ab": [
+        0.875,
+        0.625,
+        0.65,
+        0.9,
+        0.825
+      ],
+      "per_seed_joint": [
+        0.675,
+        0.5625,
+        0.55,
+        0.825,
+        0.65
+      ],
+      "per_seed_delta_aulc": [
+        -0.0333,
+        0.0167,
+        -0.0167,
+        0.0417,
+        0.05
+      ]
+    }
+  }
+}
