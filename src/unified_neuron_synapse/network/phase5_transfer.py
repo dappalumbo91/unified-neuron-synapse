@@ -342,6 +342,10 @@ class Phase5Config:
     dcaap_ref_gain: float = 0.8
     # Opt-in Phase 5C.3 WP-B transfer-preserving consolidation refinements (defaults = exact Phase 5C.2 parity)
     weight_tag_sharpen_power: float = 1.0
+    # Phase 5C.4 opt-in: shared synaptic knowledge base (only selectively tagged synapses use w_ctx residuals)
+    weight_shared_knowledge_mode: bool = False
+    # Phase 5C.4 opt-in: staged routing schedule (freeze routing for first N learning trials per task phase)
+    routing_freeze_first_n_trials: int = 0
     weight_tag_quantile_floor: float = 0.0
     weight_ctx_full_plasticity: bool = False
     weight_cons_delay_trials: int = 0
@@ -579,6 +583,7 @@ class Phase5TransferNetwork:
             self.w_omega = None
             self.w_consolidated = False
         self._w_post_cons_trials: int = 0
+        self._routing_phase_trials: int = 0
 
         # Distributed internal context state vector c in R^M (Q6 & Q7)
         # Signature dim: 4 early channel counts + 4 late channel counts + 4*4 pairwise co-activity = 24? Keep compact: 8 (early+late) + 6 pairwise = 14
@@ -707,6 +712,7 @@ class Phase5TransferNetwork:
         else:
             self.routing_omega = np.zeros_like(self.routing_logits)
         self.routing_consolidated = True
+        self._routing_phase_trials = 0
 
     def consolidate_weights(self) -> None:
         """Synaptic Tagging & Capture (STC) weight consolidation at task boundary (Benna-Fusi / Frey-Morris)."""
@@ -1135,10 +1141,15 @@ class Phase5TransferNetwork:
                             split = float(self.cfg.weight_fast_split)
                             damp = 1.0 - ramp * float(self.cfg.weight_cons_damp) * omega_e
                             restore = ramp * float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[ei]) - anch_e)
-                            dw_slow = damp * (1.0 - split) * dw - restore
+                            if self.cfg.weight_shared_knowledge_mode:
+                                shared_frac = 1.0 - omega_e * split
+                                dw_slow = damp * shared_frac * dw - restore
+                                fast_gain = omega_e * ((1.0 - damp * shared_frac) if self.cfg.weight_ctx_full_plasticity else split)
+                            else:
+                                dw_slow = damp * (1.0 - split) * dw - restore
+                                fast_gain = (1.0 - damp * (1.0 - split)) if self.cfg.weight_ctx_full_plasticity else split
                             self.w_slow[ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[ei]) + dw_slow))
                             fclip = float(self.cfg.weight_fast_clip)
-                            fast_gain = (1.0 - damp * (1.0 - split)) if self.cfg.weight_ctx_full_plasticity else split
                             if self.w_fast is not None:
                                 dec = 1.0 - float(self.cfg.weight_fast_decay)
                                 self.w_fast[ei] = max(-fclip, min(fclip, dec * float(self.w_fast[ei]) + fast_gain * dw))
@@ -1181,7 +1192,12 @@ class Phase5TransferNetwork:
                     np.clip(self.ro_b, -5.0, 5.0, out=self.ro_b)
 
             # 3) Online task-agnostic learned routing update (Q8 / WP3)
-            if self.routing_logits is not None and not freeze_shared:
+            staged_frozen = (
+                int(self.cfg.routing_freeze_first_n_trials) > 0
+                and self._routing_phase_trials < int(self.cfg.routing_freeze_first_n_trials)
+            )
+            self._routing_phase_trials += 1
+            if self.routing_logits is not None and (not freeze_shared) and (not staged_frozen):
                 reward = 1.0 if pred == y else -1.0
                 ch_act = example.spikes.sum(axis=0)
                 ch_act = ch_act / max(1.0, float(np.max(ch_act)))

@@ -176,6 +176,7 @@ class BatchedPhase5TransferNetwork:
             self.w_omega: Optional[np.ndarray] = np.zeros((self.B, self.E), dtype=np.float64)
             self.w_consolidated: np.ndarray = np.zeros((self.B,), dtype=bool)
             self._w_post_cons_trials: np.ndarray = np.zeros((self.B,), dtype=np.int64)
+            self._routing_phase_trials: np.ndarray = np.zeros((self.B,), dtype=np.int64)
         else:
             self.w_slow = None
             self.w_fast = None
@@ -185,6 +186,7 @@ class BatchedPhase5TransferNetwork:
             self.w_omega = None
             self.w_consolidated = np.zeros((self.B,), dtype=bool)
             self._w_post_cons_trials = np.zeros((self.B,), dtype=np.int64)
+            self._routing_phase_trials = np.zeros((self.B,), dtype=np.int64)
 
         # Learned routing logits [B, NUM_CHANNELS, K]
         if config.routing_mode == "learned":
@@ -321,6 +323,7 @@ class BatchedPhase5TransferNetwork:
                 self.w_omega[idxs] = 0.0
             self.w_consolidated[idxs] = False
             self._w_post_cons_trials[idxs] = 0
+            self._routing_phase_trials[idxs] = 0
         if self.ro_W is not None and self._init_ro_W is not None:
             self.ro_W[idxs] = self._init_ro_W[idxs].copy()
         if self.ro_b is not None and self._init_ro_b is not None:
@@ -348,6 +351,7 @@ class BatchedPhase5TransferNetwork:
             else:
                 self.routing_omega[b] = 0.0
             self.routing_consolidated[b] = True
+            self._routing_phase_trials[b] = 0
 
     def consolidate_weights(self, member_indices: Optional[Sequence[int]] = None) -> None:
         """STC synaptic weight consolidation for selected (or all) batch members."""
@@ -1140,10 +1144,15 @@ class BatchedPhase5TransferNetwork:
                                 split = float(self.cfg.weight_fast_split)
                                 damp = 1.0 - ramp * float(self.cfg.weight_cons_damp) * omega_e
                                 restore = ramp * float(self.cfg.weight_cons_lambda) * omega_e * (float(self.w_slow[b, ei]) - anch_e)
-                                dw_slow = damp * (1.0 - split) * dw - restore
+                                if self.cfg.weight_shared_knowledge_mode:
+                                    shared_frac = 1.0 - omega_e * split
+                                    dw_slow = damp * shared_frac * dw - restore
+                                    fast_gain = omega_e * ((1.0 - damp * shared_frac) if self.cfg.weight_ctx_full_plasticity else split)
+                                else:
+                                    dw_slow = damp * (1.0 - split) * dw - restore
+                                    fast_gain = (1.0 - damp * (1.0 - split)) if self.cfg.weight_ctx_full_plasticity else split
                                 self.w_slow[b, ei] = max(p_cfg.w_min, min(p_cfg.w_max, float(self.w_slow[b, ei]) + dw_slow))
                                 fclip = float(self.cfg.weight_fast_clip)
-                                fast_gain = (1.0 - damp * (1.0 - split)) if self.cfg.weight_ctx_full_plasticity else split
                                 if self.w_fast is not None:
                                     dec = 1.0 - float(self.cfg.weight_fast_decay)
                                     self.w_fast[b, ei] = max(-fclip, min(fclip, dec * float(self.w_fast[b, ei]) + fast_gain * dw))
@@ -1185,7 +1194,12 @@ class BatchedPhase5TransferNetwork:
                         np.clip(self.ro_b[b], -5.0, 5.0, out=self.ro_b[b])
 
                 # 3) Online task-agnostic learned routing update (Q8 / WP3)
-                if self.routing_logits is not None and (not freeze_flags[b]):
+                staged_frozen = (
+                    int(self.cfg.routing_freeze_first_n_trials) > 0
+                    and int(self._routing_phase_trials[b]) < int(self.cfg.routing_freeze_first_n_trials)
+                )
+                self._routing_phase_trials[b] += 1
+                if self.routing_logits is not None and (not freeze_flags[b]) and (not staged_frozen):
                     reward = 1.0 if pred == y else -1.0
                     ch_act = ex.spikes.sum(axis=0)
                     ch_act = ch_act / max(1.0, float(np.max(ch_act)))
