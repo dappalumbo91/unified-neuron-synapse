@@ -1,0 +1,1636 @@
+{
+  "phase": "5C.6",
+  "work_package": "WP4_computational_utility",
+  "seeds": [
+    821,
+    822,
+    823,
+    824,
+    825
+  ],
+  "confirmation_seeds_locked": "901-910 untouched",
+  "default_path_unchanged": true,
+  "elapsed_s": 251.57,
+  "results": {
+    "P3H_Dev_L1": {
+      "dcaap_m_fixed": {
+        "conventional_baselines_task_b": {
+          "direct_input_4w_ridge_acc": 0.99,
+          "leaky_integrator_rate_4w_acc": 0.98
+        },
+        "candidates": {
+          "adex_control": {
+            "n_ais_params": 8,
+            "n_ais_states": 3,
+            "ms_per_trial": 2.117,
+            "peak_mem_kb": 3560.0,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.805,
+                "acc_sd": 0.1151,
+                "mi_bits_mean": 0.3601
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.675,
+                "acc_sd": 0.05,
+                "mi_bits_mean": 0.1012
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.67,
+                "acc_sd": 0.057,
+                "mi_bits_mean": 0.0981
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.1287,
+                "mi_bits_mean": 0.042
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.51,
+                "acc_sd": 0.0978,
+                "mi_bits_mean": 0.0238
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.53,
+                "acc_sd": 0.1081,
+                "mi_bits_mean": 0.0332
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.465,
+                "acc_sd": 0.0379,
+                "mi_bits_mean": 0.0073
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.925,
+                "acc_sd": 0.0433,
+                "mi_bits_mean": 0.6598
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.64,
+                "acc_sd": 0.0576,
+                "mi_bits_mean": 0.0681
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.655,
+                "acc_sd": 0.057,
+                "mi_bits_mean": 0.081
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.68,
+                "acc_sd": 0.0779,
+                "mi_bits_mean": 0.1133
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.635,
+                "acc_sd": 0.114,
+                "mi_bits_mean": 0.0967
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.655,
+                "acc_sd": 0.0942,
+                "mi_bits_mean": 0.106
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.505,
+                "acc_sd": 0.0326,
+                "mi_bits_mean": 0.0118
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 2.885,
+              "frac_silent_trials": 0.28,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 2.05,
+                "frac_silent_trials": 0.375,
+                "mean_first_latency_ms": 65.03571428571429,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 2.925,
+                "frac_silent_trials": 0.25,
+                "mean_first_latency_ms": 64.76923076923077,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 2.725,
+                "frac_silent_trials": 0.35,
+                "mean_first_latency_ms": 60.10344827586207,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 4.225,
+                "frac_silent_trials": 0.075,
+                "mean_first_latency_ms": 61.75,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 2.5,
+                "frac_silent_trials": 0.35,
+                "mean_first_latency_ms": 64.68181818181819,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "minimal_na_ais": {
+            "n_ais_params": 12,
+            "n_ais_states": 6,
+            "ms_per_trial": 3.696,
+            "peak_mem_kb": 3715.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.805,
+                "acc_sd": 0.1022,
+                "mi_bits_mean": 0.3454
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.62,
+                "acc_sd": 0.1408,
+                "mi_bits_mean": 0.0944
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.635,
+                "acc_sd": 0.1167,
+                "mi_bits_mean": 0.0978
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.475,
+                "acc_sd": 0.0729,
+                "mi_bits_mean": 0.0267
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.525,
+                "acc_sd": 0.0559,
+                "mi_bits_mean": 0.0094
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.56,
+                "acc_sd": 0.0783,
+                "mi_bits_mean": 0.0311
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.51,
+                "acc_sd": 0.0742,
+                "mi_bits_mean": 0.0132
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.93,
+                "acc_sd": 0.0481,
+                "mi_bits_mean": 0.6895
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.66,
+                "acc_sd": 0.0802,
+                "mi_bits_mean": 0.096
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.665,
+                "acc_sd": 0.0487,
+                "mi_bits_mean": 0.0911
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.565,
+                "acc_sd": 0.0379,
+                "mi_bits_mean": 0.055
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.64,
+                "acc_sd": 0.0576,
+                "mi_bits_mean": 0.0705
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.66,
+                "acc_sd": 0.0652,
+                "mi_bits_mean": 0.0997
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.56,
+                "acc_sd": 0.0675,
+                "mi_bits_mean": 0.0215
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 1.895,
+              "frac_silent_trials": 0.0,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 1.9,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 48.11842105263158,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 1.875,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 46.29333333333334,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 1.9,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 43.96,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 1.975,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 46.23717948717949,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 1.825,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 48.38356164383562,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "two_region_ais": {
+            "n_ais_params": 20,
+            "n_ais_states": 11,
+            "ms_per_trial": 7.008,
+            "peak_mem_kb": 3787.2,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.815,
+                "acc_sd": 0.072,
+                "mi_bits_mean": 0.3387
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.64,
+                "acc_sd": 0.0945,
+                "mi_bits_mean": 0.0836
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.615,
+                "acc_sd": 0.0698,
+                "mi_bits_mean": 0.0575
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.475,
+                "acc_sd": 0.0707,
+                "mi_bits_mean": 0.0204
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.645,
+                "acc_sd": 0.0647,
+                "mi_bits_mean": 0.0778
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.6,
+                "acc_sd": 0.0707,
+                "mi_bits_mean": 0.0482
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.495,
+                "acc_sd": 0.0991,
+                "mi_bits_mean": 0.0231
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.93,
+                "acc_sd": 0.0209,
+                "mi_bits_mean": 0.6879
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.665,
+                "acc_sd": 0.0454,
+                "mi_bits_mean": 0.0898
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.7,
+                "acc_sd": 0.075,
+                "mi_bits_mean": 0.1418
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.615,
+                "acc_sd": 0.1306,
+                "mi_bits_mean": 0.1053
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.755,
+                "acc_sd": 0.0542,
+                "mi_bits_mean": 0.2156
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.705,
+                "acc_sd": 0.0326,
+                "mi_bits_mean": 0.1446
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.54,
+                "acc_sd": 0.0762,
+                "mi_bits_mean": 0.0186
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 4.865,
+              "frac_silent_trials": 0.0,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 4.65,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 38.9625,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 5.225,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 37.58125,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 4.425,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 37.575949367088604,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 4.825,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 37.25625,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 5.2,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 39.3875,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "dcaap_m_learned": {
+        "conventional_baselines_task_b": {
+          "direct_input_4w_ridge_acc": 0.99,
+          "leaky_integrator_rate_4w_acc": 0.945
+        },
+        "candidates": {
+          "adex_control": {
+            "n_ais_params": 8,
+            "n_ais_states": 3,
+            "ms_per_trial": 2.122,
+            "peak_mem_kb": 3559.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.69,
+                "acc_sd": 0.0894,
+                "mi_bits_mean": 0.1298
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.585,
+                "acc_sd": 0.1567,
+                "mi_bits_mean": 0.084
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.615,
+                "acc_sd": 0.1055,
+                "mi_bits_mean": 0.0695
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.475,
+                "acc_sd": 0.1212,
+                "mi_bits_mean": 0.041
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.1212,
+                "mi_bits_mean": 0.0413
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.495,
+                "acc_sd": 0.0873,
+                "mi_bits_mean": 0.0212
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.465,
+                "acc_sd": 0.0454,
+                "mi_bits_mean": 0.0153
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.84,
+                "acc_sd": 0.1207,
+                "mi_bits_mean": 0.4363
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.9,
+                "acc_sd": 0.0637,
+                "mi_bits_mean": 0.5658
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.885,
+                "acc_sd": 0.0675,
+                "mi_bits_mean": 0.5269
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.48,
+                "acc_sd": 0.0758,
+                "mi_bits_mean": 0.0157
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.55,
+                "acc_sd": 0.0729,
+                "mi_bits_mean": 0.0261
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.565,
+                "acc_sd": 0.0602,
+                "mi_bits_mean": 0.0305
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.505,
+                "acc_sd": 0.1052,
+                "mi_bits_mean": 0.0297
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 2.7,
+              "frac_silent_trials": 0.46,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 4.325,
+                "frac_silent_trials": 0.3,
+                "mean_first_latency_ms": 56.41463414634146,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 1.575,
+                "frac_silent_trials": 0.675,
+                "mean_first_latency_ms": 57.6875,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 1.825,
+                "frac_silent_trials": 0.5,
+                "mean_first_latency_ms": 64.91666666666667,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 4.575,
+                "frac_silent_trials": 0.175,
+                "mean_first_latency_ms": 57.90217391304348,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 1.2,
+                "frac_silent_trials": 0.65,
+                "mean_first_latency_ms": 63.6,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "minimal_na_ais": {
+            "n_ais_params": 12,
+            "n_ais_states": 6,
+            "ms_per_trial": 3.455,
+            "peak_mem_kb": 3715.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.705,
+                "acc_sd": 0.1217,
+                "mi_bits_mean": 0.1777
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.61,
+                "acc_sd": 0.1527,
+                "mi_bits_mean": 0.0953
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.635,
+                "acc_sd": 0.122,
+                "mi_bits_mean": 0.0936
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.54,
+                "acc_sd": 0.0335,
+                "mi_bits_mean": 0.0077
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.59,
+                "acc_sd": 0.0762,
+                "mi_bits_mean": 0.0419
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.585,
+                "acc_sd": 0.0518,
+                "mi_bits_mean": 0.0297
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.515,
+                "acc_sd": 0.0894,
+                "mi_bits_mean": 0.0197
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.82,
+                "acc_sd": 0.111,
+                "mi_bits_mean": 0.371
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.81,
+                "acc_sd": 0.0548,
+                "mi_bits_mean": 0.3335
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.785,
+                "acc_sd": 0.0859,
+                "mi_bits_mean": 0.2933
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.52,
+                "acc_sd": 0.0942,
+                "mi_bits_mean": 0.0394
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.745,
+                "acc_sd": 0.0855,
+                "mi_bits_mean": 0.2119
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.685,
+                "acc_sd": 0.0762,
+                "mi_bits_mean": 0.1247
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.485,
+                "acc_sd": 0.0859,
+                "mi_bits_mean": 0.0183
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 1.635,
+              "frac_silent_trials": 0.125,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 1.725,
+                "frac_silent_trials": 0.075,
+                "mean_first_latency_ms": 48.40298507462686,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 1.6,
+                "frac_silent_trials": 0.1,
+                "mean_first_latency_ms": 48.166666666666664,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 1.825,
+                "frac_silent_trials": 0.075,
+                "mean_first_latency_ms": 48.57692307692308,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 1.875,
+                "frac_silent_trials": 0.025,
+                "mean_first_latency_ms": 49.32142857142857,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 1.15,
+                "frac_silent_trials": 0.35,
+                "mean_first_latency_ms": 53.464285714285715,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "two_region_ais": {
+            "n_ais_params": 20,
+            "n_ais_states": 11,
+            "ms_per_trial": 7.389,
+            "peak_mem_kb": 3787.2,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.695,
+                "acc_sd": 0.1328,
+                "mi_bits_mean": 0.1672
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.615,
+                "acc_sd": 0.114,
+                "mi_bits_mean": 0.0765
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.56,
+                "acc_sd": 0.084,
+                "mi_bits_mean": 0.0273
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.505,
+                "acc_sd": 0.0112,
+                "mi_bits_mean": 0.0004
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.585,
+                "acc_sd": 0.0418,
+                "mi_bits_mean": 0.0279
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.545,
+                "acc_sd": 0.0975,
+                "mi_bits_mean": 0.0283
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.565,
+                "acc_sd": 0.1098,
+                "mi_bits_mean": 0.0424
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.79,
+                "acc_sd": 0.1098,
+                "mi_bits_mean": 0.3091
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.77,
+                "acc_sd": 0.0622,
+                "mi_bits_mean": 0.2448
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.735,
+                "acc_sd": 0.0894,
+                "mi_bits_mean": 0.1978
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.495,
+                "acc_sd": 0.0542,
+                "mi_bits_mean": 0.0111
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.66,
+                "acc_sd": 0.1232,
+                "mi_bits_mean": 0.1171
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.695,
+                "acc_sd": 0.0891,
+                "mi_bits_mean": 0.1428
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.475,
+                "acc_sd": 0.0791,
+                "mi_bits_mean": 0.0184
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 3.77,
+              "frac_silent_trials": 0.03,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 3.875,
+                "frac_silent_trials": 0.025,
+                "mean_first_latency_ms": 43.979166666666664,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 4.0,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 43.541666666666664,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 3.6,
+                "frac_silent_trials": 0.025,
+                "mean_first_latency_ms": 43.68571428571428,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 3.85,
+                "frac_silent_trials": 0.025,
+                "mean_first_latency_ms": 43.189189189189186,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 3.525,
+                "frac_silent_trials": 0.075,
+                "mean_first_latency_ms": 48.221311475409834,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "P3_TemporalSequence_OrderTransfer": {
+      "dcaap_m_fixed": {
+        "conventional_baselines_task_b": {
+          "direct_input_4w_ridge_acc": 0.995,
+          "leaky_integrator_rate_4w_acc": 1.0
+        },
+        "candidates": {
+          "adex_control": {
+            "n_ais_params": 8,
+            "n_ais_states": 3,
+            "ms_per_trial": 2.284,
+            "peak_mem_kb": 3559.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.89,
+                "acc_sd": 0.0518,
+                "mi_bits_mean": 0.5576
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.885,
+                "acc_sd": 0.0137,
+                "mi_bits_mean": 0.5103
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.895,
+                "acc_sd": 0.0209,
+                "mi_bits_mean": 0.5296
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.1061,
+                "mi_bits_mean": 0.0348
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.555,
+                "acc_sd": 0.057,
+                "mi_bits_mean": 0.0243
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.53,
+                "acc_sd": 0.0991,
+                "mi_bits_mean": 0.0394
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.475,
+                "acc_sd": 0.1104,
+                "mi_bits_mean": 0.0322
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.99,
+                "acc_sd": 0.0137,
+                "mi_bits_mean": 0.942
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.94,
+                "acc_sd": 0.0576,
+                "mi_bits_mean": 0.7379
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.905,
+                "acc_sd": 0.0411,
+                "mi_bits_mean": 0.5752
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.56,
+                "acc_sd": 0.0742,
+                "mi_bits_mean": 0.0297
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.685,
+                "acc_sd": 0.1009,
+                "mi_bits_mean": 0.2045
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.645,
+                "acc_sd": 0.0942,
+                "mi_bits_mean": 0.1302
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.53,
+                "acc_sd": 0.111,
+                "mi_bits_mean": 0.037
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 2.315,
+              "frac_silent_trials": 0.425,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 1.45,
+                "frac_silent_trials": 0.625,
+                "mean_first_latency_ms": 59.84375,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 1.175,
+                "frac_silent_trials": 0.7,
+                "mean_first_latency_ms": 61.035714285714285,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 1.25,
+                "frac_silent_trials": 0.6,
+                "mean_first_latency_ms": 65.0,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 4.5,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 56.095238095238095,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 3.2,
+                "frac_silent_trials": 0.2,
+                "mean_first_latency_ms": 61.28378378378378,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "minimal_na_ais": {
+            "n_ais_params": 12,
+            "n_ais_states": 6,
+            "ms_per_trial": 3.626,
+            "peak_mem_kb": 3715.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.89,
+                "acc_sd": 0.0335,
+                "mi_bits_mean": 0.5203
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.885,
+                "acc_sd": 0.0379,
+                "mi_bits_mean": 0.5181
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.875,
+                "acc_sd": 0.0395,
+                "mi_bits_mean": 0.4784
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.605,
+                "acc_sd": 0.1473,
+                "mi_bits_mean": 0.1003
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.71,
+                "acc_sd": 0.1547,
+                "mi_bits_mean": 0.204
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.695,
+                "acc_sd": 0.1595,
+                "mi_bits_mean": 0.1807
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.58,
+                "acc_sd": 0.0597,
+                "mi_bits_mean": 0.0279
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.975,
+                "acc_sd": 0.025,
+                "mi_bits_mean": 0.8743
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.86,
+                "acc_sd": 0.0379,
+                "mi_bits_mean": 0.4505
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.87,
+                "acc_sd": 0.0371,
+                "mi_bits_mean": 0.495
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.53,
+                "acc_sd": 0.0274,
+                "mi_bits_mean": 0.0311
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.87,
+                "acc_sd": 0.0481,
+                "mi_bits_mean": 0.4979
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.86,
+                "acc_sd": 0.0698,
+                "mi_bits_mean": 0.4702
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.585,
+                "acc_sd": 0.1453,
+                "mi_bits_mean": 0.0788
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 1.96,
+              "frac_silent_trials": 0.0,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 1.95,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 42.416666666666664,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 1.875,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 43.56,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 1.925,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 43.91558441558441,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 2.025,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 40.175,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 2.025,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 39.8875,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "two_region_ais": {
+            "n_ais_params": 20,
+            "n_ais_states": 11,
+            "ms_per_trial": 7.204,
+            "peak_mem_kb": 3787.2,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.89,
+                "acc_sd": 0.0285,
+                "mi_bits_mean": 0.5235
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.845,
+                "acc_sd": 0.0411,
+                "mi_bits_mean": 0.3992
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.84,
+                "acc_sd": 0.0576,
+                "mi_bits_mean": 0.3962
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.585,
+                "acc_sd": 0.0454,
+                "mi_bits_mean": 0.035
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.805,
+                "acc_sd": 0.0542,
+                "mi_bits_mean": 0.3234
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.805,
+                "acc_sd": 0.0647,
+                "mi_bits_mean": 0.3172
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.545,
+                "acc_sd": 0.1483,
+                "mi_bits_mean": 0.0735
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.965,
+                "acc_sd": 0.0418,
+                "mi_bits_mean": 0.8447
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.865,
+                "acc_sd": 0.0379,
+                "mi_bits_mean": 0.4643
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.865,
+                "acc_sd": 0.0335,
+                "mi_bits_mean": 0.4882
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.54,
+                "acc_sd": 0.0762,
+                "mi_bits_mean": 0.0268
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.875,
+                "acc_sd": 0.0354,
+                "mi_bits_mean": 0.5245
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.835,
+                "acc_sd": 0.0224,
+                "mi_bits_mean": 0.3762
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.635,
+                "acc_sd": 0.1527,
+                "mi_bits_mean": 0.1292
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 4.455,
+              "frac_silent_trials": 0.0,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 4.5,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 34.01875,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 4.425,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 34.860759493670884,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 4.725,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 34.94375,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 4.575,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 32.06875,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 4.05,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 32.80625,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "dcaap_m_learned": {
+        "conventional_baselines_task_b": {
+          "direct_input_4w_ridge_acc": 0.995,
+          "leaky_integrator_rate_4w_acc": 0.99
+        },
+        "candidates": {
+          "adex_control": {
+            "n_ais_params": 8,
+            "n_ais_states": 3,
+            "ms_per_trial": 2.016,
+            "peak_mem_kb": 3559.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.885,
+                "acc_sd": 0.0379,
+                "mi_bits_mean": 0.5132
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.725,
+                "acc_sd": 0.1541,
+                "mi_bits_mean": 0.2283
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.705,
+                "acc_sd": 0.1718,
+                "mi_bits_mean": 0.2139
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.515,
+                "acc_sd": 0.0675,
+                "mi_bits_mean": 0.015
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.56,
+                "acc_sd": 0.0698,
+                "mi_bits_mean": 0.0305
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.57,
+                "acc_sd": 0.0647,
+                "mi_bits_mean": 0.0345
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.565,
+                "acc_sd": 0.0518,
+                "mi_bits_mean": 0.0234
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.975,
+                "acc_sd": 0.0433,
+                "mi_bits_mean": 0.893
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.99,
+                "acc_sd": 0.0137,
+                "mi_bits_mean": 0.942
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.985,
+                "acc_sd": 0.0137,
+                "mi_bits_mean": 0.913
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.595,
+                "acc_sd": 0.0991,
+                "mi_bits_mean": 0.0605
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.6,
+                "acc_sd": 0.0848,
+                "mi_bits_mean": 0.0697
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.625,
+                "acc_sd": 0.1199,
+                "mi_bits_mean": 0.1078
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.555,
+                "acc_sd": 0.0908,
+                "mi_bits_mean": 0.0344
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 2.2,
+              "frac_silent_trials": 0.58,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 0.075,
+                "frac_silent_trials": 0.975,
+                "mean_first_latency_ms": 61.0,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 1.45,
+                "frac_silent_trials": 0.7,
+                "mean_first_latency_ms": 57.6,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 3.875,
+                "frac_silent_trials": 0.325,
+                "mean_first_latency_ms": 54.82857142857143,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 3.75,
+                "frac_silent_trials": 0.3,
+                "mean_first_latency_ms": 54.10606060606061,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 1.85,
+                "frac_silent_trials": 0.6,
+                "mean_first_latency_ms": 55.73529411764706,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "minimal_na_ais": {
+            "n_ais_params": 12,
+            "n_ais_states": 6,
+            "ms_per_trial": 3.906,
+            "peak_mem_kb": 3715.9,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.825,
+                "acc_sd": 0.0637,
+                "mi_bits_mean": 0.3533
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.71,
+                "acc_sd": 0.1773,
+                "mi_bits_mean": 0.2251
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.715,
+                "acc_sd": 0.1746,
+                "mi_bits_mean": 0.2297
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.505,
+                "acc_sd": 0.0694,
+                "mi_bits_mean": 0.018
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.65,
+                "acc_sd": 0.1186,
+                "mi_bits_mean": 0.1149
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.65,
+                "acc_sd": 0.1173,
+                "mi_bits_mean": 0.1086
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.545,
+                "acc_sd": 0.0647,
+                "mi_bits_mean": 0.0164
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.975,
+                "acc_sd": 0.0306,
+                "mi_bits_mean": 0.8778
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.975,
+                "acc_sd": 0.0306,
+                "mi_bits_mean": 0.8661
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.97,
+                "acc_sd": 0.0326,
+                "mi_bits_mean": 0.8468
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.6,
+                "acc_sd": 0.1104,
+                "mi_bits_mean": 0.0952
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.88,
+                "acc_sd": 0.0737,
+                "mi_bits_mean": 0.5119
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.9,
+                "acc_sd": 0.0612,
+                "mi_bits_mean": 0.5884
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.565,
+                "acc_sd": 0.1167,
+                "mi_bits_mean": 0.0474
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 2.12,
+              "frac_silent_trials": 0.03,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 1.875,
+                "frac_silent_trials": 0.05,
+                "mean_first_latency_ms": 47.223880597014926,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 2.025,
+                "frac_silent_trials": 0.075,
+                "mean_first_latency_ms": 43.274647887323944,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 2.175,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 40.98701298701299,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 2.275,
+                "frac_silent_trials": 0.025,
+                "mean_first_latency_ms": 41.88961038961039,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 2.25,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 42.08441558441559,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          },
+          "two_region_ais": {
+            "n_ais_params": 20,
+            "n_ais_states": 11,
+            "ms_per_trial": 7.227,
+            "peak_mem_kb": 3787.2,
+            "task_a_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.835,
+                "acc_sd": 0.0675,
+                "mi_bits_mean": 0.3779
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.725,
+                "acc_sd": 0.1571,
+                "mi_bits_mean": 0.2304
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.745,
+                "acc_sd": 0.1396,
+                "mi_bits_mean": 0.2483
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.46,
+                "acc_sd": 0.0762,
+                "mi_bits_mean": 0.0204
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.645,
+                "acc_sd": 0.1081,
+                "mi_bits_mean": 0.1055
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.695,
+                "acc_sd": 0.1151,
+                "mi_bits_mean": 0.1626
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.55,
+                "acc_sd": 0.0637,
+                "mi_bits_mean": 0.0175
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stages": {
+              "s3_dend_4w": {
+                "acc_mean": 0.975,
+                "acc_sd": 0.025,
+                "mi_bits_mean": 0.8654
+              },
+              "s4_soma_4w": {
+                "acc_mean": 0.96,
+                "acc_sd": 0.0487,
+                "mi_bits_mean": 0.8089
+              },
+              "s5_ais_v_4w": {
+                "acc_mean": 0.95,
+                "acc_sd": 0.0637,
+                "mi_bits_mean": 0.7862
+              },
+              "s6_ais_count_pop": {
+                "acc_mean": 0.51,
+                "acc_sd": 0.0454,
+                "mi_bits_mean": 0.0126
+              },
+              "s6_ais_timing_pop": {
+                "acc_mean": 0.885,
+                "acc_sd": 0.0894,
+                "mi_bits_mean": 0.5688
+              },
+              "s8_rx_gampa_4w": {
+                "acc_mean": 0.905,
+                "acc_sd": 0.0908,
+                "mi_bits_mean": 0.6318
+              },
+              "s8_rx_vsoma_4w": {
+                "acc_mean": 0.595,
+                "acc_sd": 0.123,
+                "mi_bits_mean": 0.0686
+              },
+              "s8_rx_spikes": {
+                "acc_mean": 0.5,
+                "acc_sd": 0.0,
+                "mi_bits_mean": 0.0
+              }
+            },
+            "task_b_stats_mean": {
+              "mean_ais_spikes_per_trial": 4.02,
+              "frac_silent_trials": 0.01,
+              "mean_rx_spikes_per_trial": 0.0
+            },
+            "task_b_per_seed_stats": [
+              {
+                "seed": 821,
+                "mean_ais_spikes_per_trial": 3.75,
+                "frac_silent_trials": 0.05,
+                "mean_first_latency_ms": 39.588235294117645,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 822,
+                "mean_ais_spikes_per_trial": 4.125,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 37.98,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 823,
+                "mean_ais_spikes_per_trial": 4.1,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 34.83974358974359,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 824,
+                "mean_ais_spikes_per_trial": 4.075,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 36.12820512820513,
+                "mean_rx_spikes_per_trial": 0.0
+              },
+              {
+                "seed": 825,
+                "mean_ais_spikes_per_trial": 4.05,
+                "frac_silent_trials": 0.0,
+                "mean_first_latency_ms": 36.6025641025641,
+                "mean_rx_spikes_per_trial": 0.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

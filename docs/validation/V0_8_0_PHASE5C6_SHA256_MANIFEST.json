@@ -1,0 +1,70 @@
+{
+  "phase": "5C.6",
+  "title": "AIS and Synaptic Transmission Model Validation (Development Only)",
+  "generated_at_utc": "2026-12-30T21:09:35Z",
+  "confirmation_seeds_locked": "901-910 untouched",
+  "default_path_unchanged_vs": "c6c8ea0 / d5248b6 / 4a1a4b7",
+  "artifact_count": 15,
+  "artifacts": {
+    "src/unified_neuron_synapse/experimental/__init__.py": {
+      "sha256": "2fb192d801a03c57d0728f4b00ae885d5d9c82062730d8e738999fd0dc8ecd12",
+      "bytes": 231
+    },
+    "src/unified_neuron_synapse/experimental/ais_candidates.py": {
+      "sha256": "81a470e685339e887d27fd2271cc19f2f9f0e4d10b7035a6309fec7ac3e8a42a",
+      "bytes": 18505
+    },
+    "tests/test_phase5c6_experimental_validation.py": {
+      "sha256": "f48900fc615be8397d8a5e9f1d5f7a15d8a8f62982438080f49380317e6a46f0",
+      "bytes": 4097
+    },
+    "scripts/run_v080_phase5c6_wp1_ais_validation.py": {
+      "sha256": "d5b28d02bd866c5240d2f6ad0d6fab6a1f514621fa10acd9124fbd5917d8559e",
+      "bytes": 13005
+    },
+    "scripts/run_v080_phase5c6_wp2_synapse_validation.py": {
+      "sha256": "6084ce6bee738150581342382f47e719852f3a3145c6e365d1c61e9ad050f5b4",
+      "bytes": 17593
+    },
+    "scripts/run_v080_phase5c6_wp3_receiving_neuron.py": {
+      "sha256": "744a8b0f6eb55e1a6a92deccb0ec61e8692799ff5ce95b0b7e571ace3879a438",
+      "bytes": 10796
+    },
+    "scripts/run_v080_phase5c6_wp4_computational_utility.py": {
+      "sha256": "240e99d5a2a58662bd2bda7e4b095d8c0c273e6cd5c47f1d76bf2f97dbed762c",
+      "bytes": 21070
+    },
+    "docs/validation/V0_8_0_PHASE5C6_WP1_AIS_VALIDATION.json": {
+      "sha256": "4a980f731bbdba3c5d3a0f7ddd3b35ed16620fc7555265ea936487c2d8372711",
+      "bytes": 25942
+    },
+    "docs/validation/V0_8_0_PHASE5C6_WP1_AIS_TRACES.json.gz": {
+      "sha256": "270878db67ba96d56560bc10c3c9d8de3902a6e404087f46cf835c65009d7fb5",
+      "bytes": 10257
+    },
+    "docs/validation/V0_8_0_PHASE5C6_WP2_SYNAPSE_VALIDATION.json": {
+      "sha256": "c043f83156b9e675b96c7b3f5330b32ddced08fb557c3a4f4cf373eb54800cf4",
+      "bytes": 13394
+    },
+    "docs/validation/V0_8_0_PHASE5C6_WP3_RECEIVING_NEURON.json": {
+      "sha256": "5a45cdebaa055004b4f36ff20311ffa07ea6a2456256a014511dd5b57adfe248",
+      "bytes": 22511
+    },
+    "docs/validation/V0_8_0_PHASE5C6_WP4_COMPUTATIONAL_UTILITY.json": {
+      "sha256": "f3a3ff543e41721ebcce2e277968a7b014bf514b3f8e4a767d3cbb656b194776",
+      "bytes": 52978
+    },
+    "docs/validation/V0_8_0_PHASE5C6_EVIDENCE_TO_PARAM_MAP.md": {
+      "sha256": "ed6956ba65c3323868b8bd50ffa9e2eeffdee90faaba4cc098b02fde51cfa9c1",
+      "bytes": 4501
+    },
+    "docs/validation/V0_8_0_PHASE5C6_AIS_SYNAPSE_CALIBRATION_REPORT.md": {
+      "sha256": "b534917c47266478c7f38510e65fa610e20367014d3751a470aca0214267be51",
+      "bytes": 5044
+    },
+    "docs/validation/V0_8_0_PHASE5C6_CANDIDATE_COMPARISON_AND_RECOMMENDATION.md": {
+      "sha256": "bf73d4c866ab7328af7005ab36c86439aa45078f2d0742f2acb4d16655e2fb20",
+      "bytes": 7095
+    }
+  }
+}

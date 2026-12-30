@@ -1,0 +1,443 @@
+{
+  "phase": "5C.6",
+  "work_package": "WP2_synapse_validation",
+  "default_path_unchanged": true,
+  "elapsed_s": 10.22,
+  "input_resistance_audit": {
+    "rx_K2_soma_MOhm": 129.9,
+    "rx_K2_dend0_MOhm": 238.43,
+    "rx_K4_soma_MOhm": 106.25,
+    "rx_K4_dend0_MOhm": 221.01,
+    "human_L23_reference_Rin_MOhm": "Typically ~50-150 MOhm (Mohan 2015 / Planert 2025/2026 e-type dependent; LowRin subtype lower)"
+  },
+  "nmda_audit": {
+    "nmda_wired_in_phase5_network": false,
+    "root_cause_phase5c5_nmda_inactive": "1) Phase5TransferNetwork and BatchedPhase5TransferNetwork only compute and pass g_ampa_nS (g_nmda_nS is not wired / identically 0). 2) Even when wired, Mg2+ block B(V) at E_leak=-71 mV (mg=1.0 mM) is only 0.0432 (95.7% blocked), rising to 0.1049 at -55 mV and 0.2300 at -40 mV; therefore reproducing Hunt 2022 (~23% AP5 reduction at rest) requires an appropriate dendritic NMDA/AMPA conductance ratio (e.g., g_bar_nmda/g_bar_ampa ~ 1.5-2.5) so local dendritic EPSP partially relieves Mg2+ block.",
+    "mg_mM": 1.0,
+    "B_of_V": {
+      "-71mV": 0.0419,
+      "-65mV": 0.0597,
+      "-60mV": 0.0796,
+      "-55mV": 0.1055,
+      "-50mV": 0.1385,
+      "-40mV": 0.2302,
+      "-30mV": 0.3572,
+      "0mV": 0.7812
+    }
+  },
+  "matched_condition_g_to_V_map": [
+    {
+      "condition": "K2_dend",
+      "n_contacts": 1,
+      "peak_g_ampa_nS": 1.9852,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 10.1609,
+      "peak_epsp_soma_mV": 2.7243,
+      "onset_latency_10pct_ms": 1.5,
+      "rise_10_90_ms": 7.0,
+      "half_width_ms": 29.0,
+      "decay_tau_1over_e_ms": 27.0,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K2_dend",
+      "n_contacts": 2,
+      "peak_g_ampa_nS": 3.9703,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 18.1195,
+      "peak_epsp_soma_mV": 4.8781,
+      "onset_latency_10pct_ms": 1.5,
+      "rise_10_90_ms": 7.0,
+      "half_width_ms": 29.5,
+      "decay_tau_1over_e_ms": 27.5,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K2_soma",
+      "n_contacts": 1,
+      "peak_g_ampa_nS": 1.9852,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 3.6172,
+      "peak_epsp_soma_mV": 3.6172,
+      "onset_latency_10pct_ms": 0.5,
+      "rise_10_90_ms": 5.0,
+      "half_width_ms": 27.5,
+      "decay_tau_1over_e_ms": 26.5,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K2_soma",
+      "n_contacts": 2,
+      "peak_g_ampa_nS": 3.9703,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 6.976,
+      "peak_epsp_soma_mV": 6.976,
+      "onset_latency_10pct_ms": 0.5,
+      "rise_10_90_ms": 5.0,
+      "half_width_ms": 27.5,
+      "decay_tau_1over_e_ms": 26.5,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K4_dend",
+      "n_contacts": 1,
+      "peak_g_ampa_nS": 1.9852,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 10.1049,
+      "peak_epsp_soma_mV": 2.2511,
+      "onset_latency_10pct_ms": 1.5,
+      "rise_10_90_ms": 7.0,
+      "half_width_ms": 28.5,
+      "decay_tau_1over_e_ms": 26.5,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K4_dend",
+      "n_contacts": 2,
+      "peak_g_ampa_nS": 3.9703,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 18.0267,
+      "peak_epsp_soma_mV": 4.0345,
+      "onset_latency_10pct_ms": 1.0,
+      "rise_10_90_ms": 7.5,
+      "half_width_ms": 29.0,
+      "decay_tau_1over_e_ms": 27.0,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K4_soma",
+      "n_contacts": 1,
+      "peak_g_ampa_nS": 1.9852,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 3.0107,
+      "peak_epsp_soma_mV": 3.0107,
+      "onset_latency_10pct_ms": 0.5,
+      "rise_10_90_ms": 4.5,
+      "half_width_ms": 26.5,
+      "decay_tau_1over_e_ms": 26.0,
+      "rx_spikes": 0
+    },
+    {
+      "condition": "K4_soma",
+      "n_contacts": 2,
+      "peak_g_ampa_nS": 3.9703,
+      "peak_g_nmda_eff_nS": 0.0,
+      "peak_epsp_target_mV": 5.836,
+      "peak_epsp_soma_mV": 5.836,
+      "onset_latency_10pct_ms": 0.5,
+      "rise_10_90_ms": 4.5,
+      "half_width_ms": 26.5,
+      "decay_tau_1over_e_ms": 26.5,
+      "rx_spikes": 0
+    }
+  ],
+  "human_references": {
+    "Hunt_2022_PMID_35802476": {
+      "median_EPSP_mV": 1.12,
+      "onset_latency_ms": 1.5,
+      "decay_ms": 31.0,
+      "AP5_amp_reduction_pct": 23.0,
+      "AP5_decay_reduction_pct": 17.0,
+      "AP5_n": 7,
+      "human_failure_rate": 0.0
+    },
+    "Planert_2025_2026": {
+      "per_type_EPSP_mV": "0.31-1.14",
+      "per_type_PPR": "0.87-1.33",
+      "note": "Cell-type specific; argues against a single universal synapse target."
+    },
+    "Olah_2025": {
+      "synaptic_latency_ms": 1.1
+    }
+  },
+  "profiles": {
+    "phase5_default_ampa_only": {
+      "params": {
+        "provenance": "engineering_assumption (unchanged Phase 5 default)",
+        "g_bar_ampa_nS": 3.4375,
+        "tau_r_ampa": 0.0,
+        "tau_d_ampa": 6.0,
+        "g_bar_nmda_nS": 0.0,
+        "tau_r_nmda": 2.0,
+        "tau_d_nmda": 60.0,
+        "u_base": 0.35,
+        "tau_f_ms": 100.0,
+        "tau_d_ms": 150.0,
+        "delay_ms": 1.0
+      },
+      "unitary_epsp_K4_dend": {
+        "peak_g_ampa_nS": 1.9852,
+        "peak_g_nmda_eff_nS": 0.0,
+        "peak_epsp_target_mV": 10.1049,
+        "peak_epsp_soma_mV": 2.2511,
+        "onset_latency_10pct_ms": 1.5,
+        "rise_10_90_ms": 7.0,
+        "half_width_ms": 28.5,
+        "decay_tau_1over_e_ms": 26.5,
+        "rx_spikes": 0
+      },
+      "ap5_ampa_only_K4_dend": {
+        "peak_g_ampa_nS": 1.9852,
+        "peak_g_nmda_eff_nS": 0.0,
+        "peak_epsp_target_mV": 10.1049,
+        "peak_epsp_soma_mV": 2.2511,
+        "onset_latency_10pct_ms": 1.5,
+        "rise_10_90_ms": 7.0,
+        "half_width_ms": 28.5,
+        "decay_tau_1over_e_ms": 26.5,
+        "rx_spikes": 0
+      },
+      "nmda_amp_contribution_pct": 0.0,
+      "nmda_decay_contribution_pct": 0.0,
+      "deterministic_failure_rate": 0.0,
+      "deterministic_latency_sd_ms": 0.0,
+      "tsodyks_markram_limitation": "Deterministic Tsodyks-Markram emits continuous release expectation u*x (0% trial-level failure, 0 ms latency jitter); stochastic quantal release is required if trial-to-trial failures are modeled.",
+      "ppr_sweep": [
+        {
+          "isi_ms": 10.0,
+          "epsp1_mV": 2.2511,
+          "epsp2_isolated_mV": 1.2213,
+          "ppr": 0.5425
+        },
+        {
+          "isi_ms": 20.0,
+          "epsp1_mV": 2.2511,
+          "epsp2_isolated_mV": 1.3627,
+          "ppr": 0.6054
+        },
+        {
+          "isi_ms": 50.0,
+          "epsp1_mV": 2.2511,
+          "epsp2_isolated_mV": 1.5753,
+          "ppr": 0.6998
+        },
+        {
+          "isi_ms": 100.0,
+          "epsp1_mV": 2.2511,
+          "epsp2_isolated_mV": 1.7801,
+          "ppr": 0.7908
+        },
+        {
+          "isi_ms": 200.0,
+          "epsp1_mV": 2.2511,
+          "epsp2_isolated_mV": 2.0033,
+          "ppr": 0.8899
+        }
+      ],
+      "train_10spk_summation": [
+        {
+          "freq_hz": 10.0,
+          "peak_epsp_soma_mV": 2.2511,
+          "summation_ratio_over_unitary": 1.0
+        },
+        {
+          "freq_hz": 20.0,
+          "peak_epsp_soma_mV": 2.2511,
+          "summation_ratio_over_unitary": 1.0
+        },
+        {
+          "freq_hz": 40.0,
+          "peak_epsp_soma_mV": 2.3867,
+          "summation_ratio_over_unitary": 1.06
+        },
+        {
+          "freq_hz": 80.0,
+          "peak_epsp_soma_mV": 3.0317,
+          "summation_ratio_over_unitary": 1.347
+        }
+      ]
+    },
+    "human_l23_hunt_slowap_like": {
+      "params": {
+        "provenance": "direct_human target (Hunt 2022 median 1.12 mV, 1.5 ms onset, ~31 ms decay, ~23% NMDA; Planert 2025/2026 SlowAP depressing PPR ~0.87-0.95); conductance scaled to K=4 R_in (engineering_assumption)",
+        "g_bar_ampa_nS": 2.4,
+        "tau_r_ampa": 0.5,
+        "tau_d_ampa": 6.0,
+        "g_bar_nmda_nS": 4.8,
+        "tau_r_nmda": 2.0,
+        "tau_d_nmda": 60.0,
+        "u_base": 0.25,
+        "tau_f_ms": 30.0,
+        "tau_d_ms": 80.0,
+        "delay_ms": 1.1
+      },
+      "unitary_epsp_K4_dend": {
+        "peak_g_ampa_nS": 1.0497,
+        "peak_g_nmda_eff_nS": 0.1351,
+        "peak_epsp_target_mV": 7.4615,
+        "peak_epsp_soma_mV": 1.8052,
+        "onset_latency_10pct_ms": 2.0,
+        "rise_10_90_ms": 8.0,
+        "half_width_ms": 37.0,
+        "decay_tau_1over_e_ms": 38.5,
+        "rx_spikes": 0
+      },
+      "ap5_ampa_only_K4_dend": {
+        "peak_g_ampa_nS": 1.0497,
+        "peak_g_nmda_eff_nS": 0.0,
+        "peak_epsp_target_mV": 6.6754,
+        "peak_epsp_soma_mV": 1.4932,
+        "onset_latency_10pct_ms": 2.0,
+        "rise_10_90_ms": 7.0,
+        "half_width_ms": 28.0,
+        "decay_tau_1over_e_ms": 27.0,
+        "rx_spikes": 0
+      },
+      "nmda_amp_contribution_pct": 17.28,
+      "nmda_decay_contribution_pct": 29.87,
+      "deterministic_failure_rate": 0.0,
+      "deterministic_latency_sd_ms": 0.0,
+      "tsodyks_markram_limitation": "Deterministic Tsodyks-Markram emits continuous release expectation u*x (0% trial-level failure, 0 ms latency jitter); stochastic quantal release is required if trial-to-trial failures are modeled.",
+      "ppr_sweep": [
+        {
+          "isi_ms": 10.0,
+          "epsp1_mV": 1.8052,
+          "epsp2_isolated_mV": 1.3877,
+          "ppr": 0.7687
+        },
+        {
+          "isi_ms": 20.0,
+          "epsp1_mV": 1.8052,
+          "epsp2_isolated_mV": 1.4267,
+          "ppr": 0.7903
+        },
+        {
+          "isi_ms": 50.0,
+          "epsp1_mV": 1.8052,
+          "epsp2_isolated_mV": 1.498,
+          "ppr": 0.8298
+        },
+        {
+          "isi_ms": 100.0,
+          "epsp1_mV": 1.8052,
+          "epsp2_isolated_mV": 1.6136,
+          "ppr": 0.8939
+        },
+        {
+          "isi_ms": 200.0,
+          "epsp1_mV": 1.8052,
+          "epsp2_isolated_mV": 1.7452,
+          "ppr": 0.9667
+        }
+      ],
+      "train_10spk_summation": [
+        {
+          "freq_hz": 10.0,
+          "peak_epsp_soma_mV": 1.8052,
+          "summation_ratio_over_unitary": 1.0
+        },
+        {
+          "freq_hz": 20.0,
+          "peak_epsp_soma_mV": 1.9806,
+          "summation_ratio_over_unitary": 1.097
+        },
+        {
+          "freq_hz": 40.0,
+          "peak_epsp_soma_mV": 2.5203,
+          "summation_ratio_over_unitary": 1.396
+        },
+        {
+          "freq_hz": 80.0,
+          "peak_epsp_soma_mV": 3.3428,
+          "summation_ratio_over_unitary": 1.852
+        }
+      ]
+    },
+    "human_l23_planert_fastap_like": {
+      "params": {
+        "provenance": "direct_human target (Planert 2025/2026 FastAP/LowRin facilitating PPR 1.15-1.33, EPSP 0.55-0.85 mV); conductance scaled to K=4 R_in (engineering_assumption)",
+        "g_bar_ampa_nS": 2.6,
+        "tau_r_ampa": 0.5,
+        "tau_d_ampa": 5.0,
+        "g_bar_nmda_nS": 3.5,
+        "tau_r_nmda": 2.0,
+        "tau_d_nmda": 60.0,
+        "u_base": 0.14,
+        "tau_f_ms": 160.0,
+        "tau_d_ms": 50.0,
+        "delay_ms": 1.1
+      },
+      "unitary_epsp_K4_dend": {
+        "peak_g_ampa_nS": 0.6752,
+        "peak_g_nmda_eff_nS": 0.0491,
+        "peak_epsp_target_mV": 4.5231,
+        "peak_epsp_soma_mV": 1.0063,
+        "onset_latency_10pct_ms": 2.0,
+        "rise_10_90_ms": 7.0,
+        "half_width_ms": 32.5,
+        "decay_tau_1over_e_ms": 34.0,
+        "rx_spikes": 0
+      },
+      "ap5_ampa_only_K4_dend": {
+        "peak_g_ampa_nS": 0.6752,
+        "peak_g_nmda_eff_nS": 0.0,
+        "peak_epsp_target_mV": 4.2333,
+        "peak_epsp_soma_mV": 0.8949,
+        "onset_latency_10pct_ms": 2.0,
+        "rise_10_90_ms": 6.5,
+        "half_width_ms": 26.5,
+        "decay_tau_1over_e_ms": 25.5,
+        "rx_spikes": 0
+      },
+      "nmda_amp_contribution_pct": 11.07,
+      "nmda_decay_contribution_pct": 25.0,
+      "deterministic_failure_rate": 0.0,
+      "deterministic_latency_sd_ms": 0.0,
+      "tsodyks_markram_limitation": "Deterministic Tsodyks-Markram emits continuous release expectation u*x (0% trial-level failure, 0 ms latency jitter); stochastic quantal release is required if trial-to-trial failures are modeled.",
+      "ppr_sweep": [
+        {
+          "isi_ms": 10.0,
+          "epsp1_mV": 1.0063,
+          "epsp2_isolated_mV": 1.0782,
+          "ppr": 1.0714
+        },
+        {
+          "isi_ms": 20.0,
+          "epsp1_mV": 1.0063,
+          "epsp2_isolated_mV": 1.124,
+          "ppr": 1.117
+        },
+        {
+          "isi_ms": 50.0,
+          "epsp1_mV": 1.0063,
+          "epsp2_isolated_mV": 1.1758,
+          "ppr": 1.1685
+        },
+        {
+          "isi_ms": 100.0,
+          "epsp1_mV": 1.0063,
+          "epsp2_isolated_mV": 1.1755,
+          "ppr": 1.1682
+        },
+        {
+          "isi_ms": 200.0,
+          "epsp1_mV": 1.0063,
+          "epsp2_isolated_mV": 1.1131,
+          "ppr": 1.1062
+        }
+      ],
+      "train_10spk_summation": [
+        {
+          "freq_hz": 10.0,
+          "peak_epsp_soma_mV": 1.3964,
+          "summation_ratio_over_unitary": 1.388
+        },
+        {
+          "freq_hz": 20.0,
+          "peak_epsp_soma_mV": 1.8409,
+          "summation_ratio_over_unitary": 1.829
+        },
+        {
+          "freq_hz": 40.0,
+          "peak_epsp_soma_mV": 2.4612,
+          "summation_ratio_over_unitary": 2.446
+        },
+        {
+          "freq_hz": 80.0,
+          "peak_epsp_soma_mV": 3.0606,
+          "summation_ratio_over_unitary": 3.041
+        }
+      ]
+    }
+  }
+}

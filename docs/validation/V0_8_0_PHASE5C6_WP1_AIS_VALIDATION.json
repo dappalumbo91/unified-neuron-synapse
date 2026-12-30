@@ -1,0 +1,988 @@
+{
+  "phase": "5C.6",
+  "work_package": "WP1_AIS_initiation_validation",
+  "default_path_unchanged": true,
+  "tuned_to_p3h": false,
+  "elapsed_s": 48.2,
+  "parameter_provenance": {
+    "proximal_ais_location_um": {
+      "value": "9-14 um from soma (effective proximal compartment)",
+      "provenance": "direct_human",
+      "source": "Tian et al. 2014 (PMID 25294986), human cortical pyramidal AIS NaV1.2 peak"
+    },
+    "distal_ais_location_um": {
+      "value": "25-29 um from soma (effective distal compartment)",
+      "provenance": "direct_human",
+      "source": "Tian et al. 2014 (PMID 25294986), human cortical pyramidal AIS NaV1.6 peak"
+    },
+    "kv1_distal_ais_presence": {
+      "value": "Distal AIS Kv1-like fast activating/slow inactivating K+ current",
+      "provenance": "direct_human",
+      "source": "Mittermaier et al. 2024, human axonal Kv1 channels regulating AP repolarization/width"
+    },
+    "soma_to_axon_latency_ms": {
+      "value": "0.33 ms (velocity 0.85 m/s)",
+      "provenance": "direct_human",
+      "source": "Olah et al. 2025, human L2/3 pyramidal axonal propagation"
+    },
+    "dendritic_load_morphology": {
+      "value": "4-branch reduced dendrite load (17.5 pF/branch, g_ax=6.0 nS)",
+      "provenance": "engineering_assumption",
+      "source": "Reduced compartmental approximation; human total dendritic length ~14,533 um (Mohan et al. 2015, direct_human)"
+    },
+    "e_na_mV": {
+      "value": "+55.0 mV",
+      "provenance": "animal (mammalian cortical standard)",
+      "source": "Standard mammalian cortical pyramidal Na+ reversal potential"
+    },
+    "e_k_mV": {
+      "value": "-85.0 mV",
+      "provenance": "animal (mammalian cortical standard)",
+      "source": "Standard mammalian cortical pyramidal K+ reversal potential"
+    },
+    "nav12_vs_nav16_v_half_shift_mV": {
+      "value": "NaV1.6 V_1/2 = -43 mV vs NaV1.2 V_1/2 = -31 mV (12 mV hyperpolarized shift)",
+      "provenance": "animal (rodent cortical)",
+      "source": "Hu et al. 2009 (rodent L5 pyramidal AIS NaV1.6 vs NaV1.2 activation shift); spatial segregation confirmed in human by Tian et al. 2014"
+    },
+    "minimal_na_g_bar_nS": {
+      "value": "g_Na = 900 nS, g_K = 280 nS (C_ais = 18 pF)",
+      "provenance": "engineering_assumption",
+      "source": "Biophysically scaled to C_ais = 18 pF (50 nS/pF Na+, ~15.5 nS/pF K+) without tuning to P3-H"
+    },
+    "two_region_g_bar_nS": {
+      "value": "Proximal: C_p=9 pF, g_Na12=450 nS, g_Kp=140 nS; Distal: C_d=9 pF, g_Na16=650 nS, g_Kv1=220 nS; g_ax_sp=40 nS, g_ax_pd=50 nS",
+      "provenance": "engineering_assumption",
+      "source": "Splits C_ais=18 pF into proximal/distal halves with distal NaV1.6 enrichment (Tian et al. 2014) and distal Kv1 (Mittermaier et al. 2024)"
+    },
+    "spike_detect_dvdt_threshold": {
+      "value": "dV/dt >= 10 mV/ms (waveform threshold definition); upward crossing V >= -10 mV (discrete event emission)",
+      "provenance": "direct_human",
+      "source": "Matches DANDI:002018 sample waveform audit definition (dV/dt >= 10 mV/ms)"
+    }
+  },
+  "dandi002018_sample_somatic_reference": {
+    "sample_cell": "sub-592433014_ses-592479431_icephys.nwb",
+    "caveat": "Somatic recording; nearest metadata match was L5 IT (NOT a cohort statistic or L2/3 ground truth; compare qualitatively/order-of-magnitude only).",
+    "first_spike_at_rheobase": {
+      "sweep": 9,
+      "stim": "C1LSFINESTMICRO_DA_0",
+      "step_pA": 30.0,
+      "baseline_mV": -63.094,
+      "threshold_mV_dvdt_10mV_per_ms": -41.406,
+      "peak_mV": 30.656,
+      "half_width_ms": 0.76,
+      "max_dvdt_mV_per_ms": 292.97,
+      "onset_rapidness_per_ms_at_10mV_per_ms": 43.75,
+      "sampling_hz": 50000.0,
+      "dt_us": 20.0,
+      "first_spike_latency_ms": 206.28
+    },
+    "rheobase_1s_pA": 30.0
+  },
+  "models": {
+    "adex_control": {
+      "n_ais_params": 8,
+      "n_ais_states": 3,
+      "rheobase_200ms_pA": 275.0,
+      "rheobase_ais_waveform": {
+        "detected": true,
+        "t_thresh_ms": 98.6,
+        "v_thresh_10mVms_mV": -33.53,
+        "peak_mV": -27.708,
+        "max_dvdt_mV_per_ms": 78.32,
+        "onset_rapidness_per_ms": 15.44,
+        "half_width_ms": null
+      },
+      "rheobase_soma_waveform": {
+        "detected": true,
+        "t_thresh_ms": 98.75,
+        "v_thresh_10mVms_mV": -35.768,
+        "peak_mV": -35.03,
+        "max_dvdt_mV_per_ms": 14.77,
+        "onset_rapidness_per_ms": -31.83,
+        "half_width_ms": null
+      },
+      "fi_curve": [
+        {
+          "i_soma_pA": 0.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 50.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 100.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 150.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 200.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 225.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 250.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 275.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 98.85
+        },
+        {
+          "i_soma_pA": 300.0,
+          "spikes_200ms": 3,
+          "rate_hz": 15.0,
+          "first_spike_latency_ms": 45.95
+        },
+        {
+          "i_soma_pA": 350.0,
+          "spikes_200ms": 7,
+          "rate_hz": 35.0,
+          "first_spike_latency_ms": 28.65
+        },
+        {
+          "i_soma_pA": 400.0,
+          "spikes_200ms": 11,
+          "rate_hz": 55.0,
+          "first_spike_latency_ms": 21.6
+        },
+        {
+          "i_soma_pA": 500.0,
+          "spikes_200ms": 20,
+          "rate_hz": 100.0,
+          "first_spike_latency_ms": 14.75
+        }
+      ],
+      "brief_pulse_spike_prob": 0.15,
+      "brief_pulse_sweep": [
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 500.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 500.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 500.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 500.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 15.0
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 400.0,
+          "spikes": 3,
+          "first_spike_latency_ms": 22.0
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 500.0,
+          "spikes": 5,
+          "first_spike_latency_ms": 15.0
+        }
+      ],
+      "ramp_threshold_dynamics": [
+        {
+          "ramp_slope_pA_per_ms": 4.0,
+          "first_spike_t_ms": 89.2,
+          "preceding_3ms_dvdt_mV_per_ms": 1.777,
+          "v_thresh_ais_10mVms_mV": -33.672,
+          "max_dvdt_ais_mV_per_ms": 68.77
+        },
+        {
+          "ramp_slope_pA_per_ms": 10.0,
+          "first_spike_t_ms": 44.9,
+          "preceding_3ms_dvdt_mV_per_ms": 2.186,
+          "v_thresh_ais_10mVms_mV": -34.039,
+          "max_dvdt_ais_mV_per_ms": 452.23
+        },
+        {
+          "ramp_slope_pA_per_ms": 25.0,
+          "first_spike_t_ms": 24.8,
+          "preceding_3ms_dvdt_mV_per_ms": 3.059,
+          "v_thresh_ais_10mVms_mV": -34.249,
+          "max_dvdt_ais_mV_per_ms": 290.15
+        }
+      ],
+      "repeated_pulse_recovery": [
+        {
+          "freq_hz": 20.0,
+          "spikes_per_pulse": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "latency_per_pulse_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reliability_frac": 0.0
+        },
+        {
+          "freq_hz": 50.0,
+          "spikes_per_pulse": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "latency_per_pulse_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reliability_frac": 0.0
+        }
+      ],
+      "dt_convergence_350pA_100ms": [
+        {
+          "dt_ms": 0.25,
+          "substeps": 10,
+          "spikes_100ms": 4,
+          "first_spike_latency_ms": 29.0
+        },
+        {
+          "dt_ms": 0.05,
+          "substeps": 4,
+          "spikes_100ms": 4,
+          "first_spike_latency_ms": 28.65
+        },
+        {
+          "dt_ms": 0.01,
+          "substeps": 4,
+          "spikes_100ms": 4,
+          "first_spike_latency_ms": 28.54
+        }
+      ]
+    },
+    "minimal_na_ais": {
+      "n_ais_params": 12,
+      "n_ais_states": 6,
+      "rheobase_200ms_pA": 200.0,
+      "rheobase_ais_waveform": {
+        "detected": true,
+        "t_thresh_ms": 39.4,
+        "v_thresh_10mVms_mV": -39.771,
+        "peak_mV": -3.51,
+        "max_dvdt_mV_per_ms": 70.5,
+        "onset_rapidness_per_ms": 2.7,
+        "half_width_ms": 9.25
+      },
+      "rheobase_soma_waveform": {
+        "detected": true,
+        "t_thresh_ms": 40.0,
+        "v_thresh_10mVms_mV": -42.077,
+        "peak_mV": -31.366,
+        "max_dvdt_mV_per_ms": 15.86,
+        "onset_rapidness_per_ms": 2.79,
+        "half_width_ms": 9.55
+      },
+      "fi_curve": [
+        {
+          "i_soma_pA": 0.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 50.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 100.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 150.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 200.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 40.25
+        },
+        {
+          "i_soma_pA": 225.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 29.35
+        },
+        {
+          "i_soma_pA": 250.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 23.35
+        },
+        {
+          "i_soma_pA": 275.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 19.5
+        },
+        {
+          "i_soma_pA": 300.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 16.8
+        },
+        {
+          "i_soma_pA": 350.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 13.2
+        },
+        {
+          "i_soma_pA": 400.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 10.95
+        },
+        {
+          "i_soma_pA": 500.0,
+          "spikes_200ms": 1,
+          "rate_hz": 5.0,
+          "first_spike_latency_ms": 8.2
+        }
+      ],
+      "brief_pulse_spike_prob": 0.45,
+      "brief_pulse_sweep": [
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 500.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 500.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 400.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 11.25
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 500.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 8.25
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 300.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 17.0
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 400.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 11.0
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 500.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 8.25
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 200.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 40.5
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 300.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 17.0
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 400.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 11.0
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 500.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 8.25
+        }
+      ],
+      "ramp_threshold_dynamics": [
+        {
+          "ramp_slope_pA_per_ms": 4.0,
+          "first_spike_t_ms": 64.25,
+          "preceding_3ms_dvdt_mV_per_ms": 2.605,
+          "v_thresh_ais_10mVms_mV": -40.875,
+          "max_dvdt_ais_mV_per_ms": 95.49
+        },
+        {
+          "ramp_slope_pA_per_ms": 10.0,
+          "first_spike_t_ms": 34.1,
+          "preceding_3ms_dvdt_mV_per_ms": 2.804,
+          "v_thresh_ais_10mVms_mV": -42.723,
+          "max_dvdt_ais_mV_per_ms": 145.71
+        },
+        {
+          "ramp_slope_pA_per_ms": 25.0,
+          "first_spike_t_ms": 19.5,
+          "preceding_3ms_dvdt_mV_per_ms": 3.382,
+          "v_thresh_ais_10mVms_mV": -44.032,
+          "max_dvdt_ais_mV_per_ms": 210.39
+        }
+      ],
+      "repeated_pulse_recovery": [
+        {
+          "freq_hz": 20.0,
+          "spikes_per_pulse": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "latency_per_pulse_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reliability_frac": 0.0
+        },
+        {
+          "freq_hz": 50.0,
+          "spikes_per_pulse": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "latency_per_pulse_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reliability_frac": 0.0
+        }
+      ],
+      "dt_convergence_350pA_100ms": [
+        {
+          "dt_ms": 0.25,
+          "substeps": 10,
+          "spikes_100ms": 1,
+          "first_spike_latency_ms": 13.25
+        },
+        {
+          "dt_ms": 0.05,
+          "substeps": 4,
+          "spikes_100ms": 1,
+          "first_spike_latency_ms": 13.2
+        },
+        {
+          "dt_ms": 0.01,
+          "substeps": 4,
+          "spikes_100ms": 1,
+          "first_spike_latency_ms": 13.17
+        }
+      ]
+    },
+    "two_region_ais": {
+      "n_ais_params": 20,
+      "n_ais_states": 11,
+      "rheobase_200ms_pA": 150.0,
+      "rheobase_ais_waveform": {
+        "detected": true,
+        "t_thresh_ms": 43.6,
+        "v_thresh_10mVms_mV": -46.537,
+        "peak_mV": 4.51,
+        "max_dvdt_mV_per_ms": 165.28,
+        "onset_rapidness_per_ms": 3.98,
+        "half_width_ms": 5.6
+      },
+      "rheobase_soma_waveform": {
+        "detected": true,
+        "t_thresh_ms": 44.25,
+        "v_thresh_10mVms_mV": -49.627,
+        "peak_mV": -33.899,
+        "max_dvdt_mV_per_ms": 25.39,
+        "onset_rapidness_per_ms": 3.22,
+        "half_width_ms": 6.85
+      },
+      "fi_curve": [
+        {
+          "i_soma_pA": 0.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 50.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 100.0,
+          "spikes_200ms": 0,
+          "rate_hz": 0.0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "i_soma_pA": 150.0,
+          "spikes_200ms": 6,
+          "rate_hz": 30.0,
+          "first_spike_latency_ms": 44.25
+        },
+        {
+          "i_soma_pA": 200.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 21.85
+        },
+        {
+          "i_soma_pA": 225.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 17.75
+        },
+        {
+          "i_soma_pA": 250.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 15.05
+        },
+        {
+          "i_soma_pA": 275.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 13.1
+        },
+        {
+          "i_soma_pA": 300.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 11.6
+        },
+        {
+          "i_soma_pA": 350.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 9.5
+        },
+        {
+          "i_soma_pA": 400.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 8.05
+        },
+        {
+          "i_soma_pA": 500.0,
+          "spikes_200ms": 2,
+          "rate_hz": 10.0,
+          "first_spike_latency_ms": 6.25
+        }
+      ],
+      "brief_pulse_spike_prob": 0.5,
+      "brief_pulse_sweep": [
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 2.0,
+          "i_soma_pA": 500.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 400.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 5.0,
+          "i_soma_pA": 500.0,
+          "spikes": 1,
+          "first_spike_latency_ms": 8.0
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 300.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 400.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 8.25
+        },
+        {
+          "duration_ms": 10.0,
+          "i_soma_pA": 500.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 6.5
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 200.0,
+          "spikes": 0,
+          "first_spike_latency_ms": null
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 300.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 11.75
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 400.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 8.25
+        },
+        {
+          "duration_ms": 20.0,
+          "i_soma_pA": 500.0,
+          "spikes": 3,
+          "first_spike_latency_ms": 6.5
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 200.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 22.0
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 300.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 11.75
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 400.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 8.25
+        },
+        {
+          "duration_ms": 40.0,
+          "i_soma_pA": 500.0,
+          "spikes": 2,
+          "first_spike_latency_ms": 6.5
+        }
+      ],
+      "ramp_threshold_dynamics": [
+        {
+          "ramp_slope_pA_per_ms": 4.0,
+          "first_spike_t_ms": 53.2,
+          "preceding_3ms_dvdt_mV_per_ms": 2.277,
+          "v_thresh_ais_10mVms_mV": -47.479,
+          "max_dvdt_ais_mV_per_ms": 207.19
+        },
+        {
+          "ramp_slope_pA_per_ms": 10.0,
+          "first_spike_t_ms": 29.05,
+          "preceding_3ms_dvdt_mV_per_ms": 2.536,
+          "v_thresh_ais_10mVms_mV": -48.591,
+          "max_dvdt_ais_mV_per_ms": 265.91
+        },
+        {
+          "ramp_slope_pA_per_ms": 25.0,
+          "first_spike_t_ms": 17.0,
+          "preceding_3ms_dvdt_mV_per_ms": 3.039,
+          "v_thresh_ais_10mVms_mV": -49.531,
+          "max_dvdt_ais_mV_per_ms": 319.76
+        }
+      ],
+      "repeated_pulse_recovery": [
+        {
+          "freq_hz": 20.0,
+          "spikes_per_pulse": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "latency_per_pulse_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reliability_frac": 0.0
+        },
+        {
+          "freq_hz": 50.0,
+          "spikes_per_pulse": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "latency_per_pulse_ms": [
+            null,
+            5.35,
+            4.6,
+            5.25,
+            6.05
+          ],
+          "reliability_frac": 0.8
+        }
+      ],
+      "dt_convergence_350pA_100ms": [
+        {
+          "dt_ms": 0.25,
+          "substeps": 10,
+          "spikes_100ms": 2,
+          "first_spike_latency_ms": 9.75
+        },
+        {
+          "dt_ms": 0.05,
+          "substeps": 4,
+          "spikes_100ms": 2,
+          "first_spike_latency_ms": 9.5
+        },
+        {
+          "dt_ms": 0.01,
+          "substeps": 4,
+          "spikes_100ms": 2,
+          "first_spike_latency_ms": 9.45
+        }
+      ]
+    }
+  }
+}
