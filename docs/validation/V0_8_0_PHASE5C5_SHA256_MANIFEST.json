@@ -1,0 +1,110 @@
+{
+  "phase": "5C.5",
+  "title": "Instrumented Neural Transmission and Cognitive Activity Diagnosis (Development Only)",
+  "generated_at_utc": "2026-12-30T19:30:48Z",
+  "confirmation_seeds_locked": "901-910 untouched",
+  "default_path_unchanged_vs": "c6c8ea0 / d5248b6",
+  "artifact_count": 25,
+  "artifacts": {
+    "src/unified_neuron_synapse/network/eval_isolation.py": {
+      "sha256": "7c1b480c469ae4d64a308e9654f985d6e64f78a28ff644ed533d31401a03afea",
+      "bytes": 15522
+    },
+    "src/unified_neuron_synapse/telemetry/__init__.py": {
+      "sha256": "a023808f0c11fd80b91f9d78278d34336488e9e13190d8e51fc380b2116d7e65",
+      "bytes": 396
+    },
+    "src/unified_neuron_synapse/telemetry/cognitive_observer.py": {
+      "sha256": "e0f708ff1b73e34063488c7ddad02d48ebceeffe9f46a42d0d946dd2e1bbe43b",
+      "bytes": 19767
+    },
+    "tests/test_phase5c5_eval_isolation.py": {
+      "sha256": "5566eb3ce15d366b37b8ebb6723ab2bf16dab15dc62383c8ae6fe9f3da38bfb3",
+      "bytes": 7729
+    },
+    "tests/test_phase5c5_telemetry.py": {
+      "sha256": "537f2b3efd69d830b7eb54f0bc32f5dcea66f40c7f6db953124ece9332efa486",
+      "bytes": 3759
+    },
+    "scripts/run_v080_phase5c5_wp1_eval_isolation.py": {
+      "sha256": "b481cb7663e90100a5d93a7cb9e3f585ee53bb1a709cdbc82a29f2bc1a742199",
+      "bytes": 12806
+    },
+    "scripts/run_v080_phase5c5_wp2_pathway_telemetry.py": {
+      "sha256": "085db1398cc607ac82fc512ed85555473ae2acc91100e753a39e2a1ac54a8bca",
+      "bytes": 37731
+    },
+    "scripts/run_v080_phase5c5_wp5_isolation_experiments.py": {
+      "sha256": "3313e1902855cca54eb47423e76da16fa8ce4fd30e438ede6bfae3731102a1e5",
+      "bytes": 21183
+    },
+    "docs/validation/V0_8_0_PHASE5C5_WP1_EVAL_ISOLATION.json": {
+      "sha256": "ff1e95cb145398b10d67dc6ba2289cfbd1f31b0bf729c2a90ddbfa6006abbe6a",
+      "bytes": 184793
+    },
+    "docs/validation/V0_8_0_PHASE5C5_WP2_WP3_PATHWAY_TELEMETRY.json": {
+      "sha256": "8ac54630cba17f2163dc1aa0d4c1e505c12654e3f0ae673af3dd80cf13092408",
+      "bytes": 731452
+    },
+    "docs/validation/V0_8_0_PHASE5C5_WP2_SAMPLE_TRACES.json.gz": {
+      "sha256": "5ffefcf70e354ec56c3cd0034aae7a7756a85e531d4fff9bd5726823459b6c6c",
+      "bytes": 40634
+    },
+    "docs/validation/V0_8_0_PHASE5C5_WP5_ISOLATION_EXPERIMENTS.json": {
+      "sha256": "99d607d8e8af2b9c46061c8b4b2305b7aaf09f6e9cbf067384110091097d90b3",
+      "bytes": 22436
+    },
+    "docs/validation/V0_8_0_PHASE5C5_EVAL_ISOLATION_REPORT.md": {
+      "sha256": "02292fcb2fd298509e254ebf54268daa87bcf740274b0d46124957215dfe2e0c",
+      "bytes": 6140
+    },
+    "docs/validation/V0_8_0_PHASE5C5_TELEMETRY_SPEC.md": {
+      "sha256": "0eb899ee62009cf210d6d5d6841bebe92e06f6b19587844d2f97a6d110f26e9c",
+      "bytes": 4229
+    },
+    "docs/validation/V0_8_0_PHASE5C5_PATHWAY_DIAGNOSTIC_REPORT.md": {
+      "sha256": "f3177eb6606ee4cd2b805bfba0a4a3083d5aa7923c05af2a76d3ab88bf6f6209",
+      "bytes": 8862
+    },
+    "docs/validation/V0_8_0_PHASE5C5_HYPOTHESIS_MATRIX.md": {
+      "sha256": "2c8fed5c93d5c2a207417ece9b4e60b4b7da29182c01b082bb905aa1bbd25358",
+      "bytes": 14001
+    },
+    "docs/validation/PHASE5C5_HUMAN_EVIDENCE_DOSSIER.md": {
+      "sha256": "ae8ebe54e78cbf56fca8a6340c860a975d894ffe3499232f8f4b22d78c783be8",
+      "bytes": 13258
+    },
+    "docs/validation/PHASE5C5_HUMAN_EVIDENCE_CLAIMS.json": {
+      "sha256": "02a7d48ba0dec9207c540add44d415d9efafc88da6f82ed113528fbd31ca2b8e",
+      "bytes": 30984
+    },
+    "docs/validation/PHASE5C5_DANDI002018_AUDIT.md": {
+      "sha256": "8341c27000d6958847e43cec7af24cae3beeb9439e368c8a1f1e3e4a11344da1",
+      "bytes": 9698
+    },
+    "docs/validation/PHASE5C5_DANDI002018_AUDIT.json": {
+      "sha256": "62a10d4cbd80a365d5e326c2af7d62061342075e9ca57dc2d741fac5a108dd3f",
+      "bytes": 2213
+    },
+    "docs/validation/PHASE5C5_DANDI002018_SAMPLE_PHASE_PLOT.csv": {
+      "sha256": "851eea1fe4e927a1c237fc37d89777f08ac03b2ac98298a1cc19ef7f4ebc0e16",
+      "bytes": 16684
+    },
+    "docs/validation/PHASE5C5_DANDI002018_SAMPLE_SHA256SUMS.txt": {
+      "sha256": "a6bd7b77ebdffcab7cb26de1094b78fa39983b181c9689223a9a75f1b3985290",
+      "bytes": 384
+    },
+    "docs/validation/PHASE5C5_DANDI002018_SAMPLE_SWEEPS.json": {
+      "sha256": "0d202d4f0a11d473e1dd787a5e0a1a2c3a7c1d1d8fb6f824c3f48da92abc8edf",
+      "bytes": 62629
+    },
+    "docs/validation/PHASE5C5_DANDI002018_SAMPLE_WAVEFORM_AUDIT.json": {
+      "sha256": "1b99a889b35189457b797ebe487c888d092d96e72699203fd95a2d61d8218d3d",
+      "bytes": 5517
+    },
+    "docs/validation/PHASE5C5_DANDI002018_SUBJECT_NEAREST_CELL_HYPOTHESIS.json": {
+      "sha256": "121b317bd1bb921aa3dd4dab164452065f3e746de1083ac43ee13497d97a60b7",
+      "bytes": 39529
+    }
+  }
+}

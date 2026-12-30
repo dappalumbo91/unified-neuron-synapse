@@ -1,0 +1,813 @@
+{
+  "phase": "5C.5",
+  "work_package": "WP5_competing_hypotheses_isolation",
+  "measurement_only": true,
+  "default_path_unchanged": true,
+  "elapsed_s": 6.54,
+  "exp_5a_H1_ais_isolation": {
+    "out_cfg_key_params": {
+      "e_leak_mV": -71.0,
+      "v_thresh_ais_mV": -44.0,
+      "v_peak_mV": null,
+      "delta_t_ais_mV": 2.0,
+      "c_ais_pF": 18.0,
+      "g_leak_ais_nS": 1.0,
+      "a_adapt_nS": null,
+      "b_adapt_pA": null,
+      "tau_w_ms": null
+    },
+    "rheobase_200ms_step_pA": 275.0,
+    "fi_curve": [
+      {
+        "i_soma_pA": 0.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -71.0,
+        "v_ais_max_mV": -71.0,
+        "ais_margin_mV": -27.0
+      },
+      {
+        "i_soma_pA": 50.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -65.385,
+        "v_ais_max_mV": -65.591,
+        "ais_margin_mV": -21.591
+      },
+      {
+        "i_soma_pA": 100.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -59.771,
+        "v_ais_max_mV": -60.181,
+        "ais_margin_mV": -16.181
+      },
+      {
+        "i_soma_pA": 150.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -54.155,
+        "v_ais_max_mV": -54.771,
+        "ais_margin_mV": -10.771
+      },
+      {
+        "i_soma_pA": 200.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -48.528,
+        "v_ais_max_mV": -49.347,
+        "ais_margin_mV": -5.347
+      },
+      {
+        "i_soma_pA": 225.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -45.682,
+        "v_ais_max_mV": -46.597,
+        "ais_margin_mV": -2.597
+      },
+      {
+        "i_soma_pA": 250.0,
+        "spikes_200ms": 0,
+        "rate_hz": 0.0,
+        "first_spike_latency_ms": null,
+        "v_soma_max_mV": -42.709,
+        "v_ais_max_mV": -43.696,
+        "ais_margin_mV": 0.304
+      },
+      {
+        "i_soma_pA": 275.0,
+        "spikes_200ms": 1,
+        "rate_hz": 5.0,
+        "first_spike_latency_ms": 100.0,
+        "v_soma_max_mV": -35.752,
+        "v_ais_max_mV": -33.077,
+        "ais_margin_mV": 10.923
+      },
+      {
+        "i_soma_pA": 300.0,
+        "spikes_200ms": 3,
+        "rate_hz": 15.0,
+        "first_spike_latency_ms": 46.5,
+        "v_soma_max_mV": -32.757,
+        "v_ais_max_mV": -14.702,
+        "ais_margin_mV": 29.298
+      },
+      {
+        "i_soma_pA": 350.0,
+        "spikes_200ms": 7,
+        "rate_hz": 35.0,
+        "first_spike_latency_ms": 29.0,
+        "v_soma_max_mV": -32.012,
+        "v_ais_max_mV": -25.859,
+        "ais_margin_mV": 18.141
+      },
+      {
+        "i_soma_pA": 400.0,
+        "spikes_200ms": 11,
+        "rate_hz": 55.0,
+        "first_spike_latency_ms": 22.0,
+        "v_soma_max_mV": -30.397,
+        "v_ais_max_mV": -16.595,
+        "ais_margin_mV": 27.405
+      },
+      {
+        "i_soma_pA": 500.0,
+        "spikes_200ms": 20,
+        "rate_hz": 100.0,
+        "first_spike_latency_ms": 15.0,
+        "v_soma_max_mV": -29.148,
+        "v_ais_max_mV": -15.196,
+        "ais_margin_mV": 28.804
+      }
+    ],
+    "brief_pulse_sweep": [
+      {
+        "duration_ms": 2.0,
+        "i_soma_pA": 200.0,
+        "spikes": 0,
+        "v_ais_max_mV": -68.109,
+        "ais_margin_mV": -24.109,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 2.0,
+        "i_soma_pA": 300.0,
+        "spikes": 0,
+        "v_ais_max_mV": -66.663,
+        "ais_margin_mV": -22.663,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 2.0,
+        "i_soma_pA": 400.0,
+        "spikes": 0,
+        "v_ais_max_mV": -65.217,
+        "ais_margin_mV": -21.217,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 2.0,
+        "i_soma_pA": 500.0,
+        "spikes": 0,
+        "v_ais_max_mV": -63.772,
+        "ais_margin_mV": -19.772,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 5.0,
+        "i_soma_pA": 200.0,
+        "spikes": 0,
+        "v_ais_max_mV": -64.692,
+        "ais_margin_mV": -20.692,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 5.0,
+        "i_soma_pA": 300.0,
+        "spikes": 0,
+        "v_ais_max_mV": -61.538,
+        "ais_margin_mV": -17.538,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 5.0,
+        "i_soma_pA": 400.0,
+        "spikes": 0,
+        "v_ais_max_mV": -58.384,
+        "ais_margin_mV": -14.384,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 5.0,
+        "i_soma_pA": 500.0,
+        "spikes": 0,
+        "v_ais_max_mV": -55.23,
+        "ais_margin_mV": -11.23,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 10.0,
+        "i_soma_pA": 200.0,
+        "spikes": 0,
+        "v_ais_max_mV": -60.457,
+        "ais_margin_mV": -16.457,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 10.0,
+        "i_soma_pA": 300.0,
+        "spikes": 0,
+        "v_ais_max_mV": -55.186,
+        "ais_margin_mV": -11.186,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 10.0,
+        "i_soma_pA": 400.0,
+        "spikes": 0,
+        "v_ais_max_mV": -49.912,
+        "ais_margin_mV": -5.912,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 10.0,
+        "i_soma_pA": 500.0,
+        "spikes": 0,
+        "v_ais_max_mV": -44.612,
+        "ais_margin_mV": -0.612,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 20.0,
+        "i_soma_pA": 200.0,
+        "spikes": 0,
+        "v_ais_max_mV": -55.075,
+        "ais_margin_mV": -11.075,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 20.0,
+        "i_soma_pA": 300.0,
+        "spikes": 0,
+        "v_ais_max_mV": -47.097,
+        "ais_margin_mV": -3.097,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 20.0,
+        "i_soma_pA": 400.0,
+        "spikes": 0,
+        "v_ais_max_mV": -38.145,
+        "ais_margin_mV": 5.855,
+        "crossed_vthresh_without_spiking": true
+      },
+      {
+        "duration_ms": 20.0,
+        "i_soma_pA": 500.0,
+        "spikes": 2,
+        "v_ais_max_mV": -11.72,
+        "ais_margin_mV": 32.28,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 40.0,
+        "i_soma_pA": 200.0,
+        "spikes": 0,
+        "v_ais_max_mV": -50.579,
+        "ais_margin_mV": -6.579,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 40.0,
+        "i_soma_pA": 300.0,
+        "spikes": 0,
+        "v_ais_max_mV": -39.303,
+        "ais_margin_mV": 4.697,
+        "crossed_vthresh_without_spiking": true
+      },
+      {
+        "duration_ms": 40.0,
+        "i_soma_pA": 400.0,
+        "spikes": 3,
+        "v_ais_max_mV": -32.228,
+        "ais_margin_mV": 11.772,
+        "crossed_vthresh_without_spiking": false
+      },
+      {
+        "duration_ms": 40.0,
+        "i_soma_pA": 500.0,
+        "spikes": 5,
+        "v_ais_max_mV": -15.196,
+        "ais_margin_mV": 28.804,
+        "crossed_vthresh_without_spiking": false
+      }
+    ],
+    "num_crossed_vthresh_without_spiking": 2
+  },
+  "exp_5b_H2_somatodendritic_coupling": {
+    "g_axial_dend_soma_nS": 6.0,
+    "g_axial_soma_ais_nS": 40.0,
+    "coupling_sweep": [
+      {
+        "g_ampa_peak_nS": 1.0,
+        "dv_dend_mV": 5.134,
+        "dv_soma_mV": 1.197,
+        "dv_ais_mV": 1.163,
+        "ratio_soma_over_dend": 0.2332,
+        "ratio_ais_over_soma": 0.9715,
+        "ais_margin_mV": -25.837,
+        "spikes": 0
+      },
+      {
+        "g_ampa_peak_nS": 2.0,
+        "dv_dend_mV": 9.684,
+        "dv_soma_mV": 2.262,
+        "dv_ais_mV": 2.198,
+        "ratio_soma_over_dend": 0.2336,
+        "ratio_ais_over_soma": 0.9716,
+        "ais_margin_mV": -24.802,
+        "spikes": 0
+      },
+      {
+        "g_ampa_peak_nS": 4.0,
+        "dv_dend_mV": 17.343,
+        "dv_soma_mV": 4.07,
+        "dv_ais_mV": 3.954,
+        "ratio_soma_over_dend": 0.2347,
+        "ratio_ais_over_soma": 0.9715,
+        "ais_margin_mV": -23.046,
+        "spikes": 0
+      },
+      {
+        "g_ampa_peak_nS": 8.0,
+        "dv_dend_mV": 28.628,
+        "dv_soma_mV": 6.769,
+        "dv_ais_mV": 6.577,
+        "ratio_soma_over_dend": 0.2364,
+        "ratio_ais_over_soma": 0.9717,
+        "ais_margin_mV": -20.423,
+        "spikes": 0
+      },
+      {
+        "g_ampa_peak_nS": 12.0,
+        "dv_dend_mV": 36.338,
+        "dv_soma_mV": 8.682,
+        "dv_ais_mV": 8.437,
+        "ratio_soma_over_dend": 0.2389,
+        "ratio_ais_over_soma": 0.9718,
+        "ais_margin_mV": -18.563,
+        "spikes": 0
+      },
+      {
+        "g_ampa_peak_nS": 16.0,
+        "dv_dend_mV": 41.878,
+        "dv_soma_mV": 10.119,
+        "dv_ais_mV": 9.833,
+        "ratio_soma_over_dend": 0.2416,
+        "ratio_ais_over_soma": 0.9717,
+        "ais_margin_mV": -17.167,
+        "spikes": 0
+      },
+      {
+        "g_ampa_peak_nS": 20.0,
+        "dv_dend_mV": 46.057,
+        "dv_soma_mV": 11.242,
+        "dv_ais_mV": 10.926,
+        "ratio_soma_over_dend": 0.2441,
+        "ratio_ais_over_soma": 0.9719,
+        "ais_margin_mV": -16.074,
+        "spikes": 0
+      }
+    ]
+  },
+  "exp_5c_H3_dendritic_order_replay": {
+    "linear": [
+      {
+        "isi_ms": 5.0,
+        "vs_peak_AB_mV": -58.456,
+        "vs_peak_BA_mV": -58.499,
+        "soma_order_contrast_mV": 0.043,
+        "ais_order_contrast_mV": 0.0414,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 10.0,
+        "vs_peak_AB_mV": -59.493,
+        "vs_peak_BA_mV": -59.364,
+        "soma_order_contrast_mV": 0.1297,
+        "ais_order_contrast_mV": 0.1286,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 15.0,
+        "vs_peak_AB_mV": -60.756,
+        "vs_peak_BA_mV": -60.252,
+        "soma_order_contrast_mV": 0.5035,
+        "ais_order_contrast_mV": 0.4954,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 20.0,
+        "vs_peak_AB_mV": -61.922,
+        "vs_peak_BA_mV": -61.003,
+        "soma_order_contrast_mV": 0.9191,
+        "ais_order_contrast_mV": 0.8998,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      }
+    ],
+    "static_dcaap": [
+      {
+        "isi_ms": 5.0,
+        "vs_peak_AB_mV": -41.281,
+        "vs_peak_BA_mV": -52.975,
+        "soma_order_contrast_mV": 11.6935,
+        "ais_order_contrast_mV": 11.3384,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 10.0,
+        "vs_peak_AB_mV": -41.306,
+        "vs_peak_BA_mV": -53.459,
+        "soma_order_contrast_mV": 12.1526,
+        "ais_order_contrast_mV": 11.8142,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 15.0,
+        "vs_peak_AB_mV": -41.367,
+        "vs_peak_BA_mV": -53.65,
+        "soma_order_contrast_mV": 12.2832,
+        "ais_order_contrast_mV": 11.9778,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 20.0,
+        "vs_peak_AB_mV": -41.481,
+        "vs_peak_BA_mV": -53.8,
+        "soma_order_contrast_mV": 12.3189,
+        "ais_order_contrast_mV": 12.0067,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      }
+    ],
+    "dcaap_m": [
+      {
+        "isi_ms": 5.0,
+        "vs_peak_AB_mV": -41.286,
+        "vs_peak_BA_mV": -53.201,
+        "soma_order_contrast_mV": 11.9153,
+        "ais_order_contrast_mV": 11.5603,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 10.0,
+        "vs_peak_AB_mV": -41.308,
+        "vs_peak_BA_mV": -53.578,
+        "soma_order_contrast_mV": 12.27,
+        "ais_order_contrast_mV": 11.9487,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 15.0,
+        "vs_peak_AB_mV": -41.374,
+        "vs_peak_BA_mV": -53.722,
+        "soma_order_contrast_mV": 12.3486,
+        "ais_order_contrast_mV": 12.0475,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      },
+      {
+        "isi_ms": 20.0,
+        "vs_peak_AB_mV": -41.499,
+        "vs_peak_BA_mV": -53.907,
+        "soma_order_contrast_mV": 12.4086,
+        "ais_order_contrast_mV": 12.0967,
+        "spikes_AB": 0,
+        "spikes_BA": 0
+      }
+    ]
+  },
+  "exp_5d_H5_downstream_synapse_isolation": {
+    "syn_cfg_params": {
+      "g_bar_nS": 3.4375,
+      "tau_rise_ms": 0.0,
+      "tau_decay_ms": 6.0,
+      "delay_ms": 1.0,
+      "u_baseline": 0.35,
+      "tau_f_ms": 100.0,
+      "tau_d_ms": 150.0
+    },
+    "unitary_epsp": {
+      "peak_g_nS": 1.9852,
+      "peak_epsp_dend_mV": 10.1609,
+      "peak_epsp_soma_mV": 2.7243,
+      "time_to_peak_ms": 18.0,
+      "rx_spikes": 0,
+      "synaptic_delay_param_ms": 1.0,
+      "onset_latency_10pct_ms": 1.5,
+      "rise_10_90_ms": 7.0,
+      "half_width_ms": 29.0,
+      "nmda_active_in_phase5_default": false,
+      "human_reference_comparison": {
+        "Planert_2025_2026_EPSP_mV": "0.31-1.14 mV (cell-type dependent)",
+        "Olah_2025_synaptic_latency_ms": 1.1,
+        "Hunt_2023_NMDA_amplitude_contrib_pct": 23.0,
+        "Hunt_2023_human_failure_rate": 0.0
+      }
+    },
+    "paired_pulse_sweep": [
+      {
+        "isi_ms": 10.0,
+        "epsp1_mV": 2.7243,
+        "epsp2_isolated_mV": 1.4707,
+        "ppr": 0.5399,
+        "planert_human_range": "0.87-1.33"
+      },
+      {
+        "isi_ms": 20.0,
+        "epsp1_mV": 2.7243,
+        "epsp2_isolated_mV": 1.6413,
+        "ppr": 0.6025,
+        "planert_human_range": "0.87-1.33"
+      },
+      {
+        "isi_ms": 50.0,
+        "epsp1_mV": 2.7243,
+        "epsp2_isolated_mV": 1.9043,
+        "ppr": 0.699,
+        "planert_human_range": "0.87-1.33"
+      },
+      {
+        "isi_ms": 100.0,
+        "epsp1_mV": 2.7243,
+        "epsp2_isolated_mV": 2.155,
+        "ppr": 0.791,
+        "planert_human_range": "0.87-1.33"
+      },
+      {
+        "isi_ms": 200.0,
+        "epsp1_mV": 2.7243,
+        "epsp2_isolated_mV": 2.425,
+        "ppr": 0.8901,
+        "planert_human_range": "0.87-1.33"
+      }
+    ],
+    "train_and_convergence_sweep": [
+      {
+        "freq_hz": 10.0,
+        "n_convergent_synapses": 1,
+        "peak_g_nS": 1.9852,
+        "peak_epsp_dend_mV": 10.1609,
+        "peak_epsp_soma_mV": 2.7243,
+        "time_to_peak_ms": 18.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 10.0,
+        "n_convergent_synapses": 2,
+        "peak_g_nS": 3.9703,
+        "peak_epsp_dend_mV": 18.1195,
+        "peak_epsp_soma_mV": 4.8781,
+        "time_to_peak_ms": 18.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 10.0,
+        "n_convergent_synapses": 4,
+        "peak_g_nS": 7.9406,
+        "peak_epsp_dend_mV": 29.5655,
+        "peak_epsp_soma_mV": 8.0577,
+        "time_to_peak_ms": 18.5,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 10.0,
+        "n_convergent_synapses": 8,
+        "peak_g_nS": 15.8812,
+        "peak_epsp_dend_mV": 42.8052,
+        "peak_epsp_soma_mV": 11.9704,
+        "time_to_peak_ms": 19.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 20.0,
+        "n_convergent_synapses": 1,
+        "peak_g_nS": 1.9852,
+        "peak_epsp_dend_mV": 10.1609,
+        "peak_epsp_soma_mV": 2.7243,
+        "time_to_peak_ms": 18.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 20.0,
+        "n_convergent_synapses": 2,
+        "peak_g_nS": 3.9703,
+        "peak_epsp_dend_mV": 18.1195,
+        "peak_epsp_soma_mV": 4.8781,
+        "time_to_peak_ms": 18.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 20.0,
+        "n_convergent_synapses": 4,
+        "peak_g_nS": 7.9406,
+        "peak_epsp_dend_mV": 29.5655,
+        "peak_epsp_soma_mV": 8.0577,
+        "time_to_peak_ms": 18.5,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 20.0,
+        "n_convergent_synapses": 8,
+        "peak_g_nS": 15.8812,
+        "peak_epsp_dend_mV": 42.8052,
+        "peak_epsp_soma_mV": 11.9704,
+        "time_to_peak_ms": 19.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 40.0,
+        "n_convergent_synapses": 1,
+        "peak_g_nS": 1.9852,
+        "peak_epsp_dend_mV": 10.1609,
+        "peak_epsp_soma_mV": 2.9094,
+        "time_to_peak_ms": 39.5,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 40.0,
+        "n_convergent_synapses": 2,
+        "peak_g_nS": 3.9703,
+        "peak_epsp_dend_mV": 18.1195,
+        "peak_epsp_soma_mV": 5.2806,
+        "time_to_peak_ms": 39.5,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 40.0,
+        "n_convergent_synapses": 4,
+        "peak_g_nS": 7.9406,
+        "peak_epsp_dend_mV": 29.5655,
+        "peak_epsp_soma_mV": 8.9168,
+        "time_to_peak_ms": 39.5,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 40.0,
+        "n_convergent_synapses": 8,
+        "peak_g_nS": 15.8812,
+        "peak_epsp_dend_mV": 42.8052,
+        "peak_epsp_soma_mV": 13.6271,
+        "time_to_peak_ms": 39.5,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 80.0,
+        "n_convergent_synapses": 1,
+        "peak_g_nS": 1.9852,
+        "peak_epsp_dend_mV": 10.1609,
+        "peak_epsp_soma_mV": 3.6817,
+        "time_to_peak_ms": 26.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 80.0,
+        "n_convergent_synapses": 2,
+        "peak_g_nS": 3.9703,
+        "peak_epsp_dend_mV": 18.1195,
+        "peak_epsp_soma_mV": 6.553,
+        "time_to_peak_ms": 26.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 80.0,
+        "n_convergent_synapses": 4,
+        "peak_g_nS": 7.9406,
+        "peak_epsp_dend_mV": 29.5655,
+        "peak_epsp_soma_mV": 10.7219,
+        "time_to_peak_ms": 26.0,
+        "rx_spikes": 0
+      },
+      {
+        "freq_hz": 80.0,
+        "n_convergent_synapses": 8,
+        "peak_g_nS": 15.8812,
+        "peak_epsp_dend_mV": 42.8052,
+        "peak_epsp_soma_mV": 15.6917,
+        "time_to_peak_ms": 26.5,
+        "rx_spikes": 0
+      }
+    ]
+  },
+  "exp_5e_H6_inhibition_audit": {
+    "g_gaba_a_active_in_phase5_network": false,
+    "note": "Phase5TransferNetwork and BatchedPhase5TransferNetwork pass zero inhibitory conductance (no GABA_A synapses in P3/P3-H); therefore inhibition cannot explain P3-H silence. Learned routing reduces effective drive and increases silent-trial deficit (-4.6 to -6.2 mV vs +2.0 to +2.9 mV fixed)."
+  },
+  "exp_5a_subrunaway_mechanistic_audit": {
+    "question": "Why do fixed-routing silent trials cross v_thresh_ais_mV by +1.7 to +2.9 mV without producing a spike?",
+    "dt_convergence_and_current_balance": [
+      {
+        "dur_ms": 20.0,
+        "amp_pA": 400.0,
+        "dt_ms": 0.25,
+        "substeps": 4,
+        "spikes": 0,
+        "t_peak_ms": 20.25,
+        "v_soma_mV": -38.453,
+        "v_ais_mV": -38.103,
+        "margin_mV": 5.897,
+        "i_leak_pA": -32.897,
+        "i_axial_soma_to_ais_pA": -14.018,
+        "i_exp_pA": 38.163,
+        "w_a_pA": 4.56,
+        "i_net_pA": -13.311,
+        "dv_dt_mV_per_ms": -0.74
+      },
+      {
+        "dur_ms": 20.0,
+        "amp_pA": 400.0,
+        "dt_ms": 0.05,
+        "substeps": 4,
+        "spikes": 0,
+        "t_peak_ms": 20.15,
+        "v_soma_mV": -38.027,
+        "v_ais_mV": -37.898,
+        "margin_mV": 6.102,
+        "i_leak_pA": -33.102,
+        "i_axial_soma_to_ais_pA": -5.136,
+        "i_exp_pA": 42.268,
+        "w_a_pA": 4.538,
+        "i_net_pA": -0.507,
+        "dv_dt_mV_per_ms": -0.028
+      },
+      {
+        "dur_ms": 20.0,
+        "amp_pA": 400.0,
+        "dt_ms": 0.01,
+        "substeps": 10,
+        "spikes": 0,
+        "t_peak_ms": 20.14,
+        "v_soma_mV": -37.976,
+        "v_ais_mV": -37.863,
+        "margin_mV": 6.137,
+        "i_leak_pA": -33.137,
+        "i_axial_soma_to_ais_pA": -4.484,
+        "i_exp_pA": 43.009,
+        "w_a_pA": 4.537,
+        "i_net_pA": 0.851,
+        "dv_dt_mV_per_ms": 0.047
+      },
+      {
+        "dur_ms": 40.0,
+        "amp_pA": 300.0,
+        "dt_ms": 0.25,
+        "substeps": 4,
+        "spikes": 0,
+        "t_peak_ms": 40.0,
+        "v_soma_mV": -38.651,
+        "v_ais_mV": -39.299,
+        "margin_mV": 4.701,
+        "i_leak_pA": -31.701,
+        "i_axial_soma_to_ais_pA": 25.905,
+        "i_exp_pA": 20.98,
+        "w_a_pA": 8.882,
+        "i_net_pA": 6.302,
+        "dv_dt_mV_per_ms": 0.35
+      },
+      {
+        "dur_ms": 40.0,
+        "amp_pA": 300.0,
+        "dt_ms": 0.05,
+        "substeps": 4,
+        "spikes": 0,
+        "t_peak_ms": 40.05,
+        "v_soma_mV": -38.814,
+        "v_ais_mV": -39.253,
+        "margin_mV": 4.747,
+        "i_leak_pA": -31.747,
+        "i_axial_soma_to_ais_pA": 17.555,
+        "i_exp_pA": 21.468,
+        "w_a_pA": 8.913,
+        "i_net_pA": -1.637,
+        "dv_dt_mV_per_ms": -0.091
+      },
+      {
+        "dur_ms": 40.0,
+        "amp_pA": 300.0,
+        "dt_ms": 0.01,
+        "substeps": 10,
+        "spikes": 0,
+        "t_peak_ms": 40.04,
+        "v_soma_mV": -38.77,
+        "v_ais_mV": -39.241,
+        "margin_mV": 4.759,
+        "i_leak_pA": -31.759,
+        "i_axial_soma_to_ais_pA": 18.826,
+        "i_exp_pA": 21.6,
+        "w_a_pA": 8.913,
+        "i_net_pA": -0.246,
+        "dv_dt_mV_per_ms": -0.014
+      }
+    ],
+    "at_V_T_intrinsic_current_pA": -25.0,
+    "autonomous_runaway_voltage_w0_mV": -38.4,
+    "autonomous_runaway_margin_above_VT_mV": 5.6,
+    "measured_finding": "Exact step-size convergence across dt=0.25, 0.05, and 0.01 ms (25x finer) produces 0 spikes and identical V_ais_max to within ~0.1 mV. No numerical integration bug, no detection cutoff bug, and no refractory/reset bug. In the AdEx ODE, v_thresh_ais_mV (V_T = -44.0 mV) is the exponential-slope reference point, NOT a hard spike threshold: at V_ais = V_T, I_exp = g_L*DeltaT is much smaller than |I_leak| = g_L*(V_T - E_L), and axial soma-to-AIS coupling reverses into a sink (I_axial < 0) once V_ais > V_soma. Autonomous runaway without continued somatic drive requires V_ais >= V_runaway (+margin above V_T, and even higher when w_a > 0). Brief synaptic transients that cross V_T by +1.7 to +2.9 mV therefore legitimately repolarize under leak, adaptation w_a, and somatic axial load."
+  }
+}

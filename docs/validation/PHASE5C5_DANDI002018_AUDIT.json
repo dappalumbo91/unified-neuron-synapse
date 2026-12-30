@@ -1,0 +1,70 @@
+{
+  "dandiset": "DANDI:002018",
+  "version": "0.261117.2218",
+  "doi": "10.48324/dandi.002018/0.261117.2218",
+  "access": "dandi:OpenAccess",
+  "license": "spdx:CC-BY-4.0",
+  "asset_count": 163,
+  "total_bytes": 6044957520,
+  "subjects_metadata": 59,
+  "subjects_counted_from_paths": 59,
+  "file_size_min": 12866982,
+  "file_size_max": 113816620,
+  "files_downloaded": 3,
+  "nwb_structure_verified": true,
+  "box_free_workspace_gb": 16,
+  "box_free_root_gb": 122,
+  "cohort": {
+    "cells": 259,
+    "donors": 67,
+    "train_donors": 55,
+    "diagnostic_donors": 12,
+    "note": "diagnostic donors must not be relabeled as untouched confirmation"
+  },
+  "sample_dir": "/home/box/uan_5c5_data/sample/",
+  "sample_checksums_match_dandi_sha256": true,
+  "sample_files": [
+    {
+      "path": "sub-1139714863/sub-1139714863_ses-1139736706_icephys.nwb",
+      "bytes": 12866982,
+      "sha256": "34f644a65d47a99c397ddfaa92259cb9fae2fcf8fd509aaaa8a4221e5198b591",
+      "asset": "5748f498-5848-4c2f-9cf3-08bf16f68603"
+    },
+    {
+      "path": "sub-592433014/sub-592433014_ses-592479431_icephys.nwb",
+      "bytes": 14037275,
+      "sha256": "2ac749321abe5632951021a98394bd33c37b1899c1d145d29af05ae0f650f9c0",
+      "asset": "f4a454c8-8cf8-499e-b5ed-94877bac8e8d"
+    },
+    {
+      "path": "sub-569800644/sub-569800644_ses-569864598_icephys.nwb",
+      "bytes": 16733361,
+      "sha256": "a8644e0e306a3f2163a10be6db3ecacd1b91c706053add8f213df3f1007a10cf",
+      "asset": "9a504f99-2c82-4e24-bd17-0d834953c6ca"
+    }
+  ],
+  "waveform_measures_computable": {
+    "threshold": true,
+    "onset_rapidness": true,
+    "phase_plot": true,
+    "rheobase": true,
+    "f_i": true
+  },
+  "sample_audit": {
+    "label": "SAMPLE AUDIT ONLY - not a fit",
+    "cell": "sub-592433014_ses-592479431",
+    "rheobase_pA": 30.0,
+    "threshold_mV": -41.406,
+    "onset_rapidness_per_ms": 43.75,
+    "max_dvdt_mV_per_ms": 292.97,
+    "nearest_metadata_subclass": "L5 IT (inferred)"
+  },
+  "donor_mapping": {
+    "status": "unconfirmed hypothesis",
+    "dandi_subjects": 59,
+    "cohort_donors": 67,
+    "nearest_cell_sessions_in_cohort": 15,
+    "cohort_donors_absent_from_nearest_dandi_donors": 46,
+    "explicit_key_found": false
+  }
+}
