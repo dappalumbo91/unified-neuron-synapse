@@ -1,0 +1,66 @@
+{
+  "phase": "5C.8",
+  "title": "Causal Mechanism Attribution and Temporal Information Bottleneck Analysis (Development Only)",
+  "generated_at_utc": "2026-12-31T08:27:11Z",
+  "confirmation_seeds_locked": "901-910 untouched",
+  "default_path_unchanged_vs": "ce6540b",
+  "artifact_count": 14,
+  "artifacts": {
+    "src/unified_neuron_synapse/network/phase5_transfer.py": {
+      "sha256": "eecd323cedb664466911cff3d84dd93ab879aaf95ede378576342de7ba8edb26",
+      "bytes": 95289
+    },
+    "src/unified_neuron_synapse/network/phase5_transfer_batched.py": {
+      "sha256": "478c8144c0c4a180d32218608c991033dad1c3e97d1d3b8dc3c98c3b1ed6b33b",
+      "bytes": 115776
+    },
+    "scripts/run_v080_phase5c8_wp1_factorial.py": {
+      "sha256": "5cd0503be223976b75b229d64c5f24dc837d8213faac6ed60460c6a3c976e18f",
+      "bytes": 20064
+    },
+    "scripts/run_v080_phase5c8_wp2_temporal_trace.py": {
+      "sha256": "87b72747fc6383e2bfeb0fa59730a9832846c151b632c3ea8488ddf38418ea7b",
+      "bytes": 15647
+    },
+    "scripts/run_v080_phase5c8_wp3_profile_ablation.py": {
+      "sha256": "da8b466dc179193d1a1fbf98d43e80618b588aa7355008b226e34dc606a4c64c",
+      "bytes": 9864
+    },
+    "scripts/run_v080_phase5c8_wp4_ais_validation.py": {
+      "sha256": "4ac9d6fbc038e56f057d85b0472dcd1720eb43eae39a262963bc09935ca117d0",
+      "bytes": 21396
+    },
+    "scripts/run_v080_phase5c8_wp5_dev_replication.py": {
+      "sha256": "4be77823ca271917564be4a5f01d30bf9f34a0715b09eba3f468ce429647344a",
+      "bytes": 9430
+    },
+    "tests/test_phase5c8_causal_attribution.py": {
+      "sha256": "f04dc27bcfaaabaab2a0f8a036c524a73b2b827b4ab2be5bf6036f4a8421ef3c",
+      "bytes": 3966
+    },
+    "docs/validation/V0_8_0_PHASE5C8_WP1_FACTORIAL.json": {
+      "sha256": "36df7ce4ac9a3b16520daad80ba0fcec78de2ff0961b991cd76f788ecffc46ce",
+      "bytes": 394105
+    },
+    "docs/validation/V0_8_0_PHASE5C8_WP2_TEMPORAL_TRACE.json": {
+      "sha256": "ae2ac6e6791b2863436b89e1eb8b44112bd12188c53c7614062aa49c4a13feaa",
+      "bytes": 56502
+    },
+    "docs/validation/V0_8_0_PHASE5C8_WP3_PROFILE_ABLATION.json": {
+      "sha256": "d14aa5cecdd5780d3086c0bfd002bf558b02eda795e8394a1fe337b73ac94ffd",
+      "bytes": 375815
+    },
+    "docs/validation/V0_8_0_PHASE5C8_WP4_AIS_VALIDATION.json": {
+      "sha256": "be4ccca028c628796e6879955b14b6a8870b247cf1586bf03031a865e5561e1f",
+      "bytes": 27999
+    },
+    "docs/validation/V0_8_0_PHASE5C8_WP5_DEV_REPLICATION.json": {
+      "sha256": "22f217d7727e85a3e33ccafe8618f44b33b37a87243b91e734890378d7a043f5",
+      "bytes": 136975
+    },
+    "docs/validation/V0_8_0_PHASE5C8_CAUSAL_ATTRIBUTION_REPORT.md": {
+      "sha256": "d42748d0ed3475558d1c5100b7c3916d54fcc701858df19f30728c5541553a8a",
+      "bytes": 63050
+    }
+  }
+}

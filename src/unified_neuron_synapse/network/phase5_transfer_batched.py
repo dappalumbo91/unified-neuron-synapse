@@ -803,6 +803,7 @@ class BatchedPhase5TransferNetwork:
         freeze_shared: Union[bool, Sequence[bool]] = False,
         use_oracle_context: Union[bool, Sequence[bool]] = True,
         record_traces: bool = False,
+        record_full_diagnostics: bool = False,
     ) -> List[Dict[str, Any]]:
         """Run one spike-train trial per batch member in lockstep on float64 tensors."""
         if len(examples) != self.B:
@@ -930,6 +931,9 @@ class BatchedPhase5TransferNetwork:
             tr_e = torch.empty((T, B, self.E), dtype=td, device=dev)
             tr_u = torch.empty((T, B, self.E), dtype=td, device=dev)
             tr_x = torch.empty((T, B, self.E), dtype=td, device=dev)
+        if record_full_diagnostics:
+            tr_g_ampa = torch.empty((T, B, self.num_out, self.K), dtype=td, device=dev)
+            tr_g_nmda = torch.empty((T, B, self.num_out, self.K), dtype=td, device=dev)
 
         for t_idx in range(T):
             t_cur = self.t_ms
@@ -1121,6 +1125,12 @@ class BatchedPhase5TransferNetwork:
                 tr_e[t_idx] = self.e
                 tr_u[t_idx] = self.u
                 tr_x[t_idx] = self.x
+            if record_full_diagnostics:
+                tr_g_ampa[t_idx] = g_ampa_out.view(B, self.num_out, self.n_comp_out)[:, :, : self.K]
+                if has_nmda:
+                    tr_g_nmda[t_idx] = g_nmda_eff.view(B, self.num_out, self.n_comp_out)[:, :, : self.K]
+                else:
+                    tr_g_nmda[t_idx].zero_()
 
             self.t_ms = t_next
 
@@ -1154,6 +1164,7 @@ class BatchedPhase5TransferNetwork:
                 c_vec, c_pred = self._infer_context_member(b, ex.spikes, oracle_context=oracle_ctx)
 
             feat: Optional[np.ndarray] = None
+            logits: Optional[np.ndarray] = None
             probs: Optional[np.ndarray] = None
             if self.cfg.readout_mode == "H0_spike_count":
                 if counts_np[b, 0] == counts_np[b, 1]:
@@ -1379,6 +1390,13 @@ class BatchedPhase5TransferNetwork:
                     "e": tr_e[:, b].detach().cpu().numpy(),
                     "u": tr_u[:, b].detach().cpu().numpy(),
                     "x": tr_x[:, b].detach().cpu().numpy(),
+                }
+            if record_full_diagnostics:
+                rec["diagnostics"] = {
+                    "g_ampa_dend": tr_g_ampa[:, b].detach().cpu().numpy(),
+                    "g_nmda_dend": tr_g_nmda[:, b].detach().cpu().numpy(),
+                    "readout_feat": None if feat is None else feat.copy(),
+                    "readout_logits": None if logits is None else logits.copy(),
                 }
             results.append(rec)
 

@@ -1,0 +1,1920 @@
+{
+  "phase": "5C.8",
+  "work_package": "WP2_temporal_information_bottleneck_tracing",
+  "pair": "P3H_Dev_L1",
+  "seeds": [
+    2841,
+    2842,
+    2843,
+    2844,
+    2845
+  ],
+  "decoder_protocol": "Standardized L2-regularized linear Ridge (lam=1.0) and RBF-kernel Ridge (gamma=1/d, lam=1.0), fitted strictly on Task B train split (60 trials) and scored on identical held-out Task B test split (40 trials), zero test-label leakage.",
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.11.0+cu128"
+  },
+  "total_elapsed_s": 726.97,
+  "conditions": {
+    "P3H_minimal_na_nmdaOn_learned": {
+      "condition": "P3H_minimal_na_nmdaOn_learned",
+      "effective_g_bar_ampa_nS": 13.75,
+      "effective_g_bar_nmda_nS": 1.0875,
+      "network_test_acc_mean": 0.715,
+      "network_test_acc_ci95": [
+        0.6631,
+        0.7669
+      ],
+      "context_id_acc_mean": 0.99,
+      "error_breakdown_total_5seeds": {
+        "n_err": 57,
+        "err_both_silent": 0,
+        "err_tie_spikes": 37,
+        "err_right_spike_winner": 9,
+        "err_wrong_spike_winner": 11
+      },
+      "stages": {
+        "stage1_input_events": {
+          "dim": 16,
+          "linear_mean": 0.965,
+          "linear_ci95": [
+            0.9372,
+            0.9928
+          ],
+          "rbf_mean": 0.95,
+          "rbf_ci95": [
+            0.919,
+            0.981
+          ]
+        },
+        "stage2_synapse_conductance": {
+          "dim": 70,
+          "linear_mean": 0.945,
+          "linear_ci95": [
+            0.8777,
+            1.0123
+          ],
+          "rbf_mean": 0.905,
+          "rbf_ci95": [
+            0.8453,
+            0.9647
+          ]
+        },
+        "stage3_dendritic_voltage": {
+          "dim": 40,
+          "linear_mean": 0.88,
+          "linear_ci95": [
+            0.7858,
+            0.9742
+          ],
+          "rbf_mean": 0.885,
+          "rbf_ci95": [
+            0.8071,
+            0.9629
+          ]
+        },
+        "stage4_somatic_voltage": {
+          "dim": 10,
+          "linear_mean": 0.805,
+          "linear_ci95": [
+            0.7161,
+            0.8939
+          ],
+          "rbf_mean": 0.825,
+          "rbf_ci95": [
+            0.7759,
+            0.8741
+          ]
+        },
+        "stage5_ais_voltage": {
+          "dim": 10,
+          "linear_mean": 0.715,
+          "linear_ci95": [
+            0.5897,
+            0.8403
+          ],
+          "rbf_mean": 0.76,
+          "rbf_ci95": [
+            0.6791,
+            0.8409
+          ]
+        },
+        "stage6_output_spike_count": {
+          "dim": 2,
+          "linear_mean": 0.495,
+          "linear_ci95": [
+            0.4314,
+            0.5586
+          ],
+          "rbf_mean": 0.48,
+          "rbf_ci95": [
+            0.4203,
+            0.5397
+          ]
+        },
+        "stage7_output_spike_timing": {
+          "dim": 13,
+          "linear_mean": 0.7,
+          "linear_ci95": [
+            0.5612,
+            0.8388
+          ],
+          "rbf_mean": 0.75,
+          "rbf_ci95": [
+            0.6447,
+            0.8553
+          ]
+        },
+        "stage8a_readout_features": {
+          "dim": 24,
+          "linear_mean": 0.83,
+          "linear_ci95": [
+            0.7559,
+            0.9041
+          ],
+          "rbf_mean": 0.76,
+          "rbf_ci95": [
+            0.7246,
+            0.7954
+          ]
+        },
+        "stage8b_readout_logits": {
+          "dim": 2,
+          "linear_mean": 0.78,
+          "linear_ci95": [
+            0.754,
+            0.806
+          ],
+          "rbf_mean": 0.76,
+          "rbf_ci95": [
+            0.7184,
+            0.8016
+          ]
+        }
+      },
+      "per_seed": {
+        "2841": {
+          "network_test_acc": 0.725,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 11,
+            "err_both_silent": 0,
+            "err_tie_spikes": 5,
+            "err_right_spike_winner": 5,
+            "err_wrong_spike_winner": 1
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.975,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.95,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.825,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.7,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.775,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.7666666666666667,
+              "rbf_test_acc": 0.75,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.6,
+              "rbf_test_acc": 0.55,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.625,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.75,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.7666666666666667,
+              "rbf_test_acc": 0.725,
+              "dim": 2
+            }
+          }
+        },
+        "2842": {
+          "network_test_acc": 0.75,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 10,
+            "err_both_silent": 0,
+            "err_tie_spikes": 9,
+            "err_right_spike_winner": 0,
+            "err_wrong_spike_winner": 1
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.95,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.9,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.875,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.8,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.7,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.5,
+              "linear_train_acc": 0.5166666666666667,
+              "rbf_test_acc": 0.425,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.7666666666666667,
+              "rbf_test_acc": 0.75,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.8,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.775,
+              "dim": 2
+            }
+          }
+        },
+        "2843": {
+          "network_test_acc": 0.7,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 12,
+            "err_both_silent": 0,
+            "err_tie_spikes": 6,
+            "err_right_spike_winner": 2,
+            "err_wrong_spike_winner": 4
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 1.0,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 1.0,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.95,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.875,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.85,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.45,
+              "linear_train_acc": 0.5833333333333334,
+              "rbf_test_acc": 0.475,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.85,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 0.9166666666666666,
+              "rbf_test_acc": 0.775,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.8,
+              "dim": 2
+            }
+          }
+        },
+        "2844": {
+          "network_test_acc": 0.65,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 14,
+            "err_both_silent": 0,
+            "err_tie_spikes": 8,
+            "err_right_spike_winner": 2,
+            "err_wrong_spike_winner": 4
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.825,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.825,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.825,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.625,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.7,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.45,
+              "linear_train_acc": 0.6,
+              "rbf_test_acc": 0.45,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.725,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.725,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.725,
+              "dim": 2
+            }
+          }
+        },
+        "2845": {
+          "network_test_acc": 0.75,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 10,
+            "err_both_silent": 0,
+            "err_tie_spikes": 9,
+            "err_right_spike_winner": 0,
+            "err_wrong_spike_winner": 1
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 1.0,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.95,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.85,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.8,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.5,
+              "linear_train_acc": 0.5666666666666667,
+              "rbf_test_acc": 0.5,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.8,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.9333333333333333,
+              "rbf_test_acc": 0.75,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.775,
+              "dim": 2
+            }
+          }
+        }
+      },
+      "elapsed_s": 235.94
+    },
+    "P3H_minimal_na_nmdaOff_ampaMatched_learned": {
+      "condition": "P3H_minimal_na_nmdaOff_ampaMatched_learned",
+      "effective_g_bar_ampa_nS": 13.75,
+      "effective_g_bar_nmda_nS": 0.0,
+      "network_test_acc_mean": 0.73,
+      "network_test_acc_ci95": [
+        0.6895,
+        0.7705
+      ],
+      "context_id_acc_mean": 0.99,
+      "error_breakdown_total_5seeds": {
+        "n_err": 54,
+        "err_both_silent": 0,
+        "err_tie_spikes": 34,
+        "err_right_spike_winner": 7,
+        "err_wrong_spike_winner": 13
+      },
+      "stages": {
+        "stage1_input_events": {
+          "dim": 16,
+          "linear_mean": 0.965,
+          "linear_ci95": [
+            0.9372,
+            0.9928
+          ],
+          "rbf_mean": 0.95,
+          "rbf_ci95": [
+            0.919,
+            0.981
+          ]
+        },
+        "stage2_synapse_conductance": {
+          "dim": 70,
+          "linear_mean": 0.89,
+          "linear_ci95": [
+            0.8256,
+            0.9544
+          ],
+          "rbf_mean": 0.9,
+          "rbf_ci95": [
+            0.862,
+            0.938
+          ]
+        },
+        "stage3_dendritic_voltage": {
+          "dim": 40,
+          "linear_mean": 0.85,
+          "linear_ci95": [
+            0.7772,
+            0.9228
+          ],
+          "rbf_mean": 0.845,
+          "rbf_ci95": [
+            0.7435,
+            0.9465
+          ]
+        },
+        "stage4_somatic_voltage": {
+          "dim": 10,
+          "linear_mean": 0.82,
+          "linear_ci95": [
+            0.7397,
+            0.9003
+          ],
+          "rbf_mean": 0.815,
+          "rbf_ci95": [
+            0.7435,
+            0.8865
+          ]
+        },
+        "stage5_ais_voltage": {
+          "dim": 10,
+          "linear_mean": 0.7,
+          "linear_ci95": [
+            0.6095,
+            0.7905
+          ],
+          "rbf_mean": 0.75,
+          "rbf_ci95": [
+            0.6709,
+            0.8291
+          ]
+        },
+        "stage6_output_spike_count": {
+          "dim": 2,
+          "linear_mean": 0.495,
+          "linear_ci95": [
+            0.4209,
+            0.5691
+          ],
+          "rbf_mean": 0.5,
+          "rbf_ci95": [
+            0.4272,
+            0.5728
+          ]
+        },
+        "stage7_output_spike_timing": {
+          "dim": 13,
+          "linear_mean": 0.705,
+          "linear_ci95": [
+            0.5672,
+            0.8428
+          ],
+          "rbf_mean": 0.735,
+          "rbf_ci95": [
+            0.5868,
+            0.8832
+          ]
+        },
+        "stage8a_readout_features": {
+          "dim": 24,
+          "linear_mean": 0.835,
+          "linear_ci95": [
+            0.7706,
+            0.8994
+          ],
+          "rbf_mean": 0.755,
+          "rbf_ci95": [
+            0.6747,
+            0.8353
+          ]
+        },
+        "stage8b_readout_logits": {
+          "dim": 2,
+          "linear_mean": 0.77,
+          "linear_ci95": [
+            0.7295,
+            0.8105
+          ],
+          "rbf_mean": 0.765,
+          "rbf_ci95": [
+            0.7045,
+            0.8255
+          ]
+        }
+      },
+      "per_seed": {
+        "2841": {
+          "network_test_acc": 0.725,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 11,
+            "err_both_silent": 0,
+            "err_tie_spikes": 6,
+            "err_right_spike_winner": 3,
+            "err_wrong_spike_winner": 2
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.975,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.9,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.725,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.725,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.675,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.525,
+              "linear_train_acc": 0.6333333333333333,
+              "rbf_test_acc": 0.55,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.55,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.675,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.75,
+              "dim": 2
+            }
+          }
+        },
+        "2842": {
+          "network_test_acc": 0.775,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 9,
+            "err_both_silent": 0,
+            "err_tie_spikes": 7,
+            "err_right_spike_winner": 1,
+            "err_wrong_spike_winner": 1
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.95,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.925,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.825,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.8,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.625,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.7,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.45,
+              "linear_train_acc": 0.55,
+              "rbf_test_acc": 0.45,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.7,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.75,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.825,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.7666666666666667,
+              "rbf_test_acc": 0.8,
+              "dim": 2
+            }
+          }
+        },
+        "2843": {
+          "network_test_acc": 0.7,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 12,
+            "err_both_silent": 0,
+            "err_tie_spikes": 6,
+            "err_right_spike_winner": 2,
+            "err_wrong_spike_winner": 4
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 1.0,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.9,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.95,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.9333333333333333,
+              "rbf_test_acc": 0.875,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.8,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.425,
+              "linear_train_acc": 0.5833333333333334,
+              "rbf_test_acc": 0.45,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.85,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9166666666666666,
+              "rbf_test_acc": 0.8,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8166666666666667,
+              "rbf_test_acc": 0.825,
+              "dim": 2
+            }
+          }
+        },
+        "2844": {
+          "network_test_acc": 0.7,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 12,
+            "err_both_silent": 0,
+            "err_tie_spikes": 6,
+            "err_right_spike_winner": 1,
+            "err_wrong_spike_winner": 5
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.85,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.85,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.85,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.75,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.5666666666666667,
+              "rbf_test_acc": 0.575,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.7166666666666667,
+              "rbf_test_acc": 0.7,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.775,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.7,
+              "dim": 2
+            }
+          }
+        },
+        "2845": {
+          "network_test_acc": 0.75,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 10,
+            "err_both_silent": 0,
+            "err_tie_spikes": 9,
+            "err_right_spike_winner": 0,
+            "err_wrong_spike_winner": 1
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.875,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.825,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.8166666666666667,
+              "rbf_test_acc": 0.825,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.5,
+              "linear_train_acc": 0.6,
+              "rbf_test_acc": 0.475,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.825,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.7,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.75,
+              "dim": 2
+            }
+          }
+        }
+      },
+      "elapsed_s": 223.88
+    },
+    "P3H_adex_nmdaOn_learned": {
+      "condition": "P3H_adex_nmdaOn_learned",
+      "effective_g_bar_ampa_nS": 13.75,
+      "effective_g_bar_nmda_nS": 1.0875,
+      "network_test_acc_mean": 0.665,
+      "network_test_acc_ci95": [
+        0.49,
+        0.84
+      ],
+      "context_id_acc_mean": 0.99,
+      "error_breakdown_total_5seeds": {
+        "n_err": 67,
+        "err_both_silent": 13,
+        "err_tie_spikes": 1,
+        "err_right_spike_winner": 31,
+        "err_wrong_spike_winner": 22
+      },
+      "stages": {
+        "stage1_input_events": {
+          "dim": 16,
+          "linear_mean": 0.965,
+          "linear_ci95": [
+            0.9372,
+            0.9928
+          ],
+          "rbf_mean": 0.95,
+          "rbf_ci95": [
+            0.919,
+            0.981
+          ]
+        },
+        "stage2_synapse_conductance": {
+          "dim": 70,
+          "linear_mean": 0.905,
+          "linear_ci95": [
+            0.8247,
+            0.9853
+          ],
+          "rbf_mean": 0.825,
+          "rbf_ci95": [
+            0.7293,
+            0.9207
+          ]
+        },
+        "stage3_dendritic_voltage": {
+          "dim": 40,
+          "linear_mean": 0.835,
+          "linear_ci95": [
+            0.7176,
+            0.9524
+          ],
+          "rbf_mean": 0.78,
+          "rbf_ci95": [
+            0.6833,
+            0.8767
+          ]
+        },
+        "stage4_somatic_voltage": {
+          "dim": 10,
+          "linear_mean": 0.755,
+          "linear_ci95": [
+            0.5961,
+            0.9139
+          ],
+          "rbf_mean": 0.765,
+          "rbf_ci95": [
+            0.5729,
+            0.9571
+          ]
+        },
+        "stage5_ais_voltage": {
+          "dim": 10,
+          "linear_mean": 0.77,
+          "linear_ci95": [
+            0.6758,
+            0.8642
+          ],
+          "rbf_mean": 0.77,
+          "rbf_ci95": [
+            0.5684,
+            0.9716
+          ]
+        },
+        "stage6_output_spike_count": {
+          "dim": 2,
+          "linear_mean": 0.71,
+          "linear_ci95": [
+            0.5434,
+            0.8766
+          ],
+          "rbf_mean": 0.715,
+          "rbf_ci95": [
+            0.5701,
+            0.8599
+          ]
+        },
+        "stage7_output_spike_timing": {
+          "dim": 13,
+          "linear_mean": 0.705,
+          "linear_ci95": [
+            0.5289,
+            0.8811
+          ],
+          "rbf_mean": 0.715,
+          "rbf_ci95": [
+            0.5372,
+            0.8928
+          ]
+        },
+        "stage8a_readout_features": {
+          "dim": 24,
+          "linear_mean": 0.835,
+          "linear_ci95": [
+            0.7602,
+            0.9098
+          ],
+          "rbf_mean": 0.805,
+          "rbf_ci95": [
+            0.6901,
+            0.9199
+          ]
+        },
+        "stage8b_readout_logits": {
+          "dim": 2,
+          "linear_mean": 0.74,
+          "linear_ci95": [
+            0.6001,
+            0.8799
+          ],
+          "rbf_mean": 0.71,
+          "rbf_ci95": [
+            0.5309,
+            0.8891
+          ]
+        }
+      },
+      "per_seed": {
+        "2841": {
+          "network_test_acc": 0.65,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 14,
+            "err_both_silent": 9,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 2,
+            "err_wrong_spike_winner": 3
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.975,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.825,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.8,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.9166666666666666,
+              "rbf_test_acc": 0.775,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.775,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.65,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.65,
+              "linear_train_acc": 0.8166666666666667,
+              "rbf_test_acc": 0.65,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.75,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.675,
+              "dim": 2
+            }
+          }
+        },
+        "2842": {
+          "network_test_acc": 0.425,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 23,
+            "err_both_silent": 1,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 10,
+            "err_wrong_spike_winner": 12
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.95,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.75,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.7,
+              "linear_train_acc": 0.9166666666666666,
+              "rbf_test_acc": 0.7,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.55,
+              "linear_train_acc": 0.7666666666666667,
+              "rbf_test_acc": 0.525,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.6833333333333333,
+              "rbf_test_acc": 0.525,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.7333333333333333,
+              "rbf_test_acc": 0.6,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.55,
+              "linear_train_acc": 0.7,
+              "rbf_test_acc": 0.525,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.85,
+              "rbf_test_acc": 0.7,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.5,
+              "dim": 2
+            }
+          }
+        },
+        "2843": {
+          "network_test_acc": 0.75,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 10,
+            "err_both_silent": 1,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 6,
+            "err_wrong_spike_winner": 3
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 1.0,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.975,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.875,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.775,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.9166666666666666,
+              "rbf_test_acc": 0.825,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.85,
+              "rbf_test_acc": 0.875,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.8,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.8,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.9333333333333333,
+              "rbf_test_acc": 0.875,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.75,
+              "rbf_test_acc": 0.725,
+              "dim": 2
+            }
+          }
+        },
+        "2844": {
+          "network_test_acc": 0.75,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 10,
+            "err_both_silent": 1,
+            "err_tie_spikes": 1,
+            "err_right_spike_winner": 8,
+            "err_wrong_spike_winner": 0
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.9,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.95,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.7666666666666667,
+              "rbf_test_acc": 0.95,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.875,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.9,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.925,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.9,
+              "dim": 2
+            }
+          }
+        },
+        "2845": {
+          "network_test_acc": 0.75,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 10,
+            "err_both_silent": 1,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 5,
+            "err_wrong_spike_winner": 4
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.75,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.725,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.75,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.7,
+              "linear_train_acc": 0.7833333333333333,
+              "rbf_test_acc": 0.725,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.7,
+              "rbf_test_acc": 0.65,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.625,
+              "linear_train_acc": 0.6833333333333333,
+              "rbf_test_acc": 0.7,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.775,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.7,
+              "rbf_test_acc": 0.75,
+              "dim": 2
+            }
+          }
+        }
+      },
+      "elapsed_s": 134.32
+    },
+    "P3H_adex_nmdaOff_learned": {
+      "condition": "P3H_adex_nmdaOff_learned",
+      "effective_g_bar_ampa_nS": 3.4375,
+      "effective_g_bar_nmda_nS": 0.0,
+      "network_test_acc_mean": 0.53,
+      "network_test_acc_ci95": [
+        0.4261,
+        0.6339
+      ],
+      "context_id_acc_mean": 0.99,
+      "error_breakdown_total_5seeds": {
+        "n_err": 94,
+        "err_both_silent": 51,
+        "err_tie_spikes": 3,
+        "err_right_spike_winner": 20,
+        "err_wrong_spike_winner": 20
+      },
+      "stages": {
+        "stage1_input_events": {
+          "dim": 16,
+          "linear_mean": 0.965,
+          "linear_ci95": [
+            0.9372,
+            0.9928
+          ],
+          "rbf_mean": 0.95,
+          "rbf_ci95": [
+            0.919,
+            0.981
+          ]
+        },
+        "stage2_synapse_conductance": {
+          "dim": 70,
+          "linear_mean": 0.88,
+          "linear_ci95": [
+            0.834,
+            0.926
+          ],
+          "rbf_mean": 0.745,
+          "rbf_ci95": [
+            0.5207,
+            0.9693
+          ]
+        },
+        "stage3_dendritic_voltage": {
+          "dim": 40,
+          "linear_mean": 0.825,
+          "linear_ci95": [
+            0.7459,
+            0.9041
+          ],
+          "rbf_mean": 0.715,
+          "rbf_ci95": [
+            0.5936,
+            0.8364
+          ]
+        },
+        "stage4_somatic_voltage": {
+          "dim": 10,
+          "linear_mean": 0.695,
+          "linear_ci95": [
+            0.576,
+            0.814
+          ],
+          "rbf_mean": 0.67,
+          "rbf_ci95": [
+            0.5685,
+            0.7715
+          ]
+        },
+        "stage5_ais_voltage": {
+          "dim": 10,
+          "linear_mean": 0.64,
+          "linear_ci95": [
+            0.4886,
+            0.7914
+          ],
+          "rbf_mean": 0.63,
+          "rbf_ci95": [
+            0.579,
+            0.681
+          ]
+        },
+        "stage6_output_spike_count": {
+          "dim": 2,
+          "linear_mean": 0.585,
+          "linear_ci95": [
+            0.568,
+            0.602
+          ],
+          "rbf_mean": 0.57,
+          "rbf_ci95": [
+            0.4758,
+            0.6642
+          ]
+        },
+        "stage7_output_spike_timing": {
+          "dim": 13,
+          "linear_mean": 0.61,
+          "linear_ci95": [
+            0.5581,
+            0.6619
+          ],
+          "rbf_mean": 0.545,
+          "rbf_ci95": [
+            0.4647,
+            0.6253
+          ]
+        },
+        "stage8a_readout_features": {
+          "dim": 24,
+          "linear_mean": 0.82,
+          "linear_ci95": [
+            0.7051,
+            0.9349
+          ],
+          "rbf_mean": 0.7,
+          "rbf_ci95": [
+            0.5217,
+            0.8783
+          ]
+        },
+        "stage8b_readout_logits": {
+          "dim": 2,
+          "linear_mean": 0.605,
+          "linear_ci95": [
+            0.4131,
+            0.7969
+          ],
+          "rbf_mean": 0.6,
+          "rbf_ci95": [
+            0.4328,
+            0.7672
+          ]
+        }
+      },
+      "per_seed": {
+        "2841": {
+          "network_test_acc": 0.425,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 23,
+            "err_both_silent": 8,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 6,
+            "err_wrong_spike_winner": 9
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.975,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.9,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.5,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.85,
+              "rbf_test_acc": 0.6,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.7,
+              "rbf_test_acc": 0.625,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.7,
+              "linear_train_acc": 0.7166666666666667,
+              "rbf_test_acc": 0.6,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.5666666666666667,
+              "rbf_test_acc": 0.65,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.55,
+              "rbf_test_acc": 0.575,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.7,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.525,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.425,
+              "linear_train_acc": 0.6,
+              "rbf_test_acc": 0.475,
+              "dim": 2
+            }
+          }
+        },
+        "2842": {
+          "network_test_acc": 0.625,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 15,
+            "err_both_silent": 5,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 2,
+            "err_wrong_spike_winner": 8
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.95,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.925,
+              "linear_train_acc": 0.95,
+              "rbf_test_acc": 0.8,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.8,
+              "linear_train_acc": 0.9333333333333333,
+              "rbf_test_acc": 0.675,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.7,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.85,
+              "rbf_test_acc": 0.65,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.7333333333333333,
+              "rbf_test_acc": 0.6,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.7333333333333333,
+              "rbf_test_acc": 0.625,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.675,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.7,
+              "rbf_test_acc": 0.575,
+              "dim": 2
+            }
+          }
+        },
+        "2843": {
+          "network_test_acc": 0.525,
+          "context_id_acc": 0.975,
+          "error_breakdown": {
+            "n_err": 19,
+            "err_both_silent": 14,
+            "err_tie_spikes": 1,
+            "err_right_spike_winner": 3,
+            "err_wrong_spike_winner": 1
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 1.0,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.975,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.85,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.775,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.8666666666666667,
+              "rbf_test_acc": 0.75,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.725,
+              "linear_train_acc": 0.8333333333333334,
+              "rbf_test_acc": 0.675,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.5,
+              "rbf_test_acc": 0.45,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.625,
+              "linear_train_acc": 0.65,
+              "rbf_test_acc": 0.45,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 0.9333333333333333,
+              "rbf_test_acc": 0.775,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.825,
+              "dim": 2
+            }
+          }
+        },
+        "2844": {
+          "network_test_acc": 0.475,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 21,
+            "err_both_silent": 17,
+            "err_tie_spikes": 2,
+            "err_right_spike_winner": 0,
+            "err_wrong_spike_winner": 2
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.825,
+              "linear_train_acc": 0.9666666666666667,
+              "rbf_test_acc": 0.625,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.675,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.75,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.725,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.675,
+              "linear_train_acc": 0.8,
+              "rbf_test_acc": 0.65,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.5833333333333334,
+              "rbf_test_acc": 0.55,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.6333333333333333,
+              "rbf_test_acc": 0.55,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.775,
+              "linear_train_acc": 0.8833333333333333,
+              "rbf_test_acc": 0.625,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.55,
+              "linear_train_acc": 0.6166666666666667,
+              "rbf_test_acc": 0.525,
+              "dim": 2
+            }
+          }
+        },
+        "2845": {
+          "network_test_acc": 0.6,
+          "context_id_acc": 1.0,
+          "error_breakdown": {
+            "n_err": 16,
+            "err_both_silent": 7,
+            "err_tie_spikes": 0,
+            "err_right_spike_winner": 9,
+            "err_wrong_spike_winner": 0
+          },
+          "stages": {
+            "stage1_input_events": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9833333333333333,
+              "rbf_test_acc": 0.925,
+              "dim": 16
+            },
+            "stage2_synapse_conductance": {
+              "linear_test_acc": 0.875,
+              "linear_train_acc": 1.0,
+              "rbf_test_acc": 0.95,
+              "dim": 70
+            },
+            "stage3_dendritic_voltage": {
+              "linear_test_acc": 0.85,
+              "linear_train_acc": 0.9,
+              "rbf_test_acc": 0.85,
+              "dim": 40
+            },
+            "stage4_somatic_voltage": {
+              "linear_test_acc": 0.525,
+              "linear_train_acc": 0.6333333333333333,
+              "rbf_test_acc": 0.55,
+              "dim": 10
+            },
+            "stage5_ais_voltage": {
+              "linear_test_acc": 0.425,
+              "linear_train_acc": 0.6166666666666667,
+              "rbf_test_acc": 0.575,
+              "dim": 10
+            },
+            "stage6_output_spike_count": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.6,
+              "rbf_test_acc": 0.6,
+              "dim": 2
+            },
+            "stage7_output_spike_timing": {
+              "linear_test_acc": 0.575,
+              "linear_train_acc": 0.6166666666666667,
+              "rbf_test_acc": 0.525,
+              "dim": 13
+            },
+            "stage8a_readout_features": {
+              "linear_test_acc": 0.95,
+              "linear_train_acc": 0.9166666666666666,
+              "rbf_test_acc": 0.9,
+              "dim": 24
+            },
+            "stage8b_readout_logits": {
+              "linear_test_acc": 0.6,
+              "linear_train_acc": 0.65,
+              "rbf_test_acc": 0.6,
+              "dim": 2
+            }
+          }
+        }
+      },
+      "elapsed_s": 131.46
+    }
+  }
+}

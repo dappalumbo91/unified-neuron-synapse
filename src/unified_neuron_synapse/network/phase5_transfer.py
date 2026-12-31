@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import time
+import dataclasses
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple
 
@@ -361,6 +362,7 @@ class Phase5Config:
     nmda_tau_rise_ms: float = 2.0
     nmda_tau_decay_ms: float = 60.0
     fan_in_per_channel: int = 1
+    synapse_overrides: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -439,12 +441,18 @@ class Phase5TransferNetwork:
         fan_in = int(config.fan_in_per_channel)
         if fan_in < 1:
             raise ValueError(f"fan_in_per_channel must be >= 1, got {fan_in}")
-        if config.synapse_profile == "default" and not config.nmda_enabled and fan_in == 1:
+        if config.synapse_profile == "default" and not config.nmda_enabled and fan_in == 1 and not config.synapse_overrides:
             g_bar = 55.0 / self.K if config.routing_mode == "learned" else 55.0
             syn_delay_ms = 1.0
             adapt_cfg = AdaptationMechanismConfig(g_bar_nS=g_bar)
         else:
             prof = get_synapse_profile(config.synapse_profile)
+            if config.synapse_overrides:
+                allowed = {f.name for f in dataclasses.fields(prof) if f.name not in ("name", "provenance")}
+                unknown = set(config.synapse_overrides.keys()) - allowed
+                if unknown:
+                    raise ValueError(f"Unknown synapse_overrides keys: {sorted(unknown)}")
+                prof = dataclasses.replace(prof, **config.synapse_overrides)
             # Note: integrated_core._add_connection already applies g_scale = 1/K for all_dendrites
             # ("learned" routing), so do NOT divide by K a second time in the opt-in branch.
             g_bar_ampa = prof.g_bar_ampa_nS * fan_in
