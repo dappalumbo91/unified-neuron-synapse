@@ -25,7 +25,7 @@ def test_default_config_unchanged_and_overrides_validated():
     assert cfg.synapse_profile == "default"
     assert cfg.fan_in_per_channel == 1
 
-    bad_cfg = Phase5Config(name="bad_ov", synapse_overrides={"not_a_field": 1.0})
+    bad_cfg = Phase5Config(name="bad_ov", precision_mode="cpu_float64", synapse_overrides={"not_a_field": 1.0})
     with pytest.raises(ValueError, match="Unknown synapse_overrides"):
         Phase5TransferNetwork(bad_cfg, model_init_seed=1)
 

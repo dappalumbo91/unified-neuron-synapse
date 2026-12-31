@@ -486,6 +486,7 @@ Gate review uses the WP5 10-seed development replication (2851–2860). This is 
 | New 5C.8 tests (tests/test_phase5c8_causal_attribution.py) | 4 passed, 0 failed |
 | Full pytest suite | 169 passed, 0 failed, 0 skipped, 0 errors (exit code 0; 1088.3 s wall time; counted from the progress output) |
 | Hygiene check (scripts/check_hygiene.py) | 0 violations after moving the WP4 Octave paths to environment variables |
+| Initial CI run on fa1cf38 (52931341119) | Failed: 1 failed, 164 passed, 4 skipped. test_default_config_unchanged_and_overrides_validated built its invalid-override config with the default CUDA precision, and CI is CPU-only. Fixed by setting precision_mode="cpu_float64" on that test config only; all 4 new 5C.8 tests rerun and passed locally. No engine code changed. |
 | CI | Checked after push and recorded in the commit history / CI run |
 
 ---

@@ -1,7 +1,7 @@
 {
   "phase": "5C.8",
   "title": "Causal Mechanism Attribution and Temporal Information Bottleneck Analysis (Development Only)",
-  "generated_at_utc": "2026-12-31T08:27:11Z",
+  "generated_at_utc": "2026-12-31T08:38:54Z",
   "confirmation_seeds_locked": "901-910 untouched",
   "default_path_unchanged_vs": "ce6540b",
   "artifact_count": 14,
@@ -35,8 +35,8 @@
       "bytes": 9430
     },
     "tests/test_phase5c8_causal_attribution.py": {
-      "sha256": "f04dc27bcfaaabaab2a0f8a036c524a73b2b827b4ab2be5bf6036f4a8421ef3c",
-      "bytes": 3966
+      "sha256": "609585727b205d1aaa356e385e6cdb7780f995ad0f8c6cd3af8d5ea9492ac78b",
+      "bytes": 3996
     },
     "docs/validation/V0_8_0_PHASE5C8_WP1_FACTORIAL.json": {
       "sha256": "36df7ce4ac9a3b16520daad80ba0fcec78de2ff0961b991cd76f788ecffc46ce",
@@ -59,8 +59,8 @@
       "bytes": 136975
     },
     "docs/validation/V0_8_0_PHASE5C8_CAUSAL_ATTRIBUTION_REPORT.md": {
-      "sha256": "d42748d0ed3475558d1c5100b7c3916d54fcc701858df19f30728c5541553a8a",
-      "bytes": 63050
+      "sha256": "49619d740da527c71d5874c63efec38403746fda65e652f6673049a9332c253d",
+      "bytes": 63421
     }
   }
 }
