@@ -22,6 +22,33 @@ from ..config import NeuronConfig, SolverConfig
 from ..precision import coerce_precision_policy
 
 
+
+def _minimal_na_nav_kinetics(
+    v_mV: torch.Tensor,
+    v_half_m: float = -38.0,
+    k_m: float = 6.0,
+    v_half_h: float = -60.0,
+    k_h: float = 6.5,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Voltage-gated Na+ (m, h) steady-states and time constants (Phase 5C.6 minimal_na_ais)."""
+    m_inf = torch.sigmoid(torch.clamp((v_mV - v_half_m) / k_m, -50.0, 50.0))
+    tau_m = 0.06 + 0.14 / torch.cosh(torch.clamp((v_mV - v_half_m) / (2.0 * k_m), -30.0, 30.0))
+    h_inf = torch.sigmoid(torch.clamp(-(v_mV - v_half_h) / k_h, -50.0, 50.0))
+    tau_h = 0.35 + 4.5 / torch.cosh(torch.clamp((v_mV - v_half_h) / (2.0 * k_h), -30.0, 30.0))
+    return m_inf, tau_m, h_inf, tau_h
+
+
+def _minimal_na_kv_kinetics(
+    v_mV: torch.Tensor,
+    v_half_n: float = -32.0,
+    k_n: float = 9.0,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Voltage-gated K+ (n) steady-state and time constant (Phase 5C.6 minimal_na_ais)."""
+    n_inf = torch.sigmoid(torch.clamp((v_mV - v_half_n) / k_n, -50.0, 50.0))
+    tau_n = 0.30 + 2.2 / torch.cosh(torch.clamp((v_mV - v_half_n) / (2.0 * k_n), -30.0, 30.0))
+    return n_inf, tau_n
+
+
 @dataclass
 class NeuronStepOutput:
     v_mV: torch.Tensor              # [B, N_comp]
@@ -106,6 +133,14 @@ class UnifiedNeuronV1:
         self.dcaap_h = torch.ones((self.batch_size, k_d), dtype=self.dtype, device=self.device)
         self.dcaap_r = torch.zeros((self.batch_size, k_d), dtype=self.dtype, device=self.device)
         self.dcaap_ref = torch.zeros((self.batch_size, k_d), dtype=self.dtype, device=self.device)
+        if self.cfg.spike_mode == "minimal_na":
+            v0_t = torch.full((self.batch_size,), v0, dtype=self.dtype, device=self.device)
+            m0, _, h0, _ = _minimal_na_nav_kinetics(v0_t)
+            n0, _ = _minimal_na_kv_kinetics(v0_t)
+            self.m_na = m0
+            self.h_na = h0
+            self.n_k = n0
+            self.in_spike = torch.zeros((self.batch_size,), dtype=torch.bool, device=self.device)
         self.t_ms: float = 0.0
 
     def axial_currents_pA(self, v_mV: Optional[torch.Tensor] = None) -> torch.Tensor:
@@ -371,6 +406,10 @@ class UnifiedNeuronV1:
             decay_ap = math.exp(-dt / self.cfg.soma_ap_pulse_tau_ms)
             self.soma_ap_g = self.soma_ap_g * decay_ap
 
+        # Opt-in Phase 5C.7 minimal_na AIS path (untouched when spike_mode != "minimal_na")
+        if adex_enabled and self.cfg.spike_mode == "minimal_na":
+            return self._step_minimal_na(dt, i_ext, g_ampa, g_nmda, g_gaba, i_active)
+
         # Determine whether AIS needs AdEx substepping
         is_adex = bool(adex_enabled and self.cfg.spike_mode == "adex")
         is_lif = bool(adex_enabled and self.cfg.spike_mode == "lif")
@@ -491,6 +530,98 @@ class UnifiedNeuronV1:
                             self.soma_ap_g + self.cfg.soma_ap_pulse_g_nS,
                             self.soma_ap_g,
                         )
+
+            self.v = v_next
+
+        self.t_ms += dt
+        return NeuronStepOutput(
+            v_mV=self.v.clone(),
+            w_ais_pA=self.w_a.clone(),
+            spikes=spiked,
+            spike_times_ms=spike_times,
+            t_ms=self.t_ms,
+        )
+
+    def _step_minimal_na(
+        self,
+        dt: float,
+        i_ext: torch.Tensor,
+        g_ampa: torch.Tensor,
+        g_nmda: torch.Tensor,
+        g_gaba: torch.Tensor,
+        i_active: torch.Tensor,
+    ) -> NeuronStepOutput:
+        """Opt-in Phase 5C.7 minimal_na AIS solver (exact 5C.6 minimal_na_ais equations in PyTorch)."""
+        B = self.batch_size
+        N = self.n_comp
+        idx_a = self.spike_idx
+        n_sub = int(self.cfg.minimal_na_substeps)
+        sub_dt = dt / n_sub
+        C_inv_dt = self.C / sub_dt
+        exp_w = math.exp(-sub_dt / self.cfg.tau_w_ais_ms)
+
+        g_syn_tot_base = g_ampa + g_nmda + g_gaba
+        g_syn_e_base = (
+            g_ampa * self.cfg.e_ampa_mV
+            + g_nmda * self.cfg.e_nmda_mV
+            + g_gaba * self.cfg.e_gaba_a_mV
+        )
+        rhs_const = (self.g_L * self.E_L).unsqueeze(0) + g_syn_e_base + i_ext - i_active
+        diag_base = C_inv_dt.unsqueeze(0) + self.g_L.unsqueeze(0) + g_syn_tot_base
+
+        spiked = torch.zeros((B,), dtype=torch.bool, device=self.device)
+        spike_times = torch.full((B,), float("nan"), dtype=self.dtype, device=self.device)
+        no_clamp = torch.zeros((B,), dtype=torch.bool, device=self.device)
+
+        g_na_max = 900.0
+        e_na = 55.0
+        g_k_max = 280.0
+        e_k = -85.0
+
+        for sub in range(n_sub):
+            t_sub_start = self.t_ms + sub * sub_dt
+            v_a = self.v[:, idx_a]
+
+            g_na = g_na_max * (self.m_na ** 3) * self.h_na
+            g_k = g_k_max * (self.n_k ** 4)
+
+            diag_vals = diag_base.clone()
+            diag_vals[:, idx_a] = diag_vals[:, idx_a] + g_na + g_k
+            rhs = C_inv_dt.unsqueeze(0) * self.v + rhs_const
+            rhs[:, idx_a] = rhs[:, idx_a] + g_na * e_na + g_k * e_k - self.w_a
+
+            v_prev_a = v_a
+            v_next = self._solve_star_schur(diag_vals, rhs, no_clamp, 0.0)
+            v_a_new = v_next[:, idx_a]
+
+            # Update Na/K gates via exact exponential Euler at midpoint voltage
+            v_mid = 0.5 * (v_prev_a + v_a_new)
+            m_inf, tau_m, h_inf, tau_h = _minimal_na_nav_kinetics(v_mid)
+            n_inf, tau_n = _minimal_na_kv_kinetics(v_mid)
+            self.m_na = m_inf + (self.m_na - m_inf) * torch.exp(-sub_dt / tau_m)
+            self.h_na = h_inf + (self.h_na - h_inf) * torch.exp(-sub_dt / tau_h)
+            self.n_k = n_inf + (self.n_k - n_inf) * torch.exp(-sub_dt / tau_n)
+
+            # Update adaptation w_a
+            w_inf = self.cfg.a_ais_nS * (v_mid - self.cfg.e_leak_mV)
+            self.w_a = self.w_a * exp_w + w_inf * (1.0 - exp_w)
+
+            # Hysteresis spike detection at AIS (no hard voltage reset)
+            crossed = (~self.in_spike) & (v_a_new >= -10.0)
+            if torch.any(crossed):
+                dv = v_a_new - v_prev_a
+                safe_dv = torch.where(torch.abs(dv) > 1e-12, dv, torch.ones_like(dv))
+                frac = torch.clamp((-10.0 - v_prev_a) / safe_dv, 0.0, 1.0)
+                t_exact = t_sub_start + frac * sub_dt
+                first_spike = crossed & (~spiked)
+                spike_times = torch.where(first_spike, t_exact, spike_times)
+                spiked = spiked | crossed
+                self.w_a = torch.where(crossed, self.w_a + self.cfg.b_ais_pA, self.w_a)
+                self.in_spike = self.in_spike | crossed
+
+            rearmed = self.in_spike & (v_a_new <= -35.0)
+            if torch.any(rearmed):
+                self.in_spike = self.in_spike & (~rearmed)
 
             self.v = v_next
 

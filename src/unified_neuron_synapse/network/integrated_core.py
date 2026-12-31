@@ -97,6 +97,7 @@ class UnitMechanismConfig:
     dcaap_use_refractory: bool = False
     dcaap_tau_ref_ms: float = 20.0
     dcaap_ref_gain: float = 0.8
+    minimal_na_substeps: int = 10
 
     def __post_init__(self) -> None:
         if self.compartmental and self.num_dendrites not in (1, 2, 4):
@@ -125,6 +126,7 @@ class UnitMechanismConfig:
             dcaap_tau_ref_ms=self.dcaap_tau_ref_ms,
             dcaap_ref_gain=self.dcaap_ref_gain,
             spike_mode=self.spike_mode,
+            minimal_na_substeps=self.minimal_na_substeps,
             c_dend_pF=self.c_dend_pF,
             c_soma_pF=self.c_soma_pF,
             c_ais_pF=self.c_ais_pF,
@@ -159,6 +161,9 @@ class AdaptationMechanismConfig:
     facilitation_enabled: bool = True
     tau_decay_ms: float = 6.0
     tau_rise_ms: float = 0.0
+    g_bar_nmda_nS: float = 0.0
+    tau_rise_nmda_ms: float = 2.0
+    tau_decay_nmda_ms: float = 60.0
 
     def __post_init__(self) -> None:
         if self.g_bar_nS < 0.0:
@@ -181,6 +186,9 @@ class AdaptationMechanismConfig:
                 tau_decay_ms=self.tau_decay_ms,
                 tau_rise_ms=self.tau_rise_ms,
                 w_init=w_init,
+                g_bar_nmda_nS=self.g_bar_nmda_nS,
+                tau_rise_nmda_ms=self.tau_rise_nmda_ms,
+                tau_decay_nmda_ms=self.tau_decay_nmda_ms,
             )
         return SynapseConfig(
             receptor=self.receptor,
@@ -193,6 +201,9 @@ class AdaptationMechanismConfig:
             tau_decay_ms=self.tau_decay_ms,
             tau_rise_ms=self.tau_rise_ms,
             w_init=w_init,
+            g_bar_nmda_nS=self.g_bar_nmda_nS,
+            tau_rise_nmda_ms=self.tau_rise_nmda_ms,
+            tau_decay_nmda_ms=self.tau_decay_nmda_ms,
         )
 
 
@@ -1275,6 +1286,9 @@ class IntegratedLearningNetwork:
                     tau_decay_ms=syn_cfg.tau_decay_ms,
                     tau_rise_ms=syn_cfg.tau_rise_ms,
                     w_init=syn_cfg.w_init,
+                    g_bar_nmda_nS=syn_cfg.g_bar_nmda_nS * g_scale,
+                    tau_rise_nmda_ms=syn_cfg.tau_rise_nmda_ms,
+                    tau_decay_nmda_ms=syn_cfg.tau_decay_nmda_ms,
                 )
             edges.append(
                 DirectedEdge(

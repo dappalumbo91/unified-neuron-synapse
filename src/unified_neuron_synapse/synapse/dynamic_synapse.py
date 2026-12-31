@@ -67,6 +67,16 @@ class DynamicSynapseV1:
         else:
             self._biexp_norm = 1.0
 
+        # Opt-in Phase 5C.7 co-localized NMDA bi-exponential normalization
+        self._has_nmda = self.cfg.g_bar_nmda_nS > 0.0
+        if self._has_nmda and self.cfg.tau_rise_nmda_ms > 0.0:
+            tr_n = self.cfg.tau_rise_nmda_ms
+            td_n = self.cfg.tau_decay_nmda_ms
+            t_pk_n = (tr_n * td_n / (td_n - tr_n)) * math.log(td_n / tr_n)
+            self._biexp_norm_nmda = 1.0 / (math.exp(-t_pk_n / td_n) - math.exp(-t_pk_n / tr_n))
+        else:
+            self._biexp_norm_nmda = 1.0
+
         self.reset_state()
 
     def reset_state(self) -> None:
@@ -82,6 +92,9 @@ class DynamicSynapseV1:
         self.s_rise = torch.zeros((E,), dtype=bd, device=self.device)
         self.sw_decay = torch.zeros((E,), dtype=bd, device=self.device)
         self.sw_rise = torch.zeros((E,), dtype=bd, device=self.device)
+        if self._has_nmda:
+            self.sw_nmda_decay = torch.zeros((E,), dtype=bd, device=self.device)
+            self.sw_nmda_rise = torch.zeros((E,), dtype=bd, device=self.device)
 
         self._queue: List[DelayedReleaseEvent] = []
         self.last_arrived_events: List[DelayedReleaseEvent] = []
@@ -157,6 +170,19 @@ class DynamicSynapseV1:
             g = g.to(self.dtype)
         return g
 
+    @property
+    def conductance_nmda_nS(self) -> torch.Tensor:
+        if not self._has_nmda:
+            return torch.zeros((self.num_synapses,), dtype=self.dtype, device=self.device)
+        if self.cfg.tau_rise_nmda_ms > 0.0:
+            sw = self._biexp_norm_nmda * (self.sw_nmda_decay - self.sw_nmda_rise)
+        else:
+            sw = self.sw_nmda_decay
+        g = self.cfg.g_bar_nmda_nS * sw
+        if g.dtype != self.dtype:
+            g = g.to(self.dtype)
+        return g
+
     def step(
         self,
         dt_ms: Optional[float] = None,
@@ -196,6 +222,12 @@ class DynamicSynapseV1:
             exp_r = math.exp(-dt / self.cfg.tau_rise_ms)
             self.s_rise = self.s_rise * exp_r
             self.sw_rise = self.sw_rise * exp_r
+        if self._has_nmda:
+            exp_dn = math.exp(-dt / self.cfg.tau_decay_nmda_ms)
+            self.sw_nmda_decay = self.sw_nmda_decay * exp_dn
+            if self.cfg.tau_rise_nmda_ms > 0.0:
+                exp_rn = math.exp(-dt / self.cfg.tau_rise_nmda_ms)
+                self.sw_nmda_rise = self.sw_nmda_rise * exp_rn
 
         # 3. Deterministic arrival of delayed release events in (t_ms, t_next]
         if self._queue:
@@ -215,6 +247,12 @@ class DynamicSynapseV1:
                         fr = math.exp(-rem / self.cfg.tau_rise_ms)
                         self.s_rise[ev.edge_idx] = self.s_rise[ev.edge_idx] + ev.q_release * fr
                         self.sw_rise[ev.edge_idx] = self.sw_rise[ev.edge_idx] + ev.q_release * ev.w_captured * fr
+                    if self._has_nmda:
+                        fd_n = math.exp(-rem / self.cfg.tau_decay_nmda_ms)
+                        self.sw_nmda_decay[ev.edge_idx] = self.sw_nmda_decay[ev.edge_idx] + ev.q_release * ev.w_captured * fd_n
+                        if self.cfg.tau_rise_nmda_ms > 0.0:
+                            fr_n = math.exp(-rem / self.cfg.tau_rise_nmda_ms)
+                            self.sw_nmda_rise[ev.edge_idx] = self.sw_nmda_rise[ev.edge_idx] + ev.q_release * ev.w_captured * fr_n
 
         self.t_ms = t_next
         return self.conductance_nS.clone()

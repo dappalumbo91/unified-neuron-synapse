@@ -120,6 +120,11 @@ class MicrocircuitNetworkV1:
             rec = edge.synapse_config.receptor
             if rec == "AMPA":
                 g_ampa[edge.post_id][0, c_idx] = g_ampa[edge.post_id][0, c_idx] + g_edge
+                if edge.synapse_config.g_bar_nmda_nS > 0.0:
+                    g_nmda_edge = self.synapses[ei].conductance_nmda_nS[0]
+                    if edge.is_sst_output:
+                        g_nmda_edge = g_nmda_edge * ach_gain
+                    g_nmda[edge.post_id][0, c_idx] = g_nmda[edge.post_id][0, c_idx] + g_nmda_edge
             elif rec == "NMDA":
                 g_nmda[edge.post_id][0, c_idx] = g_nmda[edge.post_id][0, c_idx] + g_edge
             elif rec == "GABA_A":

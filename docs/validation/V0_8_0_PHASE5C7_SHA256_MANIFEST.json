@@ -1,0 +1,62 @@
+{
+  "phase": "5C.7",
+  "title": "Opt-in Minimal Sodium-Channel AIS Prototype with NMDA, Cell-Type Synapse Profiles, and Higher Fan-In (Development Only)",
+  "generated_at_utc": "2026-12-31T02:22:37Z",
+  "confirmation_seeds_locked": "901-910 untouched",
+  "default_path_unchanged_vs": "6b7592b",
+  "artifact_count": 13,
+  "artifacts": {
+    "src/unified_neuron_synapse/config.py": {
+      "sha256": "06544c1a9a14958d0895a0c608243f2ab25c3a3d55da37577d9a8efb465e2711",
+      "bytes": 8035
+    },
+    "src/unified_neuron_synapse/network/integrated_core.py": {
+      "sha256": "192aa7255e632123f1c9ed764cb596e593e7619f218ce3568b0bfc78806cb548",
+      "bytes": 65842
+    },
+    "src/unified_neuron_synapse/network/microcircuit.py": {
+      "sha256": "42841e0dafe847015d356536eec426bddb2225af1653b77dd80c7a11df758213",
+      "bytes": 9990
+    },
+    "src/unified_neuron_synapse/network/phase5_transfer.py": {
+      "sha256": "9a7d96c0cb0690173d6014c2f3a89df6e42bee02f95e48dc128625b54982fcef",
+      "bytes": 94755
+    },
+    "src/unified_neuron_synapse/network/phase5_transfer_batched.py": {
+      "sha256": "23ccc53fc32c14d8934bd84739c9cf0200b90f8c4a811ba38ba6e8385ca57793",
+      "bytes": 114706
+    },
+    "src/unified_neuron_synapse/neuron/unified_neuron.py": {
+      "sha256": "9ed1df0f113ce65358d149611dbbfd939c50a3910937d8f95c9d11d89a97c7aa",
+      "bytes": 30642
+    },
+    "src/unified_neuron_synapse/synapse/__init__.py": {
+      "sha256": "fcd6d808e743bbb314ef5a0e28131902cfa773f9ea03f956eaa973f73e627433",
+      "bytes": 198
+    },
+    "src/unified_neuron_synapse/synapse/dynamic_synapse.py": {
+      "sha256": "9ad184cf3f4ce15cd9c77cbc82025aa9fe7e4f32d96f304ca4d1fccdec3d0ede",
+      "bytes": 11858
+    },
+    "src/unified_neuron_synapse/synapse/profiles.py": {
+      "sha256": "8d68b9c755c42424d07df6af4aee80c9ff91daee0ac8a4c0dcdd68cba9d919ca",
+      "bytes": 2774
+    },
+    "scripts/run_v080_phase5c7_optin_ais_prototype.py": {
+      "sha256": "0da6f39aa838e5b3601217fb06f2ddf0fe0d41dbf1a6e968c62e2d1e04f496e4",
+      "bytes": 12709
+    },
+    "tests/test_phase5c7_optin_ais_prototype.py": {
+      "sha256": "2d93a11f6d3605d336a2593b33c658b46f67b03730bf86c71cf728d490cdae1b",
+      "bytes": 7133
+    },
+    "docs/validation/V0_8_0_PHASE5C7_OPTIN_AIS_RESULTS.json": {
+      "sha256": "3f71f1eb77802d94639ceaa1310d763da62201c644c2bbac9aa1023af7f2affc",
+      "bytes": 169286
+    },
+    "docs/validation/V0_8_0_PHASE5C7_OPTIN_AIS_REPORT.md": {
+      "sha256": "8706f7992fa7ce17c1243f2c2a0470cdc418dc855f383a6f6e37a00a028ef096",
+      "bytes": 22378
+    }
+  }
+}

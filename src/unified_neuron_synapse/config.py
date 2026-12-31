@@ -19,7 +19,7 @@ CANONICAL_UNITS = {
 
 DendriticMode = Literal["linear", "gidon_dcaap", "gooch_na"]
 ReceptorType = Literal["AMPA", "NMDA", "GABA_A"]
-SpikeMode = Literal["adex", "lif"]
+SpikeMode = Literal["adex", "lif", "minimal_na"]
 
 # v0.8.0 Phase 1: explicit precision policy (defined in .precision; re-exported here).
 from .precision import (  # noqa: E402
@@ -109,6 +109,8 @@ class NeuronConfig:
     e_nmda_mV: float = 0.0
     e_gaba_a_mV: float = -75.0
     mg_mM: float = 1.0
+    # Opt-in Phase 5C.7 minimal_na AIS substep count (unused unless spike_mode == "minimal_na")
+    minimal_na_substeps: int = 10
 
     def __post_init__(self) -> None:
         if not self.point_neuron and self.num_dendrites not in (1, 2, 4):
@@ -122,6 +124,8 @@ class NeuronConfig:
             raise ValueError("Axial conductances must be >= 0")
         if self.t_ref_ms < 0.0 or self.mg_mM < 0.0:
             raise ValueError("t_ref_ms and mg_mM must be >= 0")
+        if self.minimal_na_substeps < 1:
+            raise ValueError("minimal_na_substeps must be >= 1")
 
     @property
     def num_compartments(self) -> int:
@@ -146,6 +150,10 @@ class SynapseConfig:
     tau_decay_ms: float = 5.0
     tau_rise_ms: float = 0.0
     w_init: float = 1.0
+    # Opt-in Phase 5C.7 co-localized NMDA conductance (0.0 = disabled, exact legacy default)
+    g_bar_nmda_nS: float = 0.0
+    tau_rise_nmda_ms: float = 2.0
+    tau_decay_nmda_ms: float = 60.0
 
     def __post_init__(self) -> None:
         if self.g_bar_nS < 0.0 or self.w_init < 0.0:
@@ -158,6 +166,12 @@ class SynapseConfig:
             raise ValueError("tau_rise_ms must be 0 or strictly < tau_decay_ms")
         if self.delay_ms <= 0.0:
             raise ValueError("delay_ms must be > 0")
+        if self.g_bar_nmda_nS < 0.0:
+            raise ValueError("g_bar_nmda_nS must be >= 0")
+        if self.tau_decay_nmda_ms <= 0.0:
+            raise ValueError("tau_decay_nmda_ms must be > 0")
+        if self.tau_rise_nmda_ms < 0.0 or (self.tau_rise_nmda_ms > 0.0 and self.tau_rise_nmda_ms >= self.tau_decay_nmda_ms):
+            raise ValueError("tau_rise_nmda_ms must be 0 or strictly < tau_decay_nmda_ms")
 
 
 @dataclass(frozen=True)

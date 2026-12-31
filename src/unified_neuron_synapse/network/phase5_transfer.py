@@ -15,6 +15,9 @@ from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
+
+from unified_neuron_synapse.config import SpikeMode
+from unified_neuron_synapse.synapse.profiles import get_synapse_profile
 import torch.nn as nn
 
 from unified_neuron_synapse.network.integrated_core import (
@@ -349,6 +352,15 @@ class Phase5Config:
     weight_tag_quantile_floor: float = 0.0
     weight_ctx_full_plasticity: bool = False
     weight_cons_delay_trials: int = 0
+    # Opt-in Phase 5C.7 AIS / NMDA / synapse-profile / fan-in prototype flags (default off = 6b7592b parity)
+    ais_mode: SpikeMode = "adex"
+    minimal_na_substeps: int = 10
+    synapse_profile: str = "default"
+    nmda_enabled: bool = False
+    nmda_g_bar_nS: Optional[float] = None
+    nmda_tau_rise_ms: float = 2.0
+    nmda_tau_decay_ms: float = 60.0
+    fan_in_per_channel: int = 1
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -397,6 +409,8 @@ class Phase5TransferNetwork:
         out_unit = UnitMechanismConfig(
             num_dendrites=self.K,
             dendritic_mode=config.dendritic_mode,
+            spike_mode=config.ais_mode,
+            minimal_na_substeps=config.minimal_na_substeps,
             dcaap_use_m_kinetics=config.dcaap_use_m_kinetics,
             dcaap_tau_m_ms=config.dcaap_tau_m_ms,
             dcaap_use_h_inactivation=config.dcaap_use_h_inactivation,
@@ -422,7 +436,42 @@ class Phase5TransferNetwork:
             if config.routing_mode == "learned"
             else ("one_per_dendrite" if config.routing_mode in ("fixed_one_per_dendrite", "randomized") else "modulo")
         )
-        g_bar = 55.0 / self.K if config.routing_mode == "learned" else 55.0
+        fan_in = int(config.fan_in_per_channel)
+        if fan_in < 1:
+            raise ValueError(f"fan_in_per_channel must be >= 1, got {fan_in}")
+        if config.synapse_profile == "default" and not config.nmda_enabled and fan_in == 1:
+            g_bar = 55.0 / self.K if config.routing_mode == "learned" else 55.0
+            syn_delay_ms = 1.0
+            adapt_cfg = AdaptationMechanismConfig(g_bar_nS=g_bar)
+        else:
+            prof = get_synapse_profile(config.synapse_profile)
+            # Note: integrated_core._add_connection already applies g_scale = 1/K for all_dendrites
+            # ("learned" routing), so do NOT divide by K a second time in the opt-in branch.
+            g_bar_ampa = prof.g_bar_ampa_nS * fan_in
+            if config.nmda_enabled:
+                base_nmda = float(config.nmda_g_bar_nS) if config.nmda_g_bar_nS is not None else (
+                    prof.g_bar_nmda_nS if prof.g_bar_nmda_nS > 0.0 else 4.35
+                )
+                g_bar_nmda = base_nmda * fan_in
+                tr_nmda = prof.tau_rise_nmda_ms if config.nmda_g_bar_nS is None else config.nmda_tau_rise_ms
+                td_nmda = prof.tau_decay_nmda_ms if config.nmda_g_bar_nS is None else config.nmda_tau_decay_ms
+            else:
+                g_bar_nmda = 0.0
+                tr_nmda = config.nmda_tau_rise_ms
+                td_nmda = config.nmda_tau_decay_ms
+            syn_delay_ms = prof.delay_ms
+            adapt_cfg = AdaptationMechanismConfig(
+                g_bar_nS=g_bar_ampa,
+                u_baseline=prof.u_baseline,
+                tau_d_ms=prof.tau_d_ms,
+                tau_f_ms=prof.tau_f_ms,
+                facilitation_enabled=prof.facilitation_enabled,
+                tau_decay_ms=prof.tau_decay_ampa_ms,
+                tau_rise_ms=prof.tau_rise_ampa_ms,
+                g_bar_nmda_nS=g_bar_nmda,
+                tau_rise_nmda_ms=tr_nmda,
+                tau_decay_nmda_ms=td_nmda,
+            )
 
         self._core_cfg = IntegratedNetworkConfig(
             num_inputs=NUM_CHANNELS,
@@ -443,13 +492,13 @@ class Phase5TransferNetwork:
                     dst_layer=0,
                     dst_column=0,
                     pattern="all_to_all",
-                    delays_ms=(1.0,),
+                    delays_ms=(syn_delay_ms,),
                     plastic=True,
                     target_compartments=tuple(f"dend_{k}" for k in range(self.K)),
                     dendrite_routing=core_dend_routing,
                 ),
             ),
-            adaptation=AdaptationMechanismConfig(g_bar_nS=g_bar),
+            adaptation=adapt_cfg,
             plasticity=PlasticityMechanismConfig(a5_enabled=True, eta_eff=config.eta_stdp),
             coordination=CoordinationMechanismConfig(op4b_enabled=False),
             readouts=(

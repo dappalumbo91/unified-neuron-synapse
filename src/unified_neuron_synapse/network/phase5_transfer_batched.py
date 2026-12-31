@@ -19,6 +19,7 @@ import numpy as np
 import torch
 
 from unified_neuron_synapse.compartments.nonlinearities import dcaap_has_kinetics, dcaap_kinetic_step, dendritic_active_current, nmda_mg_block
+from unified_neuron_synapse.neuron.unified_neuron import _minimal_na_kv_kinetics, _minimal_na_nav_kinetics
 from unified_neuron_synapse.network.phase5_transfer import (
     CHECKPOINTS,
     DT_MS,
@@ -135,6 +136,15 @@ class BatchedPhase5TransferNetwork:
             self._biexp_norm = 1.0 / (math.exp(-t_peak / td_s) - math.exp(-t_peak / tr))
         else:
             self._biexp_norm = 1.0
+
+        self._has_nmda = self.syn_cfg.g_bar_nmda_nS > 0.0
+        if self._has_nmda and self.syn_cfg.tau_rise_nmda_ms > 0.0:
+            tr_n, td_n = self.syn_cfg.tau_rise_nmda_ms, self.syn_cfg.tau_decay_nmda_ms
+            t_pk_n = (tr_n * td_n / (td_n - tr_n)) * math.log(td_n / tr_n)
+            self._biexp_norm_nmda = 1.0 / (math.exp(-t_pk_n / td_n) - math.exp(-t_pk_n / tr_n))
+        else:
+            self._biexp_norm_nmda = 1.0
+        self._is_minimal_na = self.out_cfg.spike_mode == "minimal_na"
 
         # Output neuron compartment parameter vectors [n_comp_out]
         c_list = [self.out_cfg.c_dend_pF] * self.K + [self.out_cfg.c_soma_pF, self.out_cfg.c_ais_pF]
@@ -278,6 +288,14 @@ class BatchedPhase5TransferNetwork:
         self.sw_decay = torch.zeros((B, E), dtype=td, device=dev)
         self.s_rise = torch.zeros((B, E), dtype=td, device=dev)
         self.sw_rise = torch.zeros((B, E), dtype=td, device=dev)
+        if self._has_nmda:
+            self.sw_nmda_decay = torch.zeros((B, E), dtype=td, device=dev)
+            self.sw_nmda_rise = torch.zeros((B, E), dtype=td, device=dev)
+        if self._is_minimal_na:
+            v0_t = torch.full((B, self.num_out), self.out_cfg.e_leak_mV, dtype=td, device=dev)
+            self.m_na_out, _, self.h_na_out, _ = _minimal_na_nav_kinetics(v0_t)
+            self.n_k_out, _ = _minimal_na_kv_kinetics(v0_t)
+            self.in_spike_out = torch.zeros((B, self.num_out), dtype=torch.bool, device=dev)
 
         self.q_valid = torch.zeros((B, E, Q), dtype=torch.bool, device=dev)
         self.q_t_arr = torch.zeros((B, E, Q), dtype=td, device=dev)
@@ -659,6 +677,47 @@ class BatchedPhase5TransferNetwork:
 
         return v, w_a, ref, soma_ap, spiked, spike_times
 
+    def _minimal_na_substep_loop(self, v, w_a, m_na, h_na, n_k, in_spike, g_syn_tot_base, g_syn_e_base, rhs_const, dt, n_sub, t_start):
+        M = v.shape[0]
+        sub_dt = dt / n_sub
+        C_inv_dt = self.C_out / sub_dt
+        exp_w = math.exp(-sub_dt / self.out_cfg.tau_w_ais_ms)
+        idx_a = self.ais_idx
+        diag_base = C_inv_dt.unsqueeze(0) + self.g_L_out.unsqueeze(0) + g_syn_tot_base
+        spiked = torch.zeros((M,), dtype=torch.bool, device=self.device)
+        spike_times = torch.full((M,), float("nan"), dtype=self.dtype, device=self.device)
+        no_clamp = torch.zeros((M,), dtype=torch.bool, device=self.device)
+        for sub in range(n_sub):
+            t_sub_start = t_start + sub * sub_dt
+            v_prev_a = v[:, idx_a]
+            g_na = 900.0 * (m_na ** 3) * h_na
+            g_k = 280.0 * (n_k ** 4)
+            diag_vals = diag_base.clone()
+            diag_vals[:, idx_a] = diag_vals[:, idx_a] + g_na + g_k
+            rhs = C_inv_dt.unsqueeze(0) * v + rhs_const
+            rhs[:, idx_a] = rhs[:, idx_a] + g_na * 55.0 + g_k * (-85.0) - w_a
+            v_next = self._solve_star_schur(diag_vals, rhs, no_clamp, 0.0)
+            v_a_new = v_next[:, idx_a]
+            v_mid = 0.5 * (v_prev_a + v_a_new)
+            m_inf, tau_m, h_inf, tau_h = _minimal_na_nav_kinetics(v_mid)
+            n_inf, tau_n = _minimal_na_kv_kinetics(v_mid)
+            m_na = m_inf + (m_na - m_inf) * torch.exp(-sub_dt / tau_m)
+            h_na = h_inf + (h_na - h_inf) * torch.exp(-sub_dt / tau_h)
+            n_k = n_inf + (n_k - n_inf) * torch.exp(-sub_dt / tau_n)
+            w_inf = self.out_cfg.a_ais_nS * (v_mid - self.out_cfg.e_leak_mV)
+            w_a = w_a * exp_w + w_inf * (1.0 - exp_w)
+            crossed = (~in_spike) & (v_a_new >= -10.0)
+            dv = v_a_new - v_prev_a
+            safe_dv = torch.where(torch.abs(dv) > 1e-12, dv, torch.ones_like(dv))
+            frac = torch.clamp((-10.0 - v_prev_a) / safe_dv, 0.0, 1.0)
+            t_exact = t_sub_start + frac * sub_dt
+            spike_times = torch.where(crossed & (~spiked), t_exact, spike_times)
+            spiked = spiked | crossed
+            w_a = torch.where(crossed, w_a + self.out_cfg.b_ais_pA, w_a)
+            in_spike = (in_spike | crossed) & (~(in_spike & (v_a_new <= -35.0)))
+            v = v_next
+        return v, w_a, m_na, h_na, n_k, in_spike, spiked, spike_times
+
     def _decay_stdp(
         self, p: torch.Tensor, r: torch.Tensor, e: torch.Tensor, dt_t: torch.Tensor
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -820,6 +879,14 @@ class BatchedPhase5TransferNetwork:
         exp_r_syn = math.exp(-dt / self.syn_cfg.tau_rise_ms) if has_rise else 1.0
         g_bar = self.syn_cfg.g_bar_nS
         biexp_norm = self._biexp_norm
+        has_nmda = self._has_nmda
+        has_nmda_rise = has_nmda and (self.syn_cfg.tau_rise_nmda_ms > 0.0)
+        exp_dn_syn = math.exp(-dt / self.syn_cfg.tau_decay_nmda_ms) if has_nmda else 1.0
+        exp_rn_syn = math.exp(-dt / self.syn_cfg.tau_rise_nmda_ms) if has_nmda_rise else 1.0
+        biexp_norm_nmda = self._biexp_norm_nmda
+        g_bar_nmda = self.syn_cfg.g_bar_nmda_nS
+        is_minimal_na = self._is_minimal_na
+        n_sub_mna = int(self.out_cfg.minimal_na_substeps)
 
         c_in_dt = self.in_cfg.c_soma_pF / dt
         diag_in = c_in_dt + self.in_cfg.g_leak_soma_nS
@@ -874,6 +941,10 @@ class BatchedPhase5TransferNetwork:
             if has_rise:
                 self.s_rise = self.s_rise * exp_r_syn
                 self.sw_rise = self.sw_rise * exp_r_syn
+            if has_nmda:
+                self.sw_nmda_decay = self.sw_nmda_decay * exp_dn_syn
+                if has_nmda_rise:
+                    self.sw_nmda_rise = self.sw_nmda_rise * exp_rn_syn
 
             due = self.q_valid & (self.q_t_arr <= t_next + 1e-12)  # [B, E, Q]
             rem = torch.clamp(t_next - self.q_t_arr, min=0.0)
@@ -884,6 +955,12 @@ class BatchedPhase5TransferNetwork:
                 fr = torch.exp(-rem / self.syn_cfg.tau_rise_ms)
                 self.s_rise = self.s_rise + torch.where(due, self.q_rel * fr, 0.0).sum(dim=-1)
                 self.sw_rise = self.sw_rise + torch.where(due, self.q_rel * self.q_wcap * fr, 0.0).sum(dim=-1)
+            if has_nmda:
+                fd_n = torch.exp(-rem / self.syn_cfg.tau_decay_nmda_ms)
+                self.sw_nmda_decay = self.sw_nmda_decay + torch.where(due, self.q_rel * self.q_wcap * fd_n, 0.0).sum(dim=-1)
+                if has_nmda_rise:
+                    fr_n = torch.exp(-rem / self.syn_cfg.tau_rise_nmda_ms)
+                    self.sw_nmda_rise = self.sw_nmda_rise + torch.where(due, self.q_rel * self.q_wcap * fr_n, 0.0).sum(dim=-1)
 
             has_pre_arr = due.any(dim=-1)  # [B, E]
             t_pre_arr = torch.where(due, self.q_t_arr, 0.0).sum(dim=-1)  # [B, E]
@@ -892,6 +969,9 @@ class BatchedPhase5TransferNetwork:
             sw_eff = biexp_norm * (self.sw_decay - self.sw_rise) if has_rise else self.sw_decay
             g_edge = g_bar * sw_eff  # [B, E]
             g_ampa_out = torch.matmul(g_edge, self._edge_to_out_comp).view(B * self.num_out, self.n_comp_out)
+            if has_nmda:
+                sw_n_eff = biexp_norm_nmda * (self.sw_nmda_decay - self.sw_nmda_rise) if has_nmda_rise else self.sw_nmda_decay
+                g_nmda_raw_out = torch.matmul(g_bar_nmda * sw_n_eff, self._edge_to_out_comp).view(B * self.num_out, self.n_comp_out)
 
             # --- STEP 2a: Step all 4 input LIF neurons [B, 4] ---
             is_ref_in = self.ref_in > 0.0
@@ -938,27 +1018,48 @@ class BatchedPhase5TransferNetwork:
             else:
                 rhs_const = self.g_L_E_L_out.unsqueeze(0)
 
-            g_syn_e_base = g_ampa_out * self.out_cfg.e_ampa_mV
+            if has_nmda:
+                g_nmda_eff = g_nmda_raw_out * nmda_mg_block(v_flat, self.out_cfg.mg_mM)
+                g_syn_tot_base = g_ampa_out + g_nmda_eff
+                g_syn_e_base = g_ampa_out * self.out_cfg.e_ampa_mV + g_nmda_eff * self.out_cfg.e_nmda_mV
+            else:
+                g_syn_tot_base = g_ampa_out
+                g_syn_e_base = g_ampa_out * self.out_cfg.e_ampa_mV
 
-            # Per-neuron adaptive substepping: exact parity with scalar UnifiedNeuronV1.step()
-            # with ZERO cross-member interaction and ZERO CPU-GPU synchronization.
-            near_thresh = v_flat[:, self.ais_idx] > near_thresh_v
-            v1, w1, r1, sap1, spk1, spkt1 = self._adex_substep_loop(
-                v_flat, w_a_flat, ref_flat, sap_flat, g_ampa_out, g_syn_e_base, rhs_const,
-                dt, 1, t_cur, has_soma_ap,
-            )
-            v4, w4, r4, sap4, spk4, spkt4 = self._adex_substep_loop(
-                v_flat, w_a_flat, ref_flat, sap_flat, g_ampa_out, g_syn_e_base, rhs_const,
-                dt, n_sub_adex, t_cur, has_soma_ap,
-            )
-
-            nt_2d = near_thresh.unsqueeze(-1)
-            self.v_out = torch.where(nt_2d, v4, v1).view(B, self.num_out, self.n_comp_out)
-            self.w_a_out = torch.where(near_thresh, w4, w1).view(B, self.num_out)
-            self.ref_out = torch.where(near_thresh, r4, r1).view(B, self.num_out)
-            self.soma_ap_g = torch.where(near_thresh, sap4, sap1).view(B, self.num_out)
-            spiked_out = torch.where(near_thresh, spk4, spk1).view(B, self.num_out)
-            spike_t_out = torch.where(near_thresh, spkt4, spkt1).view(B, self.num_out)
+            if is_minimal_na:
+                v_m, w_m, m_m, h_m, n_m, isp_m, spk_m, spkt_m = self._minimal_na_substep_loop(
+                    v_flat, w_a_flat,
+                    self.m_na_out.view(B * self.num_out),
+                    self.h_na_out.view(B * self.num_out),
+                    self.n_k_out.view(B * self.num_out),
+                    self.in_spike_out.view(B * self.num_out),
+                    g_syn_tot_base, g_syn_e_base, rhs_const, dt, n_sub_mna, t_cur,
+                )
+                self.v_out = v_m.view(B, self.num_out, self.n_comp_out)
+                self.w_a_out = w_m.view(B, self.num_out)
+                self.m_na_out = m_m.view(B, self.num_out)
+                self.h_na_out = h_m.view(B, self.num_out)
+                self.n_k_out = n_m.view(B, self.num_out)
+                self.in_spike_out = isp_m.view(B, self.num_out)
+                spiked_out = spk_m.view(B, self.num_out)
+                spike_t_out = spkt_m.view(B, self.num_out)
+            else:
+                near_thresh = v_flat[:, self.ais_idx] > near_thresh_v
+                v1, w1, r1, sap1, spk1, spkt1 = self._adex_substep_loop(
+                    v_flat, w_a_flat, ref_flat, sap_flat, g_syn_tot_base, g_syn_e_base, rhs_const,
+                    dt, 1, t_cur, has_soma_ap,
+                )
+                v4, w4, r4, sap4, spk4, spkt4 = self._adex_substep_loop(
+                    v_flat, w_a_flat, ref_flat, sap_flat, g_syn_tot_base, g_syn_e_base, rhs_const,
+                    dt, n_sub_adex, t_cur, has_soma_ap,
+                )
+                nt_2d = near_thresh.unsqueeze(-1)
+                self.v_out = torch.where(nt_2d, v4, v1).view(B, self.num_out, self.n_comp_out)
+                self.w_a_out = torch.where(near_thresh, w4, w1).view(B, self.num_out)
+                self.ref_out = torch.where(near_thresh, r4, r1).view(B, self.num_out)
+                self.soma_ap_g = torch.where(near_thresh, sap4, sap1).view(B, self.num_out)
+                spiked_out = torch.where(near_thresh, spk4, spk1).view(B, self.num_out)
+                spike_t_out = torch.where(near_thresh, spkt4, spkt1).view(B, self.num_out)
 
             # Update running trial statistics on device
             spk_f = spiked_out.to(td)
@@ -1365,6 +1466,14 @@ class BatchedPhase5TransferNetwork:
         sw_decay = torch.zeros((M, E), dtype=td, device=dev)
         s_rise = torch.zeros((M, E), dtype=td, device=dev)
         sw_rise = torch.zeros((M, E), dtype=td, device=dev)
+        if self._has_nmda:
+            sw_nmda_decay = torch.zeros((M, E), dtype=td, device=dev)
+            sw_nmda_rise = torch.zeros((M, E), dtype=td, device=dev)
+        if self._is_minimal_na:
+            v0_e = torch.full((M, self.num_out), self.out_cfg.e_leak_mV, dtype=td, device=dev)
+            m_na_e, _, h_na_e, _ = _minimal_na_nav_kinetics(v0_e)
+            n_k_e, _ = _minimal_na_kv_kinetics(v0_e)
+            in_spike_e = torch.zeros((M, self.num_out), dtype=torch.bool, device=dev)
         q_valid = torch.zeros((M, E, Q), dtype=torch.bool, device=dev)
         q_t_arr = torch.zeros((M, E, Q), dtype=td, device=dev)
         q_rel_buf = torch.zeros((M, E, Q), dtype=td, device=dev)
@@ -1375,6 +1484,14 @@ class BatchedPhase5TransferNetwork:
         exp_r_syn = math.exp(-dt / self.syn_cfg.tau_rise_ms) if has_rise else 1.0
         g_bar = self.syn_cfg.g_bar_nS
         biexp_norm = self._biexp_norm
+        has_nmda = self._has_nmda
+        has_nmda_rise = has_nmda and (self.syn_cfg.tau_rise_nmda_ms > 0.0)
+        exp_dn_syn = math.exp(-dt / self.syn_cfg.tau_decay_nmda_ms) if has_nmda else 1.0
+        exp_rn_syn = math.exp(-dt / self.syn_cfg.tau_rise_nmda_ms) if has_nmda_rise else 1.0
+        biexp_norm_nmda = self._biexp_norm_nmda
+        g_bar_nmda = self.syn_cfg.g_bar_nmda_nS
+        is_minimal_na = self._is_minimal_na
+        n_sub_mna = int(self.out_cfg.minimal_na_substeps)
 
         c_in_dt = self.in_cfg.c_soma_pF / dt
         diag_in = c_in_dt + self.in_cfg.g_leak_soma_nS
@@ -1418,6 +1535,10 @@ class BatchedPhase5TransferNetwork:
             if has_rise:
                 s_rise = s_rise * exp_r_syn
                 sw_rise = sw_rise * exp_r_syn
+            if has_nmda:
+                sw_nmda_decay = sw_nmda_decay * exp_dn_syn
+                if has_nmda_rise:
+                    sw_nmda_rise = sw_nmda_rise * exp_rn_syn
 
             due = q_valid & (q_t_arr <= t_next + 1e-12)
             rem = torch.clamp(t_next - q_t_arr, min=0.0)
@@ -1428,11 +1549,20 @@ class BatchedPhase5TransferNetwork:
                 fr = torch.exp(-rem / self.syn_cfg.tau_rise_ms)
                 s_rise = s_rise + torch.where(due, q_rel_buf * fr, 0.0).sum(dim=-1)
                 sw_rise = sw_rise + torch.where(due, q_rel_buf * q_wcap * fr, 0.0).sum(dim=-1)
+            if has_nmda:
+                fd_n = torch.exp(-rem / self.syn_cfg.tau_decay_nmda_ms)
+                sw_nmda_decay = sw_nmda_decay + torch.where(due, q_rel_buf * q_wcap * fd_n, 0.0).sum(dim=-1)
+                if has_nmda_rise:
+                    fr_n = torch.exp(-rem / self.syn_cfg.tau_rise_nmda_ms)
+                    sw_nmda_rise = sw_nmda_rise + torch.where(due, q_rel_buf * q_wcap * fr_n, 0.0).sum(dim=-1)
             q_valid = q_valid & (~due)
 
             sw_eff = biexp_norm * (sw_decay - sw_rise) if has_rise else sw_decay
             g_edge = g_bar * sw_eff
             g_ampa_out = torch.matmul(g_edge, self._edge_to_out_comp).view(M * self.num_out, self.n_comp_out)
+            if has_nmda:
+                sw_n_eff = biexp_norm_nmda * (sw_nmda_decay - sw_nmda_rise) if has_nmda_rise else sw_nmda_decay
+                g_nmda_raw_out = torch.matmul(g_bar_nmda * sw_n_eff, self._edge_to_out_comp).view(M * self.num_out, self.n_comp_out)
 
             is_ref_in = ref_in > 0.0
             v_prev_in = v_in
@@ -1464,23 +1594,46 @@ class BatchedPhase5TransferNetwork:
                 rhs_const = self.g_L_E_L_out.unsqueeze(0) - i_act
             else:
                 rhs_const = self.g_L_E_L_out.unsqueeze(0)
-            g_syn_e_base = g_ampa_out * self.out_cfg.e_ampa_mV
+            if has_nmda:
+                g_nmda_eff = g_nmda_raw_out * nmda_mg_block(v_flat, self.out_cfg.mg_mM)
+                g_syn_tot_base = g_ampa_out + g_nmda_eff
+                g_syn_e_base = g_ampa_out * self.out_cfg.e_ampa_mV + g_nmda_eff * self.out_cfg.e_nmda_mV
+            else:
+                g_syn_tot_base = g_ampa_out
+                g_syn_e_base = g_ampa_out * self.out_cfg.e_ampa_mV
 
-            near_thresh = v_flat[:, self.ais_idx] > near_thresh_v
-            v1, w1, r1, sap1, spk1, _ = self._adex_substep_loop(
-                v_flat, w_a_flat, ref_flat, sap_flat, g_ampa_out, g_syn_e_base, rhs_const,
-                dt, 1, t_cur, has_soma_ap,
-            )
-            v4, w4, r4, sap4, spk4, _ = self._adex_substep_loop(
-                v_flat, w_a_flat, ref_flat, sap_flat, g_ampa_out, g_syn_e_base, rhs_const,
-                dt, n_sub_adex, t_cur, has_soma_ap,
-            )
-            nt_2d = near_thresh.unsqueeze(-1)
-            v_out = torch.where(nt_2d, v4, v1).view(M, self.num_out, self.n_comp_out)
-            w_a_out = torch.where(near_thresh, w4, w1).view(M, self.num_out)
-            ref_out = torch.where(near_thresh, r4, r1).view(M, self.num_out)
-            soma_ap_g = torch.where(near_thresh, sap4, sap1).view(M, self.num_out)
-            spiked_out = torch.where(near_thresh, spk4, spk1).view(M, self.num_out)
+            if is_minimal_na:
+                v_m, w_m, m_m, h_m, n_m, isp_m, spk_m, _ = self._minimal_na_substep_loop(
+                    v_flat, w_a_flat,
+                    m_na_e.view(M * self.num_out),
+                    h_na_e.view(M * self.num_out),
+                    n_k_e.view(M * self.num_out),
+                    in_spike_e.view(M * self.num_out),
+                    g_syn_tot_base, g_syn_e_base, rhs_const, dt, n_sub_mna, t_cur,
+                )
+                v_out = v_m.view(M, self.num_out, self.n_comp_out)
+                w_a_out = w_m.view(M, self.num_out)
+                m_na_e = m_m.view(M, self.num_out)
+                h_na_e = h_m.view(M, self.num_out)
+                n_k_e = n_m.view(M, self.num_out)
+                in_spike_e = isp_m.view(M, self.num_out)
+                spiked_out = spk_m.view(M, self.num_out)
+            else:
+                near_thresh = v_flat[:, self.ais_idx] > near_thresh_v
+                v1, w1, r1, sap1, spk1, _ = self._adex_substep_loop(
+                    v_flat, w_a_flat, ref_flat, sap_flat, g_syn_tot_base, g_syn_e_base, rhs_const,
+                    dt, 1, t_cur, has_soma_ap,
+                )
+                v4, w4, r4, sap4, spk4, _ = self._adex_substep_loop(
+                    v_flat, w_a_flat, ref_flat, sap_flat, g_syn_tot_base, g_syn_e_base, rhs_const,
+                    dt, n_sub_adex, t_cur, has_soma_ap,
+                )
+                nt_2d = near_thresh.unsqueeze(-1)
+                v_out = torch.where(nt_2d, v4, v1).view(M, self.num_out, self.n_comp_out)
+                w_a_out = torch.where(near_thresh, w4, w1).view(M, self.num_out)
+                ref_out = torch.where(near_thresh, r4, r1).view(M, self.num_out)
+                soma_ap_g = torch.where(near_thresh, sap4, sap1).view(M, self.num_out)
+                spiked_out = torch.where(near_thresh, spk4, spk1).view(M, self.num_out)
 
             spk_f = spiked_out.to(td)
             if t_idx < mid:
