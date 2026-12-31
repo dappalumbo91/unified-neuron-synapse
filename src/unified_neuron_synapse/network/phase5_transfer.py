@@ -442,7 +442,10 @@ class Phase5TransferNetwork:
         if fan_in < 1:
             raise ValueError(f"fan_in_per_channel must be >= 1, got {fan_in}")
         if config.synapse_profile == "default" and not config.nmda_enabled and fan_in == 1 and not config.synapse_overrides:
-            g_bar = 55.0 / self.K if config.routing_mode == "learned" else 55.0
+            # integrated_core._add_connection already applies g_scale = 1/K for
+            # all_dendrites ("learned" routing), so pass the unscaled 55.0 nS
+            # total budget here to normalize exactly once (55.0 / K per edge).
+            g_bar = 55.0
             syn_delay_ms = 1.0
             adapt_cfg = AdaptationMechanismConfig(g_bar_nS=g_bar)
         else:

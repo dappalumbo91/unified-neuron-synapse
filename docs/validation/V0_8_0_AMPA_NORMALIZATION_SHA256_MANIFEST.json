@@ -1,0 +1,60 @@
+{
+  "phase": "v0.8.0-ampa-normalization-correction",
+  "title": "Learned-Routing AMPA Conductance Normalization Correction (Development Only)",
+  "generated_at_utc": "2026-12-31T18:23:59Z",
+  "base_commit": "8c83aacb1fa8f820ca1cec99811118ffc05961be",
+  "confirmation_seeds_locked": "901-910 untouched",
+  "previous_source": {
+    "path": "src/unified_neuron_synapse/network/phase5_transfer.py",
+    "commit": "8c83aac",
+    "sha256": "eecd323cedb664466911cff3d84dd93ab879aaf95ede378576342de7ba8edb26"
+  },
+  "artifact_count": 10,
+  "artifacts": {
+    "src/unified_neuron_synapse/network/phase5_transfer.py": {
+      "sha256": "1a2bd21dbb89390a8256aebf79e33829fcdebdb147251067f2705b73448a84bb",
+      "bytes": 95474
+    },
+    "src/unified_neuron_synapse/network/phase5_transfer_batched.py": {
+      "sha256": "478c8144c0c4a180d32218608c991033dad1c3e97d1d3b8dc3c98c3b1ed6b33b",
+      "bytes": 115776
+    },
+    "src/unified_neuron_synapse/network/integrated_core.py": {
+      "sha256": "192aa7255e632123f1c9ed764cb596e593e7619f218ce3568b0bfc78806cb548",
+      "bytes": 65842
+    },
+    "scripts/run_v080_ampa_normalization_revalidation.py": {
+      "sha256": "0f45e06e3b268bf0104deafceb54eeb773ecfa4974ee7a7cfcd89d90d781c5d6",
+      "bytes": 17891
+    },
+    "tests/test_ampa_normalization_correction.py": {
+      "sha256": "1fa9d813a8fafb74c2a8188022130993d7edb1e81f67ad26ae4fcb4714efdeca",
+      "bytes": 6447
+    },
+    "tests/test_phase5c4_correction_reproducibility.py": {
+      "sha256": "0f48c4dcee5e866066c0a93501a2528f4f1ef397246ad088c4408583c8ef1b2a",
+      "bytes": 4800
+    },
+    "tests/test_phase5c5_eval_isolation.py": {
+      "sha256": "2266229ced36b901199ac12c2a54c448db4676992eba79e5ce2bea1cf2154079",
+      "bytes": 7797
+    },
+    "docs/validation/V0_8_0_AMPA_NORMALIZATION_REVALIDATION.json": {
+      "sha256": "b47fb4130b859abb67b62bdc6f863cd6bb8001a3514fb461cef1a2891b595b4c",
+      "bytes": 224183
+    },
+    "docs/validation/V0_8_0_AMPA_NORMALIZATION_PER_SEED.json": {
+      "sha256": "f1de1d9ef53bbd6fc121859bb69a6be88e174991cbec9b9c171549f193dc139a",
+      "bytes": 66847
+    },
+    "docs/validation/V0_8_0_AMPA_NORMALIZATION_CORRECTION_REPORT.md": {
+      "sha256": "df4fb9972b3c62cfb7092daae1424e6061b6c7eba415b76767e3e842b4fd9720",
+      "bytes": 25848
+    }
+  },
+  "reference_artifacts": {
+    "docs/validation/V0_8_0_PHASE5C8_WP1_FACTORIAL.json": {
+      "sha256": "36df7ce4ac9a3b16520daad80ba0fcec78de2ff0961b991cd76f788ecffc46ce"
+    }
+  }
+}

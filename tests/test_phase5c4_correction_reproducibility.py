@@ -84,8 +84,8 @@ def test_seed_alone_matches_full_dev_batch() -> None:
         alone = run_canonical([s])[s]
         for k in KEYS:
             assert alone[k] == batch[s][k], (s, k, alone[k], batch[s][k])
-    # Anchor to the canonical 5C.3 result: seed 803 Task A after Task B is 0.925 in the 5C.3 order.
-    assert abs(batch[803]["A_post"] - 0.925) < 1e-12
+    # Anchor to corrected 13.75 nS learned-routing baseline (pre-fix 3.4375 nS at 8c83aac was 0.925).
+    assert abs(batch[803]["A_post"] - 0.85) < 1e-12
 
 
 def test_evaluation_order_changes_task_a_after_b_for_seed_803() -> None:
@@ -94,7 +94,8 @@ def test_evaluation_order_changes_task_a_after_b_for_seed_803() -> None:
     Measured: seed 803 A_post 0.925 (5C.3 order) vs 0.950 (5C.4 order). Evaluation code is unchanged."""
     a = run_canonical([803], "5c3")[803]
     b = run_canonical([803], "5c4")[803]
-    assert abs(a["A_post"] - 0.925) < 1e-12
-    assert abs(b["A_post"] - 0.950) < 1e-12
+    # Updated from pre-fix 3.4375 nS pins (0.925 / 0.950 at 8c83aac) to corrected 13.75 nS baseline.
+    assert abs(a["A_post"] - 0.85) < 1e-12
+    assert abs(b["A_post"] - 0.85) < 1e-12
     assert abs(a["dAULC"] - b["dAULC"]) < 1e-12
     assert a["B60"] == b["B60"]

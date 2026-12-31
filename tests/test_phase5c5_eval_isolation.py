@@ -106,9 +106,9 @@ def test_independent_branch_order_and_snapshot_isolation(trained_b21_803_821) ->
     assert _strip_timing(ora["result"]) == _strip_timing(out_1["results"]["B_oracle"])
     assert capture_network_snapshot(net).state_sha256 == snap.state_sha256
 
-    # Historical 5C.3 compatibility reproduces seed 803 A_post=0.925 without mutating snap
+    # Historical 5C.3 compatibility reproduces seed 803 A_post under corrected 13.75 nS baseline (pre-fix 3.4375 nS at 8c83aac was 0.925) without mutating snap
     hist = evaluate_historical_5c3_compat(net, test_b, test_a, snapshot=snap)
-    assert abs(hist["results"]["A_post_inferred"][0]["acc"] - 0.925) < 1e-12
+    assert abs(hist["results"]["A_post_inferred"][0]["acc"] - 0.85) < 1e-12
     assert capture_network_snapshot(net).state_sha256 == snap.state_sha256
 
 
