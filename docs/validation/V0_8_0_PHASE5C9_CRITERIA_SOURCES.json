@@ -1,0 +1,352 @@
+{
+  "version": "5C9-criteria-v1",
+  "open_sources_only": true,
+  "sources": {
+    "driscoll": {
+      "title": "Dynamic Reorganization of Neuronal Activity Patterns in Parietal Cortex",
+      "authors": "Driscoll LN, Pettit NL, Minderer M, Chettih SN, Harvey CD.",
+      "year": 2017,
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2017.07.021",
+      "pmid": "28823559",
+      "pmcid": "PMC5718200",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5718200/",
+      "access": "open_full_text",
+      "citation": "Driscoll et al. 2017",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "driscoll_1",
+          "finding": "Single parietal neurons were classified as significantly informative when decoding exceeded shuffled-label decoding at p < 0.05; 29.1 ± 1.1% of neurons were significant on a given day.",
+          "denominator": "proportion of active neurons per day",
+          "value": "29.1 ± 1.1%",
+          "locator": "Results, Figure 3"
+        },
+        {
+          "id": "driscoll_2",
+          "finding": "Population coding patterns changed across days, and decoding analyses compared earlier and later days; summary statistics were reported across mice (often 5 mice, fewer at longer intervals).",
+          "denominator": "mice",
+          "value": "5 mice for several analyses, fewer at long intervals",
+          "locator": "Figure 3"
+        }
+      ]
+    },
+    "ziv": {
+      "title": "Long-term dynamics of CA1 hippocampal place codes",
+      "authors": "Ziv Y, Burns LD, Cocker ED, Hamel EO, Ghosh KK, Kitch LJ, El Gamal A, Schnitzer MJ.",
+      "year": 2013,
+      "journal": "Nature neuroscience",
+      "doi": "10.1038/nn.3329",
+      "pmid": "23396101",
+      "pmcid": "PMC3784308",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3784308/",
+      "access": "open_full_text",
+      "citation": "Ziv et al. 2013",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "ziv_1",
+          "finding": "Time-lapse CA1 decoders trained up to 30 days earlier retained median position errors of approximately 7–13 cm, despite substantial turnover of place-coding cells; same-day decoders and shuffled calcium traces were comparison references.",
+          "denominator": "4 mice in the pooled imaging analysis; 10,000 shuffles",
+          "value": "approximately 7–13 cm",
+          "locator": "Figure 1 legend"
+        },
+        {
+          "id": "ziv_2",
+          "finding": "Overlap between subsets of cells with significant place fields declined from approximately 25% at 5 days to approximately 15% at 30 days.",
+          "denominator": "place-coding cell subsets; 4 mice",
+          "value": "approximately 25% to 15%",
+          "locator": "Results, Figure 3"
+        }
+      ]
+    },
+    "rule19": {
+      "title": "Causes and consequences of representational drift",
+      "authors": "Rule ME, O'Leary T, Harvey CD.",
+      "year": 2019,
+      "journal": "Current opinion in neurobiology",
+      "doi": "10.1016/j.conb.2019.08.005",
+      "pmid": "31569062",
+      "pmcid": "PMC7385530",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7385530/",
+      "access": "open_full_text",
+      "citation": "Rule et al. 2019",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "rule19_1",
+          "finding": "Representations of learned sensorimotor tasks can change over days and weeks while behavioral performance remains stable; this separates neural-code stability from behavioral retention.",
+          "denominator": "review; no single experimental denominator",
+          "value": "qualitative review finding",
+          "locator": "Abstract"
+        }
+      ]
+    },
+    "deitch": {
+      "title": "Representational drift in the mouse visual cortex",
+      "authors": "Deitch D, Rubin A, Ziv Y.",
+      "year": 2021,
+      "journal": "Current biology : CB",
+      "doi": "10.1016/j.cub.2021.07.062",
+      "pmid": "34433077",
+      "pmcid": null,
+      "url": "https://www.biorxiv.org/content/10.1101/2020.10.05.327049v1.full",
+      "access": "open_preprint",
+      "citation": "Deitch et al. 2021",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "deitch_1",
+          "finding": "Time-lapse k-nearest-neighbor classification across movie repeats showed representational drift in mouse visual cortex, including neuropixels and calcium-imaging data.",
+          "denominator": "6 visual cortical areas",
+          "value": "qualitative decline across time",
+          "locator": "Supplementary Figure 3; abstract"
+        },
+        {
+          "id": "deitch_2",
+          "finding": "Comparisons of response similarity across repeated stimuli used two-tailed Wilcoxon signed-rank tests with Holm–Bonferroni correction.",
+          "denominator": "6 visual cortical areas; figure compares repeats",
+          "value": "p < 0.001 for the reported comparison",
+          "locator": "Figure legend"
+        }
+      ],
+      "preprint_doi": "10.1101/2020.10.05.327049"
+    },
+    "marks": {
+      "title": "Stimulus-dependent representational drift in primary visual cortex",
+      "authors": "Marks TD, Goard MJ.",
+      "year": 2021,
+      "journal": "Nature communications",
+      "doi": "10.1038/s41467-021-25436-3",
+      "pmid": "34453051",
+      "pmcid": "PMC8397766",
+      "url": "https://www.nature.com/articles/s41467-021-25436-3",
+      "access": "open_full_text",
+      "citation": "Marks & Goard 2021",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "marks_1",
+          "finding": "The representational drift index compares between-session correlation with within-session correlation: (CC_WS − CC_BS) / (CC_WS + CC_BS). A separate split of reference-session trials provides a control.",
+          "denominator": "within-session and between-session trial pairs",
+          "value": "normalized continuous index",
+          "locator": "Figure 1h and Methods"
+        },
+        {
+          "id": "marks_2",
+          "finding": "Individual mice were examined alongside pooled averages when assessing relationships with eye and pupil movements.",
+          "denominator": "individual mice and pooled data",
+          "value": "no clear relationship reported",
+          "locator": "Results"
+        }
+      ]
+    },
+    "schoonover": {
+      "title": "Representational drift in primary olfactory cortex",
+      "authors": "Schoonover CE, Ohashi SN, Axel R, Fink AJP.",
+      "year": 2021,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-021-03628-7",
+      "pmid": "34108681",
+      "pmcid": null,
+      "url": "https://www.biorxiv.org/content/10.1101/2020.09.24.312132v1.full",
+      "access": "open_preprint",
+      "citation": "Schoonover et al. 2021",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "schoonover_1",
+          "finding": "A linear classifier trained on the first recording day lost accuracy over time and approached chance after 32 days.",
+          "denominator": "piriform cortex recordings; 379 single units from 6 mice in a separate stability comparison",
+          "value": "approaches chance after 32 days",
+          "locator": "Abstract; Figure 2"
+        }
+      ],
+      "preprint_doi": "10.1101/2020.09.24.312132"
+    },
+    "stringer": {
+      "title": "High-precision coding in visual cortex",
+      "authors": "Stringer C, Michaelos M, Tsyboulski D, Lindo SE, Pachitariu M.",
+      "year": 2021,
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2021.03.042",
+      "pmid": "33857423",
+      "pmcid": null,
+      "url": "https://www.biorxiv.org/content/10.1101/679324v2.full",
+      "access": "open_preprint",
+      "citation": "Stringer et al. 2021",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "stringer_1",
+          "finding": "Decoding from large mouse V1 populations yielded an orientation discrimination threshold of 0.34 ± 0.04 degrees (SEM), where threshold was the angle at 75% correct; this was nearly 100 times smaller than behavioral thresholds reported in mice.",
+          "denominator": "5 animals; 1,000 trials/degree for this stimulus set",
+          "value": "0.34 ± 0.04 degrees",
+          "locator": "Figure 4b; abstract"
+        }
+      ],
+      "preprint_doi": "10.1101/679324"
+    },
+    "britten": {
+      "title": "The analysis of visual motion: a comparison of neuronal and psychophysical performance",
+      "authors": "Britten KH, Shadlen MN, Newsome WT, Movshon JA.",
+      "year": 1992,
+      "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+      "doi": "10.1523/jneurosci.12-12-04745.1992",
+      "pmid": "1464765",
+      "pmcid": "PMC6575768",
+      "url": "https://europepmc.org/article/MED/1464765",
+      "access": "abstract_only",
+      "citation": "Britten et al. 1992",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "britten_1",
+          "finding": "Neural and psychophysical sensitivity were compared in the same animals on the same trials using matched visual stimuli; most MT neurons had sensitivity similar to the monkeys' psychophysical sensitivity.",
+          "denominator": "rhesus monkeys; abstract does not state count",
+          "value": "most neurons similar",
+          "locator": "Abstract"
+        }
+      ]
+    },
+    "kafashan": {
+      "title": "Scaling of sensory information in large neural populations shows signatures of information-limiting correlations",
+      "authors": "Kafashan M, Jaffe AW, Chettih SN, Nogueira R, Arandia-Romero I, Harvey CD, Moreno-Bote R, Drugowitsch J.",
+      "year": 2021,
+      "journal": "Nature communications",
+      "doi": "10.1038/s41467-020-20722-y",
+      "pmid": "33473113",
+      "pmcid": "PMC7817840",
+      "url": "https://www.nature.com/articles/s41467-020-20722-y",
+      "access": "open_full_text",
+      "citation": "Kafashan et al. 2021",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "kafashan_1",
+          "finding": "Encoded sensory information provides an upper bound on behavioral performance, allowing comparisons that expose the efficiency of subsequent computations.",
+          "denominator": "theoretical and experimental population analysis",
+          "value": "conceptual upper bound",
+          "locator": "Introduction"
+        }
+      ]
+    },
+    "moreno": {
+      "title": "Information-limiting correlations",
+      "authors": "Moreno-Bote R, Beck J, Kanitscheider I, Pitkow X, Latham P, Pouget A.",
+      "year": 2014,
+      "journal": "Nature neuroscience",
+      "doi": "10.1038/nn.3807",
+      "pmid": "25195105",
+      "pmcid": "PMC4486057",
+      "url": "https://arxiv.org/pdf/1412.4190",
+      "access": "open_full_text",
+      "citation": "Moreno-Bote et al. 2014",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "moreno_1",
+          "finding": "Differential correlations, proportional to derivatives of tuning curves, limit the information available in a neural population; a decoder advantage therefore needs to distinguish available information from information lost within the representation.",
+          "denominator": "analytical and numerical study",
+          "value": "theoretical finding",
+          "locator": "Abstract"
+        }
+      ]
+    },
+    "lakens": {
+      "title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses",
+      "authors": "Lakens D.",
+      "year": 2017,
+      "journal": "Social psychological and personality science",
+      "doi": "10.1177/1948550617697177",
+      "pmid": "28736600",
+      "pmcid": "PMC5502906",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5502906/fullTextXML",
+      "access": "open_full_text",
+      "citation": "Lakens 2017",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "lakens_1",
+          "finding": "Equivalence or noninferiority requires a justified smallest effect size; a nonsignificant difference test does not establish equivalence. For TOST at alpha 0.05, the 90% confidence interval is compared with the bounds.",
+          "denominator": "statistical methods paper",
+          "value": "90% CI for alpha 0.05",
+          "locator": "Abstract and main text"
+        }
+      ]
+    },
+    "rule20": {
+      "title": "Stable task information from an unstable neural population",
+      "authors": "Rule ME, Loback AR, Raman DV, Driscoll LN, Harvey CD, O'Leary T.",
+      "year": 2020,
+      "journal": "eLife",
+      "doi": "10.7554/elife.51121",
+      "pmid": "32660692",
+      "pmcid": "PMC7392606",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7392606/fullTextXML",
+      "access": "open_full_text",
+      "citation": "Rule et al. 2020",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "rule20_1",
+          "finding": "Fixed linear decoders trained on concatenated data from multiple days recovered task information despite changes in parietal neuron tuning in all four subjects.",
+          "denominator": "4 mice",
+          "value": "4 of 4 subjects",
+          "locator": "Figure 3"
+        },
+        {
+          "id": "rule20_2",
+          "finding": "Chance decoding error was estimated by shuffling kinematic traces relative to neural time series, using 100 samples.",
+          "denominator": "100 shuffled samples",
+          "value": "100 samples",
+          "locator": "Figure legend"
+        }
+      ]
+    },
+    "aarts": {
+      "title": "A solution to dependency: using multilevel analysis to accommodate nested data",
+      "authors": "Aarts E, Verhage M, Veenvliet JV, Dolan CV, van der Sluis S.",
+      "year": 2014,
+      "journal": "Nature neuroscience",
+      "doi": "10.1038/nn.3648",
+      "pmid": "24671065",
+      "pmcid": null,
+      "url": "https://europepmc.org/article/MED/24671065",
+      "access": "abstract_only",
+      "citation": "Aarts et al. 2014",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "aarts_1",
+          "finding": "Nested observations, such as multiple neurons from one animal, are not independent; 53% of 314 reviewed papers included nested data.",
+          "denominator": "314 reviewed papers",
+          "value": "53%",
+          "locator": "Abstract"
+        }
+      ]
+    },
+    "combrisson": {
+      "title": "Exceeding chance level by chance: The caveat of theoretical chance levels in brain signal classification and statistical assessment of decoding accuracy",
+      "authors": "Combrisson E, Jerbi K.",
+      "year": 2015,
+      "journal": "Journal of neuroscience methods",
+      "doi": "10.1016/j.jneumeth.2015.01.010",
+      "pmid": "25596422",
+      "pmcid": null,
+      "url": "https://europepmc.org/article/MED/25596422",
+      "access": "abstract_only",
+      "citation": "Combrisson & Jerbi 2015",
+      "accessed": "2026-12-31",
+      "findings": [
+        {
+          "id": "combrisson_1",
+          "finding": "Theoretical chance accuracy applies asymptotically; finite test sets require binomial or permutation tests that account for sample size.",
+          "denominator": "simulation study for binary and multiclass decoding",
+          "value": "50% nominal chance for two classes",
+          "locator": "Abstract"
+        }
+      ]
+    }
+  }
+}

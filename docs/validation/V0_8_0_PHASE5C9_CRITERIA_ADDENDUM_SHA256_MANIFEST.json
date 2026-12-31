@@ -1,0 +1,31 @@
+{
+  "addendum_version": "5C9-criteria-v1",
+  "base_commit": "08f043934110535c929df9d08b3263c20d61b626",
+  "input": {
+    "path": "docs/validation/V0_8_0_PHASE5C9_WP3B_THREE_DECODER.json",
+    "sha256": "1c76361d1bd640d9becf1fb2547e43f06193f6aeb4bf7080d70168751692e597"
+  },
+  "artifact_count": 5,
+  "artifacts": {
+    "docs/validation/V0_8_0_PHASE5C9_CRITERIA_ADDENDUM.json": {
+      "sha256": "2a98615abe91f10ec071858e2962d6bbd3cca485809dbe320901b25f8c529f25",
+      "bytes": 943225
+    },
+    "docs/validation/V0_8_0_PHASE5C9_CRITERIA_ADDENDUM.md": {
+      "sha256": "8f7e550c6bec69760c4f8af1b5430936ca42b68e73c86d3b7fa809aec4154fbd",
+      "bytes": 35982
+    },
+    "docs/validation/V0_8_0_PHASE5C9_CRITERIA_SOURCES.json": {
+      "sha256": "9317bd81a2296a27bf127ddc87fe22f6689609b12e7d471af041a36f4fd54990",
+      "bytes": 15391
+    },
+    "scripts/run_v080_phase5c9_criteria_addendum.py": {
+      "sha256": "25302125430e908d6ab620a008c6a761410671d5bd79e8ed7e3737a3e7fc14d1",
+      "bytes": 50179
+    },
+    "tests/test_phase5c9_criteria_addendum.py": {
+      "sha256": "9532391d31988eb4a0305080797fd00ed3718ae0fa09bee898330047623671a5",
+      "bytes": 6172
+    }
+  }
+}
