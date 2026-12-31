@@ -1,0 +1,110 @@
+{
+  "phase": "v0.8.0-phase5c9-readout-attribution",
+  "title": "Phase 5C.9 Temporal Representation and Readout Attribution (Development Only)",
+  "generated_at_utc": "2026-12-31T22:05:23Z",
+  "base_commit": "814c279b55a041c65a6de7c749a7b7d7bb68c53a",
+  "confirmation_seeds_locked": "901-910 untouched",
+  "artifact_count": 25,
+  "artifacts": {
+    "src/unified_neuron_synapse/network/phase5_transfer.py": {
+      "sha256": "1a2bd21dbb89390a8256aebf79e33829fcdebdb147251067f2705b73448a84bb",
+      "bytes": 95474
+    },
+    "src/unified_neuron_synapse/network/phase5_transfer_batched.py": {
+      "sha256": "478c8144c0c4a180d32218608c991033dad1c3e97d1d3b8dc3c98c3b1ed6b33b",
+      "bytes": 115776
+    },
+    "docs/validation/V0_8_0_AMPA_NORMALIZATION_REVALIDATION.json": {
+      "sha256": "b47fb4130b859abb67b62bdc6f863cd6bb8001a3514fb461cef1a2891b595b4c",
+      "bytes": 224183
+    },
+    "docs/validation/V0_8_0_PHASE5C9_P2_GATE1_REPORTING.json": {
+      "sha256": "5605c198d3f81503adb8791cb1414da6a52014397b2e5bc23e3cd5ba92adfacd",
+      "bytes": 11803
+    },
+    "docs/validation/V0_8_0_PHASE5C9_P2_RETENTION_UNCERTAINTY.json": {
+      "sha256": "7d95f1236bcd854888397c315c0fe39d3c1b9d4dffabbfdecd9c0c87226e8241",
+      "bytes": 28280
+    },
+    "docs/validation/V0_8_0_PHASE5C9_RETENTION_FIELDS_PER_SEED.json": {
+      "sha256": "1ce3074bbc178fcd026d126706c0c6b60023b54be6d280543afeeafb89f552c6",
+      "bytes": 81783
+    },
+    "docs/validation/V0_8_0_PHASE5C9_WP1_INFORMATION_TRACE.json": {
+      "sha256": "01c891e87b9a7582f388eba2afa162178a2965818d5cd3c52141fe20739296cd",
+      "bytes": 349470
+    },
+    "docs/validation/V0_8_0_PHASE5C9_WP2_CODING_CAPACITY.json": {
+      "sha256": "cd5ec019baa9d7c91939e561f050f9f48aea51f97491a8c481fc5af77f773c56",
+      "bytes": 85657
+    },
+    "docs/validation/V0_8_0_PHASE5C9_WP3B_THREE_DECODER.json": {
+      "sha256": "1c76361d1bd640d9becf1fb2547e43f06193f6aeb4bf7080d70168751692e597",
+      "bytes": 2635280
+    },
+    "docs/validation/V0_8_0_PHASE5C9_WP3_READOUT_ATTRIBUTION.json": {
+      "sha256": "8dc58f9a927a10493ce302c1eb13bf40ca92f3cf1dfcbfd3be4c434268960bcd",
+      "bytes": 112483
+    },
+    "docs/validation/V0_8_0_PHASE5C9_WP4_AIS_LOSS.json": {
+      "sha256": "74b847b67341f709539152460d5967fcc817b584e8e66f557c75523ef20a2242",
+      "bytes": 59843
+    },
+    "scripts/run_v080_phase5c9_framework_report.py": {
+      "sha256": "5aaaf5a00575ce905d5caa4917107b053dadbbd89ea161d5ab38d2da5154b655",
+      "bytes": 16850
+    },
+    "scripts/run_v080_phase5c9_p2_gate1_reporting.py": {
+      "sha256": "b63b43a2829191d06b1beda71c6e3ab196babd5d6cd53a1c985e3a60901f3894",
+      "bytes": 8056
+    },
+    "scripts/run_v080_phase5c9_p2_retention_uncertainty.py": {
+      "sha256": "ff5e1f8406105cc591dfe8dbb2a88042e3eb5ddaac2105e2d7ebc9d6e7f80173",
+      "bytes": 10178
+    },
+    "scripts/run_v080_phase5c9_retention_fields.py": {
+      "sha256": "97a7b00c9ec500b88beb5c28869cd5081f23f5e8fcd4f81dc564817fbaa7b074",
+      "bytes": 5383
+    },
+    "scripts/run_v080_phase5c9_wp1_trace_and_ais.py": {
+      "sha256": "220d2c27422af6b152f521de14324738719d9bd9dcb96cc143ce48b12668fed5",
+      "bytes": 37230
+    },
+    "scripts/run_v080_phase5c9_wp2_coding_capacity.py": {
+      "sha256": "a8abbf76b7e73810cb1b75b54cfe681a1ca392fd6d126ce1415d487ec7d68ab2",
+      "bytes": 7508
+    },
+    "scripts/run_v080_phase5c9_wp3_readout_attribution.py": {
+      "sha256": "ab1a6f3b7cd6a65279aa6e0029a8a61db0374f43897b585855f840ff9af930b4",
+      "bytes": 20481
+    },
+    "scripts/run_v080_phase5c9_wp3b_capture_task_a_stages.py": {
+      "sha256": "7df4908ebe75838693a1f5cb3a534e3c78939ecd533c3b38d7abb8cf801bd757",
+      "bytes": 10846
+    },
+    "scripts/run_v080_phase5c9_wp3b_three_decoder.py": {
+      "sha256": "4ff1087771fa6bad347f722da03594284fcdf9564ad9b1d320aa85b5d26aa285",
+      "bytes": 31244
+    },
+    "scripts/run_v080_phase5c9_wp4_report_and_manifest.py": {
+      "sha256": "84e051efb28344cb7ed0ee0ad8667616f2bbc0246aa0578a614f0aef3b642240",
+      "bytes": 43036
+    },
+    "tests/test_phase5c9_readout_attribution.py": {
+      "sha256": "225f0d2ba266559fb1e2671f46c74fda3d5cf8df3249ce53cbe35b1cb3e89e88",
+      "bytes": 7544
+    },
+    "tests/test_phase5c9_final_deliverables.py": {
+      "sha256": "13954f85269a8192e626f692cce74ea3b057fa86595c7eef941a04a6edf9b370",
+      "bytes": 3209
+    },
+    "tests/test_phase5c9_three_decoder.py": {
+      "sha256": "e7b27686859a25af4fc780333a0d7907bc12c23eb98683f330306cdf21ffeb6c",
+      "bytes": 8396
+    },
+    "docs/validation/V0_8_0_PHASE5C9_ATTRIBUTION_REPORT.md": {
+      "sha256": "a07a19cdb9e01c74740539529da66ff986b41af07e5859afebae6f74e8224cb3",
+      "bytes": 91787
+    }
+  }
+}

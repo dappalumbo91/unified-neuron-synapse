@@ -1,0 +1,394 @@
+{
+  "phase": "5C.9",
+  "analysis": "gate1_reporting_corrected_P2_retention",
+  "baseline_commit": "814c279b55a041c65a6de7c749a7b7d7bb68c53a",
+  "gate1_unchanged": {
+    "Joint_min": 0.93,
+    "Forgetting_max": 0.03,
+    "B60_min": 0.7
+  },
+  "cohort_note": "paired-5 (2841-2845) and fresh-10 (2861-2870) are independent seed sets.",
+  "recommendation": "More development seeds are warranted before treating either configuration's retention as robust. Recommendation only; no extra seeds were run.",
+  "conditions": {
+    "P2_adex_nmdaOff_learned": {
+      "paired_5": {
+        "n": 5,
+        "pooled_estimate": {
+          "Joint": {
+            "mean": 0.9225,
+            "bootstrap_ci95": [
+              0.9125,
+              0.9375
+            ]
+          },
+          "Forgetting": {
+            "mean": 0.075,
+            "bootstrap_ci95": [
+              0.035,
+              0.105
+            ]
+          },
+          "B60": {
+            "mean": 0.94,
+            "bootstrap_ci95": [
+              0.925,
+              0.96
+            ]
+          }
+        },
+        "between_seed_variation": {
+          "Joint": {
+            "sd": 0.0163,
+            "min": 0.9125,
+            "max": 0.95,
+            "range": 0.0375
+          },
+          "Forgetting": {
+            "sd": 0.0468,
+            "min": 0.0,
+            "max": 0.125,
+            "range": 0.125
+          },
+          "B60": {
+            "sd": 0.0224,
+            "min": 0.925,
+            "max": 0.975,
+            "range": 0.05
+          }
+        },
+        "gate1_on_estimate": {
+          "pass": false,
+          "failed_criteria": [
+            "joint_ok",
+            "forgetting_ok"
+          ],
+          "criteria": {
+            "joint_ok": false,
+            "forgetting_ok": false,
+            "b60_ok": true
+          }
+        }
+      },
+      "fresh_10": {
+        "n": 10,
+        "pooled_estimate": {
+          "Joint": {
+            "mean": 0.93,
+            "bootstrap_ci95": [
+              0.9125,
+              0.9475
+            ]
+          },
+          "Forgetting": {
+            "mean": 0.005,
+            "bootstrap_ci95": [
+              -0.0075,
+              0.0175
+            ]
+          },
+          "B60": {
+            "mean": 0.9325,
+            "bootstrap_ci95": [
+              0.9025,
+              0.9625
+            ]
+          }
+        },
+        "between_seed_variation": {
+          "Joint": {
+            "sd": 0.0302,
+            "min": 0.8875,
+            "max": 0.975,
+            "range": 0.0875
+          },
+          "Forgetting": {
+            "sd": 0.023,
+            "min": -0.025,
+            "max": 0.025,
+            "range": 0.05
+          },
+          "B60": {
+            "sd": 0.0514,
+            "min": 0.875,
+            "max": 1.0,
+            "range": 0.125
+          }
+        },
+        "gate1_on_estimate": {
+          "pass": true,
+          "failed_criteria": [],
+          "criteria": {
+            "joint_ok": true,
+            "forgetting_ok": true,
+            "b60_ok": true
+          }
+        }
+      },
+      "pooled_15": {
+        "n": 15,
+        "pooled_estimate": {
+          "Joint": {
+            "mean": 0.9275,
+            "bootstrap_ci95": [
+              0.915,
+              0.94
+            ]
+          },
+          "Forgetting": {
+            "mean": 0.0283,
+            "bootstrap_ci95": [
+              0.0067,
+              0.0517
+            ]
+          },
+          "B60": {
+            "mean": 0.935,
+            "bootstrap_ci95": [
+              0.9133,
+              0.9567
+            ]
+          }
+        },
+        "between_seed_variation": {
+          "Joint": {
+            "sd": 0.026,
+            "min": 0.8875,
+            "max": 0.975,
+            "range": 0.0875
+          },
+          "Forgetting": {
+            "sd": 0.0462,
+            "min": -0.025,
+            "max": 0.125,
+            "range": 0.15
+          },
+          "B60": {
+            "sd": 0.0431,
+            "min": 0.875,
+            "max": 1.0,
+            "range": 0.125
+          }
+        },
+        "gate1_on_estimate": {
+          "pass": false,
+          "failed_criteria": [
+            "joint_ok"
+          ],
+          "criteria": {
+            "joint_ok": false,
+            "forgetting_ok": true,
+            "b60_ok": true
+          }
+        }
+      },
+      "new_cohort_pass_fail_probability_from_pooled_15": {
+        "new_5_seed_cohort": {
+          "draws": 20000,
+          "prob_pass_gate1": 0.3144,
+          "prob_fail_gate1": 0.6856,
+          "prob_fail_joint_criterion": 0.5448,
+          "prob_fail_forgetting_criterion": 0.3999,
+          "prob_fail_b60_criterion": 0.0
+        },
+        "new_10_seed_cohort": {
+          "draws": 20000,
+          "prob_pass_gate1": 0.28,
+          "prob_fail_gate1": 0.72,
+          "prob_fail_joint_criterion": 0.597,
+          "prob_fail_forgetting_criterion": 0.4016,
+          "prob_fail_b60_criterion": 0.0
+        }
+      }
+    },
+    "P2_minimal_na_nmdaOff_learned": {
+      "paired_5": {
+        "n": 5,
+        "pooled_estimate": {
+          "Joint": {
+            "mean": 0.9175,
+            "bootstrap_ci95": [
+              0.8925,
+              0.9425
+            ]
+          },
+          "Forgetting": {
+            "mean": 0.02,
+            "bootstrap_ci95": [
+              0.01,
+              0.025
+            ]
+          },
+          "B60": {
+            "mean": 0.935,
+            "bootstrap_ci95": [
+              0.915,
+              0.96
+            ]
+          }
+        },
+        "between_seed_variation": {
+          "Joint": {
+            "sd": 0.0338,
+            "min": 0.875,
+            "max": 0.9625,
+            "range": 0.0875
+          },
+          "Forgetting": {
+            "sd": 0.0112,
+            "min": 0.0,
+            "max": 0.025,
+            "range": 0.025
+          },
+          "B60": {
+            "sd": 0.0285,
+            "min": 0.9,
+            "max": 0.975,
+            "range": 0.075
+          }
+        },
+        "gate1_on_estimate": {
+          "pass": false,
+          "failed_criteria": [
+            "joint_ok"
+          ],
+          "criteria": {
+            "joint_ok": false,
+            "forgetting_ok": true,
+            "b60_ok": true
+          }
+        }
+      },
+      "fresh_10": {
+        "n": 10,
+        "pooled_estimate": {
+          "Joint": {
+            "mean": 0.9375,
+            "bootstrap_ci95": [
+              0.9225,
+              0.955
+            ]
+          },
+          "Forgetting": {
+            "mean": -0.01,
+            "bootstrap_ci95": [
+              -0.0525,
+              0.0325
+            ]
+          },
+          "B60": {
+            "mean": 0.93,
+            "bootstrap_ci95": [
+              0.9025,
+              0.9575
+            ]
+          }
+        },
+        "between_seed_variation": {
+          "Joint": {
+            "sd": 0.027,
+            "min": 0.9,
+            "max": 0.9875,
+            "range": 0.0875
+          },
+          "Forgetting": {
+            "sd": 0.0728,
+            "min": -0.125,
+            "max": 0.1,
+            "range": 0.225
+          },
+          "B60": {
+            "sd": 0.0468,
+            "min": 0.875,
+            "max": 1.0,
+            "range": 0.125
+          }
+        },
+        "gate1_on_estimate": {
+          "pass": true,
+          "failed_criteria": [],
+          "criteria": {
+            "joint_ok": true,
+            "forgetting_ok": true,
+            "b60_ok": true
+          }
+        }
+      },
+      "pooled_15": {
+        "n": 15,
+        "pooled_estimate": {
+          "Joint": {
+            "mean": 0.9308,
+            "bootstrap_ci95": [
+              0.9158,
+              0.9458
+            ]
+          },
+          "Forgetting": {
+            "mean": 0.0,
+            "bootstrap_ci95": [
+              -0.03,
+              0.0283
+            ]
+          },
+          "B60": {
+            "mean": 0.9317,
+            "bootstrap_ci95": [
+              0.9117,
+              0.9517
+            ]
+          }
+        },
+        "between_seed_variation": {
+          "Joint": {
+            "sd": 0.0298,
+            "min": 0.875,
+            "max": 0.9875,
+            "range": 0.1125
+          },
+          "Forgetting": {
+            "sd": 0.0605,
+            "min": -0.125,
+            "max": 0.1,
+            "range": 0.225
+          },
+          "B60": {
+            "sd": 0.0406,
+            "min": 0.875,
+            "max": 1.0,
+            "range": 0.125
+          }
+        },
+        "gate1_on_estimate": {
+          "pass": true,
+          "failed_criteria": [],
+          "criteria": {
+            "joint_ok": true,
+            "forgetting_ok": true,
+            "b60_ok": true
+          }
+        }
+      },
+      "new_cohort_pass_fail_probability_from_pooled_15": {
+        "new_5_seed_cohort": {
+          "draws": 20000,
+          "prob_pass_gate1": 0.5396,
+          "prob_fail_gate1": 0.4604,
+          "prob_fail_joint_criterion": 0.4382,
+          "prob_fail_forgetting_criterion": 0.097,
+          "prob_fail_b60_criterion": 0.0
+        },
+        "new_10_seed_cohort": {
+          "draws": 20000,
+          "prob_pass_gate1": 0.5444,
+          "prob_fail_gate1": 0.4556,
+          "prob_fail_joint_criterion": 0.4499,
+          "prob_fail_forgetting_criterion": 0.0382,
+          "prob_fail_b60_criterion": 0.0
+        }
+      }
+    }
+  },
+  "methods_new_cohort_probability": "Methods for the new-cohort pass probability. For each P2 configuration separately, the sampling pool was the 15 already recorded corrected-baseline development seeds: the paired-5 seeds 2841-2845 and the independent fresh-10 seeds 2861-2870. Each seed record carries its own Joint, Forgetting and B60 values, and whole records were resampled together so that the three metrics stay linked as observed. For each cohort size, 5 and 10, 20,000 synthetic cohorts were drawn by uniform nonparametric bootstrap resampling with replacement from those 15 records. For every resampled cohort, the mean Joint, mean Forgetting and mean B60 were computed, and the unchanged Gate 1 rule was applied to those three cohort means: the cohort passed only if Joint >= 0.930 and Forgetting <= 0.030 and B60 >= 0.70, and failed otherwise. The estimated pass probability is the fraction of the 20,000 resamples that passed; the fail probability is 1 minus that fraction. The resamples used NumPy's default_rng with seed 20261231; a single generator was shared sequentially across both configurations (AdEx, then minimal_na), and within each configuration across the bootstrap confidence intervals for paired-5, fresh-10 and pooled-15, followed by the 5-seed and then the 10-seed cohorts. The reported confidence intervals are percentile bootstrap 95% intervals (2.5th and 97.5th percentiles) of the mean from 20,000 resamples with replacement within each cohort, computed separately for each metric; SD is the sample standard deviation across seeds, and the range is the minimum to maximum across seeds. The fractions are conditional on the empirical distribution of these 15 seeds; no new seeds were run. A separate earlier flip analysis compared 5-seed and 10-seed draws, including draws without replacement; that analysis is distinct from the new-cohort probabilities reported here.",
+  "bootstrap_seed": 20261231,
+  "interpretation": "Pooled over 15 seeds, AdEx fails Gate 1 on joint score (0.9275, below 0.930), not on forgetting (0.0283, within the 0.030 limit). minimal_na passes Gate 1 narrowly in the pooled estimate (Joint 0.9308), but its estimated probability of passing with a newly sampled cohort is only about 54%. Neither result warrants a claim of robust retention. Recommendation only: more development seeds are warranted before treating either configuration's retention as robust; no extra seeds were run."
+}

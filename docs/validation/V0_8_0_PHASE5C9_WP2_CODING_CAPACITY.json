@@ -1,0 +1,3832 @@
+{
+  "phase": "5C.9",
+  "work_package": "WP2_output_coding_capacity",
+  "baseline_commit": "814c279b55a041c65a6de7c749a7b7d7bb68c53a",
+  "decoder_protocol": "Train-only standardized linear Ridge (lam=1.0) and RBF-kernel Ridge (gamma=1/d, lam=1.0); no new coding mechanisms added.",
+  "environment": {
+    "python": "3.14.4"
+  },
+  "cohorts": {
+    "primary": {
+      "P2_adex_nmdaOff_learned": {
+        "condition": "P2_adex_nmdaOff_learned",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.9175,
+            "linear_ci95": [
+              0.8895,
+              0.9455
+            ],
+            "linear_train_mean": 0.9567,
+            "rbf_mean": 0.9425,
+            "rbf_ci95": [
+              0.9132,
+              0.9718
+            ],
+            "per_seed_linear": [
+              0.85,
+              0.975,
+              0.925,
+              0.9,
+              0.925,
+              0.875,
+              0.9,
+              0.925,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.975,
+              0.975,
+              0.875,
+              0.9,
+              0.95,
+              0.95,
+              1.0
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.935,
+            "linear_ci95": [
+              0.9068,
+              0.9632
+            ],
+            "linear_train_mean": 0.96,
+            "rbf_mean": 0.94,
+            "rbf_ci95": [
+              0.9061,
+              0.9739
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.975,
+              0.875,
+              0.9,
+              0.925,
+              0.95,
+              1.0
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.975,
+              0.925,
+              0.975,
+              0.9,
+              0.85,
+              0.975,
+              0.925,
+              1.0
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.955,
+            "linear_ci95": [
+              0.9273,
+              0.9827
+            ],
+            "linear_train_mean": 0.9683,
+            "rbf_mean": 0.9325,
+            "rbf_ci95": [
+              0.9045,
+              0.9605
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.975,
+              0.975,
+              1.0,
+              0.9,
+              0.925,
+              1.0,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.975,
+              0.9,
+              0.875,
+              0.925,
+              0.925,
+              1.0
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.9475,
+            "linear_ci95": [
+              0.9166,
+              0.9784
+            ],
+            "linear_train_mean": 0.9767,
+            "rbf_mean": 0.9475,
+            "rbf_ci95": [
+              0.9178,
+              0.9772
+            ],
+            "per_seed_linear": [
+              0.9,
+              1.0,
+              0.925,
+              0.975,
+              0.975,
+              0.875,
+              0.925,
+              1.0,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.975,
+              0.95,
+              0.875,
+              0.95,
+              1.0,
+              0.925,
+              1.0
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.94,
+            "linear_ci95": [
+              0.9061,
+              0.9739
+            ],
+            "linear_train_mean": 0.96,
+            "rbf_mean": 0.9325,
+            "rbf_ci95": [
+              0.8957,
+              0.9693
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.95,
+              0.95,
+              1.0,
+              0.85,
+              0.9,
+              0.95,
+              0.925,
+              1.0
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.95,
+              0.925,
+              1.0,
+              0.85,
+              0.875,
+              0.95,
+              0.9,
+              1.0
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.935,
+            "linear_ci95": [
+              0.9081,
+              0.9619
+            ],
+            "linear_train_mean": 0.9683,
+            "rbf_mean": 0.9525,
+            "rbf_ci95": [
+              0.9295,
+              0.9755
+            ],
+            "per_seed_linear": [
+              0.9,
+              1.0,
+              0.925,
+              0.925,
+              0.925,
+              0.875,
+              0.925,
+              0.975,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.975,
+              0.925,
+              0.95,
+              1.0,
+              0.975,
+              0.925,
+              0.975
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.9375,
+            "linear_ci95": [
+              0.9105,
+              0.9645
+            ],
+            "linear_train_mean": 0.9583,
+            "rbf_mean": 0.955,
+            "rbf_ci95": [
+              0.933,
+              0.977
+            ],
+            "per_seed_linear": [
+              0.9,
+              1.0,
+              0.925,
+              0.925,
+              0.925,
+              0.875,
+              0.975,
+              0.95,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.95,
+              0.975,
+              0.925,
+              0.95,
+              1.0,
+              0.975,
+              0.925,
+              0.975
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.0375,
+            "ci95": [
+              0.0148,
+              0.0602
+            ],
+            "positive_seeds": 7
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.0175,
+            "ci95": [
+              0.0028,
+              0.0322
+            ],
+            "positive_seeds": 5
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": -0.0075,
+            "ci95": [
+              -0.0222,
+              0.0072
+            ],
+            "positive_seeds": 1
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": -0.005,
+            "ci95": [
+              -0.0285,
+              0.0185
+            ],
+            "positive_seeds": 4
+          }
+        }
+      },
+      "P2_minimal_na_nmdaOff_learned": {
+        "condition": "P2_minimal_na_nmdaOff_learned",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.845,
+            "linear_ci95": [
+              0.8126,
+              0.8774
+            ],
+            "linear_train_mean": 0.8667,
+            "rbf_mean": 0.8475,
+            "rbf_ci95": [
+              0.819,
+              0.876
+            ],
+            "per_seed_linear": [
+              0.8,
+              0.875,
+              0.875,
+              0.825,
+              0.825,
+              0.9,
+              0.85,
+              0.75,
+              0.875,
+              0.875
+            ],
+            "per_seed_rbf": [
+              0.8,
+              0.875,
+              0.875,
+              0.825,
+              0.825,
+              0.9,
+              0.85,
+              0.775,
+              0.875,
+              0.875
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.915,
+            "linear_ci95": [
+              0.8894,
+              0.9406
+            ],
+            "linear_train_mean": 0.945,
+            "rbf_mean": 0.92,
+            "rbf_ci95": [
+              0.8936,
+              0.9464
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.925,
+              0.875,
+              0.85,
+              0.9,
+              0.925,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.9,
+              0.925,
+              0.85,
+              0.925,
+              0.925,
+              0.9,
+              0.975
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.9225,
+            "linear_ci95": [
+              0.8853,
+              0.9597
+            ],
+            "linear_train_mean": 0.9467,
+            "rbf_mean": 0.915,
+            "rbf_ci95": [
+              0.8832,
+              0.9468
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.975,
+              0.925,
+              0.85,
+              0.825,
+              0.95,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.925,
+              0.825,
+              0.925,
+              0.875,
+              0.9,
+              0.975
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.9375,
+            "linear_ci95": [
+              0.9133,
+              0.9617
+            ],
+            "linear_train_mean": 0.975,
+            "rbf_mean": 0.9325,
+            "rbf_ci95": [
+              0.9086,
+              0.9564
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.95,
+              0.95,
+              0.875,
+              0.925,
+              0.975,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.95,
+              0.95,
+              0.875,
+              0.925,
+              0.975,
+              0.9,
+              0.95
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.915,
+            "linear_ci95": [
+              0.8868,
+              0.9432
+            ],
+            "linear_train_mean": 0.9383,
+            "rbf_mean": 0.91,
+            "rbf_ci95": [
+              0.8844,
+              0.9356
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.925,
+              0.825,
+              0.925,
+              0.9,
+              0.9,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.875,
+              0.975,
+              0.925,
+              0.925,
+              0.9,
+              0.85,
+              0.925,
+              0.875,
+              0.925,
+              0.925
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9375,
+            "linear_ci95": [
+              0.9133,
+              0.9617
+            ],
+            "linear_train_mean": 0.9683,
+            "rbf_mean": 0.9325,
+            "rbf_ci95": [
+              0.9071,
+              0.9579
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.95,
+              0.95,
+              0.875,
+              0.925,
+              0.975,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.95,
+              0.875,
+              0.925,
+              0.975,
+              0.9,
+              0.975
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.94,
+            "linear_ci95": [
+              0.9131,
+              0.9669
+            ],
+            "linear_train_mean": 0.965,
+            "rbf_mean": 0.935,
+            "rbf_ci95": [
+              0.9068,
+              0.9632
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              0.925,
+              0.95,
+              0.95,
+              0.875,
+              0.925,
+              1.0,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              0.925,
+              0.925,
+              0.95,
+              0.875,
+              0.925,
+              1.0,
+              0.9,
+              0.975
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.0775,
+            "ci95": [
+              0.0239,
+              0.1311
+            ],
+            "positive_seeds": 8
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.07,
+            "ci95": [
+              0.0325,
+              0.1075
+            ],
+            "positive_seeds": 8
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.015,
+            "ci95": [
+              -0.0091,
+              0.0391
+            ],
+            "positive_seeds": 4
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.0225,
+            "ci95": [
+              0.0047,
+              0.0403
+            ],
+            "positive_seeds": 6
+          }
+        }
+      },
+      "P3_adex_nmdaOff_learned": {
+        "condition": "P3_adex_nmdaOff_learned",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.57,
+            "linear_ci95": [
+              0.491,
+              0.649
+            ],
+            "linear_train_mean": 0.6167,
+            "rbf_mean": 0.6475,
+            "rbf_ci95": [
+              0.5501,
+              0.7449
+            ],
+            "per_seed_linear": [
+              0.5,
+              0.675,
+              0.675,
+              0.35,
+              0.575,
+              0.55,
+              0.525,
+              0.725,
+              0.625,
+              0.5
+            ],
+            "per_seed_rbf": [
+              0.45,
+              0.85,
+              0.85,
+              0.6,
+              0.55,
+              0.575,
+              0.625,
+              0.7,
+              0.75,
+              0.525
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.645,
+            "linear_ci95": [
+              0.5371,
+              0.7529
+            ],
+            "linear_train_mean": 0.7,
+            "rbf_mean": 0.6425,
+            "rbf_ci95": [
+              0.5236,
+              0.7614
+            ],
+            "per_seed_linear": [
+              0.4,
+              0.9,
+              0.825,
+              0.55,
+              0.575,
+              0.575,
+              0.65,
+              0.7,
+              0.75,
+              0.525
+            ],
+            "per_seed_rbf": [
+              0.325,
+              0.9,
+              0.85,
+              0.6,
+              0.6,
+              0.55,
+              0.65,
+              0.675,
+              0.75,
+              0.525
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.65,
+            "linear_ci95": [
+              0.5561,
+              0.7439
+            ],
+            "linear_train_mean": 0.7,
+            "rbf_mean": 0.65,
+            "rbf_ci95": [
+              0.5485,
+              0.7515
+            ],
+            "per_seed_linear": [
+              0.45,
+              0.85,
+              0.85,
+              0.625,
+              0.6,
+              0.575,
+              0.625,
+              0.65,
+              0.75,
+              0.525
+            ],
+            "per_seed_rbf": [
+              0.425,
+              0.85,
+              0.85,
+              0.575,
+              0.6,
+              0.55,
+              0.675,
+              0.675,
+              0.775,
+              0.525
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.96,
+            "linear_ci95": [
+              0.9282,
+              0.9918
+            ],
+            "linear_train_mean": 0.99,
+            "rbf_mean": 0.9525,
+            "rbf_ci95": [
+              0.906,
+              0.999
+            ],
+            "per_seed_linear": [
+              0.85,
+              0.975,
+              1.0,
+              0.95,
+              0.975,
+              1.0,
+              0.925,
+              0.975,
+              0.975,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.775,
+              0.95,
+              0.975,
+              0.95,
+              1.0,
+              0.975,
+              0.95,
+              0.975,
+              0.975,
+              1.0
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.605,
+            "linear_ci95": [
+              0.4964,
+              0.7136
+            ],
+            "linear_train_mean": 0.6417,
+            "rbf_mean": 0.6425,
+            "rbf_ci95": [
+              0.5413,
+              0.7437
+            ],
+            "per_seed_linear": [
+              0.5,
+              0.85,
+              0.8,
+              0.35,
+              0.575,
+              0.55,
+              0.525,
+              0.725,
+              0.65,
+              0.525
+            ],
+            "per_seed_rbf": [
+              0.425,
+              0.85,
+              0.85,
+              0.575,
+              0.55,
+              0.575,
+              0.625,
+              0.7,
+              0.75,
+              0.525
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9725,
+            "linear_ci95": [
+              0.9495,
+              0.9955
+            ],
+            "linear_train_mean": 0.9867,
+            "rbf_mean": 0.9525,
+            "rbf_ci95": [
+              0.9126,
+              0.9924
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.95,
+              0.95,
+              0.975,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.8,
+              0.95,
+              0.975,
+              0.95,
+              1.0,
+              0.975,
+              0.95,
+              0.975,
+              0.975,
+              0.975
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.97,
+            "linear_ci95": [
+              0.9423,
+              0.9977
+            ],
+            "linear_train_mean": 0.9833,
+            "rbf_mean": 0.9575,
+            "rbf_ci95": [
+              0.9162,
+              0.9988
+            ],
+            "per_seed_linear": [
+              0.875,
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.95,
+              0.975,
+              0.975,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.8,
+              1.0,
+              0.975,
+              0.95,
+              1.0,
+              0.975,
+              0.95,
+              0.975,
+              0.975,
+              0.975
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.08,
+            "ci95": [
+              0.0015,
+              0.1585
+            ],
+            "positive_seeds": 8
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.075,
+            "ci95": [
+              -0.0004,
+              0.1504
+            ],
+            "positive_seeds": 7
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.31,
+            "ci95": [
+              0.2299,
+              0.3901
+            ],
+            "positive_seeds": 10
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.3675,
+            "ci95": [
+              0.2582,
+              0.4768
+            ],
+            "positive_seeds": 10
+          }
+        }
+      },
+      "P3_minimal_na_nmdaOff_learned": {
+        "condition": "P3_minimal_na_nmdaOff_learned",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.5475,
+            "linear_ci95": [
+              0.4651,
+              0.6299
+            ],
+            "linear_train_mean": 0.5967,
+            "rbf_mean": 0.5625,
+            "rbf_ci95": [
+              0.486,
+              0.639
+            ],
+            "per_seed_linear": [
+              0.4,
+              0.5,
+              0.55,
+              0.45,
+              0.75,
+              0.55,
+              0.625,
+              0.525,
+              0.7,
+              0.425
+            ],
+            "per_seed_rbf": [
+              0.4,
+              0.5,
+              0.55,
+              0.6,
+              0.725,
+              0.45,
+              0.625,
+              0.475,
+              0.7,
+              0.6
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.7875,
+            "linear_ci95": [
+              0.6547,
+              0.9203
+            ],
+            "linear_train_mean": 0.8233,
+            "rbf_mean": 0.8,
+            "rbf_ci95": [
+              0.6735,
+              0.9265
+            ],
+            "per_seed_linear": [
+              0.4,
+              0.8,
+              0.575,
+              0.95,
+              0.85,
+              0.675,
+              0.8,
+              0.925,
+              0.95,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.4,
+              0.825,
+              0.6,
+              0.975,
+              0.825,
+              0.775,
+              0.825,
+              0.9,
+              0.925,
+              0.95
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.79,
+            "linear_ci95": [
+              0.658,
+              0.922
+            ],
+            "linear_train_mean": 0.825,
+            "rbf_mean": 0.785,
+            "rbf_ci95": [
+              0.6563,
+              0.9137
+            ],
+            "per_seed_linear": [
+              0.4,
+              0.825,
+              0.6,
+              0.925,
+              0.825,
+              0.65,
+              0.825,
+              0.95,
+              0.95,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.4,
+              0.85,
+              0.575,
+              0.95,
+              0.8,
+              0.7,
+              0.8,
+              0.9,
+              0.925,
+              0.95
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.9725,
+            "linear_ci95": [
+              0.9466,
+              0.9984
+            ],
+            "linear_train_mean": 0.9933,
+            "rbf_mean": 0.955,
+            "rbf_ci95": [
+              0.9226,
+              0.9874
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              1.0,
+              1.0,
+              0.95,
+              1.0,
+              0.925,
+              1.0,
+              0.975,
+              1.0
+            ],
+            "per_seed_rbf": [
+              0.875,
+              0.975,
+              1.0,
+              0.975,
+              0.925,
+              1.0,
+              0.9,
+              1.0,
+              0.975,
+              0.925
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.765,
+            "linear_ci95": [
+              0.6327,
+              0.8973
+            ],
+            "linear_train_mean": 0.78,
+            "rbf_mean": 0.7325,
+            "rbf_ci95": [
+              0.5984,
+              0.8666
+            ],
+            "per_seed_linear": [
+              0.4,
+              0.8,
+              0.575,
+              0.95,
+              0.725,
+              0.625,
+              0.8,
+              0.95,
+              0.95,
+              0.875
+            ],
+            "per_seed_rbf": [
+              0.4,
+              0.8,
+              0.55,
+              0.95,
+              0.725,
+              0.5,
+              0.775,
+              0.825,
+              0.9,
+              0.9
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9725,
+            "linear_ci95": [
+              0.948,
+              0.997
+            ],
+            "linear_train_mean": 0.9933,
+            "rbf_mean": 0.96,
+            "rbf_ci95": [
+              0.9282,
+              0.9918
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.975,
+              1.0,
+              1.0,
+              0.975,
+              1.0,
+              0.925,
+              1.0,
+              0.975,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              1.0,
+              0.975,
+              0.875,
+              1.0,
+              0.925,
+              1.0,
+              0.975,
+              0.975
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.9725,
+            "linear_ci95": [
+              0.9528,
+              0.9922
+            ],
+            "linear_train_mean": 0.9933,
+            "rbf_mean": 0.9575,
+            "rbf_ci95": [
+              0.927,
+              0.988
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.975,
+              1.0,
+              1.0,
+              0.975,
+              1.0,
+              0.925,
+              0.975,
+              0.975,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.975,
+              1.0,
+              0.975,
+              0.875,
+              1.0,
+              0.925,
+              0.975,
+              0.975,
+              0.975
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.2425,
+            "ci95": [
+              0.1076,
+              0.3774
+            ],
+            "positive_seeds": 9
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.24,
+            "ci95": [
+              0.1053,
+              0.3747
+            ],
+            "positive_seeds": 9
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.1825,
+            "ci95": [
+              0.0612,
+              0.3038
+            ],
+            "positive_seeds": 10
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.2075,
+            "ci95": [
+              0.0847,
+              0.3303
+            ],
+            "positive_seeds": 10
+          }
+        }
+      },
+      "P3H_adex_nmdaOff_learned": {
+        "condition": "P3H_adex_nmdaOff_learned",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.5725,
+            "linear_ci95": [
+              0.4969,
+              0.6481
+            ],
+            "linear_train_mean": 0.615,
+            "rbf_mean": 0.59,
+            "rbf_ci95": [
+              0.483,
+              0.697
+            ],
+            "per_seed_linear": [
+              0.5,
+              0.625,
+              0.45,
+              0.45,
+              0.625,
+              0.675,
+              0.55,
+              0.675,
+              0.725,
+              0.45
+            ],
+            "per_seed_rbf": [
+              0.525,
+              0.6,
+              0.5,
+              0.5,
+              0.725,
+              0.675,
+              0.35,
+              0.8,
+              0.775,
+              0.45
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.6325,
+            "linear_ci95": [
+              0.5449,
+              0.7201
+            ],
+            "linear_train_mean": 0.7033,
+            "rbf_mean": 0.6125,
+            "rbf_ci95": [
+              0.5212,
+              0.7038
+            ],
+            "per_seed_linear": [
+              0.525,
+              0.625,
+              0.525,
+              0.65,
+              0.7,
+              0.675,
+              0.55,
+              0.825,
+              0.8,
+              0.45
+            ],
+            "per_seed_rbf": [
+              0.55,
+              0.55,
+              0.525,
+              0.55,
+              0.725,
+              0.675,
+              0.5,
+              0.825,
+              0.775,
+              0.45
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.6175,
+            "linear_ci95": [
+              0.5283,
+              0.7067
+            ],
+            "linear_train_mean": 0.7067,
+            "rbf_mean": 0.5925,
+            "rbf_ci95": [
+              0.4971,
+              0.6879
+            ],
+            "per_seed_linear": [
+              0.525,
+              0.55,
+              0.525,
+              0.65,
+              0.725,
+              0.675,
+              0.5,
+              0.75,
+              0.825,
+              0.45
+            ],
+            "per_seed_rbf": [
+              0.45,
+              0.575,
+              0.525,
+              0.5,
+              0.725,
+              0.675,
+              0.45,
+              0.8,
+              0.75,
+              0.475
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.8025,
+            "linear_ci95": [
+              0.7537,
+              0.8513
+            ],
+            "linear_train_mean": 0.9033,
+            "rbf_mean": 0.7075,
+            "rbf_ci95": [
+              0.6335,
+              0.7815
+            ],
+            "per_seed_linear": [
+              0.775,
+              0.75,
+              0.8,
+              0.75,
+              0.85,
+              0.9,
+              0.675,
+              0.85,
+              0.875,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.65,
+              0.65,
+              0.75,
+              0.65,
+              0.775,
+              0.75,
+              0.5,
+              0.825,
+              0.85,
+              0.675
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.5725,
+            "linear_ci95": [
+              0.4827,
+              0.6623
+            ],
+            "linear_train_mean": 0.62,
+            "rbf_mean": 0.5825,
+            "rbf_ci95": [
+              0.4806,
+              0.6844
+            ],
+            "per_seed_linear": [
+              0.4,
+              0.625,
+              0.475,
+              0.45,
+              0.675,
+              0.725,
+              0.525,
+              0.675,
+              0.725,
+              0.45
+            ],
+            "per_seed_rbf": [
+              0.5,
+              0.6,
+              0.475,
+              0.6,
+              0.725,
+              0.7,
+              0.325,
+              0.675,
+              0.775,
+              0.45
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.7725,
+            "linear_ci95": [
+              0.7138,
+              0.8312
+            ],
+            "linear_train_mean": 0.8633,
+            "rbf_mean": 0.705,
+            "rbf_ci95": [
+              0.6377,
+              0.7723
+            ],
+            "per_seed_linear": [
+              0.7,
+              0.7,
+              0.825,
+              0.65,
+              0.825,
+              0.825,
+              0.675,
+              0.85,
+              0.875,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.65,
+              0.675,
+              0.75,
+              0.7,
+              0.75,
+              0.675,
+              0.525,
+              0.85,
+              0.825,
+              0.65
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.78,
+            "linear_ci95": [
+              0.7229,
+              0.8371
+            ],
+            "linear_train_mean": 0.8567,
+            "rbf_mean": 0.7075,
+            "rbf_ci95": [
+              0.6422,
+              0.7728
+            ],
+            "per_seed_linear": [
+              0.7,
+              0.7,
+              0.8,
+              0.675,
+              0.825,
+              0.85,
+              0.7,
+              0.85,
+              0.9,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.7,
+              0.675,
+              0.725,
+              0.7,
+              0.75,
+              0.675,
+              0.525,
+              0.85,
+              0.825,
+              0.65
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.045,
+            "ci95": [
+              -0.0133,
+              0.1033
+            ],
+            "positive_seeds": 6
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.06,
+            "ci95": [
+              0.01,
+              0.11
+            ],
+            "positive_seeds": 6
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.185,
+            "ci95": [
+              0.1185,
+              0.2515
+            ],
+            "positive_seeds": 10
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.2,
+            "ci95": [
+              0.129,
+              0.271
+            ],
+            "positive_seeds": 10
+          }
+        }
+      },
+      "P3H_minimal_na_nmdaOff_learned": {
+        "condition": "P3H_minimal_na_nmdaOff_learned",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.51,
+            "linear_ci95": [
+              0.4844,
+              0.5356
+            ],
+            "linear_train_mean": 0.5567,
+            "rbf_mean": 0.515,
+            "rbf_ci95": [
+              0.494,
+              0.536
+            ],
+            "per_seed_linear": [
+              0.55,
+              0.475,
+              0.45,
+              0.525,
+              0.5,
+              0.5,
+              0.575,
+              0.5,
+              0.5,
+              0.525
+            ],
+            "per_seed_rbf": [
+              0.55,
+              0.5,
+              0.475,
+              0.525,
+              0.5,
+              0.5,
+              0.575,
+              0.5,
+              0.5,
+              0.525
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.74,
+            "linear_ci95": [
+              0.6893,
+              0.7907
+            ],
+            "linear_train_mean": 0.7717,
+            "rbf_mean": 0.735,
+            "rbf_ci95": [
+              0.6902,
+              0.7798
+            ],
+            "per_seed_linear": [
+              0.825,
+              0.775,
+              0.7,
+              0.75,
+              0.675,
+              0.7,
+              0.775,
+              0.6,
+              0.825,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.75,
+              0.8,
+              0.775,
+              0.775,
+              0.75,
+              0.75,
+              0.8,
+              0.675,
+              0.65,
+              0.625
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.7475,
+            "linear_ci95": [
+              0.7041,
+              0.7909
+            ],
+            "linear_train_mean": 0.7833,
+            "rbf_mean": 0.7275,
+            "rbf_ci95": [
+              0.6719,
+              0.7831
+            ],
+            "per_seed_linear": [
+              0.85,
+              0.725,
+              0.775,
+              0.7,
+              0.725,
+              0.75,
+              0.8,
+              0.625,
+              0.75,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.825,
+              0.775,
+              0.725,
+              0.725,
+              0.75,
+              0.775,
+              0.8,
+              0.7,
+              0.575,
+              0.625
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.815,
+            "linear_ci95": [
+              0.7744,
+              0.8556
+            ],
+            "linear_train_mean": 0.9017,
+            "rbf_mean": 0.7775,
+            "rbf_ci95": [
+              0.7245,
+              0.8305
+            ],
+            "per_seed_linear": [
+              0.875,
+              0.9,
+              0.75,
+              0.825,
+              0.825,
+              0.85,
+              0.85,
+              0.725,
+              0.775,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.775,
+              0.65,
+              0.825,
+              0.775,
+              0.725,
+              0.85,
+              0.725,
+              0.725,
+              0.825
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.715,
+            "linear_ci95": [
+              0.6609,
+              0.7691
+            ],
+            "linear_train_mean": 0.75,
+            "rbf_mean": 0.73,
+            "rbf_ci95": [
+              0.6796,
+              0.7804
+            ],
+            "per_seed_linear": [
+              0.8,
+              0.725,
+              0.65,
+              0.625,
+              0.65,
+              0.7,
+              0.775,
+              0.625,
+              0.825,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.75,
+              0.775,
+              0.6,
+              0.7,
+              0.725,
+              0.75,
+              0.775,
+              0.625,
+              0.825,
+              0.775
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.8375,
+            "linear_ci95": [
+              0.7919,
+              0.8831
+            ],
+            "linear_train_mean": 0.8967,
+            "rbf_mean": 0.7825,
+            "rbf_ci95": [
+              0.7223,
+              0.8427
+            ],
+            "per_seed_linear": [
+              0.875,
+              0.925,
+              0.725,
+              0.875,
+              0.8,
+              0.85,
+              0.925,
+              0.8,
+              0.8,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.8,
+              0.65,
+              0.8,
+              0.825,
+              0.725,
+              0.9,
+              0.75,
+              0.675,
+              0.8
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.7675,
+            "linear_ci95": [
+              0.7359,
+              0.7991
+            ],
+            "linear_train_mean": 0.8483,
+            "rbf_mean": 0.7575,
+            "rbf_ci95": [
+              0.7083,
+              0.8067
+            ],
+            "per_seed_linear": [
+              0.825,
+              0.8,
+              0.725,
+              0.675,
+              0.8,
+              0.75,
+              0.775,
+              0.75,
+              0.775,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.8,
+              0.75,
+              0.65,
+              0.725,
+              0.875,
+              0.75,
+              0.825,
+              0.675,
+              0.725,
+              0.8
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.2375,
+            "ci95": [
+              0.1968,
+              0.2782
+            ],
+            "positive_seeds": 10
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.23,
+            "ci95": [
+              0.1832,
+              0.2768
+            ],
+            "positive_seeds": 10
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.0675,
+            "ci95": [
+              0.0228,
+              0.1122
+            ],
+            "positive_seeds": 8
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.1225,
+            "ci95": [
+              0.0626,
+              0.1824
+            ],
+            "positive_seeds": 9
+          }
+        }
+      }
+    },
+    "replication": {
+      "P2_adex_nmdaOff_learned": {
+        "condition": "P2_adex_nmdaOff_learned",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.92,
+            "linear_ci95": [
+              0.8898,
+              0.9502
+            ],
+            "linear_train_mean": 0.9433,
+            "rbf_mean": 0.94,
+            "rbf_ci95": [
+              0.9227,
+              0.9573
+            ],
+            "per_seed_linear": [
+              0.95,
+              0.925,
+              0.95,
+              0.825,
+              0.875,
+              0.925,
+              0.925,
+              0.975,
+              0.925,
+              0.925
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.95,
+              0.925,
+              0.95,
+              0.925,
+              0.9,
+              0.975,
+              0.975,
+              0.925
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.925,
+            "linear_ci95": [
+              0.897,
+              0.953
+            ],
+            "linear_train_mean": 0.9533,
+            "rbf_mean": 0.9275,
+            "rbf_ci95": [
+              0.9045,
+              0.9505
+            ],
+            "per_seed_linear": [
+              0.95,
+              0.925,
+              0.95,
+              0.875,
+              0.95,
+              0.925,
+              0.85,
+              0.95,
+              0.975,
+              0.9
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.95,
+              0.9,
+              0.95,
+              0.925,
+              0.85,
+              0.925,
+              0.95,
+              0.95
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.9425,
+            "linear_ci95": [
+              0.9145,
+              0.9705
+            ],
+            "linear_train_mean": 0.9733,
+            "rbf_mean": 0.9275,
+            "rbf_ci95": [
+              0.903,
+              0.952
+            ],
+            "per_seed_linear": [
+              0.975,
+              0.925,
+              0.95,
+              0.925,
+              0.975,
+              0.925,
+              0.875,
+              0.975,
+              1.0,
+              0.9
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.95,
+              0.9,
+              0.975,
+              0.925,
+              0.85,
+              0.925,
+              0.95,
+              0.925
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.945,
+            "linear_ci95": [
+              0.9186,
+              0.9714
+            ],
+            "linear_train_mean": 0.9733,
+            "rbf_mean": 0.95,
+            "rbf_ci95": [
+              0.9331,
+              0.9669
+            ],
+            "per_seed_linear": [
+              0.95,
+              0.925,
+              0.9,
+              0.975,
+              0.95,
+              0.925,
+              0.9,
+              1.0,
+              1.0,
+              0.925
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.95,
+              0.95,
+              0.95,
+              0.925,
+              0.925,
+              1.0,
+              0.975,
+              0.95
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.9375,
+            "linear_ci95": [
+              0.9119,
+              0.9631
+            ],
+            "linear_train_mean": 0.9533,
+            "rbf_mean": 0.945,
+            "rbf_ci95": [
+              0.92,
+              0.97
+            ],
+            "per_seed_linear": [
+              0.95,
+              0.925,
+              0.95,
+              0.95,
+              0.95,
+              0.925,
+              0.85,
+              0.975,
+              0.975,
+              0.925
+            ],
+            "per_seed_rbf": [
+              0.975,
+              0.925,
+              0.95,
+              0.925,
+              0.95,
+              0.925,
+              0.875,
+              0.975,
+              1.0,
+              0.95
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9325,
+            "linear_ci95": [
+              0.9058,
+              0.9592
+            ],
+            "linear_train_mean": 0.965,
+            "rbf_mean": 0.955,
+            "rbf_ci95": [
+              0.9248,
+              0.9852
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.925,
+              0.925,
+              0.95,
+              0.9,
+              1.0,
+              0.95,
+              0.975,
+              0.9,
+              0.875
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.925,
+              0.975,
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              0.925,
+              0.875
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.9325,
+            "linear_ci95": [
+              0.9009,
+              0.9641
+            ],
+            "linear_train_mean": 0.9583,
+            "rbf_mean": 0.955,
+            "rbf_ci95": [
+              0.9248,
+              0.9852
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.925,
+              0.925,
+              0.95,
+              0.875,
+              1.0,
+              0.95,
+              1.0,
+              0.9,
+              0.875
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.925,
+              0.975,
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              0.925,
+              0.875
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.0225,
+            "ci95": [
+              -0.0147,
+              0.0597
+            ],
+            "positive_seeds": 4
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.005,
+            "ci95": [
+              -0.0263,
+              0.0363
+            ],
+            "positive_seeds": 3
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.0025,
+            "ci95": [
+              -0.0189,
+              0.0239
+            ],
+            "positive_seeds": 4
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": -0.005,
+            "ci95": [
+              -0.0444,
+              0.0344
+            ],
+            "positive_seeds": 2
+          }
+        }
+      },
+      "P2_minimal_na_nmdaOff_learned": {
+        "condition": "P2_minimal_na_nmdaOff_learned",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.825,
+            "linear_ci95": [
+              0.7758,
+              0.8742
+            ],
+            "linear_train_mean": 0.86,
+            "rbf_mean": 0.8125,
+            "rbf_ci95": [
+              0.7746,
+              0.8504
+            ],
+            "per_seed_linear": [
+              0.85,
+              0.9,
+              0.85,
+              0.75,
+              0.85,
+              0.775,
+              0.8,
+              0.8,
+              0.95,
+              0.725
+            ],
+            "per_seed_rbf": [
+              0.85,
+              0.875,
+              0.85,
+              0.75,
+              0.875,
+              0.75,
+              0.775,
+              0.8,
+              0.85,
+              0.75
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.8925,
+            "linear_ci95": [
+              0.8686,
+              0.9164
+            ],
+            "linear_train_mean": 0.9383,
+            "rbf_mean": 0.915,
+            "rbf_ci95": [
+              0.8811,
+              0.9489
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.9,
+              0.925,
+              0.85,
+              0.875,
+              0.925,
+              0.85,
+              0.9,
+              0.925,
+              0.85
+            ],
+            "per_seed_rbf": [
+              0.975,
+              0.925,
+              0.925,
+              0.825,
+              0.9,
+              0.95,
+              0.875,
+              0.925,
+              0.975,
+              0.875
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.905,
+            "linear_ci95": [
+              0.883,
+              0.927
+            ],
+            "linear_train_mean": 0.9467,
+            "rbf_mean": 0.915,
+            "rbf_ci95": [
+              0.8844,
+              0.9456
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.925,
+              0.9,
+              0.925,
+              0.875,
+              0.95,
+              0.85,
+              0.9,
+              0.925,
+              0.875
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.925,
+              0.825,
+              0.9,
+              0.95,
+              0.9,
+              0.925,
+              0.975,
+              0.875
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.93,
+            "linear_ci95": [
+              0.9065,
+              0.9535
+            ],
+            "linear_train_mean": 0.9717,
+            "rbf_mean": 0.9225,
+            "rbf_ci95": [
+              0.8905,
+              0.9545
+            ],
+            "per_seed_linear": [
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.925,
+              0.95,
+              0.85,
+              0.9,
+              0.925,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.975,
+              0.925,
+              0.95,
+              0.825,
+              0.9,
+              0.95,
+              0.9,
+              0.925,
+              0.975,
+              0.9
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.8925,
+            "linear_ci95": [
+              0.8701,
+              0.9149
+            ],
+            "linear_train_mean": 0.925,
+            "rbf_mean": 0.8925,
+            "rbf_ci95": [
+              0.8686,
+              0.9164
+            ],
+            "per_seed_linear": [
+              0.95,
+              0.9,
+              0.9,
+              0.85,
+              0.875,
+              0.925,
+              0.85,
+              0.9,
+              0.9,
+              0.875
+            ],
+            "per_seed_rbf": [
+              0.925,
+              0.9,
+              0.925,
+              0.825,
+              0.9,
+              0.925,
+              0.9,
+              0.9,
+              0.85,
+              0.875
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9275,
+            "linear_ci95": [
+              0.903,
+              0.952
+            ],
+            "linear_train_mean": 0.9617,
+            "rbf_mean": 0.935,
+            "rbf_ci95": [
+              0.9124,
+              0.9576
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.925,
+              0.925,
+              0.975,
+              0.925,
+              0.95,
+              0.85,
+              0.9,
+              0.95,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.975,
+              0.925,
+              0.95,
+              0.875,
+              0.925,
+              0.95,
+              0.9,
+              0.925,
+              0.975,
+              0.95
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.93,
+            "linear_ci95": [
+              0.9023,
+              0.9577
+            ],
+            "linear_train_mean": 0.96,
+            "rbf_mean": 0.93,
+            "rbf_ci95": [
+              0.901,
+              0.959
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.925,
+              0.925,
+              1.0,
+              0.925,
+              0.95,
+              0.85,
+              0.9,
+              0.95,
+              0.95
+            ],
+            "per_seed_rbf": [
+              0.975,
+              0.925,
+              0.95,
+              0.85,
+              0.925,
+              0.95,
+              0.875,
+              0.925,
+              0.975,
+              0.95
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.08,
+            "ci95": [
+              0.031,
+              0.129
+            ],
+            "positive_seeds": 9
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.0675,
+            "ci95": [
+              0.0279,
+              0.1071
+            ],
+            "positive_seeds": 8
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.025,
+            "ci95": [
+              0.0061,
+              0.0439
+            ],
+            "positive_seeds": 6
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.035,
+            "ci95": [
+              0.0044,
+              0.0656
+            ],
+            "positive_seeds": 7
+          }
+        }
+      },
+      "P3_adex_nmdaOff_learned": {
+        "condition": "P3_adex_nmdaOff_learned",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.5875,
+            "linear_ci95": [
+              0.5184,
+              0.6566
+            ],
+            "linear_train_mean": 0.6083,
+            "rbf_mean": 0.625,
+            "rbf_ci95": [
+              0.5737,
+              0.6763
+            ],
+            "per_seed_linear": [
+              0.75,
+              0.65,
+              0.625,
+              0.625,
+              0.55,
+              0.4,
+              0.575,
+              0.625,
+              0.475,
+              0.6
+            ],
+            "per_seed_rbf": [
+              0.675,
+              0.775,
+              0.625,
+              0.575,
+              0.675,
+              0.575,
+              0.575,
+              0.65,
+              0.525,
+              0.6
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.625,
+            "linear_ci95": [
+              0.5625,
+              0.6875
+            ],
+            "linear_train_mean": 0.6433,
+            "rbf_mean": 0.62,
+            "rbf_ci95": [
+              0.5655,
+              0.6745
+            ],
+            "per_seed_linear": [
+              0.75,
+              0.8,
+              0.625,
+              0.525,
+              0.65,
+              0.575,
+              0.55,
+              0.6,
+              0.575,
+              0.6
+            ],
+            "per_seed_rbf": [
+              0.675,
+              0.8,
+              0.625,
+              0.575,
+              0.6,
+              0.625,
+              0.55,
+              0.625,
+              0.525,
+              0.6
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.61,
+            "linear_ci95": [
+              0.5409,
+              0.6791
+            ],
+            "linear_train_mean": 0.6433,
+            "rbf_mean": 0.62,
+            "rbf_ci95": [
+              0.5689,
+              0.6711
+            ],
+            "per_seed_linear": [
+              0.725,
+              0.8,
+              0.625,
+              0.55,
+              0.575,
+              0.6,
+              0.55,
+              0.625,
+              0.45,
+              0.6
+            ],
+            "per_seed_rbf": [
+              0.65,
+              0.8,
+              0.625,
+              0.575,
+              0.625,
+              0.6,
+              0.55,
+              0.625,
+              0.55,
+              0.6
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.9425,
+            "linear_ci95": [
+              0.9171,
+              0.9679
+            ],
+            "linear_train_mean": 0.995,
+            "rbf_mean": 0.925,
+            "rbf_ci95": [
+              0.8846,
+              0.9654
+            ],
+            "per_seed_linear": [
+              0.975,
+              0.925,
+              0.925,
+              0.975,
+              0.975,
+              0.95,
+              0.875,
+              0.95,
+              0.9,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.925,
+              0.925,
+              0.95,
+              1.0,
+              0.975,
+              0.95,
+              0.875,
+              0.9,
+              0.8,
+              0.95
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.595,
+            "linear_ci95": [
+              0.5112,
+              0.6788
+            ],
+            "linear_train_mean": 0.61,
+            "rbf_mean": 0.6175,
+            "rbf_ci95": [
+              0.5628,
+              0.6722
+            ],
+            "per_seed_linear": [
+              0.75,
+              0.775,
+              0.625,
+              0.625,
+              0.525,
+              0.4,
+              0.575,
+              0.625,
+              0.45,
+              0.6
+            ],
+            "per_seed_rbf": [
+              0.65,
+              0.775,
+              0.625,
+              0.575,
+              0.675,
+              0.575,
+              0.55,
+              0.65,
+              0.5,
+              0.6
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9575,
+            "linear_ci95": [
+              0.9428,
+              0.9722
+            ],
+            "linear_train_mean": 0.99,
+            "rbf_mean": 0.925,
+            "rbf_ci95": [
+              0.8846,
+              0.9654
+            ],
+            "per_seed_linear": [
+              0.975,
+              0.95,
+              0.925,
+              0.975,
+              0.975,
+              0.95,
+              0.975,
+              0.95,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.925,
+              1.0,
+              0.975,
+              0.95,
+              0.875,
+              0.9,
+              0.8,
+              0.95
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.9575,
+            "linear_ci95": [
+              0.9428,
+              0.9722
+            ],
+            "linear_train_mean": 0.9917,
+            "rbf_mean": 0.925,
+            "rbf_ci95": [
+              0.8846,
+              0.9654
+            ],
+            "per_seed_linear": [
+              0.975,
+              0.95,
+              0.925,
+              0.975,
+              0.975,
+              0.95,
+              0.975,
+              0.95,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.925,
+              0.925,
+              1.0,
+              0.975,
+              0.95,
+              0.875,
+              0.9,
+              0.8,
+              0.95
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.0225,
+            "ci95": [
+              -0.0386,
+              0.0836
+            ],
+            "positive_seeds": 3
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.0375,
+            "ci95": [
+              -0.0257,
+              0.1007
+            ],
+            "positive_seeds": 4
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.3325,
+            "ci95": [
+              0.265,
+              0.4
+            ],
+            "positive_seeds": 10
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.3625,
+            "ci95": [
+              0.2811,
+              0.4439
+            ],
+            "positive_seeds": 10
+          }
+        }
+      },
+      "P3_minimal_na_nmdaOff_learned": {
+        "condition": "P3_minimal_na_nmdaOff_learned",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.57,
+            "linear_ci95": [
+              0.528,
+              0.612
+            ],
+            "linear_train_mean": 0.5967,
+            "rbf_mean": 0.5575,
+            "rbf_ci95": [
+              0.5055,
+              0.6095
+            ],
+            "per_seed_linear": [
+              0.625,
+              0.65,
+              0.45,
+              0.55,
+              0.525,
+              0.55,
+              0.55,
+              0.575,
+              0.6,
+              0.625
+            ],
+            "per_seed_rbf": [
+              0.65,
+              0.65,
+              0.425,
+              0.6,
+              0.525,
+              0.475,
+              0.55,
+              0.575,
+              0.6,
+              0.525
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.845,
+            "linear_ci95": [
+              0.7621,
+              0.9279
+            ],
+            "linear_train_mean": 0.8817,
+            "rbf_mean": 0.845,
+            "rbf_ci95": [
+              0.7697,
+              0.9203
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.9,
+              0.775,
+              0.725,
+              0.95,
+              0.875,
+              0.6,
+              0.975,
+              0.9,
+              0.825
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.9,
+              0.8,
+              0.775,
+              0.95,
+              0.875,
+              0.625,
+              0.95,
+              0.925,
+              0.75
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.845,
+            "linear_ci95": [
+              0.7731,
+              0.9169
+            ],
+            "linear_train_mean": 0.8967,
+            "rbf_mean": 0.835,
+            "rbf_ci95": [
+              0.769,
+              0.901
+            ],
+            "per_seed_linear": [
+              0.925,
+              0.85,
+              0.825,
+              0.75,
+              0.925,
+              0.875,
+              0.625,
+              0.95,
+              0.925,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.9,
+              0.9,
+              0.8,
+              0.85,
+              0.925,
+              0.875,
+              0.65,
+              0.85,
+              0.9,
+              0.7
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.9725,
+            "linear_ci95": [
+              0.948,
+              0.997
+            ],
+            "linear_train_mean": 0.9967,
+            "rbf_mean": 0.9525,
+            "rbf_ci95": [
+              0.9311,
+              0.9739
+            ],
+            "per_seed_linear": [
+              1.0,
+              1.0,
+              1.0,
+              0.975,
+              0.975,
+              0.975,
+              1.0,
+              0.925,
+              0.9,
+              0.975
+            ],
+            "per_seed_rbf": [
+              0.95,
+              0.975,
+              0.975,
+              0.925,
+              0.95,
+              0.95,
+              1.0,
+              0.925,
+              0.975,
+              0.9
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.8125,
+            "linear_ci95": [
+              0.7148,
+              0.9102
+            ],
+            "linear_train_mean": 0.8667,
+            "rbf_mean": 0.815,
+            "rbf_ci95": [
+              0.7269,
+              0.9031
+            ],
+            "per_seed_linear": [
+              0.9,
+              0.85,
+              0.75,
+              0.7,
+              0.95,
+              0.875,
+              0.55,
+              0.95,
+              0.925,
+              0.675
+            ],
+            "per_seed_rbf": [
+              0.875,
+              0.875,
+              0.75,
+              0.825,
+              0.925,
+              0.875,
+              0.55,
+              0.85,
+              0.95,
+              0.675
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.9775,
+            "linear_ci95": [
+              0.9597,
+              0.9953
+            ],
+            "linear_train_mean": 0.9917,
+            "rbf_mean": 0.9675,
+            "rbf_ci95": [
+              0.9505,
+              0.9845
+            ],
+            "per_seed_linear": [
+              1.0,
+              1.0,
+              1.0,
+              0.95,
+              0.975,
+              0.975,
+              1.0,
+              0.975,
+              0.925,
+              0.975
+            ],
+            "per_seed_rbf": [
+              1.0,
+              0.975,
+              0.975,
+              0.925,
+              0.975,
+              0.95,
+              1.0,
+              0.95,
+              0.975,
+              0.95
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.9725,
+            "linear_ci95": [
+              0.9452,
+              0.9998
+            ],
+            "linear_train_mean": 0.9917,
+            "rbf_mean": 0.97,
+            "rbf_ci95": [
+              0.9536,
+              0.9864
+            ],
+            "per_seed_linear": [
+              1.0,
+              1.0,
+              1.0,
+              0.95,
+              0.975,
+              0.975,
+              1.0,
+              0.975,
+              0.875,
+              0.975
+            ],
+            "per_seed_rbf": [
+              1.0,
+              0.975,
+              0.975,
+              0.925,
+              0.975,
+              0.95,
+              1.0,
+              0.95,
+              0.975,
+              0.975
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.275,
+            "ci95": [
+              0.1987,
+              0.3513
+            ],
+            "positive_seeds": 10
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.275,
+            "ci95": [
+              0.1955,
+              0.3545
+            ],
+            "positive_seeds": 10
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.1275,
+            "ci95": [
+              0.0409,
+              0.2141
+            ],
+            "positive_seeds": 8
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.165,
+            "ci95": [
+              0.0613,
+              0.2687
+            ],
+            "positive_seeds": 9
+          }
+        }
+      },
+      "P3H_adex_nmdaOff_learned": {
+        "condition": "P3H_adex_nmdaOff_learned",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.5975,
+            "linear_ci95": [
+              0.5347,
+              0.6603
+            ],
+            "linear_train_mean": 0.5883,
+            "rbf_mean": 0.6325,
+            "rbf_ci95": [
+              0.5741,
+              0.6909
+            ],
+            "per_seed_linear": [
+              0.65,
+              0.55,
+              0.65,
+              0.5,
+              0.6,
+              0.65,
+              0.775,
+              0.575,
+              0.55,
+              0.475
+            ],
+            "per_seed_rbf": [
+              0.775,
+              0.575,
+              0.625,
+              0.55,
+              0.6,
+              0.7,
+              0.625,
+              0.75,
+              0.575,
+              0.55
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.635,
+            "linear_ci95": [
+              0.5644,
+              0.7056
+            ],
+            "linear_train_mean": 0.6733,
+            "rbf_mean": 0.65,
+            "rbf_ci95": [
+              0.5636,
+              0.7364
+            ],
+            "per_seed_linear": [
+              0.8,
+              0.55,
+              0.625,
+              0.55,
+              0.625,
+              0.65,
+              0.7,
+              0.775,
+              0.575,
+              0.5
+            ],
+            "per_seed_rbf": [
+              0.8,
+              0.6,
+              0.625,
+              0.5,
+              0.625,
+              0.75,
+              0.625,
+              0.875,
+              0.575,
+              0.525
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.62,
+            "linear_ci95": [
+              0.5642,
+              0.6758
+            ],
+            "linear_train_mean": 0.675,
+            "rbf_mean": 0.6375,
+            "rbf_ci95": [
+              0.5743,
+              0.7007
+            ],
+            "per_seed_linear": [
+              0.775,
+              0.525,
+              0.625,
+              0.575,
+              0.65,
+              0.675,
+              0.65,
+              0.625,
+              0.6,
+              0.5
+            ],
+            "per_seed_rbf": [
+              0.775,
+              0.6,
+              0.625,
+              0.525,
+              0.625,
+              0.725,
+              0.65,
+              0.75,
+              0.575,
+              0.525
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.865,
+            "linear_ci95": [
+              0.8194,
+              0.9106
+            ],
+            "linear_train_mean": 0.9233,
+            "rbf_mean": 0.76,
+            "rbf_ci95": [
+              0.6813,
+              0.8387
+            ],
+            "per_seed_linear": [
+              0.825,
+              0.9,
+              0.875,
+              0.875,
+              0.925,
+              0.95,
+              0.825,
+              0.925,
+              0.75,
+              0.8
+            ],
+            "per_seed_rbf": [
+              0.85,
+              0.75,
+              0.75,
+              0.75,
+              0.775,
+              0.875,
+              0.65,
+              0.9,
+              0.775,
+              0.525
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.61,
+            "linear_ci95": [
+              0.5409,
+              0.6791
+            ],
+            "linear_train_mean": 0.6017,
+            "rbf_mean": 0.625,
+            "rbf_ci95": [
+              0.5654,
+              0.6846
+            ],
+            "per_seed_linear": [
+              0.725,
+              0.55,
+              0.65,
+              0.5,
+              0.65,
+              0.65,
+              0.775,
+              0.575,
+              0.55,
+              0.475
+            ],
+            "per_seed_rbf": [
+              0.775,
+              0.55,
+              0.625,
+              0.525,
+              0.6,
+              0.7,
+              0.625,
+              0.725,
+              0.575,
+              0.55
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.85,
+            "linear_ci95": [
+              0.8031,
+              0.8969
+            ],
+            "linear_train_mean": 0.915,
+            "rbf_mean": 0.7625,
+            "rbf_ci95": [
+              0.6856,
+              0.8394
+            ],
+            "per_seed_linear": [
+              0.825,
+              0.825,
+              0.85,
+              0.85,
+              0.9,
+              0.975,
+              0.8,
+              0.925,
+              0.775,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.875,
+              0.75,
+              0.75,
+              0.75,
+              0.775,
+              0.875,
+              0.625,
+              0.875,
+              0.8,
+              0.55
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.8525,
+            "linear_ci95": [
+              0.8037,
+              0.9013
+            ],
+            "linear_train_mean": 0.9067,
+            "rbf_mean": 0.76,
+            "rbf_ci95": [
+              0.6854,
+              0.8346
+            ],
+            "per_seed_linear": [
+              0.825,
+              0.875,
+              0.85,
+              0.85,
+              0.9,
+              0.975,
+              0.775,
+              0.925,
+              0.775,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.875,
+              0.775,
+              0.75,
+              0.75,
+              0.775,
+              0.85,
+              0.625,
+              0.875,
+              0.775,
+              0.55
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.0225,
+            "ci95": [
+              -0.0263,
+              0.0713
+            ],
+            "positive_seeds": 7
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.0375,
+            "ci95": [
+              -0.0205,
+              0.0955
+            ],
+            "positive_seeds": 6
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.245,
+            "ci95": [
+              0.1777,
+              0.3123
+            ],
+            "positive_seeds": 10
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.24,
+            "ci95": [
+              0.1631,
+              0.3169
+            ],
+            "positive_seeds": 10
+          }
+        }
+      },
+      "P3H_minimal_na_nmdaOff_learned": {
+        "condition": "P3H_minimal_na_nmdaOff_learned",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "codes": {
+          "count_only": {
+            "dim": 2,
+            "linear_mean": 0.55,
+            "linear_ci95": [
+              0.496,
+              0.604
+            ],
+            "linear_train_mean": 0.555,
+            "rbf_mean": 0.5575,
+            "rbf_ci95": [
+              0.5055,
+              0.6095
+            ],
+            "per_seed_linear": [
+              0.625,
+              0.5,
+              0.525,
+              0.525,
+              0.575,
+              0.7,
+              0.475,
+              0.525,
+              0.6,
+              0.45
+            ],
+            "per_seed_rbf": [
+              0.65,
+              0.525,
+              0.5,
+              0.525,
+              0.575,
+              0.7,
+              0.475,
+              0.5,
+              0.6,
+              0.525
+            ]
+          },
+          "timing_only": {
+            "dim": 9,
+            "linear_mean": 0.7175,
+            "linear_ci95": [
+              0.6555,
+              0.7795
+            ],
+            "linear_train_mean": 0.8167,
+            "rbf_mean": 0.7375,
+            "rbf_ci95": [
+              0.6699,
+              0.8051
+            ],
+            "per_seed_linear": [
+              0.7,
+              0.825,
+              0.6,
+              0.725,
+              0.7,
+              0.875,
+              0.775,
+              0.7,
+              0.65,
+              0.625
+            ],
+            "per_seed_rbf": [
+              0.7,
+              0.85,
+              0.65,
+              0.725,
+              0.675,
+              0.925,
+              0.8,
+              0.75,
+              0.65,
+              0.65
+            ]
+          },
+          "count_plus_timing": {
+            "dim": 13,
+            "linear_mean": 0.7175,
+            "linear_ci95": [
+              0.6669,
+              0.7681
+            ],
+            "linear_train_mean": 0.8183,
+            "rbf_mean": 0.705,
+            "rbf_ci95": [
+              0.6356,
+              0.7744
+            ],
+            "per_seed_linear": [
+              0.725,
+              0.8,
+              0.6,
+              0.775,
+              0.7,
+              0.825,
+              0.7,
+              0.7,
+              0.725,
+              0.625
+            ],
+            "per_seed_rbf": [
+              0.725,
+              0.825,
+              0.625,
+              0.7,
+              0.65,
+              0.9,
+              0.7,
+              0.725,
+              0.6,
+              0.6
+            ]
+          },
+          "population_readout_features": {
+            "dim": 24,
+            "linear_mean": 0.815,
+            "linear_ci95": [
+              0.7636,
+              0.8664
+            ],
+            "linear_train_mean": 0.9433,
+            "rbf_mean": 0.7525,
+            "rbf_ci95": [
+              0.7037,
+              0.8013
+            ],
+            "per_seed_linear": [
+              0.825,
+              0.85,
+              0.8,
+              0.85,
+              0.7,
+              0.95,
+              0.8,
+              0.875,
+              0.75,
+              0.75
+            ],
+            "per_seed_rbf": [
+              0.725,
+              0.775,
+              0.75,
+              0.725,
+              0.7,
+              0.875,
+              0.775,
+              0.825,
+              0.75,
+              0.625
+            ]
+          },
+          "readout_spikes_subcode": {
+            "dim": 6,
+            "linear_mean": 0.6875,
+            "linear_ci95": [
+              0.6515,
+              0.7235
+            ],
+            "linear_train_mean": 0.8017,
+            "rbf_mean": 0.6875,
+            "rbf_ci95": [
+              0.636,
+              0.739
+            ],
+            "per_seed_linear": [
+              0.7,
+              0.75,
+              0.6,
+              0.725,
+              0.7,
+              0.75,
+              0.625,
+              0.7,
+              0.675,
+              0.65
+            ],
+            "per_seed_rbf": [
+              0.7,
+              0.75,
+              0.6,
+              0.725,
+              0.65,
+              0.85,
+              0.65,
+              0.65,
+              0.65,
+              0.65
+            ]
+          },
+          "readout_subthreshold_subcode": {
+            "dim": 18,
+            "linear_mean": 0.835,
+            "linear_ci95": [
+              0.799,
+              0.871
+            ],
+            "linear_train_mean": 0.9283,
+            "rbf_mean": 0.755,
+            "rbf_ci95": [
+              0.709,
+              0.801
+            ],
+            "per_seed_linear": [
+              0.875,
+              0.825,
+              0.8,
+              0.9,
+              0.75,
+              0.9,
+              0.85,
+              0.85,
+              0.775,
+              0.825
+            ],
+            "per_seed_rbf": [
+              0.725,
+              0.8,
+              0.75,
+              0.725,
+              0.7,
+              0.875,
+              0.725,
+              0.8,
+              0.8,
+              0.65
+            ]
+          },
+          "readout_dend_temporal_subcode": {
+            "dim": 16,
+            "linear_mean": 0.7775,
+            "linear_ci95": [
+              0.7287,
+              0.8263
+            ],
+            "linear_train_mean": 0.8983,
+            "rbf_mean": 0.74,
+            "rbf_ci95": [
+              0.6952,
+              0.7848
+            ],
+            "per_seed_linear": [
+              0.775,
+              0.825,
+              0.725,
+              0.825,
+              0.7,
+              0.925,
+              0.7,
+              0.775,
+              0.75,
+              0.775
+            ],
+            "per_seed_rbf": [
+              0.725,
+              0.775,
+              0.7,
+              0.725,
+              0.7,
+              0.875,
+              0.775,
+              0.775,
+              0.7,
+              0.65
+            ]
+          }
+        },
+        "paired_deltas": {
+          "count_plus_timing_minus_count_only": {
+            "mean": 0.1675,
+            "ci95": [
+              0.1162,
+              0.2188
+            ],
+            "positive_seeds": 10
+          },
+          "timing_only_minus_count_only": {
+            "mean": 0.1675,
+            "ci95": [
+              0.1016,
+              0.2334
+            ],
+            "positive_seeds": 10
+          },
+          "population_readout_minus_count_plus_timing": {
+            "mean": 0.0975,
+            "ci95": [
+              0.0525,
+              0.1425
+            ],
+            "positive_seeds": 9
+          },
+          "subthreshold_minus_spike_subcode": {
+            "mean": 0.1475,
+            "ci95": [
+              0.1076,
+              0.1874
+            ],
+            "positive_seeds": 10
+          }
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 1.13
+}

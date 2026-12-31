@@ -1,0 +1,1920 @@
+{
+  "phase": "5C.9",
+  "work_package": "WP4_dendrite_soma_ais_bottleneck_tracking",
+  "baseline_commit": "814c279b55a041c65a6de7c749a7b7d7bb68c53a",
+  "cohorts": {
+    "primary": {
+      "P2_adex_nmdaOff_learned": {
+        "condition": "P2_adex_nmdaOff_learned",
+        "pair": "P2_Cap7_PartialConflict_Reuse",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "ais_mode": "adex",
+        "dend_to_soma_loss_mean": 0.0325,
+        "dend_to_soma_loss_ci95": [
+          0.0136,
+          0.0514
+        ],
+        "soma_to_ais_loss_mean": 0.03,
+        "soma_to_ais_loss_ci95": [
+          0.0136,
+          0.0464
+        ],
+        "dend_to_ais_loss_mean": 0.0625,
+        "dend_to_ais_loss_ci95": [
+          0.0355,
+          0.0895
+        ],
+        "ais_to_spike_count_loss_mean": -0.0275,
+        "ais_to_spike_count_loss_ci95": [
+          -0.0534,
+          -0.0016
+        ],
+        "ais_to_spike_timing_loss_mean": -0.065,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.0989,
+          -0.0311
+        ],
+        "dend_to_spike_timing_loss_mean": -0.0025,
+        "dend_to_spike_timing_loss_ci95": [
+          -0.0222,
+          0.0172
+        ],
+        "readout_feat_to_online_gap_mean": -0.0075,
+        "readout_feat_to_online_gap_ci95": [
+          -0.0391,
+          0.0241
+        ],
+        "silent_trial_rate_mean": 0.005,
+        "nonzero_tie_rate_mean": 0.055,
+        "mean_spikes_u0": 5.212,
+        "mean_spikes_u1": 5.58,
+        "per_seed": [
+          {
+            "seed": 2871,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2872,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2873,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.1,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": -0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2874,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2875,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": -0.05,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2876,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.125,
+            "ais_to_spike_timing_loss": -0.1,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": -0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2877,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": -0.1,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": -0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2878,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.1,
+            "ais_to_spike_timing_loss": -0.15,
+            "dend_to_spike_timing_loss": -0.05,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2879,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2880,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.0
+          }
+        ]
+      },
+      "P2_minimal_na_nmdaOff_learned": {
+        "condition": "P2_minimal_na_nmdaOff_learned",
+        "pair": "P2_Cap7_PartialConflict_Reuse",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "ais_mode": "minimal_na",
+        "dend_to_soma_loss_mean": 0.0225,
+        "dend_to_soma_loss_ci95": [
+          -0.0005,
+          0.0455
+        ],
+        "soma_to_ais_loss_mean": 0.0075,
+        "soma_to_ais_loss_ci95": [
+          -0.0046,
+          0.0196
+        ],
+        "dend_to_ais_loss_mean": 0.03,
+        "dend_to_ais_loss_ci95": [
+          0.0115,
+          0.0485
+        ],
+        "ais_to_spike_count_loss_mean": 0.075,
+        "ais_to_spike_count_loss_ci95": [
+          0.0337,
+          0.1163
+        ],
+        "ais_to_spike_timing_loss_mean": -0.0025,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.0345,
+          0.0295
+        ],
+        "dend_to_spike_timing_loss_mean": 0.0275,
+        "dend_to_spike_timing_loss_ci95": [
+          -0.0045,
+          0.0595
+        ],
+        "readout_feat_to_online_gap_mean": -0.0,
+        "readout_feat_to_online_gap_ci95": [
+          -0.0267,
+          0.0267
+        ],
+        "silent_trial_rate_mean": 0.015,
+        "nonzero_tie_rate_mean": 0.2575,
+        "mean_spikes_u0": 1.258,
+        "mean_spikes_u1": 1.27,
+        "per_seed": [
+          {
+            "seed": 2871,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2872,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.05
+          },
+          {
+            "seed": 2873,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2874,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": -0.05,
+            "readout_feat_to_online_gap": -0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2875,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2876,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": -0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2877,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.05
+          },
+          {
+            "seed": 2878,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2879,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2880,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          }
+        ]
+      },
+      "P3_adex_nmdaOff_learned": {
+        "condition": "P3_adex_nmdaOff_learned",
+        "pair": "P3_TemporalSequence_OrderTransfer",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "ais_mode": "adex",
+        "dend_to_soma_loss_mean": 0.04,
+        "dend_to_soma_loss_ci95": [
+          -0.0238,
+          0.1038
+        ],
+        "soma_to_ais_loss_mean": 0.025,
+        "soma_to_ais_loss_ci95": [
+          -0.0003,
+          0.0503
+        ],
+        "dend_to_ais_loss_mean": 0.065,
+        "dend_to_ais_loss_ci95": [
+          -0.019,
+          0.149
+        ],
+        "ais_to_spike_count_loss_mean": 0.305,
+        "ais_to_spike_count_loss_ci95": [
+          0.2039,
+          0.4061
+        ],
+        "ais_to_spike_timing_loss_mean": 0.225,
+        "ais_to_spike_timing_loss_ci95": [
+          0.1256,
+          0.3244
+        ],
+        "dend_to_spike_timing_loss_mean": 0.29,
+        "dend_to_spike_timing_loss_ci95": [
+          0.206,
+          0.374
+        ],
+        "readout_feat_to_online_gap_mean": 0.08,
+        "readout_feat_to_online_gap_ci95": [
+          0.0091,
+          0.1509
+        ],
+        "silent_trial_rate_mean": 0.485,
+        "nonzero_tie_rate_mean": 0.01,
+        "mean_spikes_u0": 1.613,
+        "mean_spikes_u1": 1.12,
+        "per_seed": [
+          {
+            "seed": 2871,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.275,
+            "dend_to_spike_timing_loss": 0.35,
+            "readout_feat_to_online_gap": 0.3,
+            "silent_trial_rate": 0.225
+          },
+          {
+            "seed": 2872,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.1,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.1,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.175
+          },
+          {
+            "seed": 2873,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.2
+          },
+          {
+            "seed": 2874,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.275,
+            "dend_to_spike_timing_loss": 0.275,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.3
+          },
+          {
+            "seed": 2875,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.35,
+            "dend_to_spike_timing_loss": 0.4,
+            "readout_feat_to_online_gap": 0.1,
+            "silent_trial_rate": 0.725
+          },
+          {
+            "seed": 2876,
+            "dend_to_soma_loss": 0.275,
+            "soma_to_ais_loss": 0.1,
+            "dend_to_ais_loss": 0.375,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.425,
+            "readout_feat_to_online_gap": 0.175,
+            "silent_trial_rate": 0.65
+          },
+          {
+            "seed": 2877,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.225,
+            "dend_to_spike_timing_loss": 0.3,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.525
+          },
+          {
+            "seed": 2878,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.3,
+            "dend_to_spike_timing_loss": 0.3,
+            "readout_feat_to_online_gap": 0.1,
+            "silent_trial_rate": 0.55
+          },
+          {
+            "seed": 2879,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.225,
+            "dend_to_spike_timing_loss": 0.2,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.525
+          },
+          {
+            "seed": 2880,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.45,
+            "dend_to_spike_timing_loss": 0.425,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.975
+          }
+        ]
+      },
+      "P3_minimal_na_nmdaOff_learned": {
+        "condition": "P3_minimal_na_nmdaOff_learned",
+        "pair": "P3_TemporalSequence_OrderTransfer",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "ais_mode": "minimal_na",
+        "dend_to_soma_loss_mean": 0.0225,
+        "dend_to_soma_loss_ci95": [
+          -0.0137,
+          0.0587
+        ],
+        "soma_to_ais_loss_mean": -0.005,
+        "soma_to_ais_loss_ci95": [
+          -0.0163,
+          0.0063
+        ],
+        "dend_to_ais_loss_mean": 0.0175,
+        "dend_to_ais_loss_ci95": [
+          -0.0212,
+          0.0562
+        ],
+        "ais_to_spike_count_loss_mean": 0.3825,
+        "ais_to_spike_count_loss_ci95": [
+          0.3021,
+          0.4629
+        ],
+        "ais_to_spike_timing_loss_mean": 0.14,
+        "ais_to_spike_timing_loss_ci95": [
+          0.0303,
+          0.2497
+        ],
+        "dend_to_spike_timing_loss_mean": 0.1575,
+        "dend_to_spike_timing_loss_ci95": [
+          0.0274,
+          0.2876
+        ],
+        "readout_feat_to_online_gap_mean": 0.035,
+        "readout_feat_to_online_gap_ci95": [
+          -0.0073,
+          0.0773
+        ],
+        "silent_trial_rate_mean": 0.205,
+        "nonzero_tie_rate_mean": 0.1925,
+        "mean_spikes_u0": 1.228,
+        "mean_spikes_u1": 0.62,
+        "per_seed": [
+          {
+            "seed": 2871,
+            "dend_to_soma_loss": 0.125,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.125,
+            "ais_to_spike_timing_loss": 0.4,
+            "dend_to_spike_timing_loss": 0.525,
+            "readout_feat_to_online_gap": 0.15,
+            "silent_trial_rate": 0.65
+          },
+          {
+            "seed": 2872,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.075
+          },
+          {
+            "seed": 2873,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.375,
+            "dend_to_spike_timing_loss": 0.375,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.525
+          },
+          {
+            "seed": 2874,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2875,
+            "dend_to_soma_loss": -0.05,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.05,
+            "ais_to_spike_timing_loss": 0.125,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.225
+          },
+          {
+            "seed": 2876,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.275,
+            "dend_to_spike_timing_loss": 0.3,
+            "readout_feat_to_online_gap": 0.125,
+            "silent_trial_rate": 0.325
+          },
+          {
+            "seed": 2877,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.1
+          },
+          {
+            "seed": 2878,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.075
+          },
+          {
+            "seed": 2879,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": -0.05,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2880,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.05
+          }
+        ]
+      },
+      "P3H_adex_nmdaOff_learned": {
+        "condition": "P3H_adex_nmdaOff_learned",
+        "pair": "P3H_Dev_L1",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "ais_mode": "adex",
+        "dend_to_soma_loss_mean": 0.03,
+        "dend_to_soma_loss_ci95": [
+          -0.0434,
+          0.1034
+        ],
+        "soma_to_ais_loss_mean": 0.07,
+        "soma_to_ais_loss_ci95": [
+          0.0161,
+          0.1239
+        ],
+        "dend_to_ais_loss_mean": 0.1,
+        "dend_to_ais_loss_ci95": [
+          0.0375,
+          0.1625
+        ],
+        "ais_to_spike_count_loss_mean": 0.1225,
+        "ais_to_spike_count_loss_ci95": [
+          0.0292,
+          0.2158
+        ],
+        "ais_to_spike_timing_loss_mean": 0.0775,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.0228,
+          0.1778
+        ],
+        "dend_to_spike_timing_loss_mean": 0.1775,
+        "dend_to_spike_timing_loss_ci95": [
+          0.0724,
+          0.2826
+        ],
+        "readout_feat_to_online_gap_mean": 0.18,
+        "readout_feat_to_online_gap_ci95": [
+          0.1076,
+          0.2524
+        ],
+        "silent_trial_rate_mean": 0.3125,
+        "nonzero_tie_rate_mean": 0.065,
+        "mean_spikes_u0": 2.558,
+        "mean_spikes_u1": 1.562,
+        "per_seed": [
+          {
+            "seed": 2871,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.15,
+            "dend_to_spike_timing_loss": 0.225,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.225
+          },
+          {
+            "seed": 2872,
+            "dend_to_soma_loss": 0.175,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.275,
+            "readout_feat_to_online_gap": 0.1,
+            "silent_trial_rate": 0.225
+          },
+          {
+            "seed": 2873,
+            "dend_to_soma_loss": -0.05,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.35,
+            "dend_to_spike_timing_loss": 0.375,
+            "readout_feat_to_online_gap": 0.225,
+            "silent_trial_rate": 0.325
+          },
+          {
+            "seed": 2874,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.1,
+            "dend_to_ais_loss": 0.15,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.25,
+            "silent_trial_rate": 0.175
+          },
+          {
+            "seed": 2875,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.125,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": -0.05,
+            "dend_to_spike_timing_loss": 0.15,
+            "readout_feat_to_online_gap": 0.15,
+            "silent_trial_rate": 0.45
+          },
+          {
+            "seed": 2876,
+            "dend_to_soma_loss": -0.075,
+            "soma_to_ais_loss": 0.15,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": 0.3,
+            "silent_trial_rate": 0.35
+          },
+          {
+            "seed": 2877,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.25,
+            "silent_trial_rate": 0.25
+          },
+          {
+            "seed": 2878,
+            "dend_to_soma_loss": -0.05,
+            "soma_to_ais_loss": 0.2,
+            "dend_to_ais_loss": 0.15,
+            "ais_to_spike_timing_loss": -0.05,
+            "dend_to_spike_timing_loss": 0.1,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.175
+          },
+          {
+            "seed": 2879,
+            "dend_to_soma_loss": -0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": -0.05,
+            "readout_feat_to_online_gap": 0.275,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2880,
+            "dend_to_soma_loss": 0.225,
+            "soma_to_ais_loss": -0.05,
+            "dend_to_ais_loss": 0.175,
+            "ais_to_spike_timing_loss": 0.25,
+            "dend_to_spike_timing_loss": 0.425,
+            "readout_feat_to_online_gap": 0.2,
+            "silent_trial_rate": 0.95
+          }
+        ]
+      },
+      "P3H_minimal_na_nmdaOff_learned": {
+        "condition": "P3H_minimal_na_nmdaOff_learned",
+        "pair": "P3H_Dev_L1",
+        "cohort": "primary",
+        "seeds": [
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880
+        ],
+        "ais_mode": "minimal_na",
+        "dend_to_soma_loss_mean": 0.045,
+        "dend_to_soma_loss_ci95": [
+          -0.0437,
+          0.1337
+        ],
+        "soma_to_ais_loss_mean": 0.0325,
+        "soma_to_ais_loss_ci95": [
+          -0.0174,
+          0.0824
+        ],
+        "dend_to_ais_loss_mean": 0.0775,
+        "dend_to_ais_loss_ci95": [
+          0.0038,
+          0.1512
+        ],
+        "ais_to_spike_count_loss_mean": 0.2525,
+        "ais_to_spike_count_loss_ci95": [
+          0.2144,
+          0.2906
+        ],
+        "ais_to_spike_timing_loss_mean": 0.015,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.0219,
+          0.0519
+        ],
+        "dend_to_spike_timing_loss_mean": 0.0925,
+        "dend_to_spike_timing_loss_ci95": [
+          0.0157,
+          0.1693
+        ],
+        "readout_feat_to_online_gap_mean": 0.075,
+        "readout_feat_to_online_gap_ci95": [
+          0.032,
+          0.118
+        ],
+        "silent_trial_rate_mean": 0.0,
+        "nonzero_tie_rate_mean": 0.845,
+        "mean_spikes_u0": 1.913,
+        "mean_spikes_u1": 1.908,
+        "per_seed": [
+          {
+            "seed": 2871,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2872,
+            "dend_to_soma_loss": 0.25,
+            "soma_to_ais_loss": -0.05,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.2,
+            "readout_feat_to_online_gap": 0.175,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2873,
+            "dend_to_soma_loss": -0.1,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": -0.075,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": -0.075,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2874,
+            "dend_to_soma_loss": -0.1,
+            "soma_to_ais_loss": 0.125,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2875,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2876,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": -0.075,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.15,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2877,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2878,
+            "dend_to_soma_loss": 0.25,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.225,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.275,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2879,
+            "dend_to_soma_loss": 0.1,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.175,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.175,
+            "readout_feat_to_online_gap": 0.125,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2880,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.125,
+            "dend_to_ais_loss": 0.125,
+            "ais_to_spike_timing_loss": -0.1,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          }
+        ]
+      }
+    },
+    "replication": {
+      "P2_adex_nmdaOff_learned": {
+        "condition": "P2_adex_nmdaOff_learned",
+        "pair": "P2_Cap7_PartialConflict_Reuse",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "ais_mode": "adex",
+        "dend_to_soma_loss_mean": 0.02,
+        "dend_to_soma_loss_ci95": [
+          0.0059,
+          0.0341
+        ],
+        "soma_to_ais_loss_mean": 0.0425,
+        "soma_to_ais_loss_ci95": [
+          0.0158,
+          0.0692
+        ],
+        "dend_to_ais_loss_mean": 0.0625,
+        "dend_to_ais_loss_ci95": [
+          0.0369,
+          0.0881
+        ],
+        "ais_to_spike_count_loss_mean": -0.0325,
+        "ais_to_spike_count_loss_ci95": [
+          -0.0712,
+          0.0062
+        ],
+        "ais_to_spike_timing_loss_mean": -0.055,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.084,
+          -0.026
+        ],
+        "dend_to_spike_timing_loss_mean": 0.0075,
+        "dend_to_spike_timing_loss_ci95": [
+          -0.0192,
+          0.0342
+        ],
+        "readout_feat_to_online_gap_mean": 0.02,
+        "readout_feat_to_online_gap_ci95": [
+          -0.0102,
+          0.0502
+        ],
+        "silent_trial_rate_mean": 0.0,
+        "nonzero_tie_rate_mean": 0.07,
+        "mean_spikes_u0": 5.385,
+        "mean_spikes_u1": 5.932,
+        "per_seed": [
+          {
+            "seed": 2881,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": -0.1,
+            "dend_to_spike_timing_loss": -0.05,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2882,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2883,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": -0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2884,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.1,
+            "dend_to_ais_loss": 0.125,
+            "ais_to_spike_timing_loss": -0.1,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2885,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2886,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2887,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.075,
+            "dend_to_ais_loss": 0.1,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2888,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2889,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2890,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          }
+        ]
+      },
+      "P2_minimal_na_nmdaOff_learned": {
+        "condition": "P2_minimal_na_nmdaOff_learned",
+        "pair": "P2_Cap7_PartialConflict_Reuse",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "ais_mode": "minimal_na",
+        "dend_to_soma_loss_mean": 0.015,
+        "dend_to_soma_loss_ci95": [
+          -0.006,
+          0.036
+        ],
+        "soma_to_ais_loss_mean": 0.015,
+        "soma_to_ais_loss_ci95": [
+          -0.0144,
+          0.0444
+        ],
+        "dend_to_ais_loss_mean": 0.03,
+        "dend_to_ais_loss_ci95": [
+          -0.0066,
+          0.0666
+        ],
+        "ais_to_spike_count_loss_mean": 0.0875,
+        "ais_to_spike_count_loss_ci95": [
+          0.0374,
+          0.1376
+        ],
+        "ais_to_spike_timing_loss_mean": 0.0075,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.0355,
+          0.0505
+        ],
+        "dend_to_spike_timing_loss_mean": 0.0375,
+        "dend_to_spike_timing_loss_ci95": [
+          0.0201,
+          0.0549
+        ],
+        "readout_feat_to_online_gap_mean": 0.0275,
+        "readout_feat_to_online_gap_ci95": [
+          0.0002,
+          0.0548
+        ],
+        "silent_trial_rate_mean": 0.0075,
+        "nonzero_tie_rate_mean": 0.305,
+        "mean_spikes_u0": 1.263,
+        "mean_spikes_u1": 1.347,
+        "per_seed": [
+          {
+            "seed": 2881,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2882,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2883,
+            "dend_to_soma_loss": -0.05,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.05,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2884,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.125,
+            "dend_to_ais_loss": 0.15,
+            "ais_to_spike_timing_loss": -0.15,
+            "dend_to_spike_timing_loss": 0.0,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2885,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2886,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2887,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": -0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2888,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2889,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2890,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.025
+          }
+        ]
+      },
+      "P3_adex_nmdaOff_learned": {
+        "condition": "P3_adex_nmdaOff_learned",
+        "pair": "P3_TemporalSequence_OrderTransfer",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "ais_mode": "adex",
+        "dend_to_soma_loss_mean": 0.045,
+        "dend_to_soma_loss_ci95": [
+          -0.0254,
+          0.1154
+        ],
+        "soma_to_ais_loss_mean": 0.005,
+        "soma_to_ais_loss_ci95": [
+          -0.0114,
+          0.0214
+        ],
+        "dend_to_ais_loss_mean": 0.05,
+        "dend_to_ais_loss_ci95": [
+          -0.021,
+          0.121
+        ],
+        "ais_to_spike_count_loss_mean": 0.3175,
+        "ais_to_spike_count_loss_ci95": [
+          0.2066,
+          0.4284
+        ],
+        "ais_to_spike_timing_loss_mean": 0.295,
+        "ais_to_spike_timing_loss_ci95": [
+          0.1997,
+          0.3903
+        ],
+        "dend_to_spike_timing_loss_mean": 0.345,
+        "dend_to_spike_timing_loss_ci95": [
+          0.2766,
+          0.4134
+        ],
+        "readout_feat_to_online_gap_mean": 0.1075,
+        "readout_feat_to_online_gap_ci95": [
+          0.0335,
+          0.1815
+        ],
+        "silent_trial_rate_mean": 0.6025,
+        "nonzero_tie_rate_mean": 0.0325,
+        "mean_spikes_u0": 1.228,
+        "mean_spikes_u1": 1.045,
+        "per_seed": [
+          {
+            "seed": 2881,
+            "dend_to_soma_loss": 0.15,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.275,
+            "readout_feat_to_online_gap": 0.175,
+            "silent_trial_rate": 0.5
+          },
+          {
+            "seed": 2882,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.175,
+            "dend_to_spike_timing_loss": 0.175,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.175
+          },
+          {
+            "seed": 2883,
+            "dend_to_soma_loss": -0.075,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.075,
+            "ais_to_spike_timing_loss": 0.325,
+            "dend_to_spike_timing_loss": 0.25,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.775
+          },
+          {
+            "seed": 2884,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.375,
+            "dend_to_spike_timing_loss": 0.4,
+            "readout_feat_to_online_gap": 0.1,
+            "silent_trial_rate": 0.65
+          },
+          {
+            "seed": 2885,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.4,
+            "dend_to_spike_timing_loss": 0.4,
+            "readout_feat_to_online_gap": 0.125,
+            "silent_trial_rate": 0.4
+          },
+          {
+            "seed": 2886,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.375,
+            "dend_to_spike_timing_loss": 0.35,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.85
+          },
+          {
+            "seed": 2887,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.4,
+            "dend_to_spike_timing_loss": 0.425,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.775
+          },
+          {
+            "seed": 2888,
+            "dend_to_soma_loss": 0.25,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.225,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.3,
+            "readout_feat_to_online_gap": 0.2,
+            "silent_trial_rate": 0.525
+          },
+          {
+            "seed": 2889,
+            "dend_to_soma_loss": 0.125,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.125,
+            "ais_to_spike_timing_loss": 0.375,
+            "dend_to_spike_timing_loss": 0.5,
+            "readout_feat_to_online_gap": 0.325,
+            "silent_trial_rate": 0.475
+          },
+          {
+            "seed": 2890,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.375,
+            "dend_to_spike_timing_loss": 0.375,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.9
+          }
+        ]
+      },
+      "P3_minimal_na_nmdaOff_learned": {
+        "condition": "P3_minimal_na_nmdaOff_learned",
+        "pair": "P3_TemporalSequence_OrderTransfer",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "ais_mode": "minimal_na",
+        "dend_to_soma_loss_mean": 0.005,
+        "dend_to_soma_loss_ci95": [
+          -0.0296,
+          0.0396
+        ],
+        "soma_to_ais_loss_mean": -0.0025,
+        "soma_to_ais_loss_ci95": [
+          -0.0203,
+          0.0153
+        ],
+        "dend_to_ais_loss_mean": 0.0025,
+        "dend_to_ais_loss_ci95": [
+          -0.0365,
+          0.0415
+        ],
+        "ais_to_spike_count_loss_mean": 0.355,
+        "ais_to_spike_count_loss_ci95": [
+          0.3053,
+          0.4047
+        ],
+        "ais_to_spike_timing_loss_mean": 0.08,
+        "ais_to_spike_timing_loss_ci95": [
+          0.0116,
+          0.1484
+        ],
+        "dend_to_spike_timing_loss_mean": 0.0825,
+        "dend_to_spike_timing_loss_ci95": [
+          -0.0173,
+          0.1823
+        ],
+        "readout_feat_to_online_gap_mean": 0.075,
+        "readout_feat_to_online_gap_ci95": [
+          -0.0009,
+          0.1509
+        ],
+        "silent_trial_rate_mean": 0.1,
+        "nonzero_tie_rate_mean": 0.3175,
+        "mean_spikes_u0": 1.157,
+        "mean_spikes_u1": 1.328,
+        "per_seed": [
+          {
+            "seed": 2881,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2882,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.05,
+            "dend_to_spike_timing_loss": 0.1,
+            "readout_feat_to_online_gap": 0.125,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2883,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": 0.225,
+            "silent_trial_rate": 0.175
+          },
+          {
+            "seed": 2884,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.175,
+            "dend_to_spike_timing_loss": 0.15,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.1
+          },
+          {
+            "seed": 2885,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.0,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.025,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2886,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.1,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2887,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.275,
+            "dend_to_spike_timing_loss": 0.35,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.4
+          },
+          {
+            "seed": 2888,
+            "dend_to_soma_loss": -0.1,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": -0.125,
+            "ais_to_spike_timing_loss": -0.075,
+            "dend_to_spike_timing_loss": -0.2,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2889,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": -0.075,
+            "silent_trial_rate": 0.025
+          },
+          {
+            "seed": 2890,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.125,
+            "readout_feat_to_online_gap": 0.275,
+            "silent_trial_rate": 0.25
+          }
+        ]
+      },
+      "P3H_adex_nmdaOff_learned": {
+        "condition": "P3H_adex_nmdaOff_learned",
+        "pair": "P3H_Dev_L1",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "ais_mode": "adex",
+        "dend_to_soma_loss_mean": 0.0375,
+        "dend_to_soma_loss_ci95": [
+          -0.038,
+          0.113
+        ],
+        "soma_to_ais_loss_mean": 0.0225,
+        "soma_to_ais_loss_ci95": [
+          -0.0034,
+          0.0484
+        ],
+        "dend_to_ais_loss_mean": 0.06,
+        "dend_to_ais_loss_ci95": [
+          -0.0009,
+          0.1209
+        ],
+        "ais_to_spike_count_loss_mean": 0.155,
+        "ais_to_spike_count_loss_ci95": [
+          0.0721,
+          0.2379
+        ],
+        "ais_to_spike_timing_loss_mean": 0.1325,
+        "ais_to_spike_timing_loss_ci95": [
+          0.0571,
+          0.2079
+        ],
+        "dend_to_spike_timing_loss_mean": 0.1925,
+        "dend_to_spike_timing_loss_ci95": [
+          0.1157,
+          0.2693
+        ],
+        "readout_feat_to_online_gap_mean": 0.13,
+        "readout_feat_to_online_gap_ci95": [
+          0.0782,
+          0.1818
+        ],
+        "silent_trial_rate_mean": 0.4425,
+        "nonzero_tie_rate_mean": 0.0425,
+        "mean_spikes_u0": 1.345,
+        "mean_spikes_u1": 1.72,
+        "per_seed": [
+          {
+            "seed": 2881,
+            "dend_to_soma_loss": -0.075,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": -0.025,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.275
+          },
+          {
+            "seed": 2882,
+            "dend_to_soma_loss": 0.225,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.275,
+            "readout_feat_to_online_gap": 0.175,
+            "silent_trial_rate": 0.55
+          },
+          {
+            "seed": 2883,
+            "dend_to_soma_loss": -0.025,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.275,
+            "dend_to_spike_timing_loss": 0.25,
+            "readout_feat_to_online_gap": 0.05,
+            "silent_trial_rate": 0.85
+          },
+          {
+            "seed": 2884,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.175,
+            "dend_to_spike_timing_loss": 0.2,
+            "readout_feat_to_online_gap": 0.2,
+            "silent_trial_rate": 0.475
+          },
+          {
+            "seed": 2885,
+            "dend_to_soma_loss": 0.125,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.1,
+            "ais_to_spike_timing_loss": -0.05,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.225,
+            "silent_trial_rate": 0.35
+          },
+          {
+            "seed": 2886,
+            "dend_to_soma_loss": -0.075,
+            "soma_to_ais_loss": 0.1,
+            "dend_to_ais_loss": 0.025,
+            "ais_to_spike_timing_loss": 0.2,
+            "dend_to_spike_timing_loss": 0.225,
+            "readout_feat_to_online_gap": 0.1,
+            "silent_trial_rate": 0.325
+          },
+          {
+            "seed": 2887,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.15,
+            "readout_feat_to_online_gap": 0.125,
+            "silent_trial_rate": 0.175
+          },
+          {
+            "seed": 2888,
+            "dend_to_soma_loss": -0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": -0.025,
+            "ais_to_spike_timing_loss": 0.225,
+            "dend_to_spike_timing_loss": 0.2,
+            "readout_feat_to_online_gap": 0.1,
+            "silent_trial_rate": 0.275
+          },
+          {
+            "seed": 2889,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.225,
+            "dend_to_spike_timing_loss": 0.3,
+            "readout_feat_to_online_gap": 0.025,
+            "silent_trial_rate": 0.55
+          },
+          {
+            "seed": 2890,
+            "dend_to_soma_loss": 0.175,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": 0.1,
+            "dend_to_spike_timing_loss": 0.3,
+            "readout_feat_to_online_gap": 0.225,
+            "silent_trial_rate": 0.6
+          }
+        ]
+      },
+      "P3H_minimal_na_nmdaOff_learned": {
+        "condition": "P3H_minimal_na_nmdaOff_learned",
+        "pair": "P3H_Dev_L1",
+        "cohort": "replication",
+        "seeds": [
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890
+        ],
+        "ais_mode": "minimal_na",
+        "dend_to_soma_loss_mean": 0.1125,
+        "dend_to_soma_loss_ci95": [
+          0.0533,
+          0.1717
+        ],
+        "soma_to_ais_loss_mean": 0.03,
+        "soma_to_ais_loss_ci95": [
+          -0.0404,
+          0.1004
+        ],
+        "dend_to_ais_loss_mean": 0.1425,
+        "dend_to_ais_loss_ci95": [
+          0.1012,
+          0.1838
+        ],
+        "ais_to_spike_count_loss_mean": 0.1775,
+        "ais_to_spike_count_loss_ci95": [
+          0.1098,
+          0.2452
+        ],
+        "ais_to_spike_timing_loss_mean": 0.01,
+        "ais_to_spike_timing_loss_ci95": [
+          -0.0543,
+          0.0743
+        ],
+        "dend_to_spike_timing_loss_mean": 0.1525,
+        "dend_to_spike_timing_loss_ci95": [
+          0.103,
+          0.202
+        ],
+        "readout_feat_to_online_gap_mean": 0.0475,
+        "readout_feat_to_online_gap_ci95": [
+          -0.0124,
+          0.1074
+        ],
+        "silent_trial_rate_mean": 0.0,
+        "nonzero_tie_rate_mean": 0.7425,
+        "mean_spikes_u0": 1.837,
+        "mean_spikes_u1": 1.82,
+        "per_seed": [
+          {
+            "seed": 2881,
+            "dend_to_soma_loss": 0.0,
+            "soma_to_ais_loss": 0.15,
+            "dend_to_ais_loss": 0.15,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.175,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2882,
+            "dend_to_soma_loss": 0.175,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.175,
+            "ais_to_spike_timing_loss": -0.125,
+            "dend_to_spike_timing_loss": 0.05,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2883,
+            "dend_to_soma_loss": 0.025,
+            "soma_to_ais_loss": 0.2,
+            "dend_to_ais_loss": 0.225,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.25,
+            "readout_feat_to_online_gap": 0.15,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2884,
+            "dend_to_soma_loss": 0.05,
+            "soma_to_ais_loss": 0.025,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": 0.075,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2885,
+            "dend_to_soma_loss": 0.175,
+            "soma_to_ais_loss": -0.025,
+            "dend_to_ais_loss": 0.15,
+            "ais_to_spike_timing_loss": 0.025,
+            "dend_to_spike_timing_loss": 0.175,
+            "readout_feat_to_online_gap": 0.0,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2886,
+            "dend_to_soma_loss": 0.075,
+            "soma_to_ais_loss": 0.0,
+            "dend_to_ais_loss": 0.075,
+            "ais_to_spike_timing_loss": 0.075,
+            "dend_to_spike_timing_loss": 0.15,
+            "readout_feat_to_online_gap": 0.15,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2887,
+            "dend_to_soma_loss": 0.1,
+            "soma_to_ais_loss": 0.05,
+            "dend_to_ais_loss": 0.15,
+            "ais_to_spike_timing_loss": 0.0,
+            "dend_to_spike_timing_loss": 0.15,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2888,
+            "dend_to_soma_loss": 0.1,
+            "soma_to_ais_loss": 0.1,
+            "dend_to_ais_loss": 0.2,
+            "ais_to_spike_timing_loss": -0.025,
+            "dend_to_spike_timing_loss": 0.175,
+            "readout_feat_to_online_gap": 0.15,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2889,
+            "dend_to_soma_loss": 0.275,
+            "soma_to_ais_loss": -0.1,
+            "dend_to_ais_loss": 0.175,
+            "ais_to_spike_timing_loss": -0.1,
+            "dend_to_spike_timing_loss": 0.075,
+            "readout_feat_to_online_gap": -0.025,
+            "silent_trial_rate": 0.0
+          },
+          {
+            "seed": 2890,
+            "dend_to_soma_loss": 0.15,
+            "soma_to_ais_loss": -0.1,
+            "dend_to_ais_loss": 0.05,
+            "ais_to_spike_timing_loss": 0.2,
+            "dend_to_spike_timing_loss": 0.25,
+            "readout_feat_to_online_gap": -0.075,
+            "silent_trial_rate": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "total_elapsed_s": 7825.92
+}
