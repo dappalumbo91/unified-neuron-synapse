@@ -39,6 +39,7 @@ import torch
 from ..config import DendriticMode, NeuronConfig, PrecisionPolicy, PrecisionPolicyError, SolverConfig, SpikeMode
 from ..neuron.unified_neuron import UnifiedNeuronV1
 from .phase6_shd import SHD_NUM_CHANNELS, SHD_NUM_CLASSES, SHDSample, bin_shd_spikes, validate_phase6_seed
+from .phase6_shd_v2_credit import StarDendriteFeedbackNeuron
 
 
 class NumericalStabilityError(RuntimeError):
@@ -122,6 +123,26 @@ class Phase6SHDV2Config:
     tau_ampa_pv_ms: float = 3.0
     e_gaba_mV: float = -75.0
     pv_ff_delay_ms: float = 2.0  # Wehr & Zador (2003) ~2 ms feedforward inhibition lag
+
+    # Opt-in biological credit assignment (2027-01-01; all False = bit-identical to e-prop anchor)
+    # Test D1: Segregated dendritic feedback compartment (Urbanczik & Senn 2014; Guerguiev 2017;
+    # Sacramento 2018; Francioni 2026). Repurposes dend_{K-1} (no new neuron category).
+    dendritic_error_enabled: bool = False
+    feedback_target: Literal["apical", "soma"] = "apical"
+    feedback_shuffle: bool = False
+    apical_axial_scale: float = 0.20          # Apical/basal axial coupling ratio (Larkum 1999; Guerguiev 2017)
+    fb_delay_ms: float = 5.0                  # Cortical inter-area feedback delay (Schmolesky 1998; Bullier 2001)
+    tau_fb_ms: float = 20.0                   # Apical feedback AMPA/NMDA EPSP decay (Larkum 1999; Doron 2020)
+    fb_gain_nS: float = 4.0                   # Bounded feedback synaptic conductance gain (Francioni 2026)
+    dend_error_v_scale_mV: float = 10.0       # Dendritic plasticity voltage scale (Urbanczik & Senn 2014)
+
+    # Test B1: Burst-dependent plasticity / BAC multiplexing (Payeur 2021; Naud & Sprekeler 2018; Larkum 1999)
+    burst_plasticity_enabled: bool = False
+    burst_isi_ms: float = 16.0                # Cortical intra-burst ISI threshold (10-20 ms; Naud & Sprekeler 2018)
+    tau_bac_ms: float = 10.0                  # BAC firing coincidence window (Larkum et al. 1999)
+    bac_gain_nS: float = 18.0                 # Post-event somatic BAC burst-recruitment conductance (E_rev = 0 mV)
+    burst_p_init: float = 0.20                # Initial neuron-local baseline burst probability (Naud & Sprekeler 2018)
+    burst_baseline_alpha: float = 0.05        # Neuron-local EMA rate for baseline burst probability p_bar_i
 
     # Loud numerical stability guard (never silently clamp!)
     v_guard_min_mV: float = -120.0
@@ -321,6 +342,14 @@ class Phase6SHDV2Network:
         self.W_win = int(config.readout_windows)
         self.n_steps = int(round(config.duration_ms / config.dt_ms))
 
+        # Opt-in biological credit assignment flags (False = exact legacy e-prop path)
+        self.use_apical_segregation = bool(config.dendritic_error_enabled and config.feedback_target == "apical")
+        self.use_bio_credit = bool(config.dendritic_error_enabled or config.burst_plasticity_enabled)
+        if self.use_apical_segregation and self.K < 2:
+            raise ValueError(f"Apical segregation requires num_dendrites >= 2, got {self.K}")
+        self.K_basal = (self.K - 1) if self.use_apical_segregation else self.K
+
+        # Build validated core UnifiedNeuronV1 config
         self.neuron_cfg, self.solver_cfg = build_validated_neuron_config(config)
         # Threshold used for local surrogate pseudo-derivative (exact AIS threshold)
         self.v_surr_thresh = (
@@ -361,9 +390,10 @@ class Phase6SHDV2Network:
                 conn[ni, ki, :] = np.array(uniq_loc + broad_list, dtype=np.int64)
 
         self.conn_idx = torch.tensor(conn, dtype=torch.long, device=self.device)  # [N, K, F]
-        self.g_bar_ampa_edge = float(config.g_bar_ampa_total_nS) / float(self.F)
+        basal_scale = (float(self.K) / float(self.K_basal)) if self.use_apical_segregation else 1.0
+        self.g_bar_ampa_edge = (float(config.g_bar_ampa_total_nS) / float(self.F)) * basal_scale
         self.g_bar_nmda_edge = (
-            float(config.g_bar_nmda_total_nS) / float(self.F) if config.nmda_enabled else 0.0
+            (float(config.g_bar_nmda_total_nS) / float(self.F)) * basal_scale if config.nmda_enabled else 0.0
         )
 
         # Trainable input synaptic weights [N, K, F]
@@ -431,6 +461,26 @@ class Phase6SHDV2Network:
             self.rng.normal(0.0, ro_scale, size=(self.C_out, self.feat_dim)), dtype=self.dtype, device=self.device
         )
 
+        # Apical segregation masks feedforward input onto dend_{K-1} (strictly feedback-only branch)
+        if self.use_apical_segregation:
+            self.w_in[:, self.K - 1, :] = 0.0
+
+        # Deterministic neuron-shuffle permutation for shuffled-feedback control (separate RNG so self.rng is untouched)
+        if self.cfg.feedback_shuffle:
+            shuf_rng = np.random.default_rng(self.seed + 7919)
+            perm = shuf_rng.permutation(self.N)
+            if self.N > 1 and np.all(perm == np.arange(self.N)):
+                perm = np.roll(perm, 1)
+            self.fb_shuffle_perm = torch.tensor(perm, dtype=torch.long, device=self.device)
+        else:
+            self.fb_shuffle_perm = None
+
+        # Neuron-local baseline burst probability p_bar_i for Payeur (2021) burst-dependent plasticity
+        if self.cfg.burst_plasticity_enabled:
+            self.burst_p_bar = torch.full((self.N,), float(self.cfg.burst_p_init), dtype=self.dtype, device=self.device)
+        else:
+            self.burst_p_bar = None
+
         # Deterministic float64 local adaptive step-size accumulators (Adam moments)
         self._opt_step = 0
         self._m_ro_W = torch.zeros_like(self.ro_W)
@@ -448,7 +498,7 @@ class Phase6SHDV2Network:
         self.nonfinite_events: int = 0
 
     def accounting(self) -> Phase6SHDV2Accounting:
-        in_syn = int(self.w_in.numel())
+        in_syn = int(self.N * self.K_basal * self.F)
         rec_syn = int(self._n_ee_params)
         syn_tot = in_syn + rec_syn
         ro_tot = int(self.ro_W.numel() + self.ro_b.numel())
@@ -515,6 +565,7 @@ class Phase6SHDV2Network:
         labels: Optional[np.ndarray] = None,
         learn: bool = False,
         zero_spikes_for_readout: bool = False,
+        zero_bio_signal_after_step: int = -1,
     ) -> Dict[str, Any]:
         """Simulate a batch of B SHD trials [B, T, C_in] through core UnifiedNeuronV1 in CPU float64."""
         x_np = np.asarray(binned_batch, dtype=np.float64)
@@ -533,13 +584,22 @@ class Phase6SHDV2Network:
             mean_rate_ref = 7500.0  # Nominal SHD trial spike count
             spikes_t = spikes_t * (mean_rate_ref / (trial_tot + 500.0))
 
-        # Instantiate core UnifiedNeuronV1 for all [B * N] excitatory neurons (EXACT implicit Schur solver!)
-        neuron = UnifiedNeuronV1(
-            config=self.neuron_cfg,
-            solver=self.solver_cfg,
-            batch_size=B * self.N,
-            device=self.device,
-        )
+        # Instantiate core UnifiedNeuronV1 (or per-branch star feedback subclass when D1 apical is opt-in)
+        if self.use_apical_segregation:
+            neuron: UnifiedNeuronV1 = StarDendriteFeedbackNeuron(
+                config=self.neuron_cfg,
+                solver=self.solver_cfg,
+                batch_size=B * self.N,
+                device=self.device,
+                apical_axial_scale=float(self.cfg.apical_axial_scale),
+            )
+        else:
+            neuron = UnifiedNeuronV1(
+                config=self.neuron_cfg,
+                solver=self.solver_cfg,
+                batch_size=B * self.N,
+                device=self.device,
+            )
         n_comp = self.neuron_cfg.num_compartments  # K + 2
         soma_idx = self.K
 
@@ -603,6 +663,53 @@ class Phase6SHDV2Network:
         g_nmda_comp = torch.zeros((B, self.N, n_comp), dtype=self.dtype, device=self.device)
         g_gaba_comp = torch.zeros((B, self.N, n_comp), dtype=self.dtype, device=self.device)
 
+        # Opt-in biological credit-assignment state (zero overhead / zero change when disabled)
+        do_bio_online = bool(self.use_bio_credit and do_syn_learn and labels is not None)
+        if self.use_bio_credit:
+            if self.cfg.burst_plasticity_enabled:
+                time_since_spk = torch.full((B, self.N), 1e6, dtype=self.dtype, device=self.device)
+                consec_burst_len = torch.zeros((B, self.N), dtype=torch.long, device=self.device)
+                tot_burst_spk = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                tot_event_spk = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                tot_path_burst_spk = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                bac_gate = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                decay_bac = math.exp(-dt / max(float(self.cfg.tau_bac_ms), 1e-6))
+            if do_bio_online:
+                y_online_t = torch.tensor(np.asarray(labels, dtype=np.int64), dtype=torch.long, device=self.device)
+                y_online_oh = torch.zeros((B, self.C_out), dtype=self.dtype, device=self.device)
+                y_online_oh.scatter_(1, y_online_t.unsqueeze(1), 1.0)
+                fb_mat_online = self.B_rand if self.cfg.credit_mode == "eprop_random_fa" else self.ro_W
+                fb_delay_steps = max(1, int(round(float(self.cfg.fb_delay_ms) / dt)))
+                fb_buf = torch.zeros((fb_delay_steps, B, self.N), dtype=self.dtype, device=self.device)
+                g_fb_exc = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                g_fb_inh = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                decay_fb = math.exp(-dt / max(float(self.cfg.tau_fb_ms), 1e-6))
+                v_pred = torch.full((B, self.N), float(self.neuron_cfg.e_leak_mV), dtype=self.dtype, device=self.device)
+                if self.use_apical_segregation:
+                    g_ap_ax = float(self.neuron_cfg.g_axial_dend_soma_nS) * float(self.cfg.apical_axial_scale)
+                    g_ap_tot = float(self.neuron_cfg.g_leak_dend_nS) + g_ap_ax
+                    c_ap_dt = float(self.neuron_cfg.c_dend_pF) / dt
+                    decay_pred = c_ap_dt / max(c_ap_dt + g_ap_tot, 1e-9)
+                    ap_leak_w = float(self.neuron_cfg.g_leak_dend_nS) / g_ap_tot
+                    ap_soma_w = g_ap_ax / g_ap_tot
+                else:
+                    g_s_ax = float(self.K) * float(self.neuron_cfg.g_axial_dend_soma_nS)
+                    g_s_tot = float(self.neuron_cfg.g_leak_soma_nS) + g_s_ax
+                    c_s_dt = float(self.neuron_cfg.c_soma_pF) / dt
+                    decay_pred = c_s_dt / max(c_s_dt + g_s_tot, 1e-9)
+                    ap_leak_w = float(self.neuron_cfg.g_leak_soma_nS) / g_s_tot
+                    ap_soma_w = g_s_ax / g_s_tot
+                v_apical_prev_err = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                acc_g_in = torch.zeros_like(self.w_in)
+                acc_g_ee = torch.zeros_like(self.w_ee) if (self.has_rec_pv and self.w_ee is not None) else None
+                # Wiring-audit telemetry accumulators (strictly diagnostic)
+                _fb_g_apical_sum = 0.0
+                _fb_g_soma_sum = 0.0
+                _apical_v_err_sum = 0.0
+                _soma_v_err_sum = 0.0
+                _teach_abs_sum = 0.0
+                _bac_g_sum = 0.0
+
         for step in range(T):
             while cur_w + 1 < self.W_win and step >= win_edges[cur_w + 1]:
                 cur_w += 1
@@ -632,10 +739,15 @@ class Phase6SHDV2Network:
                 # E -> E dendritic recurrence
                 # prev_spk_e: [B, N], w_ee: [N_post, N_pre]
                 rec_drive_tot = torch.matmul(prev_spk_e, self.w_ee.t())  # [B, N_post]
-                # Distribute across K dendrites evenly (preserves branch area symmetry)
-                g_ampa = g_ampa + (self.g_bar_ee_edge / float(self.K)) * rec_drive_tot.unsqueeze(-1)
-                if self.cfg.nmda_enabled:
-                    g_nmda = g_nmda + (self.g_bar_ee_nmda_edge / float(self.K)) * rec_drive_tot.unsqueeze(-1)
+                # Distribute across active basal dendrites (K_basal = K-1 when dend_{K-1} is apical feedback)
+                if self.use_apical_segregation:
+                    g_ampa[:, :, : self.K_basal] = g_ampa[:, :, : self.K_basal] + (self.g_bar_ee_edge / float(self.K_basal)) * rec_drive_tot.unsqueeze(-1)
+                    if self.cfg.nmda_enabled:
+                        g_nmda[:, :, : self.K_basal] = g_nmda[:, :, : self.K_basal] + (self.g_bar_ee_nmda_edge / float(self.K_basal)) * rec_drive_tot.unsqueeze(-1)
+                else:
+                    g_ampa = g_ampa + (self.g_bar_ee_edge / float(self.K)) * rec_drive_tot.unsqueeze(-1)
+                    if self.cfg.nmda_enabled:
+                        g_nmda = g_nmda + (self.g_bar_ee_nmda_edge / float(self.K)) * rec_drive_tot.unsqueeze(-1)
 
                 # Feedforward delayed input->PV + feedback E->PV + PV->PV
                 buf_idx = step % delay_steps
@@ -655,19 +767,66 @@ class Phase6SHDV2Network:
                 g_nmda_comp[:, :, : self.K] = g_nmda
             if self.has_rec_pv:
                 g_gaba_comp[:, :, soma_idx] = g_gaba_soma
+            if do_bio_online:
+                # Online instantaneous readout error for current window -> delayed biophysical feedback
+                w_off_fast = cur_w * self.N
+                w_off_slow = (self.W_win + cur_w) * self.N
+                W_f = self.ro_W[:, w_off_fast : w_off_fast + self.N]
+                W_s = self.ro_W[:, w_off_slow : w_off_slow + self.N]
+                log_t = torch.matmul(r_fast, W_f.t()) + torch.matmul(r_slow, W_s.t()) + (self.ro_b / float(self.W_win)).unsqueeze(0)
+                z_t = log_t - log_t.max(dim=1, keepdim=True).values
+                ez_t = torch.exp(z_t)
+                p_t = ez_t / ez_t.sum(dim=1, keepdim=True)
+                err_t = y_online_oh - p_t
+                fb_f = fb_mat_online[:, w_off_fast : w_off_fast + self.N]
+                fb_s = fb_mat_online[:, w_off_slow : w_off_slow + self.N]
+                L_now = torch.matmul(err_t, fb_f + fb_s)  # [B, N]
+                if self.fb_shuffle_perm is not None:
+                    L_now = L_now.index_select(1, self.fb_shuffle_perm)
+                fb_idx = step % fb_delay_steps
+                L_del = fb_buf[fb_idx].clone()
+                fb_buf[fb_idx] = L_now
+                fb_drive = torch.tanh(L_del * 2.0)
+                g_fb_exc = g_fb_exc * decay_fb + (1.0 - decay_fb) * float(self.cfg.fb_gain_nS) * torch.clamp(fb_drive, min=0.0)
+                fb_inh_balance = torch.clamp(float(self.neuron_cfg.e_ampa_mV) - v_pred, min=10.0) / torch.clamp(v_pred - float(self.neuron_cfg.e_gaba_a_mV), min=5.0)
+                g_fb_inh = g_fb_inh * decay_fb + (1.0 - decay_fb) * (float(self.cfg.fb_gain_nS) * fb_inh_balance) * torch.clamp(-fb_drive, min=0.0)
+                ablate_now = (zero_bio_signal_after_step >= 0 and step >= zero_bio_signal_after_step)
+                if ablate_now:
+                    g_fb_exc = torch.zeros_like(g_fb_exc)
+                    g_fb_inh = torch.zeros_like(g_fb_inh)
+                g_ampa_comp[:, :, soma_idx] = 0.0
+                if self.cfg.dendritic_error_enabled:
+                    if self.cfg.feedback_target == "apical":
+                        g_ampa_comp[:, :, self.K - 1] = g_fb_exc
+                        g_gaba_comp[:, :, self.K - 1] = g_fb_inh
+                        _fb_g_apical_sum += float((g_fb_exc + g_fb_inh).mean().item())
+                    else:
+                        g_ampa_comp[:, :, soma_idx] = g_fb_exc
+                        g_gaba_comp[:, :, soma_idx] = g_gaba_soma + g_fb_inh
+                        _fb_g_soma_sum += float((g_fb_exc + g_fb_inh).mean().item())
+                if self.cfg.burst_plasticity_enabled:
+                    bac_gate = bac_gate * decay_bac
+                    if self.use_apical_segregation:
+                        bac_drive = torch.clamp(torch.tanh(v_apical_prev_err), min=0.0)
+                    else:
+                        bac_drive = torch.clamp(fb_drive, min=0.0)
+                    g_bac = torch.zeros_like(bac_gate) if ablate_now else (float(self.cfg.bac_gain_nS) * bac_gate * bac_drive)
+                    g_ampa_comp[:, :, soma_idx] = g_ampa_comp[:, :, soma_idx] + g_bac
+                    _bac_g_sum += float(g_bac.mean().item())
 
+            pass_gaba = self.has_rec_pv or do_bio_online
             if use_fast_adex:
                 out = neuron.step_fast(
                     g_ampa_nS=g_ampa_comp.view(B * self.N, n_comp),
                     g_nmda_nS=g_nmda_comp.view(B * self.N, n_comp) if self.cfg.nmda_enabled else None,
-                    g_gaba_a_nS=g_gaba_comp.view(B * self.N, n_comp) if self.has_rec_pv else None,
+                    g_gaba_a_nS=g_gaba_comp.view(B * self.N, n_comp) if pass_gaba else None,
                     dt_ms=dt,
                 )
             else:
                 out = neuron.step(
                     g_ampa_nS=g_ampa_comp.view(B * self.N, n_comp),
                     g_nmda_nS=g_nmda_comp.view(B * self.N, n_comp) if self.cfg.nmda_enabled else None,
-                    g_gaba_a_nS=g_gaba_comp.view(B * self.N, n_comp) if self.has_rec_pv else None,
+                    g_gaba_a_nS=g_gaba_comp.view(B * self.N, n_comp) if pass_gaba else None,
                     dt_ms=dt,
                 )
 
@@ -701,6 +860,56 @@ class Phase6SHDV2Network:
                     elig_ee = elig_ee * decay_e + (psi.unsqueeze(-1) * z_pre_ee.unsqueeze(1)) * self.ee_mask.unsqueeze(0)
                     win_elig_ee[:, cur_w] = win_elig_ee[:, cur_w] + elig_ee
 
+            # Opt-in AIS burst detection (tracked on both train and test when burst_plasticity_enabled)
+            if self.use_bio_credit and self.cfg.burst_plasticity_enabled:
+                fired = spk_e > 0.5
+                is_burst = fired & (time_since_spk <= float(self.cfg.burst_isi_ms))
+                is_event = fired & (~is_burst)
+                consec_burst_len = torch.where(is_burst, consec_burst_len + 1, torch.where(is_event, torch.ones_like(consec_burst_len), consec_burst_len))
+                is_path_burst = is_burst & (consec_burst_len >= 5)
+                tot_burst_spk = tot_burst_spk + is_burst.to(self.dtype)
+                tot_event_spk = tot_event_spk + is_event.to(self.dtype)
+                tot_path_burst_spk = tot_path_burst_spk + is_path_burst.to(self.dtype)
+                time_since_spk = torch.where(fired, torch.zeros_like(time_since_spk), time_since_spk + dt)
+                # BAC coincidence window opens strictly on event spikes (never re-triggered by burst spikes)
+                bac_gate = torch.where(is_event, torch.ones_like(bac_gate), bac_gate)
+
+            # Opt-in online local biological teaching signal & gradient accumulation
+            if do_bio_online:
+                v_soma_now = v_all[:, :, soma_idx]
+                if self.use_apical_segregation:
+                    v_ap_now = v_all[:, :, self.K - 1]
+                    v_eq = ap_leak_w * float(self.neuron_cfg.e_leak_mV) + ap_soma_w * v_soma_now
+                    v_pred = v_pred * decay_pred + (1.0 - decay_pred) * v_eq
+                    v_diff_ap = v_ap_now - v_pred
+                    _apical_v_err_sum += float(torch.abs(v_diff_ap).mean().item())
+                    v_apical_prev_err = v_diff_ap / max(float(self.cfg.dend_error_v_scale_mV), 1e-6)
+                    e_dend_local = torch.tanh(v_apical_prev_err)
+                elif self.cfg.dendritic_error_enabled:
+                    v_basal_mean = v_all[:, :, : self.K].mean(dim=-1)
+                    v_eq = ap_leak_w * float(self.neuron_cfg.e_leak_mV) + ap_soma_w * v_basal_mean
+                    v_pred = v_pred * decay_pred + (1.0 - decay_pred) * v_eq
+                    v_diff_s = v_soma_now - v_pred
+                    _soma_v_err_sum += float(torch.abs(v_diff_s).mean().item())
+                    e_dend_local = torch.tanh(v_diff_s / max(float(self.cfg.dend_error_v_scale_mV), 1e-6))
+                else:
+                    e_dend_local = None
+
+                if self.cfg.burst_plasticity_enabled:
+                    # Payeur et al. (2021) burst-dependent rule: (b_i - p_bar_i * e_i) * elig_ij
+                    teach_t = is_burst.to(self.dtype) - self.burst_p_bar.unsqueeze(0) * is_event.to(self.dtype)
+                else:
+                    # Urbanczik & Senn (2014) / Sacramento (2018) local dendritic-vs-predicted error
+                    teach_t = e_dend_local
+
+                if ablate_now:
+                    teach_t = torch.zeros_like(teach_t)
+                _teach_abs_sum += float(torch.abs(teach_t).mean().item())
+
+                acc_g_in = acc_g_in + (teach_t.unsqueeze(-1).unsqueeze(-1) * elig_in).sum(dim=0)
+                if acc_g_ee is not None:
+                    acc_g_ee = acc_g_ee + (teach_t.unsqueeze(-1) * elig_ee).sum(dim=0) * self.ee_mask
+
         # Build spike-only readout feature vector [B, 2 * W_win * N]
         w_steps_t = torch.tensor(win_steps, dtype=self.dtype, device=self.device).view(1, self.W_win, 1)
         feat_fast = win_r_fast / w_steps_t  # [B, W, N]
@@ -725,18 +934,34 @@ class Phase6SHDV2Network:
             g_ro_W = torch.matmul(err.t(), feat) / float(B) - float(self.cfg.l2_readout) * self.ro_W
             g_ro_b = err.mean(dim=0)
 
-            # Step 3: Per-neuron error-signed broadcast feedback L_i(w) for e-prop!
+            # Step 3: Per-neuron credit assignment (legacy e-prop OR opt-in dendritic/burst local rule)
             if do_syn_learn:
-                fb_mat = self.B_rand if self.cfg.credit_mode == "eprop_random_fa" else self.ro_W  # [C_out, 2*W*N]
-                fb_sig = torch.matmul(err, fb_mat)  # [B, 2 * W * N]
-                half = self.W_win * self.N
-                # Combine fast + slow window error signals per (b, w, n)
-                L_wn = (fb_sig[:, :half] + fb_sig[:, half:]).view(B, self.W_win, self.N)  # [B, W, N]
-                # Scale by window length so eligibility matches mean-pooled readout feature scale
-                L_wn_scaled = L_wn / w_steps_t  # [B, W, N]
-                g_w_in = torch.einsum("bwn,bwnkf->nkf", L_wn_scaled, win_elig_in) / float(B)
-                if self.has_rec_pv and self.w_ee is not None:
-                    g_w_ee = (torch.einsum("bwn,bwnj->nj", L_wn_scaled, win_elig_ee) / float(B)) * self.ee_mask
+                if do_bio_online:
+                    norm_denom = float(B * max(1, self.W_win)) if self.cfg.burst_plasticity_enabled else float(B * T)
+                    g_w_in = acc_g_in / norm_denom
+                    if self.use_apical_segregation:
+                        g_w_in[:, self.K - 1, :] = 0.0
+                    if self.has_rec_pv and self.w_ee is not None and acc_g_ee is not None:
+                        g_w_ee = (acc_g_ee / norm_denom) * self.ee_mask
+                    # Update neuron-local baseline burst probability p_bar_i via slow EMA
+                    if self.cfg.burst_plasticity_enabled and self.burst_p_bar is not None:
+                        ev_sum = tot_event_spk.sum(dim=0)
+                        bu_sum = tot_burst_spk.sum(dim=0)
+                        has_ev = ev_sum > 0.0
+                        p_obs = torch.where(has_ev, torch.clamp(bu_sum / torch.clamp(ev_sum, min=1.0), 0.05, 0.95), self.burst_p_bar)
+                        alpha_b = float(self.cfg.burst_baseline_alpha)
+                        self.burst_p_bar = torch.where(has_ev, (1.0 - alpha_b) * self.burst_p_bar + alpha_b * p_obs, self.burst_p_bar)
+                else:
+                    fb_mat = self.B_rand if self.cfg.credit_mode == "eprop_random_fa" else self.ro_W  # [C_out, 2*W*N]
+                    fb_sig = torch.matmul(err, fb_mat)  # [B, 2 * W * N]
+                    half = self.W_win * self.N
+                    # Combine fast + slow window error signals per (b, w, n)
+                    L_wn = (fb_sig[:, :half] + fb_sig[:, half:]).view(B, self.W_win, self.N)  # [B, W, N]
+                    # Scale by window length so eligibility matches mean-pooled readout feature scale
+                    L_wn_scaled = L_wn / w_steps_t  # [B, W, N]
+                    g_w_in = torch.einsum("bwn,bwnkf->nkf", L_wn_scaled, win_elig_in) / float(B)
+                    if self.has_rec_pv and self.w_ee is not None:
+                        g_w_ee = (torch.einsum("bwn,bwnj->nj", L_wn_scaled, win_elig_ee) / float(B)) * self.ee_mask
 
             # Apply deterministic float64 updates (Adam or SGD)
             self._opt_step += 1
@@ -799,6 +1024,8 @@ class Phase6SHDV2Network:
                 r_tgt = max(float(self.cfg.homeostatic_target_spikes_per_neuron), 1e-6)
                 scale_n = torch.clamp(1.0 + float(self.cfg.homeostatic_rate) * (r_tgt - r_obs) / r_tgt, 0.95, 1.05)
                 self.w_in = torch.clamp(self.w_in * scale_n.view(self.N, 1, 1), self.cfg.w_min, self.cfg.w_max)
+            if do_syn_learn and self.use_apical_segregation:
+                self.w_in[:, self.K - 1, :] = 0.0
 
         tot_spk_per_trial = tot_spk_e.sum(dim=1).cpu().numpy()
         out_dict: Dict[str, Any] = {
@@ -811,6 +1038,28 @@ class Phase6SHDV2Network:
         }
         if tot_spk_pv is not None:
             out_dict["pv_total_spikes"] = tot_spk_pv.sum(dim=1).cpu().numpy()
+        if self.use_bio_credit and self.cfg.burst_plasticity_enabled:
+            out_dict["burst_spikes"] = tot_burst_spk.sum(dim=1).cpu().numpy()
+            out_dict["event_spikes"] = tot_event_spk.sum(dim=1).cpu().numpy()
+            out_dict["pathological_burst_spikes"] = tot_path_burst_spk.sum(dim=1).cpu().numpy()
+        if do_bio_online:
+            inv_t = 1.0 / max(1, T)
+            bw: Dict[str, Any] = {
+                "fb_g_apical_mean_nS": _fb_g_apical_sum * inv_t,
+                "fb_g_soma_mean_nS": _fb_g_soma_sum * inv_t,
+                "apical_v_err_mean_abs_mV": _apical_v_err_sum * inv_t,
+                "soma_v_err_mean_abs_mV": _soma_v_err_sum * inv_t,
+                "teach_signal_mean_abs": _teach_abs_sum * inv_t,
+                "bac_g_mean_nS": _bac_g_sum * inv_t,
+            }
+            if self.cfg.burst_plasticity_enabled:
+                ts = float(tot_spk_e.sum().item())
+                tb = float(tot_burst_spk.sum().item())
+                te = float(tot_event_spk.sum().item())
+                bw["train_burst_spikes"] = tb
+                bw["train_event_spikes"] = te
+                bw["train_burst_fraction"] = (tb / ts) if ts > 0.0 else 0.0
+            out_dict["bio_wiring"] = bw
         return out_dict
 
 
@@ -846,6 +1095,9 @@ def train_eval_shd_v2(
     preds_zero: List[np.ndarray] = []
     spks_all: List[np.ndarray] = []
     sil_all: List[np.ndarray] = []
+    burst_all: List[np.ndarray] = []
+    event_all: List[np.ndarray] = []
+    path_burst_all: List[np.ndarray] = []
     # Verify zero-spikes readout on batch 0 (exact zero features -> pure bias argmax)
     rz0 = net.run_batch(test_bins[: min(batch_size, n_te)], learn=False, zero_spikes_for_readout=True)
     bias_pred = int(net.ro_b.argmax().item())
@@ -857,6 +1109,10 @@ def train_eval_shd_v2(
         preds_zero.append(np.full((len(xb),), bias_pred, dtype=np.int64))
         spks_all.append(r["total_spikes"])
         sil_all.append(r["silent_trials"])
+        if "burst_spikes" in r:
+            burst_all.append(r["burst_spikes"])
+            event_all.append(r["event_spikes"])
+            path_burst_all.append(r["pathological_burst_spikes"])
 
     preds = np.concatenate(preds_all)
     preds_z = np.concatenate(preds_zero)
@@ -880,7 +1136,7 @@ def train_eval_shd_v2(
         if np.any(unseen_mask):
             unseen_acc = float(np.mean(preds[unseen_mask] == y_test[unseen_mask]))
 
-    dw_in = net.w_in.numpy() - w_in_0
+    dw_in = (net.w_in[:, : net.K_basal, :].numpy() - w_in_0[:, : net.K_basal, :]) if net.use_apical_segregation else (net.w_in.numpy() - w_in_0)
     res: Dict[str, Any] = {
         "seed": int(seed),
         "config": cfg.to_dict(),
@@ -903,4 +1159,12 @@ def train_eval_shd_v2(
         m = net.ee_mask.numpy() > 0.5
         dw_ee = (net.w_ee.numpy() - w_ee_0)[m]
         res["w_ee_mean_abs_dw"] = float(np.abs(dw_ee).mean()) if dw_ee.size else 0.0
+    if burst_all:
+        tot_s = float(np.sum(spks))
+        tot_b = float(np.sum(np.concatenate(burst_all)))
+        tot_e = float(np.sum(np.concatenate(event_all)))
+        tot_pb = float(np.sum(np.concatenate(path_burst_all)))
+        res["mean_burst_fraction"] = (tot_b / tot_s) if tot_s > 0.0 else 0.0
+        res["pathological_burst_fraction"] = (tot_pb / tot_s) if tot_s > 0.0 else 0.0
+        res["mean_event_spikes"] = tot_e / max(1, len(spks))
     return res
