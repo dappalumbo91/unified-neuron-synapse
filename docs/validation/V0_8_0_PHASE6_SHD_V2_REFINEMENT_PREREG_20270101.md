@@ -55,4 +55,4 @@ Tested on **3 fresh dev seeds (`62004, 62005, 62006`)**, alone and combined, aga
 ## 3. Compute & Safety Budget
 - Host: `fsothub` (16 logical cores, 31.6 GB total RAM, 23.8 GB free RAM).
 - Workers: 3 parallel Python processes at `torch.set_num_threads(4)` (12/16 cores used → **4 cores free**; ~2.5 GB/worker → **~16 GB RAM free**).
-- Single final marker: `I:\Human_Cortical_Microcircuit_Research\_phase6_shd_v2\V0_8_0_PHASE6_SHD_V2_REFINEMENT_62004_62008.DONE`.
+- Single final marker: `<work_dir>/_phase6_shd_v2/V0_8_0_PHASE6_SHD_V2_REFINEMENT_62004_62008.DONE`.
