@@ -130,14 +130,14 @@ def main() -> None:
             json.dump({"seed": seed, "record": seed_rec}, f, indent=2)
 
     target_params = seed_rec["uan_v2"]["Step4_AdEx_RecPV_Eprop"]["accounting"]["stored_trainable_params"]
-    Xtr_seq = downsample_binned_for_seq_baseline(Xtr.astype(np.float64), time_bins=50, freq_bins=70)
-    Xte_seq = downsample_binned_for_seq_baseline(Xte.astype(np.float64), time_bins=50, freq_bins=70)
+    Xtr_seq = downsample_binned_for_seq_baseline(Xtr.astype(np.float64), seq_len=50, freq_dim=70)
+    Xte_seq = downsample_binned_for_seq_baseline(Xte.astype(np.float64), seq_len=50, freq_dim=70)
 
     lin_cnt = fit_eval_linear_count_baseline(Xtr.astype(np.float64), ytr, Xte.astype(np.float64), yte, num_classes=20)
-    lin_tim = fit_eval_linear_timing_baseline(Xtr.astype(np.float64), ytr, Xte.astype(np.float64), yte, num_classes=20, num_windows=5)
-    lstm_m = build_param_matched_lstm(input_dim=70, num_classes=20, target_params=target_params)
+    lin_tim = fit_eval_linear_timing_baseline(Xtr.astype(np.float64), ytr, Xte.astype(np.float64), yte, num_classes=20, num_time_bins=5)
+    lstm_m = build_param_matched_lstm(input_dim=70, num_classes=20, target_params=target_params, seed=seed)
     lstm_res = train_eval_torch_baseline(lstm_m, Xtr_seq, ytr, Xte_seq, yte, epochs=epochs, batch_size=batch_size, seed=seed)
-    trf_m = build_param_matched_transformer(input_dim=70, num_classes=20, target_params=target_params)
+    trf_m = build_param_matched_transformer(input_dim=70, num_classes=20, target_params=target_params, seed=seed)
     trf_res = train_eval_torch_baseline(trf_m, Xtr_seq, ytr, Xte_seq, yte, epochs=epochs, batch_size=batch_size, seed=seed)
 
     seed_rec["baselines"] = {

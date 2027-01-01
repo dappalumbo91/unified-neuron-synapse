@@ -122,3 +122,41 @@ def test_loud_stability_guard_raises_on_oob() -> None:
     x = np.ones((1, 20, 70), dtype=np.float64)
     with pytest.raises(NumericalStabilityError):
         net.run_batch(x, learn=False)
+
+
+def test_baseline_helper_calls_smoke() -> None:
+    # Exercise the exact baseline helper calls used by the v2 benchmark scripts.
+    from unified_neuron_synapse.experimental.phase6_shd import (
+        build_param_matched_lstm,
+        build_param_matched_transformer,
+        downsample_binned_for_seq_baseline,
+        fit_eval_linear_count_baseline,
+        fit_eval_linear_timing_baseline,
+        train_eval_torch_baseline,
+    )
+
+    tr, te = make_synthetic_shd_smoke_dataset(
+        seed=62005, n_train=16, n_test=8, num_classes=4, num_channels=70, duration_ms=100.0
+    )
+    Xtr = np.stack(
+        [bin_shd_spikes(s, duration_ms=100.0, dt_ms=1.0, num_channels=70, raw_channels=70)[0] for s in tr], axis=0
+    ).astype(np.float64)
+    Xte = np.stack(
+        [bin_shd_spikes(s, duration_ms=100.0, dt_ms=1.0, num_channels=70, raw_channels=70)[0] for s in te], axis=0
+    ).astype(np.float64)
+    ytr = np.array([s.label for s in tr], dtype=np.int64)
+    yte = np.array([s.label for s in te], dtype=np.int64)
+
+    Xtr_seq = downsample_binned_for_seq_baseline(Xtr, seq_len=10, freq_dim=14)
+    Xte_seq = downsample_binned_for_seq_baseline(Xte, seq_len=10, freq_dim=14)
+    assert Xtr_seq.shape == (16, 10, 14)
+
+    lc = fit_eval_linear_count_baseline(Xtr, ytr, Xte, yte, num_classes=4)
+    lt = fit_eval_linear_timing_baseline(Xtr, ytr, Xte, yte, num_classes=4, num_time_bins=5)
+    lstm_m = build_param_matched_lstm(input_dim=14, num_classes=4, target_params=2000, seed=62005)
+    lstm_r = train_eval_torch_baseline(lstm_m, Xtr_seq, ytr, Xte_seq, yte, epochs=2, batch_size=8, seed=62005)
+    trf_m = build_param_matched_transformer(input_dim=14, num_classes=4, target_params=2000, seed=62005)
+    trf_r = train_eval_torch_baseline(trf_m, Xtr_seq, ytr, Xte_seq, yte, epochs=2, batch_size=8, seed=62005)
+
+    for r in (lc, lt, lstm_r, trf_r):
+        assert 0.0 <= r['test_acc'] <= 1.0
