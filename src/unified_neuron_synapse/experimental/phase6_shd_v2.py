@@ -100,6 +100,11 @@ class Phase6SHDV2Config:
     w_min: float = 0.0
     w_max: float = 4.0
     use_adam_updates: bool = True  # Deterministic float64 local adaptive step scaling
+    # Opt-in Refinement B: van Rossum et al. (2000) multiplicative soft bounds & Turrigiano (2008) synaptic scaling
+    soft_weight_bounds: bool = False
+    homeostatic_scaling_enabled: bool = False
+    homeostatic_target_spikes_per_neuron: float = 1.0
+    homeostatic_rate: float = 0.01
 
     # Step 4: Recurrent E->E + 80/20 Fast-Spiking PV Interneurons
     recurrence_pv_enabled: bool = False
@@ -662,21 +667,48 @@ class Phase6SHDV2Network:
                     self._m_w_in = b1 * self._m_w_in + (1.0 - b1) * g_w_in
                     self._v_w_in = b2 * self._v_w_in + (1.0 - b2) * (g_w_in * g_w_in)
                     step_in = float(self.cfg.eta_syn) * (self._m_w_in / bc1) / (torch.sqrt(self._v_w_in / bc2) + eps)
+                    if self.cfg.soft_weight_bounds:
+                        span = max(self.cfg.w_max - self.cfg.w_min, 1e-12)
+                        up_fac = torch.clamp((self.cfg.w_max - self.w_in) / span, 0.0, 1.0)
+                        dn_fac = torch.clamp((self.w_in - self.cfg.w_min) / span, 0.0, 1.0)
+                        step_in = torch.where(step_in >= 0.0, step_in * up_fac, step_in * dn_fac)
                     self.w_in = torch.clamp(self.w_in + step_in, self.cfg.w_min, self.cfg.w_max)
                     if self.has_rec_pv and self.w_ee is not None:
                         self._m_w_ee = b1 * self._m_w_ee + (1.0 - b1) * g_w_ee
                         self._v_w_ee = b2 * self._v_w_ee + (1.0 - b2) * (g_w_ee * g_w_ee)
                         step_ee = float(self.cfg.eta_syn) * (self._m_w_ee / bc1) / (torch.sqrt(self._v_w_ee / bc2) + eps)
+                        if self.cfg.soft_weight_bounds:
+                            span = max(self.cfg.w_max - self.cfg.w_min, 1e-12)
+                            up_ee = torch.clamp((self.cfg.w_max - self.w_ee) / span, 0.0, 1.0)
+                            dn_ee = torch.clamp((self.w_ee - self.cfg.w_min) / span, 0.0, 1.0)
+                            step_ee = torch.where(step_ee >= 0.0, step_ee * up_ee, step_ee * dn_ee)
                         self.w_ee = torch.clamp(self.w_ee + step_ee, self.cfg.w_min, self.cfg.w_max) * self.ee_mask
             else:
                 self.ro_W = self.ro_W + float(self.cfg.lr_readout) * g_ro_W
                 self.ro_b = self.ro_b + float(self.cfg.lr_readout) * g_ro_b
                 if do_syn_learn:
-                    self.w_in = torch.clamp(self.w_in + float(self.cfg.eta_syn) * g_w_in, self.cfg.w_min, self.cfg.w_max)
+                    step_in = float(self.cfg.eta_syn) * g_w_in
+                    if self.cfg.soft_weight_bounds:
+                        span = max(self.cfg.w_max - self.cfg.w_min, 1e-12)
+                        up_fac = torch.clamp((self.cfg.w_max - self.w_in) / span, 0.0, 1.0)
+                        dn_fac = torch.clamp((self.w_in - self.cfg.w_min) / span, 0.0, 1.0)
+                        step_in = torch.where(step_in >= 0.0, step_in * up_fac, step_in * dn_fac)
+                    self.w_in = torch.clamp(self.w_in + step_in, self.cfg.w_min, self.cfg.w_max)
                     if self.has_rec_pv and self.w_ee is not None:
-                        self.w_ee = torch.clamp(
-                            self.w_ee + float(self.cfg.eta_syn) * g_w_ee, self.cfg.w_min, self.cfg.w_max
-                        ) * self.ee_mask
+                        step_ee = float(self.cfg.eta_syn) * g_w_ee
+                        if self.cfg.soft_weight_bounds:
+                            span = max(self.cfg.w_max - self.cfg.w_min, 1e-12)
+                            up_ee = torch.clamp((self.cfg.w_max - self.w_ee) / span, 0.0, 1.0)
+                            dn_ee = torch.clamp((self.w_ee - self.cfg.w_min) / span, 0.0, 1.0)
+                            step_ee = torch.where(step_ee >= 0.0, step_ee * up_ee, step_ee * dn_ee)
+                        self.w_ee = torch.clamp(self.w_ee + step_ee, self.cfg.w_min, self.cfg.w_max) * self.ee_mask
+
+            if do_syn_learn and self.cfg.homeostatic_scaling_enabled:
+                # Turrigiano (2008) multiplicative postsynaptic homeostatic synaptic scaling
+                r_obs = tot_spk_e.mean(dim=0)  # [N] mean spikes per trial per excitatory neuron
+                r_tgt = max(float(self.cfg.homeostatic_target_spikes_per_neuron), 1e-6)
+                scale_n = torch.clamp(1.0 + float(self.cfg.homeostatic_rate) * (r_tgt - r_obs) / r_tgt, 0.95, 1.05)
+                self.w_in = torch.clamp(self.w_in * scale_n.view(self.N, 1, 1), self.cfg.w_min, self.cfg.w_max)
 
         tot_spk_per_trial = tot_spk_e.sum(dim=1).cpu().numpy()
         out_dict: Dict[str, Any] = {

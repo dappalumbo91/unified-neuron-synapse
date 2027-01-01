@@ -160,3 +160,24 @@ def test_baseline_helper_calls_smoke() -> None:
 
     for r in (lc, lt, lstm_r, trf_r):
         assert 0.0 <= r['test_acc'] <= 1.0
+
+
+def test_opt_in_refinements_std_and_soft_bounds_homeostasis() -> None:
+    # Verify opt-in auditory STD, van Rossum soft bounds, and Turrigiano scaling run cleanly with 0 OOB.
+    tr, te = make_synthetic_shd_smoke_dataset(seed=62009, n_train=8, n_test=4, num_classes=4, num_channels=70, duration_ms=100.0)
+    Xtr = np.stack([bin_shd_spikes(s, duration_ms=100.0, dt_ms=1.0, num_channels=70, raw_channels=70)[0] for s in tr], axis=0)
+    Xte = np.stack([bin_shd_spikes(s, duration_ms=100.0, dt_ms=1.0, num_channels=70, raw_channels=70)[0] for s in te], axis=0)
+    ytr = np.array([s.label for s in tr], dtype=np.int64)
+    yte = np.array([s.label for s in te], dtype=np.int64)
+    cfg = Phase6SHDV2Config(
+        name='Smoke_RefAB', num_input_channels=70, raw_input_channels=70, num_classes=4,
+        num_neurons=8, num_dendrites=2, fan_in_per_dendrite=8, duration_ms=100.0,
+        recurrence_pv_enabled=True, nmda_enabled=True, input_divisive_norm=True,
+        stp_u_baseline=0.50, stp_tau_d_ms=450.0, stp_tau_f_ms=20.0,
+        soft_weight_bounds=True, homeostatic_scaling_enabled=True, homeostatic_rate=0.01,
+        credit_mode='eprop_symmetric', eta_syn=0.03,
+    )
+    res = train_eval_shd_v2(cfg, seed=62009, train_bins=Xtr, y_train=ytr, test_bins=Xte, y_test=yte, epochs=2, batch_size=4)
+    assert res['oob_events'] == 0 and res['nonfinite_events'] == 0
+    assert abs(res['test_acc_spikes_zeroed'] - 0.25) < 1e-9
+    assert res['w_in_mean_abs_dw'] > 0.0
