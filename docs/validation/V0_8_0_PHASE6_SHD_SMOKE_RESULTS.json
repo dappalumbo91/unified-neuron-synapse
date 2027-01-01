@@ -1,0 +1,398 @@
+{
+  "phase": "v0.8.0-phase6-shd-poc",
+  "mode": "smoke",
+  "precision_mode": "cpu_float64",
+  "dataset": {
+    "name": "Spiking Heidelberg Digits (SHD) v1.0",
+    "license": "CC-BY-4.0",
+    "source_url": "https://zenkelab.org/datasets/shd/",
+    "train_md5": "d47c9825dee33347913e8ce0f2be08b0",
+    "test_md5": "3062a80ec0c5719404d5b02e166543b1",
+    "train_md5_verified": true,
+    "test_md5_verified": true,
+    "total_train_samples": 8156,
+    "total_test_samples": 2264,
+    "val_speakers": [
+      3,
+      6
+    ]
+  },
+  "conditions": {
+    "SHD_minimal_na_N64_K4_F32_C700_dt1.0": {
+      "summary": {
+        "n_seeds": 1,
+        "seeds": [
+          61001
+        ],
+        "mean_online_test_acc": 0.45,
+        "mean_stage8a_test_acc": 0.4,
+        "mean_linear_count_acc": 0.22,
+        "mean_linear_timing_acc": 0.36,
+        "mean_lstm_acc": 0.41,
+        "mean_transformer_acc": 0.57,
+        "holm_contrasts": {
+          "readout_underuse_s8a_minus_online": {
+            "mean_diff": -0.05,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          },
+          "dend_to_ais_loss": {
+            "mean_diff": 0.15,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          },
+          "uan_online_minus_linear_count": {
+            "mean_diff": 0.23,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          },
+          "uan_s8a_minus_linear_count": {
+            "mean_diff": 0.18,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          }
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 61001,
+          "config": {
+            "name": "SHD_minimal_na_N64_K4_F32_C700_dt1.0",
+            "num_input_channels": 700,
+            "raw_input_channels": 700,
+            "num_classes": 20,
+            "num_neurons": 64,
+            "num_dendrites": 4,
+            "fan_in_per_dendrite": 32,
+            "area_conserved": true,
+            "duration_ms": 1000.0,
+            "dt_ms": 1.0,
+            "ais_mode": "minimal_na",
+            "minimal_na_substeps": 4,
+            "adex_substeps": 4,
+            "dendritic_mode": "linear",
+            "nmda_enabled": false,
+            "g_bar_ampa_total_nS": 64.0,
+            "g_bar_nmda_total_nS": 8.0,
+            "tau_ampa_decay_ms": 6.0,
+            "tau_nmda_decay_ms": 60.0,
+            "stp_u_baseline": 0.25,
+            "stp_tau_d_ms": 200.0,
+            "stp_tau_f_ms": 50.0,
+            "eta_stdp": 0.005,
+            "stdp_tau_ms": 20.0,
+            "w_min": 0.05,
+            "w_max": 2.0,
+            "readout_windows": 4,
+            "readout_mode": "temporal_multiwindow",
+            "readout_center": true,
+            "readout_scale": true,
+            "readout_ema_alpha": 0.02,
+            "lr_readout": 0.02,
+            "l2_readout": 0.001,
+            "precision_mode": "cpu_float64",
+            "shuffle_input_times": false
+          },
+          "accounting": {
+            "synaptic_trainable_params": 8192,
+            "readout_trainable_params": 15380,
+            "stored_trainable_params": 23572,
+            "functional_dof": 22803,
+            "directed_edges": 8192,
+            "compartments": 384,
+            "readout_feat_dim": 768
+          },
+          "n_train": 200,
+          "n_val": 40,
+          "n_test": 100,
+          "collisions_train": 0,
+          "collisions_test": 0,
+          "online_train_pass_acc": 0.27,
+          "online_train_eval_acc": 0.505,
+          "online_val_acc": 0.275,
+          "online_test_acc": 0.45,
+          "online_test_seen_speaker_acc": 0.35,
+          "online_test_unseen_speaker_acc": 0.475,
+          "mean_output_spikes_test": 6.41,
+          "silent_trial_rate_test": 0.25,
+          "stage_tracing_test": {
+            "stage_accuracy": {
+              "stage1_input_events": 0.18,
+              "stage2_synapse_conductance": 0.43,
+              "stage3_dendritic_voltage": 0.33,
+              "stage4_somatic_voltage": 0.25,
+              "stage5_ais_voltage": 0.18,
+              "stage6_output_spike_count": 0.13,
+              "stage7_output_spike_timing": 0.14,
+              "stage8a_readout_features": 0.4,
+              "stage8b_readout_logits": 0.5,
+              "stage9_online_output": 0.45
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.08,
+              "soma_to_ais": 0.07,
+              "dend_to_ais": 0.15,
+              "ais_to_spk_count": 0.05,
+              "ais_to_spk_timing": 0.04,
+              "rofeat_to_online_underuse_gap": -0.05
+            }
+          },
+          "stage_tracing_val": {
+            "stage_accuracy": {
+              "stage1_input_events": 0.3,
+              "stage2_synapse_conductance": 0.25,
+              "stage3_dendritic_voltage": 0.25,
+              "stage4_somatic_voltage": 0.2,
+              "stage5_ais_voltage": 0.2,
+              "stage6_output_spike_count": 0.025,
+              "stage7_output_spike_timing": 0.025,
+              "stage8a_readout_features": 0.125,
+              "stage8b_readout_logits": 0.325,
+              "stage9_online_output": 0.275
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.05,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.05,
+              "ais_to_spk_count": 0.175,
+              "ais_to_spk_timing": 0.175,
+              "rofeat_to_online_underuse_gap": -0.15
+            }
+          },
+          "three_decoder_unseen_speakers": {
+            "frozen_decoder_frozen_norm": 0.3625,
+            "frozen_decoder_live_norm": 0.375,
+            "refit_decoder": 0.175,
+            "online_readout": 0.475,
+            "scaling_benefit": -0.012500000000000011,
+            "refit_minus_frozen": -0.1875,
+            "readout_underuse_gap": -0.3
+          },
+          "baselines": {
+            "linear_count": {
+              "name": "Baseline_Linear_SpikeCount",
+              "test_acc": 0.22,
+              "backbone_params": 0,
+              "readout_params": 14020,
+              "total_params": 14020
+            },
+            "linear_timing": {
+              "name": "Baseline_Linear_BinnedTiming",
+              "test_acc": 0.36,
+              "backbone_params": 0,
+              "readout_params": 14020,
+              "total_params": 14020
+            },
+            "param_matched_lstm": {
+              "test_acc": 0.4099999964237213,
+              "backbone_params": 22372,
+              "readout_params": 960,
+              "total_params": 23332,
+              "name": "Baseline_ParamMatched_LSTM"
+            },
+            "param_matched_transformer": {
+              "test_acc": 0.5699999928474426,
+              "backbone_params": 22368,
+              "readout_params": 980,
+              "total_params": 23348,
+              "name": "Baseline_ParamMatched_Transformer"
+            }
+          },
+          "elapsed_s": 501.1
+        }
+      ]
+    },
+    "SHD_adex_N64_K4_F32_C700_dt1.0": {
+      "summary": {
+        "n_seeds": 1,
+        "seeds": [
+          61001
+        ],
+        "mean_online_test_acc": 0.39,
+        "mean_stage8a_test_acc": 0.35,
+        "mean_linear_count_acc": 0.22,
+        "mean_linear_timing_acc": 0.36,
+        "mean_lstm_acc": 0.41,
+        "mean_transformer_acc": 0.57,
+        "holm_contrasts": {
+          "readout_underuse_s8a_minus_online": {
+            "mean_diff": -0.04,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          },
+          "dend_to_ais_loss": {
+            "mean_diff": 0.24,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          },
+          "uan_online_minus_linear_count": {
+            "mean_diff": 0.17,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          },
+          "uan_s8a_minus_linear_count": {
+            "mean_diff": 0.13,
+            "p_uncorrected": 1.0,
+            "p_holm": 1.0,
+            "supported_holm_005": false
+          }
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 61001,
+          "config": {
+            "name": "SHD_adex_N64_K4_F32_C700_dt1.0",
+            "num_input_channels": 700,
+            "raw_input_channels": 700,
+            "num_classes": 20,
+            "num_neurons": 64,
+            "num_dendrites": 4,
+            "fan_in_per_dendrite": 32,
+            "area_conserved": true,
+            "duration_ms": 1000.0,
+            "dt_ms": 1.0,
+            "ais_mode": "adex",
+            "minimal_na_substeps": 4,
+            "adex_substeps": 4,
+            "dendritic_mode": "linear",
+            "nmda_enabled": false,
+            "g_bar_ampa_total_nS": 64.0,
+            "g_bar_nmda_total_nS": 8.0,
+            "tau_ampa_decay_ms": 6.0,
+            "tau_nmda_decay_ms": 60.0,
+            "stp_u_baseline": 0.25,
+            "stp_tau_d_ms": 200.0,
+            "stp_tau_f_ms": 50.0,
+            "eta_stdp": 0.005,
+            "stdp_tau_ms": 20.0,
+            "w_min": 0.05,
+            "w_max": 2.0,
+            "readout_windows": 4,
+            "readout_mode": "temporal_multiwindow",
+            "readout_center": true,
+            "readout_scale": true,
+            "readout_ema_alpha": 0.02,
+            "lr_readout": 0.02,
+            "l2_readout": 0.001,
+            "precision_mode": "cpu_float64",
+            "shuffle_input_times": false
+          },
+          "accounting": {
+            "synaptic_trainable_params": 8192,
+            "readout_trainable_params": 15380,
+            "stored_trainable_params": 23572,
+            "functional_dof": 22803,
+            "directed_edges": 8192,
+            "compartments": 384,
+            "readout_feat_dim": 768
+          },
+          "n_train": 200,
+          "n_val": 40,
+          "n_test": 100,
+          "collisions_train": 0,
+          "collisions_test": 0,
+          "online_train_pass_acc": 0.27,
+          "online_train_eval_acc": 0.525,
+          "online_val_acc": 0.325,
+          "online_test_acc": 0.39,
+          "online_test_seen_speaker_acc": 0.35,
+          "online_test_unseen_speaker_acc": 0.4,
+          "mean_output_spikes_test": 191.77,
+          "silent_trial_rate_test": 0.0,
+          "stage_tracing_test": {
+            "stage_accuracy": {
+              "stage1_input_events": 0.18,
+              "stage2_synapse_conductance": 0.41,
+              "stage3_dendritic_voltage": 0.35,
+              "stage4_somatic_voltage": 0.21,
+              "stage5_ais_voltage": 0.11,
+              "stage6_output_spike_count": 0.18,
+              "stage7_output_spike_timing": 0.3,
+              "stage8a_readout_features": 0.35,
+              "stage8b_readout_logits": 0.5,
+              "stage9_online_output": 0.39
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.14,
+              "soma_to_ais": 0.1,
+              "dend_to_ais": 0.24,
+              "ais_to_spk_count": -0.07,
+              "ais_to_spk_timing": -0.19,
+              "rofeat_to_online_underuse_gap": -0.04
+            }
+          },
+          "stage_tracing_val": {
+            "stage_accuracy": {
+              "stage1_input_events": 0.3,
+              "stage2_synapse_conductance": 0.25,
+              "stage3_dendritic_voltage": 0.3,
+              "stage4_somatic_voltage": 0.2,
+              "stage5_ais_voltage": 0.075,
+              "stage6_output_spike_count": 0.2,
+              "stage7_output_spike_timing": 0.2,
+              "stage8a_readout_features": 0.325,
+              "stage8b_readout_logits": 0.375,
+              "stage9_online_output": 0.325
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1,
+              "soma_to_ais": 0.125,
+              "dend_to_ais": 0.225,
+              "ais_to_spk_count": -0.125,
+              "ais_to_spk_timing": -0.125,
+              "rofeat_to_online_underuse_gap": 0.0
+            }
+          },
+          "three_decoder_unseen_speakers": {
+            "frozen_decoder_frozen_norm": 0.375,
+            "frozen_decoder_live_norm": 0.3875,
+            "refit_decoder": 0.25,
+            "online_readout": 0.4,
+            "scaling_benefit": -0.012500000000000011,
+            "refit_minus_frozen": -0.125,
+            "readout_underuse_gap": -0.15000000000000002
+          },
+          "baselines": {
+            "linear_count": {
+              "name": "Baseline_Linear_SpikeCount",
+              "test_acc": 0.22,
+              "backbone_params": 0,
+              "readout_params": 14020,
+              "total_params": 14020
+            },
+            "linear_timing": {
+              "name": "Baseline_Linear_BinnedTiming",
+              "test_acc": 0.36,
+              "backbone_params": 0,
+              "readout_params": 14020,
+              "total_params": 14020
+            },
+            "param_matched_lstm": {
+              "test_acc": 0.4099999964237213,
+              "backbone_params": 22372,
+              "readout_params": 960,
+              "total_params": 23332,
+              "name": "Baseline_ParamMatched_LSTM"
+            },
+            "param_matched_transformer": {
+              "test_acc": 0.5699999928474426,
+              "backbone_params": 22368,
+              "readout_params": 980,
+              "total_params": 23348,
+              "name": "Baseline_ParamMatched_Transformer"
+            }
+          },
+          "elapsed_s": 328.12
+        }
+      ]
+    }
+  }
+}
