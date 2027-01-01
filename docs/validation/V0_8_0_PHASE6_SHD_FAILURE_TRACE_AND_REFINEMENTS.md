@@ -97,3 +97,59 @@ All refinements are strictly **opt-in flags** (default `False`), add **zero** re
 - **Mechanism:** Enables R1 + R2 + R3 simultaneously (`ei_inhibition_enabled=True, homeostatic_gain_enabled=True, readout_divisive_norm=True`), exact same `23,572` stored trainable params (`8,192` synaptic + `15,380` readout).
 - **Preregistered Prediction:** Tests whether fixing upstream depolarization block / burst saturation (R1 + R2) and downstream unseen-speaker readout calibration (R3) combine additively to lift both spike-stage decoding (`S6/S7`) and online test accuracy (`S9`).
 - **Statistical Plan:** Paired differences vs unmodified baseline across fresh seeds `61012–61014` with Holm-Bonferroni correction across the 4 refinement contrasts per AIS mode; negative or null results preserved in full.
+
+
+---
+
+## Part 3 — Completed 3-Seed Paired Refinement Results (Seeds `61012–61014`)
+
+Artifact: `docs/validation/V0_8_0_PHASE6_SHD_REFINEMENTS_61012_61014.json` (`cpu_float64`, `n_train=120`, `n_test=60`, 1 online epoch, 3 fresh seeds `61012, 61013, 61014`, wall time `2,949.9s`).
+**Reproducibility check:** An earlier launch (`PID 3764`) was paused by Damian at 12:35 AM ET (log preserved as `V0_8_0_PHASE6_SHD_REFINEMENTS_61012_61014.out.interrupted_20270101_0035.log`) and restarted cleanly (`PID 24160`). Every completed `minimal_na` Baseline and R1–R4 per-seed metric in the rerun matched the interrupted log identically (exact deterministic reproducibility on `cpu_float64`).
+**Parameter accounting:** All 5 conditions have identical parameter counts: `23,572` stored trainable params (`8,192` synaptic + `15,380` readout).
+
+### 3.1 `minimal_na` Summary (3-Seed Means & Holm-Bonferroni Paired Contrasts vs Baseline)
+
+| Condition | S9 Online | Unseen Spk | S8a | S8b | S8b−S9 Gap | S6 Spk | S7 Timing | Silent Rate | Mean Spk | Window Spk `[w0..w3]` | Dend→AIS | ΔS9 (p_raw / p_holm) | ΔSilent (p_holm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| **Baseline** | 0.3389 | 0.3437 | 0.3556 | 0.4667 | +0.1278 | 0.1000 | 0.1167 | 0.328 | 5.6 | `[5.6, 0.0, 0.0, 0.0]` | +0.1611 | — | — |
+| **R1 (EI 0.85)** | 0.3222 | 0.3312 | 0.3889 | 0.4333 | +0.1111 | 0.0500 | 0.0500 | **1.000** | **0.0** | `[0.0, 0.0, 0.0, 0.0]` | +0.1445 | -0.0167 (0.667 / 1.000) | +0.672 (**0.0297**) |
+| **R2 (Homeo)** | 0.3111 | 0.3183 | 0.2833 | 0.4444 | +0.1333 | 0.0667 | 0.0833 | **0.089** | 7.4 | `[6.9, 0.4, 0.0, 0.0]` | **+0.1056** | -0.0278 (0.370 / 1.000) | -0.239 (0.0917) |
+| **R3 (DivNorm)** | **0.3444** | **0.3501** | 0.3500 | **0.4889** | +0.1444 | 0.1000 | 0.1111 | 0.328 | 5.6 | `[5.6, 0.0, 0.0, 0.0]` | +0.1611 | +0.0056 (0.826 / 1.000) | +0.000 (1.0000) |
+| **R4 (Combined)** | 0.2778 | 0.2865 | 0.3444 | 0.3778 | +0.1000 | 0.0500 | 0.0500 | 0.994 | 0.0 | `[0.0, 0.0, 0.0, 0.0]` | +0.1500 | -0.0611 (0.327 / 1.000) | +0.667 (**0.0297**) |
+
+### 3.2 `adex` Summary (3-Seed Means & Holm-Bonferroni Paired Contrasts vs Baseline)
+
+| Condition | S9 Online | Unseen Spk | S8a | S8b | S8b−S9 Gap | S6 Spk | S7 Timing | Silent Rate | Mean Spk | Window Spk `[w0..w3]` | Dend→AIS | ΔS9 (p_raw / p_holm) | ΔSilent (p_holm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| **Baseline** | 0.3056 | 0.2932 | 0.4111 | 0.4889 | +0.1833 | 0.2111 | 0.2167 | 0.000 | 185.4 | `[170.2, 15.2, 0.0, 0.0]` | +0.1611 | — | — |
+| **R1 (EI 0.85)** | **0.3500** | **0.3632** | 0.3722 | 0.4278 | +0.0778 | 0.0500 | 0.0500 | **1.000** | **0.0** | `[0.0, 0.0, 0.0, 0.0]` | +0.1500 | +0.0444 (0.0153 / 0.0611) | +1.000 (**<0.0001**) |
+| **R2 (Homeo)** | **0.3500** | 0.3498 | 0.3722 | 0.4333 | +0.0833 | 0.0778 | 0.1889 | 0.000 | 195.1 | `[174.8, 19.4, 1.0, 0.0]` | +0.2111 | +0.0444 (0.490 / 1.000) | +0.000 (1.0000) |
+| **R3 (DivNorm)** | **0.3500** | 0.3562 | 0.3889 | 0.4222 | **+0.0722** | 0.2000 | 0.1944 | 0.000 | 183.3 | `[168.4, 14.9, 0.0, 0.0]` | +0.2389 | +0.0444 (0.551 / 1.000) | +0.000 (1.0000) |
+| **R4 (Combined)** | 0.3167 | 0.3371 | 0.3167 | 0.3722 | +0.0556 | 0.0556 | 0.0444 | 0.917 | 0.1 | `[0.1, 0.0, 0.0, 0.0]` | +0.1444 | +0.0111 (0.853 / 1.000) | +0.917 (**<0.0001**) |
+
+### 3.3 Interpretations & Negative Findings Preserved
+- **Negative finding (R1 at `ei_inh_ratio = 0.85`):** Over-shunted **both** `minimal_na` (`silent = 1.000, p_holm = 0.0297`) and `adex` (`silent = 1.000, p_holm < 0.0001`) to `0.0` spikes/trial, collapsing `S6/S7` to 5% chance and dominating R4 (`silent = 0.994 / 0.917`). Notably, on `adex`, R1 still increased `S9` by `+4.44 pp` (`p_raw = 0.0153, p_holm = 0.0611`, unseen `+7.0 pp`) by preventing `w0` burst distortion in `v_soma`, indicating the mechanism is directionally helpful on somatic dynamics but grossly over-strong at `0.85`.
+- **Mixed finding (R2):** On `minimal_na`, R2 cut silent trials from `32.8%` to `8.9%` (`-23.9 pp`, `p_holm = 0.0917`), restored `w1` spikes (`0.0 -> 0.4`), and reduced `dend -> ais` loss on 3/3 seeds (`+0.161 -> +0.106`), but slightly reduced 1-epoch `S9` (`-2.78 pp`, likely from online feature drift during a single epoch). On `adex`, R2 raised `S9` (`+4.44 pp`, `p_holm = 1.000`) and cut `S8b−S9` gap (`-10.0 pp`) while keeping spike counts high (`195.1`).
+- **Modest positive finding (R3, zero extra params):** Preserved spiking, improved unseen-speaker `S9` on both modes (`minimal_na +0.64 pp`, `adex +6.30 pp`), and cut `adex` `S8b−S9` underuse gap by `-11.1 pp` (`0.183 -> 0.072`), though not Holm-significant at `n=3` seeds.
+
+---
+
+## Part 4 — Preregistered Recalibrated R1 E/I Ratio Derivation (Fresh Seeds `61015–61017`)
+
+**Preregistered BEFORE running seeds `61015–61017`.** Zero changes to `phase6_shd.py` defaults (pending AdEx dev run unaffected).
+
+### 4.1 Biophysical Derivation from Dendritic Axial Attenuation + Wehr & Zador (2003)
+1. **Why `0.85` over-shunted:** In `phase6_shd.py`, somatic `g_gaba` is driven by raw summed dendritic conductance `G_dend = g_ampa.sum(dim=1)`, omitting the dendritic-to-soma axial voltage divider.
+2. **Exact dendritic-to-soma axial transfer (`K = 4`, area-conserved `scale = 0.5`):** Each dendrite has `g_Ld = 1.0 nS` and axial coupling `g_ax = 6.0 nS`. By Kirchhoff's current law, the effective excitatory conductance seen at the soma for dendritic conductance `g_e` is `g_{e,eff,soma} = (g_ax * g_e) / (g_ax + g_Ld + g_e)`. During SHD speech onsets (`v_dend` depolarized `+27–29 mV`, `g_e ~ 10–25 nS` per dendrite), the axial transfer factor is:
+   `alpha_ax = g_ax / (g_ax + g_Ld + g_e) ≈ 6 / (6 + 1 + 18) ≈ 0.24` (physiological operating range `0.19–0.35`).
+3. **Auditory cortex somatic E/I conductance balance (Wehr & Zador 2003, *Nature* 426:442–446, DOI `10.1038/nature02116`):** In vivo whole-cell recordings in A1 show stimulus-evoked somatic inhibitory conductance tracks somatic excitatory conductance at `g_i / g_{e,soma} ≈ 1.0` (range `0.8–1.5`, delayed `1–4 ms`). At `V_th = -50 mV`, excitatory driving force (`50 mV`) is `2.5×` shunting inhibitory driving force (`20 mV`), so `g_i / g_{e,soma} ≈ 1.0` keeps transient onsets suprathreshold while preventing sustained Nav depolarization block (`V_ss` bounded below `-35 mV`).
+4. **Derived somatic `ei_inh_ratio`:**
+   `ei_inh_ratio_cal = (g_i / g_{e,soma}) * alpha_ax ≈ 1.0 * 0.24 ≈ 0.25` (bracket `0.15` lower bound, `0.25` primary derived value, `0.35` upper axial-transfer bound).
+
+### 4.2 Preregistered Conditions & Predictions (Fresh Seeds `61015–61017`, `cpu_float64`)
+Paired against unmodified `Baseline` on fresh seeds `61015, 61016, 61017` (`n_train=120, n_test=60`, both `minimal_na` and `adex`, exact same `23,572` params):
+- `R1a_EI_0.15` (`ei_inh_ratio=0.15`)
+- `R1b_EI_0.25` (`ei_inh_ratio=0.25`, primary derived value)
+- `R1c_EI_0.35` (`ei_inh_ratio=0.35`)
+- `R1b_0.25_plus_R3` (`ei_inh_ratio=0.25, readout_divisive_norm=True`)
+- **Predictions:** `R1b_EI_0.25` eliminates `minimal_na` depolarization block (silent rate `<15%`, nonzero `w1` spikes, `S6/S7 > Baseline`) without over-shunting to 0 spikes, reduces `adex` `w0` burst from `~185` to `<100` spikes/trial while preserving spiking, and `R1b_0.25_plus_R3` narrows the `S8b−S9` gap and improves unseen-speaker `S9`.

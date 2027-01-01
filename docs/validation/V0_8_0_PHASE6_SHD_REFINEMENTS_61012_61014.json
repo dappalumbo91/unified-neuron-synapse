@@ -1,0 +1,1822 @@
+{
+  "phase": "v0.8.0-phase6-shd-refinements",
+  "seeds": [
+    61012,
+    61013,
+    61014
+  ],
+  "n_train": 120,
+  "n_test": 60,
+  "precision_mode": "cpu_float64",
+  "total_wall_s": 2949.91,
+  "summary": {
+    "minimal_na": {
+      "conditions": {
+        "Baseline": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.33888888888888885,
+          "mean_unseen_speaker_acc": 0.34373488147073056,
+          "mean_silent_trial_rate": 0.3277777777777778,
+          "mean_output_spikes": 5.633333333333333,
+          "mean_out_spikes_by_window": [
+            5.599999999999999,
+            0.03333333333333333,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.09999999999999999,
+          "mean_s7_spk_timing_acc": 0.11666666666666665,
+          "mean_s8a_acc": 0.35555555555555557,
+          "mean_s8b_acc": 0.4666666666666666,
+          "mean_s8b_minus_s9_gap": 0.1277777777777778,
+          "mean_dend_to_ais_loss": 0.1611
+        },
+        "R1_EI_Inhibition": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.3222222222222222,
+          "mean_unseen_speaker_acc": 0.3311562651185293,
+          "mean_silent_trial_rate": 1.0,
+          "mean_output_spikes": 0.0,
+          "mean_out_spikes_by_window": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.05000000000000001,
+          "mean_s7_spk_timing_acc": 0.05000000000000001,
+          "mean_s8a_acc": 0.3888888888888889,
+          "mean_s8b_acc": 0.43333333333333335,
+          "mean_s8b_minus_s9_gap": 0.11111111111111112,
+          "mean_dend_to_ais_loss": 0.14446666666666666
+        },
+        "R2_Homeostatic_Gain": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.3111111111111111,
+          "mean_unseen_speaker_acc": 0.3183357522980164,
+          "mean_silent_trial_rate": 0.08888888888888889,
+          "mean_output_spikes": 7.3500000000000005,
+          "mean_out_spikes_by_window": [
+            6.944444444444444,
+            0.4055555555555556,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.06666666666666667,
+          "mean_s7_spk_timing_acc": 0.08333333333333333,
+          "mean_s8a_acc": 0.2833333333333333,
+          "mean_s8b_acc": 0.4444444444444445,
+          "mean_s8b_minus_s9_gap": 0.13333333333333336,
+          "mean_dend_to_ais_loss": 0.10556666666666666
+        },
+        "R3_Divisive_Readout_Norm": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.3444444444444444,
+          "mean_unseen_speaker_acc": 0.350145137880987,
+          "mean_silent_trial_rate": 0.3277777777777778,
+          "mean_output_spikes": 5.605555555555555,
+          "mean_out_spikes_by_window": [
+            5.572222222222223,
+            0.03333333333333333,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.10000000000000002,
+          "mean_s7_spk_timing_acc": 0.11111111111111112,
+          "mean_s8a_acc": 0.35000000000000003,
+          "mean_s8b_acc": 0.48888888888888893,
+          "mean_s8b_minus_s9_gap": 0.14444444444444446,
+          "mean_dend_to_ais_loss": 0.1611
+        },
+        "R4_Combined_R1_R2_R3": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.2777777777777778,
+          "mean_unseen_speaker_acc": 0.28652636671504594,
+          "mean_silent_trial_rate": 0.9944444444444445,
+          "mean_output_spikes": 0.005555555555555556,
+          "mean_out_spikes_by_window": [
+            0.005555555555555556,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.05000000000000001,
+          "mean_s7_spk_timing_acc": 0.05000000000000001,
+          "mean_s8a_acc": 0.3444444444444444,
+          "mean_s8b_acc": 0.37777777777777777,
+          "mean_s8b_minus_s9_gap": 0.10000000000000002,
+          "mean_dend_to_ais_loss": 0.15
+        }
+      },
+      "paired_contrasts_vs_baseline": {
+        "R1_EI_Inhibition": {
+          "mean_diff_online_acc": -0.01666666666666668,
+          "per_seed_diff_online_acc": [
+            0.04999999999999999,
+            -0.04999999999999999,
+            -0.050000000000000044
+          ],
+          "t_acc": -0.01666666666666668,
+          "p_raw_acc": 0.6666666666666665,
+          "mean_diff_silent_rate": 0.6722222222222222,
+          "t_sil": 0.6722222222222222,
+          "p_raw_sil": 0.008563013726579232,
+          "mean_diff_output_spikes": -5.633333333333333,
+          "mean_diff_s7_timing_acc": -0.06666666666666665,
+          "t_s7": -0.06666666666666665,
+          "p_raw_s7": 0.22540333075851665,
+          "mean_diff_s8b_minus_s9_gap": -0.016666666666666663,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 0.029666664116278923,
+          "p_holm_s7": 0.9016133230340666
+        },
+        "R2_Homeostatic_Gain": {
+          "mean_diff_online_acc": -0.02777777777777779,
+          "per_seed_diff_online_acc": [
+            0.016666666666666663,
+            -0.033333333333333326,
+            -0.06666666666666671
+          ],
+          "t_acc": -0.02777777777777779,
+          "p_raw_acc": 0.37005921165128797,
+          "mean_diff_silent_rate": -0.23888888888888893,
+          "t_sil": -0.23888888888888893,
+          "p_raw_sil": 0.045856944190091155,
+          "mean_diff_output_spikes": 1.7166666666666668,
+          "mean_diff_s7_timing_acc": -0.03333333333333333,
+          "t_s7": -0.03333333333333333,
+          "p_raw_s7": 0.4380485130509836,
+          "mean_diff_s8b_minus_s9_gap": 0.005555555555555573,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 0.09171388838018231,
+          "p_holm_s7": 0.9016133230340666
+        },
+        "R3_Divisive_Readout_Norm": {
+          "mean_diff_online_acc": 0.005555555555555536,
+          "per_seed_diff_online_acc": [
+            0.04999999999999999,
+            -0.016666666666666663,
+            -0.01666666666666672
+          ],
+          "t_acc": 0.005555555555555536,
+          "p_raw_acc": 0.8259223440443028,
+          "mean_diff_silent_rate": 0.0,
+          "t_sil": 0.0,
+          "p_raw_sil": 1.0,
+          "mean_diff_output_spikes": -0.02777777777777768,
+          "mean_diff_s7_timing_acc": -0.005555555555555554,
+          "t_s7": -0.005555555555555554,
+          "p_raw_s7": 0.4226497308103743,
+          "mean_diff_s8b_minus_s9_gap": 0.01666666666666668,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 1.0,
+          "p_holm_s7": 0.9016133230340666
+        },
+        "R4_Combined_R1_R2_R3": {
+          "mean_diff_online_acc": -0.061111111111111116,
+          "per_seed_diff_online_acc": [
+            0.033333333333333326,
+            -0.11666666666666664,
+            -0.10000000000000003
+          ],
+          "t_acc": -0.061111111111111116,
+          "p_raw_acc": 0.3268109325016849,
+          "mean_diff_silent_rate": 0.6666666666666666,
+          "t_sil": 0.6666666666666666,
+          "p_raw_sil": 0.007416666029069731,
+          "mean_diff_output_spikes": -5.627777777777777,
+          "mean_diff_s7_timing_acc": -0.06666666666666665,
+          "t_s7": -0.06666666666666665,
+          "p_raw_s7": 0.22540333075851665,
+          "mean_diff_s8b_minus_s9_gap": -0.027777777777777773,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 0.029666664116278923,
+          "p_holm_s7": 0.9016133230340666
+        }
+      }
+    },
+    "adex": {
+      "conditions": {
+        "Baseline": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.3055555555555555,
+          "mean_unseen_speaker_acc": 0.2931785195936139,
+          "mean_silent_trial_rate": 0.0,
+          "mean_output_spikes": 185.40555555555557,
+          "mean_out_spikes_by_window": [
+            170.18888888888887,
+            15.21111111111111,
+            0.005555555555555556,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.2111111111111111,
+          "mean_s7_spk_timing_acc": 0.21666666666666665,
+          "mean_s8a_acc": 0.41111111111111115,
+          "mean_s8b_acc": 0.48888888888888893,
+          "mean_s8b_minus_s9_gap": 0.18333333333333335,
+          "mean_dend_to_ais_loss": 0.16113333333333335
+        },
+        "R1_EI_Inhibition": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.3499999999999999,
+          "mean_unseen_speaker_acc": 0.3632075471698113,
+          "mean_silent_trial_rate": 1.0,
+          "mean_output_spikes": 0.0,
+          "mean_out_spikes_by_window": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.05000000000000001,
+          "mean_s7_spk_timing_acc": 0.05000000000000001,
+          "mean_s8a_acc": 0.37222222222222223,
+          "mean_s8b_acc": 0.4277777777777778,
+          "mean_s8b_minus_s9_gap": 0.07777777777777779,
+          "mean_dend_to_ais_loss": 0.15
+        },
+        "R2_Homeostatic_Gain": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.35000000000000003,
+          "mean_unseen_speaker_acc": 0.34978229317851967,
+          "mean_silent_trial_rate": 0.0,
+          "mean_output_spikes": 195.1388888888889,
+          "mean_out_spikes_by_window": [
+            174.7722222222222,
+            19.400000000000002,
+            0.9666666666666668,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.07777777777777778,
+          "mean_s7_spk_timing_acc": 0.18888888888888888,
+          "mean_s8a_acc": 0.37222222222222223,
+          "mean_s8b_acc": 0.43333333333333335,
+          "mean_s8b_minus_s9_gap": 0.08333333333333336,
+          "mean_dend_to_ais_loss": 0.21109999999999998
+        },
+        "R3_Divisive_Readout_Norm": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.35000000000000003,
+          "mean_unseen_speaker_acc": 0.35619254958877605,
+          "mean_silent_trial_rate": 0.0,
+          "mean_output_spikes": 183.25,
+          "mean_out_spikes_by_window": [
+            168.35555555555553,
+            14.894444444444446,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.19999999999999998,
+          "mean_s7_spk_timing_acc": 0.19444444444444442,
+          "mean_s8a_acc": 0.38888888888888884,
+          "mean_s8b_acc": 0.4222222222222223,
+          "mean_s8b_minus_s9_gap": 0.07222222222222224,
+          "mean_dend_to_ais_loss": 0.2389
+        },
+        "R4_Combined_R1_R2_R3": {
+          "n_seeds": 3,
+          "stored_trainable_params": 23572,
+          "readout_trainable_params": 15380,
+          "mean_online_test_acc": 0.31666666666666665,
+          "mean_unseen_speaker_acc": 0.33708272859216254,
+          "mean_silent_trial_rate": 0.9166666666666666,
+          "mean_output_spikes": 0.11666666666666665,
+          "mean_out_spikes_by_window": [
+            0.11666666666666665,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_s6_spk_count_acc": 0.05555555555555556,
+          "mean_s7_spk_timing_acc": 0.044444444444444446,
+          "mean_s8a_acc": 0.31666666666666665,
+          "mean_s8b_acc": 0.37222222222222223,
+          "mean_s8b_minus_s9_gap": 0.05555555555555556,
+          "mean_dend_to_ais_loss": 0.14443333333333333
+        }
+      },
+      "paired_contrasts_vs_baseline": {
+        "R1_EI_Inhibition": {
+          "mean_diff_online_acc": 0.04444444444444443,
+          "per_seed_diff_online_acc": [
+            0.04999999999999999,
+            0.033333333333333326,
+            0.04999999999999999
+          ],
+          "t_acc": 0.04444444444444443,
+          "p_raw_acc": 0.01526807216533814,
+          "mean_diff_silent_rate": 1.0,
+          "t_sil": 1.0,
+          "p_raw_sil": 0.0,
+          "mean_diff_output_spikes": -185.40555555555557,
+          "mean_diff_s7_timing_acc": -0.16666666666666666,
+          "t_s7": -0.16666666666666666,
+          "p_raw_s7": 0.05788856046800845,
+          "mean_diff_s8b_minus_s9_gap": -0.10555555555555556,
+          "p_holm_acc": 0.06107228866135256,
+          "p_holm_sil": 0.0,
+          "p_holm_s7": 0.2315542418720338
+        },
+        "R2_Homeostatic_Gain": {
+          "mean_diff_online_acc": 0.04444444444444445,
+          "per_seed_diff_online_acc": [
+            0.0,
+            -0.016666666666666663,
+            0.15000000000000002
+          ],
+          "t_acc": 0.04444444444444445,
+          "p_raw_acc": 0.4899386295493293,
+          "mean_diff_silent_rate": 0.0,
+          "t_sil": 0.0,
+          "p_raw_sil": 1.0,
+          "mean_diff_output_spikes": 9.73333333333334,
+          "mean_diff_s7_timing_acc": -0.027777777777777773,
+          "t_s7": -0.027777777777777773,
+          "p_raw_s7": 0.37005921165128797,
+          "mean_diff_s8b_minus_s9_gap": -0.09999999999999999,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 1.0,
+          "p_holm_s7": 0.7401184233025759
+        },
+        "R3_Divisive_Readout_Norm": {
+          "mean_diff_online_acc": 0.04444444444444445,
+          "per_seed_diff_online_acc": [
+            0.04999999999999999,
+            -0.06666666666666665,
+            0.15000000000000002
+          ],
+          "t_acc": 0.04444444444444445,
+          "p_raw_acc": 0.5513822767263645,
+          "mean_diff_silent_rate": 0.0,
+          "t_sil": 0.0,
+          "p_raw_sil": 1.0,
+          "mean_diff_output_spikes": -2.1555555555555563,
+          "mean_diff_s7_timing_acc": -0.022222222222222216,
+          "t_s7": -0.022222222222222216,
+          "p_raw_s7": 0.4226497308103743,
+          "mean_diff_s8b_minus_s9_gap": -0.1111111111111111,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 1.0,
+          "p_holm_s7": 0.7401184233025759
+        },
+        "R4_Combined_R1_R2_R3": {
+          "mean_diff_online_acc": 0.011111111111111127,
+          "per_seed_diff_online_acc": [
+            0.016666666666666663,
+            -0.08333333333333331,
+            0.10000000000000003
+          ],
+          "t_acc": 0.011111111111111127,
+          "p_raw_acc": 0.8533528849786465,
+          "mean_diff_silent_rate": 0.9166666666666666,
+          "t_sil": 0.9166666666666666,
+          "p_raw_sil": 0.0,
+          "mean_diff_output_spikes": -185.2888888888889,
+          "mean_diff_s7_timing_acc": -0.1722222222222222,
+          "t_s7": -0.1722222222222222,
+          "p_raw_s7": 0.06827471084365334,
+          "mean_diff_s8b_minus_s9_gap": -0.1277777777777778,
+          "p_holm_acc": 1.0,
+          "p_holm_sil": 0.0,
+          "p_holm_s7": 0.2315542418720338
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 61012,
+      "n_train": 120,
+      "n_test": 60,
+      "ais_modes": {
+        "minimal_na": {
+          "Baseline": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.2833333333333333,
+            "seen_speaker_acc": 0.375,
+            "unseen_speaker_acc": 0.2692307692307692,
+            "silent_trial_rate": 0.43333333333333335,
+            "mean_output_spikes": 5.616666666666666,
+            "mean_out_spikes_by_window": [
+              5.616666666666666,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 29.040231988342583,
+            "unseen_norm_l2": 22.261029317602127,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.31666666666666665,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.23333333333333334,
+              "stage6_output_spike_count": 0.11666666666666667,
+              "stage7_output_spike_timing": 0.11666666666666667,
+              "stage8a_readout_features": 0.3333333333333333,
+              "stage8b_readout_logits": 0.48333333333333334,
+              "stage9_online_output": 0.2833333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.15,
+              "soma_to_ais": -0.0667,
+              "dend_to_ais": 0.0833,
+              "ais_to_spk_count": 0.1167,
+              "ais_to_spk_timing": 0.1167,
+              "rofeat_to_online_underuse_gap": 0.05
+            },
+            "s8b_minus_s9_gap": 0.2,
+            "elapsed_s": 326.78
+          },
+          "R1_EI_Inhibition": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3333333333333333,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.34615384615384615,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 28.530670568052834,
+            "unseen_norm_l2": 21.52662367281924,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.3,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.38333333333333336,
+              "stage8b_readout_logits": 0.48333333333333334,
+              "stage9_online_output": 0.3333333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1333,
+              "soma_to_ais": -0.0167,
+              "dend_to_ais": 0.1167,
+              "ais_to_spk_count": 0.1333,
+              "ais_to_spk_timing": 0.1333,
+              "rofeat_to_online_underuse_gap": 0.05
+            },
+            "s8b_minus_s9_gap": 0.15000000000000002,
+            "elapsed_s": 291.57
+          },
+          "R2_Homeostatic_Gain": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.3076923076923077,
+            "silent_trial_rate": 0.13333333333333333,
+            "mean_output_spikes": 7.333333333333333,
+            "mean_out_spikes_by_window": [
+              7.15,
+              0.18333333333333332,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.787726909189487,
+            "unseen_norm_l2": 21.01187393299216,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.23333333333333334,
+              "stage4_somatic_voltage": 0.15,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.03333333333333333,
+              "stage7_output_spike_timing": 0.06666666666666667,
+              "stage8a_readout_features": 0.23333333333333334,
+              "stage8b_readout_logits": 0.4,
+              "stage9_online_output": 0.3
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.0833,
+              "soma_to_ais": -0.0333,
+              "dend_to_ais": 0.05,
+              "ais_to_spk_count": 0.15,
+              "ais_to_spk_timing": 0.1167,
+              "rofeat_to_online_underuse_gap": -0.0667
+            },
+            "s8b_minus_s9_gap": 0.10000000000000003,
+            "elapsed_s": 375.73
+          },
+          "R3_Divisive_Readout_Norm": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3333333333333333,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.34615384615384615,
+            "silent_trial_rate": 0.43333333333333335,
+            "mean_output_spikes": 5.55,
+            "mean_out_spikes_by_window": [
+              5.55,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.71277971021695,
+            "unseen_norm_l2": 27.71277111639122,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.31666666666666665,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.23333333333333334,
+              "stage6_output_spike_count": 0.1,
+              "stage7_output_spike_timing": 0.11666666666666667,
+              "stage8a_readout_features": 0.31666666666666665,
+              "stage8b_readout_logits": 0.4666666666666667,
+              "stage9_online_output": 0.3333333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.15,
+              "soma_to_ais": -0.0667,
+              "dend_to_ais": 0.0833,
+              "ais_to_spk_count": 0.1333,
+              "ais_to_spk_timing": 0.1167,
+              "rofeat_to_online_underuse_gap": -0.0167
+            },
+            "s8b_minus_s9_gap": 0.13333333333333336,
+            "elapsed_s": 383.62
+          },
+          "R4_Combined_R1_R2_R3": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.31666666666666665,
+            "seen_speaker_acc": 0.375,
+            "unseen_speaker_acc": 0.3076923076923077,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712776368477996,
+            "unseen_norm_l2": 27.712769347996357,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.25,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.26666666666666666,
+              "stage8b_readout_logits": 0.43333333333333335,
+              "stage9_online_output": 0.31666666666666665
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.0833,
+              "soma_to_ais": -0.0167,
+              "dend_to_ais": 0.0667,
+              "ais_to_spk_count": 0.1333,
+              "ais_to_spk_timing": 0.1333,
+              "rofeat_to_online_underuse_gap": -0.05
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 377.51
+          }
+        },
+        "adex": {
+          "Baseline": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3,
+            "seen_speaker_acc": 0.5,
+            "unseen_speaker_acc": 0.2692307692307692,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 186.41666666666666,
+            "mean_out_spikes_by_window": [
+              169.85,
+              16.566666666666666,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 31.978412638875447,
+            "unseen_norm_l2": 23.683296889377406,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.26666666666666666,
+              "stage4_somatic_voltage": 0.15,
+              "stage5_ais_voltage": 0.16666666666666666,
+              "stage6_output_spike_count": 0.18333333333333332,
+              "stage7_output_spike_timing": 0.18333333333333332,
+              "stage8a_readout_features": 0.4,
+              "stage8b_readout_logits": 0.5333333333333333,
+              "stage9_online_output": 0.3
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1167,
+              "soma_to_ais": -0.0167,
+              "dend_to_ais": 0.1,
+              "ais_to_spk_count": -0.0167,
+              "ais_to_spk_timing": -0.0167,
+              "rofeat_to_online_underuse_gap": 0.1
+            },
+            "s8b_minus_s9_gap": 0.23333333333333334,
+            "elapsed_s": 229.57
+          },
+          "R1_EI_Inhibition": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.35,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.36538461538461536,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 28.55023493936449,
+            "unseen_norm_l2": 21.444360709814667,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.3,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.35,
+              "stage8b_readout_logits": 0.5,
+              "stage9_online_output": 0.35
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1333,
+              "soma_to_ais": -0.0167,
+              "dend_to_ais": 0.1167,
+              "ais_to_spk_count": 0.1333,
+              "ais_to_spk_timing": 0.1333,
+              "rofeat_to_online_underuse_gap": 0.0
+            },
+            "s8b_minus_s9_gap": 0.15000000000000002,
+            "elapsed_s": 242.35
+          },
+          "R2_Homeostatic_Gain": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.3076923076923077,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 205.6,
+            "mean_out_spikes_by_window": [
+              184.78333333333333,
+              19.816666666666666,
+              1.0,
+              0.0
+            ],
+            "seen_norm_l2": 31.814748083291533,
+            "unseen_norm_l2": 23.230804308582584,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.35,
+              "stage4_somatic_voltage": 0.2,
+              "stage5_ais_voltage": 0.2,
+              "stage6_output_spike_count": 0.06666666666666667,
+              "stage7_output_spike_timing": 0.15,
+              "stage8a_readout_features": 0.35,
+              "stage8b_readout_logits": 0.4166666666666667,
+              "stage9_online_output": 0.3
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.15,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.15,
+              "ais_to_spk_count": 0.1333,
+              "ais_to_spk_timing": 0.05,
+              "rofeat_to_online_underuse_gap": 0.05
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 233.25
+          },
+          "R3_Divisive_Readout_Norm": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.35,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.36538461538461536,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 183.83333333333334,
+            "mean_out_spikes_by_window": [
+              167.66666666666666,
+              16.166666666666668,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.71278197716122,
+            "unseen_norm_l2": 27.712773881265402,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.3,
+              "stage4_somatic_voltage": 0.11666666666666667,
+              "stage5_ais_voltage": 0.1,
+              "stage6_output_spike_count": 0.13333333333333333,
+              "stage7_output_spike_timing": 0.18333333333333332,
+              "stage8a_readout_features": 0.35,
+              "stage8b_readout_logits": 0.38333333333333336,
+              "stage9_online_output": 0.35
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1833,
+              "soma_to_ais": 0.0167,
+              "dend_to_ais": 0.2,
+              "ais_to_spk_count": -0.0333,
+              "ais_to_spk_timing": -0.0833,
+              "rofeat_to_online_underuse_gap": 0.0
+            },
+            "s8b_minus_s9_gap": 0.03333333333333338,
+            "elapsed_s": 229.06
+          },
+          "R4_Combined_R1_R2_R3": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.31666666666666665,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.3269230769230769,
+            "silent_trial_rate": 0.9166666666666666,
+            "mean_output_spikes": 0.13333333333333333,
+            "mean_out_spikes_by_window": [
+              0.13333333333333333,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712776380617733,
+            "unseen_norm_l2": 27.71276944851447,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.31666666666666665,
+              "stage3_dendritic_voltage": 0.25,
+              "stage4_somatic_voltage": 0.18333333333333332,
+              "stage5_ais_voltage": 0.15,
+              "stage6_output_spike_count": 0.06666666666666667,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.25,
+              "stage8b_readout_logits": 0.4166666666666667,
+              "stage9_online_output": 0.31666666666666665
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.0667,
+              "soma_to_ais": 0.0333,
+              "dend_to_ais": 0.1,
+              "ais_to_spk_count": 0.0833,
+              "ais_to_spk_timing": 0.1,
+              "rofeat_to_online_underuse_gap": -0.0667
+            },
+            "s8b_minus_s9_gap": 0.10000000000000003,
+            "elapsed_s": 239.47
+          }
+        }
+      },
+      "total_elapsed_s": 2934.43
+    },
+    {
+      "seed": 61013,
+      "n_train": 120,
+      "n_test": 60,
+      "ais_modes": {
+        "minimal_na": {
+          "Baseline": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.35,
+            "seen_speaker_acc": 0.125,
+            "unseen_speaker_acc": 0.38461538461538464,
+            "silent_trial_rate": 0.3333333333333333,
+            "mean_output_spikes": 5.183333333333334,
+            "mean_out_spikes_by_window": [
+              5.15,
+              0.03333333333333333,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 19.385282910092805,
+            "unseen_norm_l2": 22.245674537120692,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.43333333333333335,
+              "stage4_somatic_voltage": 0.2,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.03333333333333333,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.3,
+              "stage8b_readout_logits": 0.4666666666666667,
+              "stage9_online_output": 0.35
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2333,
+              "soma_to_ais": 0.0167,
+              "dend_to_ais": 0.25,
+              "ais_to_spk_count": 0.15,
+              "ais_to_spk_timing": 0.1333,
+              "rofeat_to_online_underuse_gap": -0.05
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 324.52
+          },
+          "R1_EI_Inhibition": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.3076923076923077,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 18.507257457259406,
+            "unseen_norm_l2": 21.76877926953002,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.4166666666666667,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.16666666666666666,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.38333333333333336,
+              "stage8b_readout_logits": 0.48333333333333334,
+              "stage9_online_output": 0.3
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.25,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.25,
+              "ais_to_spk_count": 0.1167,
+              "ais_to_spk_timing": 0.1167,
+              "rofeat_to_online_underuse_gap": 0.0833
+            },
+            "s8b_minus_s9_gap": 0.18333333333333335,
+            "elapsed_s": 289.55
+          },
+          "R2_Homeostatic_Gain": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.31666666666666665,
+            "seen_speaker_acc": 0.375,
+            "unseen_speaker_acc": 0.3076923076923077,
+            "silent_trial_rate": 0.05,
+            "mean_output_spikes": 6.95,
+            "mean_out_spikes_by_window": [
+              6.35,
+              0.6,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 18.553034678465952,
+            "unseen_norm_l2": 21.16843878884059,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.3333333333333333,
+              "stage4_somatic_voltage": 0.15,
+              "stage5_ais_voltage": 0.13333333333333333,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.08333333333333333,
+              "stage8a_readout_features": 0.36666666666666664,
+              "stage8b_readout_logits": 0.5,
+              "stage9_online_output": 0.31666666666666665
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1833,
+              "soma_to_ais": 0.0167,
+              "dend_to_ais": 0.2,
+              "ais_to_spk_count": 0.0833,
+              "ais_to_spk_timing": 0.05,
+              "rofeat_to_online_underuse_gap": 0.05
+            },
+            "s8b_minus_s9_gap": 0.18333333333333335,
+            "elapsed_s": 373.64
+          },
+          "R3_Divisive_Readout_Norm": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3333333333333333,
+            "seen_speaker_acc": 0.375,
+            "unseen_speaker_acc": 0.3269230769230769,
+            "silent_trial_rate": 0.3333333333333333,
+            "mean_output_spikes": 5.233333333333333,
+            "mean_out_spikes_by_window": [
+              5.2,
+              0.03333333333333333,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.71276899003713,
+            "unseen_norm_l2": 27.712773544903055,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.43333333333333335,
+              "stage4_somatic_voltage": 0.2,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.3,
+              "stage8b_readout_logits": 0.5,
+              "stage9_online_output": 0.3333333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2333,
+              "soma_to_ais": 0.0167,
+              "dend_to_ais": 0.25,
+              "ais_to_spk_count": 0.1333,
+              "ais_to_spk_timing": 0.1333,
+              "rofeat_to_online_underuse_gap": -0.0333
+            },
+            "s8b_minus_s9_gap": 0.16666666666666669,
+            "elapsed_s": 377.85
+          },
+          "R4_Combined_R1_R2_R3": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.23333333333333334,
+            "seen_speaker_acc": 0.125,
+            "unseen_speaker_acc": 0.25,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712765333580023,
+            "unseen_norm_l2": 27.712770909631214,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.36666666666666664,
+              "stage4_somatic_voltage": 0.11666666666666667,
+              "stage5_ais_voltage": 0.11666666666666667,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.36666666666666664,
+              "stage8b_readout_logits": 0.3,
+              "stage9_online_output": 0.23333333333333334
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.25,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.25,
+              "ais_to_spk_count": 0.0667,
+              "ais_to_spk_timing": 0.0667,
+              "rofeat_to_online_underuse_gap": 0.1333
+            },
+            "s8b_minus_s9_gap": 0.06666666666666665,
+            "elapsed_s": 374.85
+          }
+        },
+        "adex": {
+          "Baseline": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3333333333333333,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.34615384615384615,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 186.76666666666668,
+            "mean_out_spikes_by_window": [
+              169.81666666666666,
+              16.95,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 20.38603004161432,
+            "unseen_norm_l2": 24.541273286890128,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.4,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.13333333333333333,
+              "stage6_output_spike_count": 0.2,
+              "stage7_output_spike_timing": 0.16666666666666666,
+              "stage8a_readout_features": 0.36666666666666664,
+              "stage8b_readout_logits": 0.4666666666666667,
+              "stage9_online_output": 0.3333333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2333,
+              "soma_to_ais": 0.0333,
+              "dend_to_ais": 0.2667,
+              "ais_to_spk_count": -0.0667,
+              "ais_to_spk_timing": -0.0333,
+              "rofeat_to_online_underuse_gap": 0.0333
+            },
+            "s8b_minus_s9_gap": 0.13333333333333336,
+            "elapsed_s": 229.19
+          },
+          "R1_EI_Inhibition": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.36666666666666664,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.38461538461538464,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 18.47857396304669,
+            "unseen_norm_l2": 21.70690934073637,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.4166666666666667,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.16666666666666666,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.38333333333333336,
+              "stage8b_readout_logits": 0.48333333333333334,
+              "stage9_online_output": 0.36666666666666664
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.25,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.25,
+              "ais_to_spk_count": 0.1167,
+              "ais_to_spk_timing": 0.1167,
+              "rofeat_to_online_underuse_gap": 0.0167
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 242.15
+          },
+          "R2_Homeostatic_Gain": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.31666666666666665,
+            "seen_speaker_acc": 0.375,
+            "unseen_speaker_acc": 0.3076923076923077,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 187.26666666666668,
+            "mean_out_spikes_by_window": [
+              164.71666666666667,
+              21.833333333333332,
+              0.7166666666666667,
+              0.0
+            ],
+            "seen_norm_l2": 19.793874244875383,
+            "unseen_norm_l2": 23.781475044014712,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.4,
+              "stage4_somatic_voltage": 0.18333333333333332,
+              "stage5_ais_voltage": 0.1,
+              "stage6_output_spike_count": 0.06666666666666667,
+              "stage7_output_spike_timing": 0.18333333333333332,
+              "stage8a_readout_features": 0.3333333333333333,
+              "stage8b_readout_logits": 0.43333333333333335,
+              "stage9_online_output": 0.31666666666666665
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2167,
+              "soma_to_ais": 0.0833,
+              "dend_to_ais": 0.3,
+              "ais_to_spk_count": 0.0333,
+              "ais_to_spk_timing": -0.0833,
+              "rofeat_to_online_underuse_gap": 0.0167
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 231.96
+          },
+          "R3_Divisive_Readout_Norm": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.26666666666666666,
+            "seen_speaker_acc": 0.25,
+            "unseen_speaker_acc": 0.2692307692307692,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 183.38333333333333,
+            "mean_out_spikes_by_window": [
+              166.91666666666666,
+              16.466666666666665,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712771309309186,
+            "unseen_norm_l2": 27.71277653573045,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.4,
+              "stage4_somatic_voltage": 0.18333333333333332,
+              "stage5_ais_voltage": 0.13333333333333333,
+              "stage6_output_spike_count": 0.18333333333333332,
+              "stage7_output_spike_timing": 0.16666666666666666,
+              "stage8a_readout_features": 0.4166666666666667,
+              "stage8b_readout_logits": 0.4666666666666667,
+              "stage9_online_output": 0.26666666666666666
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2167,
+              "soma_to_ais": 0.05,
+              "dend_to_ais": 0.2667,
+              "ais_to_spk_count": -0.05,
+              "ais_to_spk_timing": -0.0333,
+              "rofeat_to_online_underuse_gap": 0.15
+            },
+            "s8b_minus_s9_gap": 0.2,
+            "elapsed_s": 228.64
+          },
+          "R4_Combined_R1_R2_R3": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.25,
+            "seen_speaker_acc": 0.125,
+            "unseen_speaker_acc": 0.2692307692307692,
+            "silent_trial_rate": 0.9166666666666666,
+            "mean_output_spikes": 0.08333333333333333,
+            "mean_out_spikes_by_window": [
+              0.08333333333333333,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.71276557413778,
+            "unseen_norm_l2": 27.712770934559146,
+            "stage_accuracy": {
+              "stage1_input_events": 0.2,
+              "stage2_synapse_conductance": 0.38333333333333336,
+              "stage3_dendritic_voltage": 0.36666666666666664,
+              "stage4_somatic_voltage": 0.13333333333333333,
+              "stage5_ais_voltage": 0.13333333333333333,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.35,
+              "stage8b_readout_logits": 0.31666666666666665,
+              "stage9_online_output": 0.25
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2333,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.2333,
+              "ais_to_spk_count": 0.0833,
+              "ais_to_spk_timing": 0.0833,
+              "rofeat_to_online_underuse_gap": 0.1
+            },
+            "s8b_minus_s9_gap": 0.06666666666666665,
+            "elapsed_s": 236.83
+          }
+        }
+      },
+      "total_elapsed_s": 2927.67
+    },
+    {
+      "seed": 61014,
+      "n_train": 120,
+      "n_test": 60,
+      "ais_modes": {
+        "minimal_na": {
+          "Baseline": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.38333333333333336,
+            "seen_speaker_acc": 0.42857142857142855,
+            "unseen_speaker_acc": 0.37735849056603776,
+            "silent_trial_rate": 0.21666666666666667,
+            "mean_output_spikes": 6.1,
+            "mean_out_spikes_by_window": [
+              6.033333333333333,
+              0.06666666666666667,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 23.65823763927682,
+            "unseen_norm_l2": 22.892401944194617,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.35,
+              "stage4_somatic_voltage": 0.23333333333333334,
+              "stage5_ais_voltage": 0.2,
+              "stage6_output_spike_count": 0.15,
+              "stage7_output_spike_timing": 0.18333333333333332,
+              "stage8a_readout_features": 0.43333333333333335,
+              "stage8b_readout_logits": 0.45,
+              "stage9_online_output": 0.38333333333333336
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1167,
+              "soma_to_ais": 0.0333,
+              "dend_to_ais": 0.15,
+              "ais_to_spk_count": 0.05,
+              "ais_to_spk_timing": 0.0167,
+              "rofeat_to_online_underuse_gap": 0.05
+            },
+            "s8b_minus_s9_gap": 0.06666666666666665,
+            "elapsed_s": 329.99
+          },
+          "R1_EI_Inhibition": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3333333333333333,
+            "seen_speaker_acc": 0.2857142857142857,
+            "unseen_speaker_acc": 0.33962264150943394,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 23.386622583009395,
+            "unseen_norm_l2": 22.070256183829116,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.3333333333333333,
+              "stage4_somatic_voltage": 0.26666666666666666,
+              "stage5_ais_voltage": 0.26666666666666666,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.4,
+              "stage8b_readout_logits": 0.3333333333333333,
+              "stage9_online_output": 0.3333333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.0667,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.0667,
+              "ais_to_spk_count": 0.2167,
+              "ais_to_spk_timing": 0.2167,
+              "rofeat_to_online_underuse_gap": 0.0667
+            },
+            "s8b_minus_s9_gap": 0.0,
+            "elapsed_s": 291.73
+          },
+          "R2_Homeostatic_Gain": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.31666666666666665,
+            "seen_speaker_acc": 0.14285714285714285,
+            "unseen_speaker_acc": 0.33962264150943394,
+            "silent_trial_rate": 0.08333333333333333,
+            "mean_output_spikes": 7.766666666666667,
+            "mean_out_spikes_by_window": [
+              7.333333333333333,
+              0.43333333333333335,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 23.099067529103092,
+            "unseen_norm_l2": 21.229799835582273,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.25,
+              "stage4_somatic_voltage": 0.18333333333333332,
+              "stage5_ais_voltage": 0.18333333333333332,
+              "stage6_output_spike_count": 0.11666666666666667,
+              "stage7_output_spike_timing": 0.1,
+              "stage8a_readout_features": 0.25,
+              "stage8b_readout_logits": 0.43333333333333335,
+              "stage9_online_output": 0.31666666666666665
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.0667,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.0667,
+              "ais_to_spk_count": 0.0667,
+              "ais_to_spk_timing": 0.0833,
+              "rofeat_to_online_underuse_gap": -0.0667
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 378.52
+          },
+          "R3_Divisive_Readout_Norm": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.36666666666666664,
+            "seen_speaker_acc": 0.2857142857142857,
+            "unseen_speaker_acc": 0.37735849056603776,
+            "silent_trial_rate": 0.21666666666666667,
+            "mean_output_spikes": 6.033333333333333,
+            "mean_out_spikes_by_window": [
+              5.966666666666667,
+              0.06666666666666667,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712776232680767,
+            "unseen_norm_l2": 27.712773429690056,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.35,
+              "stage4_somatic_voltage": 0.23333333333333334,
+              "stage5_ais_voltage": 0.2,
+              "stage6_output_spike_count": 0.15,
+              "stage7_output_spike_timing": 0.16666666666666666,
+              "stage8a_readout_features": 0.43333333333333335,
+              "stage8b_readout_logits": 0.5,
+              "stage9_online_output": 0.36666666666666664
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1167,
+              "soma_to_ais": 0.0333,
+              "dend_to_ais": 0.15,
+              "ais_to_spk_count": 0.05,
+              "ais_to_spk_timing": 0.0333,
+              "rofeat_to_online_underuse_gap": 0.0667
+            },
+            "s8b_minus_s9_gap": 0.13333333333333336,
+            "elapsed_s": 384.01
+          },
+          "R4_Combined_R1_R2_R3": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.2833333333333333,
+            "seen_speaker_acc": 0.14285714285714285,
+            "unseen_speaker_acc": 0.3018867924528302,
+            "silent_trial_rate": 0.9833333333333333,
+            "mean_output_spikes": 0.016666666666666666,
+            "mean_out_spikes_by_window": [
+              0.016666666666666666,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712772152197353,
+            "unseen_norm_l2": 27.71277082713439,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.25,
+              "stage4_somatic_voltage": 0.13333333333333333,
+              "stage5_ais_voltage": 0.11666666666666667,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.4,
+              "stage8b_readout_logits": 0.4,
+              "stage9_online_output": 0.2833333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1167,
+              "soma_to_ais": 0.0167,
+              "dend_to_ais": 0.1333,
+              "ais_to_spk_count": 0.0667,
+              "ais_to_spk_timing": 0.0667,
+              "rofeat_to_online_underuse_gap": 0.1167
+            },
+            "s8b_minus_s9_gap": 0.1166666666666667,
+            "elapsed_s": 381.74
+          }
+        },
+        "adex": {
+          "Baseline": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.2833333333333333,
+            "seen_speaker_acc": 0.42857142857142855,
+            "unseen_speaker_acc": 0.2641509433962264,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 183.03333333333333,
+            "mean_out_spikes_by_window": [
+              170.9,
+              12.116666666666667,
+              0.016666666666666666,
+              0.0
+            ],
+            "seen_norm_l2": 25.012682157352167,
+            "unseen_norm_l2": 24.344505354818203,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.3333333333333333,
+              "stage4_somatic_voltage": 0.18333333333333332,
+              "stage5_ais_voltage": 0.21666666666666667,
+              "stage6_output_spike_count": 0.25,
+              "stage7_output_spike_timing": 0.3,
+              "stage8a_readout_features": 0.4666666666666667,
+              "stage8b_readout_logits": 0.4666666666666667,
+              "stage9_online_output": 0.2833333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.15,
+              "soma_to_ais": -0.0333,
+              "dend_to_ais": 0.1167,
+              "ais_to_spk_count": -0.0333,
+              "ais_to_spk_timing": -0.0833,
+              "rofeat_to_online_underuse_gap": 0.1833
+            },
+            "s8b_minus_s9_gap": 0.18333333333333335,
+            "elapsed_s": 233.82
+          },
+          "R1_EI_Inhibition": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.3333333333333333,
+            "seen_speaker_acc": 0.2857142857142857,
+            "unseen_speaker_acc": 0.33962264150943394,
+            "silent_trial_rate": 1.0,
+            "mean_output_spikes": 0.0,
+            "mean_out_spikes_by_window": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 23.487552001523785,
+            "unseen_norm_l2": 22.021805613120495,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.3333333333333333,
+              "stage4_somatic_voltage": 0.26666666666666666,
+              "stage5_ais_voltage": 0.25,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.05,
+              "stage8a_readout_features": 0.38333333333333336,
+              "stage8b_readout_logits": 0.3,
+              "stage9_online_output": 0.3333333333333333
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.0667,
+              "soma_to_ais": 0.0167,
+              "dend_to_ais": 0.0833,
+              "ais_to_spk_count": 0.2,
+              "ais_to_spk_timing": 0.2,
+              "rofeat_to_online_underuse_gap": 0.05
+            },
+            "s8b_minus_s9_gap": -0.033333333333333326,
+            "elapsed_s": 243.79
+          },
+          "R2_Homeostatic_Gain": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.43333333333333335,
+            "seen_speaker_acc": 0.42857142857142855,
+            "unseen_speaker_acc": 0.4339622641509434,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 192.55,
+            "mean_out_spikes_by_window": [
+              174.81666666666666,
+              16.55,
+              1.1833333333333333,
+              0.0
+            ],
+            "seen_norm_l2": 24.466116813967478,
+            "unseen_norm_l2": 23.670844427588015,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.3333333333333333,
+              "stage4_somatic_voltage": 0.11666666666666667,
+              "stage5_ais_voltage": 0.15,
+              "stage6_output_spike_count": 0.1,
+              "stage7_output_spike_timing": 0.23333333333333334,
+              "stage8a_readout_features": 0.43333333333333335,
+              "stage8b_readout_logits": 0.45,
+              "stage9_online_output": 0.43333333333333335
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.2167,
+              "soma_to_ais": -0.0333,
+              "dend_to_ais": 0.1833,
+              "ais_to_spk_count": 0.05,
+              "ais_to_spk_timing": -0.0833,
+              "rofeat_to_online_underuse_gap": 0.0
+            },
+            "s8b_minus_s9_gap": 0.016666666666666663,
+            "elapsed_s": 231.46
+          },
+          "R3_Divisive_Readout_Norm": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.43333333333333335,
+            "seen_speaker_acc": 0.42857142857142855,
+            "unseen_speaker_acc": 0.4339622641509434,
+            "silent_trial_rate": 0.0,
+            "mean_output_spikes": 182.53333333333333,
+            "mean_out_spikes_by_window": [
+              170.48333333333332,
+              12.05,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712778690131277,
+            "unseen_norm_l2": 27.71277627250426,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.31666666666666665,
+              "stage4_somatic_voltage": 0.18333333333333332,
+              "stage5_ais_voltage": 0.06666666666666667,
+              "stage6_output_spike_count": 0.2833333333333333,
+              "stage7_output_spike_timing": 0.23333333333333334,
+              "stage8a_readout_features": 0.4,
+              "stage8b_readout_logits": 0.4166666666666667,
+              "stage9_online_output": 0.43333333333333335
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1333,
+              "soma_to_ais": 0.1167,
+              "dend_to_ais": 0.25,
+              "ais_to_spk_count": -0.2167,
+              "ais_to_spk_timing": -0.1667,
+              "rofeat_to_online_underuse_gap": -0.0333
+            },
+            "s8b_minus_s9_gap": -0.016666666666666663,
+            "elapsed_s": 226.9
+          },
+          "R4_Combined_R1_R2_R3": {
+            "accounting": {
+              "synaptic_trainable_params": 8192,
+              "readout_trainable_params": 15380,
+              "stored_trainable_params": 23572,
+              "functional_dof": 22803,
+              "directed_edges": 8192,
+              "compartments": 384,
+              "readout_feat_dim": 768
+            },
+            "online_test_acc": 0.38333333333333336,
+            "seen_speaker_acc": 0.14285714285714285,
+            "unseen_speaker_acc": 0.41509433962264153,
+            "silent_trial_rate": 0.9166666666666666,
+            "mean_output_spikes": 0.13333333333333333,
+            "mean_out_spikes_by_window": [
+              0.13333333333333333,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "seen_norm_l2": 27.712772231960383,
+            "unseen_norm_l2": 27.712770992386886,
+            "stage_accuracy": {
+              "stage1_input_events": 0.21666666666666667,
+              "stage2_synapse_conductance": 0.3333333333333333,
+              "stage3_dendritic_voltage": 0.26666666666666666,
+              "stage4_somatic_voltage": 0.16666666666666666,
+              "stage5_ais_voltage": 0.16666666666666666,
+              "stage6_output_spike_count": 0.05,
+              "stage7_output_spike_timing": 0.03333333333333333,
+              "stage8a_readout_features": 0.35,
+              "stage8b_readout_logits": 0.38333333333333336,
+              "stage9_online_output": 0.38333333333333336
+            },
+            "bottlenecks": {
+              "dend_to_soma": 0.1,
+              "soma_to_ais": 0.0,
+              "dend_to_ais": 0.1,
+              "ais_to_spk_count": 0.1167,
+              "ais_to_spk_timing": 0.1333,
+              "rofeat_to_online_underuse_gap": -0.0333
+            },
+            "s8b_minus_s9_gap": 0.0,
+            "elapsed_s": 241.15
+          }
+        }
+      },
+      "total_elapsed_s": 2947.11
+    }
+  ]
+}
