@@ -185,3 +185,40 @@ def test_holm_bonferroni_monotonic_and_bounded() -> None:
     assert pytest.approx(adj[2], abs=1e-9) == 0.09
     assert pytest.approx(adj[1], abs=1e-9) == 0.09
     assert pytest.approx(adj[3], abs=1e-9) == 0.20
+
+def test_phase6_refinement_opt_in_default_parity() -> None:
+    cfg_default = Phase6SHDConfig(num_neurons=8, num_dendrites=2, fan_in_per_dendrite=8, duration_ms=40.0, dt_ms=1.0)
+    assert cfg_default.ei_inhibition_enabled is False
+    assert cfg_default.homeostatic_gain_enabled is False
+    assert cfg_default.readout_divisive_norm is False
+
+    cfg_explicit = Phase6SHDConfig(
+        num_neurons=8, num_dendrites=2, fan_in_per_dendrite=8, duration_ms=40.0, dt_ms=1.0,
+        ei_inhibition_enabled=False, homeostatic_gain_enabled=False, readout_divisive_norm=False,
+    )
+    net_a = Phase6SHDNetwork(cfg_default, seed=61091)
+    net_b = Phase6SHDNetwork(cfg_explicit, seed=61091)
+    x = (np.random.default_rng(61091).random((40, 700)) < 0.02).astype(np.float64)
+    out_a = net_a.run_trial(x, label=0, learn=True)
+    out_b = net_b.run_trial(x, label=0, learn=True)
+    assert np.array_equal(out_a["logits"], out_b["logits"])
+    assert out_a["total_spikes"] == out_b["total_spikes"]
+
+
+def test_phase6_refinement_flags_run_and_preserve_param_count() -> None:
+    base_cfg = Phase6SHDConfig(num_neurons=8, num_dendrites=2, fan_in_per_dendrite=8, duration_ms=40.0, dt_ms=1.0)
+    base_acc = Phase6SHDNetwork(base_cfg, seed=61092).accounting()
+    x = (np.random.default_rng(61092).random((40, 700)) < 0.02).astype(np.float64)
+    for kw in [
+        {"ei_inhibition_enabled": True},
+        {"homeostatic_gain_enabled": True},
+        {"readout_divisive_norm": True},
+        {"ei_inhibition_enabled": True, "homeostatic_gain_enabled": True, "readout_divisive_norm": True},
+    ]:
+        cfg = Phase6SHDConfig(num_neurons=8, num_dendrites=2, fan_in_per_dendrite=8, duration_ms=40.0, dt_ms=1.0, **kw)
+        net = Phase6SHDNetwork(cfg, seed=61092)
+        acc = net.accounting()
+        assert acc.readout_trainable_params == base_acc.readout_trainable_params
+        assert acc.stored_trainable_params == base_acc.stored_trainable_params
+        out = net.run_trial(x, label=1, learn=True, capture_stages=True)
+        assert np.all(np.isfinite(out["logits"]))

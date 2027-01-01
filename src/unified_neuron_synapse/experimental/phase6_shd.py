@@ -335,6 +335,18 @@ class Phase6SHDConfig:
     l2_readout: float = 1e-3
     precision_mode: str = "cpu_float64"
     shuffle_input_times: bool = False
+    # Opt-in Phase 6 biologically grounded refinements (default False; existing defaults unchanged)
+    ei_inhibition_enabled: bool = False
+    ei_inh_ratio: float = 0.85
+    ei_tau_gaba_ms: float = 10.0
+    ei_delay_ms: float = 2.0
+    e_inh_mV: float = -70.0
+    homeostatic_gain_enabled: bool = False
+    homeostatic_target_spikes: float = 3.0
+    homeostatic_eta: float = 0.02
+    homeostatic_gain_min: float = 0.2
+    homeostatic_gain_max: float = 4.0
+    readout_divisive_norm: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -411,6 +423,8 @@ class Phase6SHDNetwork:
         self.e_na = 55.0
         self.g_kv_ais = 45.0
         self.e_k = -80.0
+        self.e_inh = float(config.e_inh_mV)
+        self.gain_exc = torch.ones((self.N, 1), dtype=self.dtype, device=self.device)
         self.v_detect_mna = -10.0
 
         # Sparse tonotopic input connectivity: [N, K, F]
@@ -507,6 +521,9 @@ class Phase6SHDNetwork:
             x = x - self.ema_mean
         if self.cfg.readout_scale:
             x = x / np.sqrt(np.maximum(self.ema_var, 1e-6))
+        if self.cfg.readout_divisive_norm:
+            rms = float(np.linalg.norm(x)) / math.sqrt(max(1, x.size))
+            x = x / (rms + 1e-6)
         return x
 
     def _readout_logits(self, norm_feat: np.ndarray) -> np.ndarray:
@@ -553,6 +570,11 @@ class Phase6SHDNetwork:
         # Synaptic conductance & STP state per [N, K] (aggregated) and per-edge STP [N, K, F]
         g_ampa = torch.zeros((self.N, self.K), dtype=self.dtype, device=self.device)
         g_nmda = torch.zeros((self.N, self.K), dtype=self.dtype, device=self.device)
+        if self.cfg.ei_inhibition_enabled:
+            g_gaba = torch.zeros((self.N,), dtype=self.dtype, device=self.device)
+            decay_gaba = math.exp(-dt / max(self.cfg.ei_tau_gaba_ms, 1e-3))
+            inh_delay_steps = max(1, int(round(self.cfg.ei_delay_ms / dt)))
+            exc_delay_buf = torch.zeros((inh_delay_steps, self.N), dtype=self.dtype, device=self.device)
         stp_u = torch.full((self.N, self.K, self.F), self.cfg.stp_u_baseline, dtype=self.dtype, device=self.device)
         stp_x = torch.ones((self.N, self.K, self.F), dtype=self.dtype, device=self.device)
 
@@ -601,6 +623,8 @@ class Phase6SHDNetwork:
             stp_u = torch.where(has_pre, u_eff, stp_u)
             stp_x = torch.where(has_pre, torch.clamp(stp_x * (1.0 - u_eff), min=0.0), stp_x)
             weighted_rel = (rel * self.w).sum(dim=-1)  # [N, K]
+            if self.cfg.homeostatic_gain_enabled:
+                weighted_rel = weighted_rel * self.gain_exc
             g_ampa = g_ampa * decay_ampa + self.g_bar_ampa_edge * weighted_rel
             if self.cfg.nmda_enabled:
                 g_nmda = g_nmda * decay_nmda + self.g_bar_nmda_edge * weighted_rel
@@ -624,7 +648,15 @@ class Phase6SHDNetwork:
             i_from_dend = (self.g_ax_dend_soma * (v_dend - v_soma.unsqueeze(1))).sum(dim=1)
             i_leak_s = self.g_leak_soma * (self.e_leak - v_soma)
             i_ax_sa = self.g_ax_soma_ais * (v_ais - v_soma)
-            v_soma = torch.clamp(v_soma + (dt / self.c_soma) * (i_from_dend + i_leak_s + i_ax_sa), -100.0, 50.0)
+            if self.cfg.ei_inhibition_enabled:
+                buf_idx = step % inh_delay_steps
+                delayed_exc = exc_delay_buf[buf_idx]
+                exc_delay_buf[buf_idx] = g_ampa.sum(dim=1)
+                g_gaba = g_gaba * decay_gaba + (1.0 - decay_gaba) * (self.cfg.ei_inh_ratio * delayed_exc)
+                i_inh_s = g_gaba * (self.e_inh - v_soma)
+                v_soma = torch.clamp(v_soma + (dt / self.c_soma) * (i_from_dend + i_leak_s + i_ax_sa + i_inh_s), -100.0, 50.0)
+            else:
+                v_soma = torch.clamp(v_soma + (dt / self.c_soma) * (i_from_dend + i_leak_s + i_ax_sa), -100.0, 50.0)
 
             # S5 -> S6: AIS compartment update
             if self.cfg.ais_mode == "minimal_na":
@@ -719,6 +751,14 @@ class Phase6SHDNetwork:
                 mod = 1.0 if pred == y else -0.25
                 norm_elig = elig / (1.0 + elig.abs())
                 self.w = torch.clamp(self.w + (self.cfg.eta_stdp * mod) * norm_elig, self.cfg.w_min, self.cfg.w_max)
+            if self.cfg.homeostatic_gain_enabled:
+                spk_t = torch.tensor(tot_spk, dtype=self.dtype, device=self.device).view(self.N, 1)
+                err_r = torch.clamp(self.cfg.homeostatic_target_spikes - spk_t, -5.0, 5.0)
+                self.gain_exc = torch.clamp(
+                    self.gain_exc * torch.exp(self.cfg.homeostatic_eta * err_r),
+                    self.cfg.homeostatic_gain_min,
+                    self.cfg.homeostatic_gain_max,
+                )
 
         result: Dict[str, Any] = {
             "pred": pred,
