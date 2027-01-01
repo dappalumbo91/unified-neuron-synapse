@@ -43,7 +43,8 @@ def find_shd_files(shd_dir: Path) -> tuple[Path, Path]:
 
 
 # Seeds consumed by the invalid 2027-01-01 refinement run (misconfigured Anchor); never reused.
-CONSUMED_SEEDS = frozenset({62004, 62005, 62006, 62007, 62008})
+# Seed 62014 was consumed by the underpowered 2027-01-01 paired screen.
+CONSUMED_SEEDS = frozenset({62004, 62005, 62006, 62007, 62008, 62014})
 # Locked or reserved elsewhere: 901-910 locked confirmation seeds; 61006-61010 reserved.
 LOCKED_OR_RESERVED_SEEDS = frozenset(set(range(901, 911)) | set(range(61006, 61011)))
 

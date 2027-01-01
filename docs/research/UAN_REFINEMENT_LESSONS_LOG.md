@@ -72,3 +72,12 @@ Review this log and all prior results for the current model before proposing a r
 - **Interpretation:** The harms overlapped rather than fully adding. Synaptic learning remains necessary. No refinement won; the default engine stays unchanged.
 - **Hypothesis:** Monitoring spike counts and the size of weight changes in a short screening run may flag harmful candidates before a long run. This diagnostic link is correlational.
 - **Lesson:** Save final weights and per-window diagnostics so that losses can be diagnosed without retraining.
+
+## L009 — 2027-01-01 — Inconclusive: underpowered paired screen on seed 62014
+
+- **Source:** docs/validation/V0_8_0_PHASE6_SHD_V2_SCREEN_62014_RESULTS.md; ledger entry for V0_8_0_PHASE6_SHD_V2_SCREEN_62014. Seed 62014 is consumed.
+- **Predicted:** C1 (NMDA decay 100 ms): spikes +5% to +10%, accuracy +0.5 to +2 pp. C2 (eta_syn 0.02): input-weight change -10% to -25% without fewer spikes, accuracy 0 to +2 pp. C3 (10 readout windows): fewer cross-language errors, accuracy +0.5 to +2 pp; C3 increases readout parameters from 12,820 to 25,620 and cannot be credited as an architecture gain.
+- **Observation:** With 200 train / 200 test and 3 epochs (21 updates), the Anchor scored 17.50%, versus 62.00% for the full-budget 8-seed Anchor (228 updates). C1 scored 16.50%, C2 17.00%, and C3 21.00%. All three candidates produced fewer output spikes than the Anchor (26.04). No arm had any input weight at w_max = 4.0. All changes were active according to runtime wiring checks.
+- **Interpretation:** The screen did not reproduce the full-budget regime and cannot decide which candidates deserve further runs. No candidate passes or fails on this result. Whether saturated input weights are more class-selective remains untested.
+- **Hypothesis:** Early in training, the readout and synaptic representation are still forming, so candidate effects may differ from those after full training.
+- **Lesson:** A screen must reproduce the full-budget regime. Before comparing candidates, confirm that the Anchor itself reaches representative accuracy (about 55% or higher here) and that the diagnostic being tested, such as input-weight saturation, is present. Save per-epoch learning and weight curves.
