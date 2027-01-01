@@ -24,7 +24,11 @@ from unified_neuron_synapse.experimental.phase6_shd import (
     load_shd_split,
     train_eval_torch_baseline,
 )
-from unified_neuron_synapse.experimental.phase6_shd_v2 import Phase6SHDV2Config, train_eval_shd_v2
+from unified_neuron_synapse.experimental.phase6_shd_v2 import (
+    Phase6SHDV2Config,
+    shd_v2_benchmark_arm_specs,
+    train_eval_shd_v2,
+)
 
 
 def find_shd_files(shd_dir: Path) -> tuple[Path, Path]:
@@ -58,46 +62,7 @@ def main() -> None:
 
     tr_path, te_path = find_shd_files(shd_dir)
 
-    arm_specs = [
-        (
-            "Step2_AdEx_SpikeOnly_Frozen",
-            dict(
-                ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
-                credit_mode="frozen", eta_syn=0.0, recurrence_pv_enabled=False,
-            ),
-        ),
-        (
-            "Step3_AdEx_SpikeOnly_Eprop",
-            dict(
-                ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
-                credit_mode="eprop_symmetric", eta_syn=0.03, recurrence_pv_enabled=False,
-            ),
-        ),
-        (
-            "Step4_AdEx_RecPV_Frozen",
-            dict(
-                ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
-                credit_mode="frozen", eta_syn=0.0, recurrence_pv_enabled=True,
-                g_bar_pve_total_nS=14.0,
-            ),
-        ),
-        (
-            "Step4_AdEx_RecPV_Eprop",
-            dict(
-                ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
-                credit_mode="eprop_symmetric", eta_syn=0.03, recurrence_pv_enabled=True,
-                g_bar_pve_total_nS=14.0,
-            ),
-        ),
-        (
-            "Step4_AdEx_RecPV_NMDA_DivNorm_Eprop",
-            dict(
-                ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
-                credit_mode="eprop_symmetric", eta_syn=0.03, recurrence_pv_enabled=True,
-                g_bar_pve_total_nS=14.0, nmda_enabled=True, input_divisive_norm=True,
-            ),
-        ),
-    ]
+    arm_specs = shd_v2_benchmark_arm_specs()
 
     print(f"=== WORKER SEED {seed} (threads={args.threads}, n_train={n_train}, n_test={n_test}, epochs={epochs}) ===", flush=True)
     tr_s = load_shd_split(tr_path, max_samples=n_train, seed=seed)

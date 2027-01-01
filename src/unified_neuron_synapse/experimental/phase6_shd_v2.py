@@ -132,6 +132,96 @@ class Phase6SHDV2Config:
         return asdict(self)
 
 
+# ---------------------------------------------------------------------------
+# Single source of truth for the Phase 6 SHD v2 benchmark best arm
+# (Step4_AdEx_RecPV_NMDA_DivNorm_Eprop, seeds 62001-62003, ledger entry 74).
+# The benchmark runner, the parallel seed worker and the refinement worker all
+# build their configs from these definitions, so an "Anchor" cannot drift from
+# the benchmark arm again (see the 2027-01-01 amendment in
+# docs/validation/V0_8_0_PHASE6_SHD_V2_REFINEMENT_PREREG_20270101.md).
+# ---------------------------------------------------------------------------
+SHD_V2_BENCHMARK_BEST_ARM_NAME = "Step4_AdEx_RecPV_NMDA_DivNorm_Eprop"
+
+SHD_V2_BENCHMARK_ARM_SPECS: Tuple[Tuple[str, Dict[str, Any]], ...] = (
+    (
+        "Step2_AdEx_SpikeOnly_Frozen",
+        dict(
+            ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
+            credit_mode="frozen", eta_syn=0.0, recurrence_pv_enabled=False,
+        ),
+    ),
+    (
+        "Step3_AdEx_SpikeOnly_Eprop",
+        dict(
+            ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
+            credit_mode="eprop_symmetric", eta_syn=0.03, recurrence_pv_enabled=False,
+        ),
+    ),
+    (
+        "Step4_AdEx_RecPV_Frozen",
+        dict(
+            ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
+            credit_mode="frozen", eta_syn=0.0, recurrence_pv_enabled=True,
+            g_bar_pve_total_nS=14.0,
+        ),
+    ),
+    (
+        "Step4_AdEx_RecPV_Eprop",
+        dict(
+            ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
+            credit_mode="eprop_symmetric", eta_syn=0.03, recurrence_pv_enabled=True,
+            g_bar_pve_total_nS=14.0,
+        ),
+    ),
+    (
+        SHD_V2_BENCHMARK_BEST_ARM_NAME,
+        dict(
+            ais_mode="adex", adex_substeps=4, use_v061_gate_a_ais=True,
+            credit_mode="eprop_symmetric", eta_syn=0.03, recurrence_pv_enabled=True,
+            g_bar_pve_total_nS=14.0, nmda_enabled=True, input_divisive_norm=True,
+        ),
+    ),
+)
+
+
+def shd_v2_benchmark_arm_specs() -> List[Tuple[str, Dict[str, Any]]]:
+    """Fresh copies of the benchmark arm specs (name, kwargs), in benchmark order."""
+    return [(name, dict(kw)) for name, kw in SHD_V2_BENCHMARK_ARM_SPECS]
+
+
+def shd_v2_benchmark_best_arm_kwargs() -> Dict[str, Any]:
+    """Fresh copy of the kwargs of the benchmark best arm."""
+    for name, kw in SHD_V2_BENCHMARK_ARM_SPECS:
+        if name == SHD_V2_BENCHMARK_BEST_ARM_NAME:
+            return dict(kw)
+    raise KeyError(SHD_V2_BENCHMARK_BEST_ARM_NAME)
+
+
+def make_shd_v2_benchmark_best_arm_config(name: Optional[str] = None, **overrides: Any) -> "Phase6SHDV2Config":
+    """Benchmark best-arm config; overrides add only an arm's own change (e.g. a refinement)."""
+    kw = shd_v2_benchmark_best_arm_kwargs()
+    kw.update(overrides)
+    return Phase6SHDV2Config(name=name or SHD_V2_BENCHMARK_BEST_ARM_NAME, **kw)
+
+
+def shd_v2_config_differences(a: Dict[str, Any], b: Dict[str, Any], ignore: Sequence[str] = ("name",)) -> Dict[str, Any]:
+    """Field-by-field differences between two saved config dicts.
+
+    Fields absent from one side (added by later opt-in refinements) are filled with the
+    current dataclass default, which is the value the older code effectively ran with.
+    """
+    defaults = Phase6SHDV2Config().to_dict()
+    out: Dict[str, Any] = {}
+    for k in sorted(set(a) | set(b) | set(defaults)):
+        if k in ignore:
+            continue
+        va = a.get(k, defaults.get(k, "<absent>"))
+        vb = b.get(k, defaults.get(k, "<absent>"))
+        if va != vb:
+            out[k] = [va, vb]
+    return out
+
+
 @dataclass(frozen=True)
 class Phase6SHDV2Accounting:
     """Explicit parameter accounting separating synaptic and readout trainable parameters."""

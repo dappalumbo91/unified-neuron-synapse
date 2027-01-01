@@ -1,6 +1,8 @@
 """Unit & verification tests for Phase 6 SHD v2 (audit-driven rebuild on core UnifiedNeuronV1)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 import torch
@@ -181,3 +183,94 @@ def test_opt_in_refinements_std_and_soft_bounds_homeostasis() -> None:
     assert res['oob_events'] == 0 and res['nonfinite_events'] == 0
     assert abs(res['test_acc_spikes_zeroed'] - 0.25) < 1e-9
     assert res['w_in_mean_abs_dw'] > 0.0
+
+
+def _load_script_module(filename: str):
+    import importlib.util
+    path = Path(__file__).resolve().parents[1] / "scripts" / filename
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_refinement_anchor_equals_benchmark_best_arm_field_by_field() -> None:
+    """The refinement Anchor must be exactly the benchmark best arm (only the arm label may differ)."""
+    from dataclasses import asdict
+    from unified_neuron_synapse.experimental.phase6_shd_v2 import (
+        SHD_V2_BENCHMARK_BEST_ARM_NAME,
+        shd_v2_benchmark_arm_specs,
+        shd_v2_config_differences,
+    )
+
+    specs = dict(shd_v2_benchmark_arm_specs())
+    bench_best = Phase6SHDV2Config(name=SHD_V2_BENCHMARK_BEST_ARM_NAME, **specs[SHD_V2_BENCHMARK_BEST_ARM_NAME])
+    # Values recorded for the benchmark best arm on seeds 62001-62003.
+    assert bench_best.adex_substeps == 4
+    assert bench_best.use_v061_gate_a_ais is True
+    assert bench_best.g_bar_nmda_total_nS == 8.0
+    assert bench_best.tau_nmda_decay_ms == 60.0
+    assert bench_best.lr_readout == 0.01
+    assert bench_best.g_bar_pve_total_nS == 14.0
+
+    worker = _load_script_module("run_v080_phase6_shd_v2_refinement_worker.py")
+    arms = {c.name: c for c in worker.build_arms("full")}
+    anchor = arms["Anchor_Step4_NMDA_DivNorm_Eprop"]
+    a, b = asdict(anchor), asdict(bench_best)
+    for field in b:
+        if field == "name":
+            continue
+        assert a[field] == b[field], f"Anchor differs from benchmark best arm in {field}: {a[field]!r} vs {b[field]!r}"
+    assert shd_v2_config_differences(a, b) == {}
+    h2h = worker.build_arms("h2h_only")
+    assert len(h2h) == 1 and shd_v2_config_differences(asdict(h2h[0]), b) == {}
+
+    # Each refinement arm = Anchor + only its own preregistered change.
+    allowed = {
+        "RefA_AuditorySTD_Eprop": {"stp_enabled", "stp_u_baseline", "stp_tau_d_ms", "stp_tau_f_ms"},
+        "RefB_SoftBounds_Homeostasis_Eprop": {
+            "soft_weight_bounds", "homeostatic_scaling_enabled",
+            "homeostatic_target_spikes_per_neuron", "homeostatic_rate",
+        },
+        "RefAB_Combined_Eprop": {
+            "stp_enabled", "stp_u_baseline", "stp_tau_d_ms", "stp_tau_f_ms",
+            "soft_weight_bounds", "homeostatic_scaling_enabled",
+            "homeostatic_target_spikes_per_neuron", "homeostatic_rate",
+        },
+        "RefAB_Combined_Frozen": {
+            "stp_enabled", "stp_u_baseline", "stp_tau_d_ms", "stp_tau_f_ms",
+            "soft_weight_bounds", "homeostatic_scaling_enabled",
+            "homeostatic_target_spikes_per_neuron", "homeostatic_rate",
+            "credit_mode", "eta_syn",
+        },
+    }
+    assert set(arms) == {"Anchor_Step4_NMDA_DivNorm_Eprop", *allowed}
+    for name, fields in allowed.items():
+        diffs = set(shd_v2_config_differences(asdict(arms[name]), a))
+        assert diffs <= fields, f"{name} changes fields outside its own refinement: {sorted(diffs - fields)}"
+    assert arms["RefA_AuditorySTD_Eprop"].stp_u_baseline == 0.50
+    assert arms["RefA_AuditorySTD_Eprop"].stp_tau_d_ms == 450.0
+    assert arms["RefB_SoftBounds_Homeostasis_Eprop"].soft_weight_bounds is True
+    assert arms["RefAB_Combined_Frozen"].credit_mode == "frozen"
+    assert arms["RefAB_Combined_Frozen"].eta_syn == 0.0
+
+    # Consumed seeds from the invalid run are refused.
+    assert {62004, 62005, 62006, 62007, 62008} <= set(worker.CONSUMED_SEEDS)
+
+
+def test_config_difference_detects_misconfigured_anchor() -> None:
+    """The field-by-field check flags the 2027-01-01 misconfigured Anchor (default AIS/AdEx settings)."""
+    from unified_neuron_synapse.experimental.phase6_shd_v2 import (
+        make_shd_v2_benchmark_best_arm_config,
+        shd_v2_config_differences,
+    )
+    best = make_shd_v2_benchmark_best_arm_config().to_dict()
+    bad = Phase6SHDV2Config(
+        name="Anchor_Step4_NMDA_DivNorm_Eprop", ais_mode="adex", recurrence_pv_enabled=True,
+        nmda_enabled=True, g_bar_nmda_total_nS=10.0, tau_nmda_decay_ms=65.0, input_divisive_norm=True,
+        credit_mode="eprop_symmetric", eta_syn=0.03, lr_readout=0.02,
+    ).to_dict()
+    diffs = shd_v2_config_differences(best, bad)
+    assert set(diffs) == {
+        "adex_substeps", "use_v061_gate_a_ais", "g_bar_nmda_total_nS", "tau_nmda_decay_ms", "lr_readout",
+    }

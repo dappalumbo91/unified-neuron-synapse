@@ -56,3 +56,37 @@ Tested on **3 fresh dev seeds (`62004, 62005, 62006`)**, alone and combined, aga
 - Host: `fsothub` (16 logical cores, 31.6 GB total RAM, 23.8 GB free RAM).
 - Workers: 3 parallel Python processes at `torch.set_num_threads(4)` (12/16 cores used → **4 cores free**; ~2.5 GB/worker → **~16 GB RAM free**).
 - Single final marker: `<work_dir>/_phase6_shd_v2/V0_8_0_PHASE6_SHD_V2_REFINEMENT_62004_62008.DONE`.
+
+
+---
+
+## Amendment 1 (2027-01-01, 10:48 AM ET): invalid first refinement run, consumed seeds, Anchor config fix
+
+This amendment records a deviation. It does not change any gate, threshold, tolerance, hypothesis, correction procedure, or decision rule in sections 1-3. The original text above is preserved as preregistered.
+
+### Deviation observed
+- The refinement run launched at 9:13 AM ET on seeds 62004-62008. Its Anchor arm (Anchor_Step4_NMDA_DivNorm_Eprop) was intended to be the benchmark best arm Step4_AdEx_RecPV_NMDA_DivNorm_Eprop from seeds 62001-62003.
+- The saved configs show it was not. The refinement worker built the Anchor from dataclass defaults plus explicit NMDA and readout values, and left out two settings the benchmark set explicitly. Field-by-field differences (benchmark best arm -> run Anchor):
+  - adex_substeps: 4 -> 8 (default)
+  - use_v061_gate_a_ais: true -> false (default; canonical AIS instead of the v0.6.1 K2 calibrated AIS)
+  - g_bar_nmda_total_nS: 8.0 -> 10.0
+  - tau_nmda_decay_ms: 60.0 -> 65.0
+  - lr_readout: 0.01 -> 0.02
+- g_bar_pve_total_nS was 14.0 in both, and stp_enabled was true in both, so neither caused the difference. The model code changes in the refinement commit are opt-in and inert when off: with the benchmark config, the new code reproduced the old code at 717b5d4 exactly.
+- Cause: scripts/run_v080_phase6_shd_v2_refinement_worker.py defined its own Anchor kwargs instead of reusing the benchmark arm definition.
+
+### Disposition of seeds
+- Seeds 62004-62008 were used by the invalid run and are marked **consumed**. They are not rerun. The worker now refuses 62004-62008, the locked seeds 901-910, and the reserved seeds 61006-61010.
+- Seeds 62001-62003 remain valid for the head-to-head.
+- Fresh replacement seeds: **62009, 62010, 62011** run the full refinement matrix (Anchor, RefA, RefB, RefAB, RefAB frozen, plus baselines); **62012, 62013** run the Anchor plus baselines only (head-to-head).
+- Powered head-to-head: combined n = 8 is 62001-62003 plus 62009-62013; fresh-only is 62009-62013. The refinement contrasts use 62009-62011.
+- Note: 62009 is also the seed of a synthetic smoke dataset inside a unit test. That test does not use SHD data and does not evaluate the benchmark, so 62009 is used here as the parent-specified next block.
+- The finished Anchor results on 62004-62006 are kept as a side finding only: docs/validation/V0_8_0_PHASE6_SHD_V2_ANCHOR_MISCONFIG_SIDE_FINDING_20270101.md. They are not part of the preregistered contrasts.
+
+### Fix
+- One shared definition, SHD_V2_BENCHMARK_ARM_SPECS and make_shd_v2_benchmark_best_arm_config in src/unified_neuron_synapse/experimental/phase6_shd_v2.py, now supplies the benchmark runner, the parallel seed worker, and the refinement worker. The shared specs were checked to be identical to the previous hardcoded benchmark specs.
+- The Anchor is make_shd_v2_benchmark_best_arm_config(name="Anchor_Step4_NMDA_DivNorm_Eprop"). Each refinement arm is that config plus only its own preregistered change (RefA: STD parameters; RefB: soft bounds and homeostatic scaling; RefAB: both; RefAB frozen: both plus credit_mode frozen and eta_syn 0).
+- The refinement worker now bins and stores inputs exactly as the benchmark seed worker does (clip to uint8). On these data the two methods were already identical because the largest bin count is 1.
+- A test asserts field by field that the Anchor equals the benchmark best-arm config, with only the arm label "name" allowed to differ, and that each refinement arm differs from the Anchor only in its own fields.
+- A tiny check (seed 62004, 40 train / 40 test, 1 epoch, 1 thread, CPU float64) found the fixed worker Anchor equal to the old code at 717b5d4 running the benchmark best-arm config on every reported metric, including mean output spikes 15.475 and the weight-change statistics.
+- The merger (scripts/watch_and_merge_v2_refinement.py) now includes a seed in the head-to-head only if its Anchor or best-arm config equals the 62001 benchmark best-arm config field by field, ignoring the arm label and treating opt-in fields absent from older records as their defaults. Excluded seeds are listed in the merged output. Final marker: _phase6_shd_v2/V0_8_0_PHASE6_SHD_V2_REFINEMENT_62009_62013.DONE.

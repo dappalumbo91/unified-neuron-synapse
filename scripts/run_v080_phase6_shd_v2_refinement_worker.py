@@ -29,7 +29,11 @@ from unified_neuron_synapse.experimental.phase6_shd import (
     load_shd_split,
     train_eval_torch_baseline,
 )
-from unified_neuron_synapse.experimental.phase6_shd_v2 import Phase6SHDV2Config, train_eval_shd_v2
+from unified_neuron_synapse.experimental.phase6_shd_v2 import (
+    Phase6SHDV2Config,
+    make_shd_v2_benchmark_best_arm_config,
+    train_eval_shd_v2,
+)
 
 
 def find_shd_files(shd_dir: Path) -> tuple[Path, Path]:
@@ -38,93 +42,35 @@ def find_shd_files(shd_dir: Path) -> tuple[Path, Path]:
     return tr, te
 
 
+# Seeds consumed by the invalid 2027-01-01 refinement run (misconfigured Anchor); never reused.
+CONSUMED_SEEDS = frozenset({62004, 62005, 62006, 62007, 62008})
+# Locked or reserved elsewhere: 901-910 locked confirmation seeds; 61006-61010 reserved.
+LOCKED_OR_RESERVED_SEEDS = frozenset(set(range(901, 911)) | set(range(61006, 61011)))
+
+ANCHOR_ARM_NAME = "Anchor_Step4_NMDA_DivNorm_Eprop"
+
+# Refinement A: auditory-cortex strong short-term depression (prereg section 2).
+REF_A_STD = dict(stp_enabled=True, stp_u_baseline=0.50, stp_tau_d_ms=450.0, stp_tau_f_ms=20.0)
+# Refinement B: multiplicative soft bounds + homeostatic synaptic scaling (prereg section 2).
+REF_B_SOFT_HOMEO = dict(
+    soft_weight_bounds=True,
+    homeostatic_scaling_enabled=True,
+    homeostatic_target_spikes_per_neuron=1.0,
+    homeostatic_rate=0.01,
+)
+
+
 def build_arms(mode: str) -> List[Phase6SHDV2Config]:
-    anchor = Phase6SHDV2Config(
-        name="Anchor_Step4_NMDA_DivNorm_Eprop",
-        ais_mode="adex",
-        recurrence_pv_enabled=True,
-        nmda_enabled=True,
-        g_bar_nmda_total_nS=10.0,
-        tau_nmda_decay_ms=65.0,
-        input_divisive_norm=True,
-        credit_mode="eprop_symmetric",
-        eta_syn=0.03,
-        lr_readout=0.02,
-    )
+    """Anchor = benchmark best arm exactly; each refinement = Anchor + only its own change."""
+    anchor = make_shd_v2_benchmark_best_arm_config(name=ANCHOR_ARM_NAME)
     if mode == "h2h_only":
         return [anchor]
 
-    ref_a = Phase6SHDV2Config(
-        name="RefA_AuditorySTD_Eprop",
-        ais_mode="adex",
-        recurrence_pv_enabled=True,
-        nmda_enabled=True,
-        g_bar_nmda_total_nS=10.0,
-        tau_nmda_decay_ms=65.0,
-        input_divisive_norm=True,
-        stp_enabled=True,
-        stp_u_baseline=0.50,
-        stp_tau_d_ms=450.0,
-        stp_tau_f_ms=20.0,
-        credit_mode="eprop_symmetric",
-        eta_syn=0.03,
-        lr_readout=0.02,
-    )
-    ref_b = Phase6SHDV2Config(
-        name="RefB_SoftBounds_Homeostasis_Eprop",
-        ais_mode="adex",
-        recurrence_pv_enabled=True,
-        nmda_enabled=True,
-        g_bar_nmda_total_nS=10.0,
-        tau_nmda_decay_ms=65.0,
-        input_divisive_norm=True,
-        soft_weight_bounds=True,
-        homeostatic_scaling_enabled=True,
-        homeostatic_target_spikes_per_neuron=1.0,
-        homeostatic_rate=0.01,
-        credit_mode="eprop_symmetric",
-        eta_syn=0.03,
-        lr_readout=0.02,
-    )
-    ref_ab = Phase6SHDV2Config(
-        name="RefAB_Combined_Eprop",
-        ais_mode="adex",
-        recurrence_pv_enabled=True,
-        nmda_enabled=True,
-        g_bar_nmda_total_nS=10.0,
-        tau_nmda_decay_ms=65.0,
-        input_divisive_norm=True,
-        stp_enabled=True,
-        stp_u_baseline=0.50,
-        stp_tau_d_ms=450.0,
-        stp_tau_f_ms=20.0,
-        soft_weight_bounds=True,
-        homeostatic_scaling_enabled=True,
-        homeostatic_target_spikes_per_neuron=1.0,
-        homeostatic_rate=0.01,
-        credit_mode="eprop_symmetric",
-        eta_syn=0.03,
-        lr_readout=0.02,
-    )
-    ref_ab_frozen = Phase6SHDV2Config(
-        name="RefAB_Combined_Frozen",
-        ais_mode="adex",
-        recurrence_pv_enabled=True,
-        nmda_enabled=True,
-        g_bar_nmda_total_nS=10.0,
-        tau_nmda_decay_ms=65.0,
-        input_divisive_norm=True,
-        stp_enabled=True,
-        stp_u_baseline=0.50,
-        stp_tau_d_ms=450.0,
-        stp_tau_f_ms=20.0,
-        soft_weight_bounds=True,
-        homeostatic_scaling_enabled=True,
-        homeostatic_target_spikes_per_neuron=1.0,
-        homeostatic_rate=0.01,
-        credit_mode="frozen",
-        eta_syn=0.0,
-        lr_readout=0.02,
+    ref_a = make_shd_v2_benchmark_best_arm_config(name="RefA_AuditorySTD_Eprop", **REF_A_STD)
+    ref_b = make_shd_v2_benchmark_best_arm_config(name="RefB_SoftBounds_Homeostasis_Eprop", **REF_B_SOFT_HOMEO)
+    ref_ab = make_shd_v2_benchmark_best_arm_config(name="RefAB_Combined_Eprop", **REF_A_STD, **REF_B_SOFT_HOMEO)
+    ref_ab_frozen = make_shd_v2_benchmark_best_arm_config(
+        name="RefAB_Combined_Frozen", **REF_A_STD, **REF_B_SOFT_HOMEO, credit_mode="frozen", eta_syn=0.0,
     )
     return [anchor, ref_a, ref_b, ref_ab, ref_ab_frozen]
 
@@ -145,8 +91,9 @@ def run_seed(seed: int, mode: str, shd_dir: Path, work_dir: Path) -> None:
     tr_s = load_shd_split(tr_path, max_samples=n_train, seed=seed)
     te_s = load_shd_split(te_path, max_samples=n_test, seed=seed)
 
-    Xtr = np.stack([bin_shd_spikes(s, duration_ms=1000.0, dt_ms=1.0, num_channels=700, raw_channels=700)[0] for s in tr_s], axis=0).astype(np.uint8)
-    Xte = np.stack([bin_shd_spikes(s, duration_ms=1000.0, dt_ms=1.0, num_channels=700, raw_channels=700)[0] for s in te_s], axis=0).astype(np.uint8)
+    # Same binning and uint8 storage as the benchmark seed worker.
+    Xtr = np.stack([np.clip(bin_shd_spikes(s, duration_ms=1000.0, dt_ms=1.0, num_channels=700, raw_channels=700)[0], 0, 255).astype(np.uint8) for s in tr_s], axis=0)
+    Xte = np.stack([np.clip(bin_shd_spikes(s, duration_ms=1000.0, dt_ms=1.0, num_channels=700, raw_channels=700)[0], 0, 255).astype(np.uint8) for s in te_s], axis=0)
     ytr = np.array([s.label for s in tr_s], dtype=np.int64)
     yte = np.array([s.label for s in te_s], dtype=np.int64)
     tr_spk = np.array([s.speaker for s in tr_s], dtype=np.int64)
@@ -221,9 +168,17 @@ def main() -> None:
     shd_dir = REPO.parent / "datasets" / "shd"
     work_dir = REPO.parent / "_phase6_shd_v2"
     work_dir.mkdir(parents=True, exist_ok=True)
+    jobs = []
     for item in args.jobs.split(","):
         s_str, mode = item.strip().split(":")
-        run_seed(int(s_str), mode.strip(), shd_dir, work_dir)
+        seed, mode = int(s_str), mode.strip()
+        if seed in CONSUMED_SEEDS or seed in LOCKED_OR_RESERVED_SEEDS:
+            raise SystemExit(f"Seed {seed} is consumed, locked or reserved; refusing to run it.")
+        if mode not in ("full", "h2h_only"):
+            raise SystemExit(f"Unknown mode {mode!r} for seed {seed}.")
+        jobs.append((seed, mode))
+    for seed, mode in jobs:
+        run_seed(seed, mode, shd_dir, work_dir)
 
 
 if __name__ == "__main__":

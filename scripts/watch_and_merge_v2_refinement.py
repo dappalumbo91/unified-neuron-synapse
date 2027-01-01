@@ -1,4 +1,10 @@
-"""Watches seeds 62004-62008 and merges powered n=8 H2H + n=3 preregistered refinement contrasts."""
+"""Watches seeds 62009-62013 and merges powered n=8 H2H + n=3 preregistered refinement contrasts.
+
+Replaces the invalid 2027-01-01 run on consumed seeds 62004-62008 (misconfigured Anchor);
+see the amendment in docs/validation/V0_8_0_PHASE6_SHD_V2_REFINEMENT_PREREG_20270101.md.
+The head-to-head combines a seed only if its Anchor config equals the benchmark best-arm
+config field by field (arm label "name" excluded).
+"""
 from __future__ import annotations
 
 import json
@@ -13,6 +19,10 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from unified_neuron_synapse.experimental.phase6_shd import holm_bonferroni, paired_t_pvalue
+from unified_neuron_synapse.experimental.phase6_shd_v2 import (
+    SHD_V2_BENCHMARK_BEST_ARM_NAME,
+    shd_v2_config_differences,
+)
 
 
 def mean_ci95(vals: List[float]) -> Dict[str, float]:
@@ -49,18 +59,19 @@ def run_contrasts(pairs: List[tuple[str, List[float]]]) -> Dict[str, Any]:
 
 def main() -> None:
     work_dir = REPO.parent / "_phase6_shd_v2"
-    fresh_seeds = [62004, 62005, 62006, 62007, 62008]
-    ref_seeds = [62004, 62005, 62006]
+    fresh_seeds = [62009, 62010, 62011, 62012, 62013]
+    ref_seeds = [62009, 62010, 62011]
+    consumed_seeds = [62004, 62005, 62006, 62007, 62008]
     prev_doc_path = REPO / "docs" / "validation" / "V0_8_0_PHASE6_SHD_V2_BENCHMARK_62001_62003.json"
-    out_json = REPO / "docs" / "validation" / "V0_8_0_PHASE6_SHD_V2_REFINEMENT_62004_62008.json"
-    final_marker = work_dir / "V0_8_0_PHASE6_SHD_V2_REFINEMENT_62004_62008.DONE"
+    out_json = REPO / "docs" / "validation" / "V0_8_0_PHASE6_SHD_V2_REFINEMENT_62009_62013.json"
+    final_marker = work_dir / "V0_8_0_PHASE6_SHD_V2_REFINEMENT_62009_62013.DONE"
 
     t0 = time.time()
-    print("[REF-MERGER] Watching seeds 62004-62008...", flush=True)
+    print("[REF-MERGER] Watching seeds 62009-62013...", flush=True)
     while True:
         done = [s for s in fresh_seeds if (work_dir / f"V0_8_0_PHASE6_SHD_V2_REF_SEED_{s}.DONE").exists()]
         if len(done) == len(fresh_seeds):
-            print("[REF-MERGER] All 5 fresh seeds (62004-62008) complete! Merging...", flush=True)
+            print("[REF-MERGER] All 5 fresh seeds (62009-62013) complete! Merging...", flush=True)
             break
         time.sleep(30)
 
@@ -70,8 +81,25 @@ def main() -> None:
         for s in fresh_seeds
     }
 
-    # Combine n=8 H2H (62001-62003 + 62004-62008)
-    all_seeds = [62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008]
+    # Config identity guard: every Anchor entering the H2H must equal the benchmark best-arm
+    # config field by field (label "name" excluded). Seeds that differ are excluded and reported.
+    anchor_name = "Anchor_Step4_NMDA_DivNorm_Eprop"
+    reference_cfg = prev["per_seed"]["62001"]["uan_v2"][SHD_V2_BENCHMARK_BEST_ARM_NAME]["config"]
+    config_check: Dict[str, Any] = {"reference": "62001 " + SHD_V2_BENCHMARK_BEST_ARM_NAME, "seeds": {}}
+    for s_ in (62001, 62002, 62003):
+        d = shd_v2_config_differences(reference_cfg, prev["per_seed"][str(s_)]["uan_v2"][SHD_V2_BENCHMARK_BEST_ARM_NAME]["config"])
+        config_check["seeds"][str(s_)] = {"identical_to_reference": not d, "differences": d}
+    for s_ in fresh_seeds:
+        d = shd_v2_config_differences(reference_cfg, per_seed_fresh[str(s_)]["uan_v2"][anchor_name]["config"])
+        config_check["seeds"][str(s_)] = {"identical_to_reference": not d, "differences": d}
+    base_seeds = [s_ for s_ in (62001, 62002, 62003) if config_check["seeds"][str(s_)]["identical_to_reference"]]
+    fresh_identical = [s_ for s_ in fresh_seeds if config_check["seeds"][str(s_)]["identical_to_reference"]]
+    config_check["excluded_seeds"] = [s_ for s_ in (62001, 62002, 62003, *fresh_seeds) if not config_check["seeds"][str(s_)]["identical_to_reference"]]
+    if not base_seeds:
+        raise SystemExit("[REF-MERGER] No benchmark seed matches the reference best-arm config; refusing to merge.")
+
+    # Combine H2H (62001-62003 + identical-config fresh seeds from 62009-62013)
+    all_seeds = base_seeds + fresh_identical
     anchor_accs_8, trf_accs_8, lstm_accs_8, lt_accs_8, lc_accs_8 = [], [], [], [], []
     for s in all_seeds:
         ss = str(s)
@@ -101,23 +129,26 @@ def main() -> None:
         ]),
     }
 
-    # Fresh-only n=5 H2H (62004-62008, zero peeking)
+    # Fresh-only H2H (identical-config seeds from 62009-62013, zero peeking)
+    fresh_anchor = [per_seed_fresh[str(s_)]["uan_v2"][anchor_name]["test_acc"] for s_ in fresh_identical]
+    def fresh_base(key: str) -> List[float]:
+        return [per_seed_fresh[str(s_)]["baselines"][key]["test_acc"] for s_ in fresh_identical]
     h2h_5_fresh = {
-        "seeds": fresh_seeds,
-        "Anchor_Step4_NMDA_DivNorm_Eprop": mean_ci95(anchor_accs_8[3:]),
-        "Transformer_ParamMatched": mean_ci95(trf_accs_8[3:]),
-        "LSTM_ParamMatched": mean_ci95(lstm_accs_8[3:]),
-        "Linear_Timing": mean_ci95(lt_accs_8[3:]),
-        "Linear_Count": mean_ci95(lc_accs_8[3:]),
+        "seeds": fresh_identical,
+        "Anchor_Step4_NMDA_DivNorm_Eprop": mean_ci95(fresh_anchor),
+        "Transformer_ParamMatched": mean_ci95(fresh_base("Transformer_ParamMatched")),
+        "LSTM_ParamMatched": mean_ci95(fresh_base("LSTM_ParamMatched")),
+        "Linear_Timing": mean_ci95(fresh_base("Linear_Timing")),
+        "Linear_Count": mean_ci95(fresh_base("Linear_Count")),
         "paired_contrasts_holm": run_contrasts([
-            ("Anchor_vs_Transformer_fresh5", [a - b for a, b in zip(anchor_accs_8[3:], trf_accs_8[3:])]),
-            ("Anchor_vs_LSTM_fresh5", [a - b for a, b in zip(anchor_accs_8[3:], lstm_accs_8[3:])]),
-            ("Anchor_vs_LinearTiming_fresh5", [a - b for a, b in zip(anchor_accs_8[3:], lt_accs_8[3:])]),
-            ("Anchor_vs_LinearCount_fresh5", [a - b for a, b in zip(anchor_accs_8[3:], lc_accs_8[3:])]),
+            ("Anchor_vs_Transformer_fresh", [a - b for a, b in zip(fresh_anchor, fresh_base("Transformer_ParamMatched"))]),
+            ("Anchor_vs_LSTM_fresh", [a - b for a, b in zip(fresh_anchor, fresh_base("LSTM_ParamMatched"))]),
+            ("Anchor_vs_LinearTiming_fresh", [a - b for a, b in zip(fresh_anchor, fresh_base("Linear_Timing"))]),
+            ("Anchor_vs_LinearCount_fresh", [a - b for a, b in zip(fresh_anchor, fresh_base("Linear_Count"))]),
         ]),
     }
 
-    # Refinement matrix on fresh n=3 (62004-62006)
+    # Refinement matrix on fresh n=3 (62009-62011)
     ref_arms = [
         "Anchor_Step4_NMDA_DivNorm_Eprop",
         "RefA_AuditorySTD_Eprop",
@@ -157,6 +188,8 @@ def main() -> None:
         "phase": "v0.8.0-phase6-shd-v2-powered-h2h-and-refinements",
         "preregistration_doc": "docs/validation/V0_8_0_PHASE6_SHD_V2_REFINEMENT_PREREG_20270101.md",
         "fresh_seeds": fresh_seeds,
+        "consumed_seeds_not_reused": consumed_seeds,
+        "h2h_config_identity_check": config_check,
         "combined_h2h_seeds": all_seeds,
         "refinement_seeds": ref_seeds,
         "n_train": 600,
@@ -179,7 +212,7 @@ def main() -> None:
     }
     out_json.write_text(json.dumps(final_doc, indent=2), encoding="utf-8")
     final_marker.write_text(
-        f"DONE merged_refinement_62004_62008 {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\n",
+        f"DONE merged_refinement_62009_62013 {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\n",
         encoding="utf-8",
     )
     print(f"[REF-MERGER] MERGED & COMPLETE: {out_json}", flush=True)
