@@ -76,7 +76,7 @@ Status key:
 
 ## 2. Learning Pipeline & Fixed Random Reservoir Proof
 
-### Direct Read-Only Diagnostic Results (`I:\Human_Cortical_Microcircuit_Research\_audit_20270101\audit_diag_results.json`)
+### Direct Read-Only Diagnostic Results (`local scratch artifact _audit_20270101/audit_diag_results.json`)
 
 We ran `Phase6SHDNetwork` unmodified on real SHD (seed `61012`, 60 train / 40 test, 1 online epoch, `cpu_float64`) comparing default STDP (`eta_stdp = 0.005`) against a **completely frozen random reservoir (`eta_stdp = 0.0`)**, and evaluating the trained readout with: (1) all 768 features, (2) **voltage-only** (all 256 spike features zeroed), and (3) **spikes-only** (all 512 voltage features zeroed).
 
@@ -154,7 +154,7 @@ For a linear RC equation `C dV/dt = -g_tot (V - E)`, Explicit Forward Euler is u
 
 ## 6. Evidence DB & Assumptions Audit
 
-Audit of `I:\Human_Cortical_Microcircuit_Research\neural_research_evidence_db\unified_neural_research_evidence.sqlite`:
+Audit of `neural_research_evidence_db/unified_neural_research_evidence.sqlite`:
 - **What the DB gets right:** It preserves open contradictions (Eyal 0.51 vs Gooch 0.98/0.97 `C_m`; dCaAP vs Na+ dendritic spikes), keeps Track A (biological correspondence) separate from Track B (AI utility), tags `VIP→SST` as `animal_model_causal`, and explicitly tags Phase 5C.7's `minimal_na` as a *"hybrid engineering configuration ... NOT a validated human synapse"* (`map_5c7_hybrid_note`).
 - **Where code diverged from DB claims:**
   1. `phase6_shd.py` did not import or match the Gate A human L2/3 neuron profile (`human_acute_l23_it_k2_calibrated_v0.6.1.json`), creating an undocumented fourth parameter variant.
@@ -195,4 +195,4 @@ Across UAN, Cortical Transformer, and earlier custom architectures, the same 3-s
 
 ---
 
-*Audit completed 2027-01-01. Scratch diagnostic artifact saved outside repo at `I:\Human_Cortical_Microcircuit_Research\_audit_20270101\audit_diag_results.json`.*
+*Audit completed 2027-01-01. Scratch diagnostic artifact saved outside repo at `local scratch artifact _audit_20270101/audit_diag_results.json`.*
