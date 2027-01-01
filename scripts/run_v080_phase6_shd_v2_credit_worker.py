@@ -55,7 +55,7 @@ def build_arms(anchor_profile: str = "benchmark_best") -> List[Phase6SHDV2Config
     return build_credit_assignment_arms(anchor_profile=anchor_profile)  # type: ignore[arg-type]
 
 
-CREDIT_IMPLEMENTATION = "2027-01-01-matched-soma-control"
+CREDIT_IMPLEMENTATION = "2027-01-01-payeur-burst-events"
 
 
 def assert_credit_arm_config(cfg, anchor_profile: str, saved=None) -> Dict[str, Any]:
@@ -167,6 +167,13 @@ def run_seed(
         )
         assert_credit_arm_config(cfg, anchor_profile, saved=res["config"])
         res["credit_implementation"] = CREDIT_IMPLEMENTATION
+        if cfg.dendritic_error_enabled or cfg.burst_plasticity_enabled:
+            tw = res.get("training_bio_wiring", [])
+            print(
+                f"[CREDIT SEED {seed}] Training wiring {cfg.name}: "
+                + json.dumps(tw, sort_keys=True),
+                flush=True,
+            )
         if cfg.dendritic_error_enabled:
             res["resolved_credit_structure"] = {
                 "apical_segregation": True,

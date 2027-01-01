@@ -13,7 +13,7 @@ and docs/validation/V0_8_0_PHASE6_SHD_V2_CREDIT_ASSIGNMENT_PREREG_20270101.md):
      Nat. Neurosci. 24:1010-1019; Naud & Sprekeler 2018, PNAS 115:E6329-E6338;
      Larkum et al. 1999, Nature 398:338-341):
      Single spikes (events) carry forward signals while short high-frequency bursts
-     (ISI <= 16 ms) gate local synaptic plasticity via (b_i - p_bar_i * e_i) * elig_ij.
+     (ISI < 16 ms) gate local synaptic plasticity via (b_i - p_bar_i * e_i) * elig_ij.
 
 Strictly opt-in: zero dopamine/NE/attention/importance scalars; implicit Backward Euler
 Schur-complement solver and loud OOB/non-finite guard preserved; CPU float64 enforced.
@@ -66,7 +66,7 @@ D1_PARAMS: Dict[str, Any] = dict(
 BURST_PARAMS: Dict[str, Any] = dict(
     burst_plasticity_enabled=True,
     fb_delay_ms=5.0,             # Schmolesky 1998; Bullier 2001
-    burst_isi_ms=16.0,           # Larkum 1999; Naud & Sprekeler 2018; Payeur 2021 (10-20 ms intra-burst ISI)
+    burst_isi_ms=16.0,           # Naud & Sprekeler 2018; Payeur et al. 2021: burst when ISI < 16 ms
     tau_bac_ms=10.0,             # Larkum et al. 1999 (5-15 ms BAC coincidence window)
     bac_gain_nS=18.0,            # Conductance-based post-event somatic burst recruitment (E_rev = 0 mV)
     burst_p_init=0.20,           # Naud & Sprekeler 2018 (~10-30% sparse cortical burst fraction)

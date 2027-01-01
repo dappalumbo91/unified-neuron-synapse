@@ -138,7 +138,7 @@ class Phase6SHDV2Config:
 
     # Test B1: Burst-dependent plasticity / BAC multiplexing (Payeur 2021; Naud & Sprekeler 2018; Larkum 1999)
     burst_plasticity_enabled: bool = False
-    burst_isi_ms: float = 16.0                # Cortical intra-burst ISI threshold (10-20 ms; Naud & Sprekeler 2018)
+    burst_isi_ms: float = 16.0                # Intra-burst ISI < 16 ms (Naud & Sprekeler 2018; Payeur et al. 2021)
     tau_bac_ms: float = 10.0                  # BAC firing coincidence window (Larkum et al. 1999)
     bac_gain_nS: float = 18.0                 # Post-event somatic BAC burst-recruitment conductance (E_rev = 0 mV)
     burst_p_init: float = 0.20                # Initial neuron-local baseline burst probability (Naud & Sprekeler 2018)
@@ -672,6 +672,7 @@ class Phase6SHDV2Network:
                 consec_burst_len = torch.zeros((B, self.N), dtype=torch.long, device=self.device)
                 tot_burst_spk = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
                 tot_event_spk = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
+                tot_burst_events = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
                 tot_path_burst_spk = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
                 bac_gate = torch.zeros((B, self.N), dtype=self.dtype, device=self.device)
                 decay_bac = math.exp(-dt / max(float(self.cfg.tau_bac_ms), 1e-6))
@@ -808,7 +809,24 @@ class Phase6SHDV2Network:
                 if self.cfg.burst_plasticity_enabled:
                     bac_gate = bac_gate * decay_bac
                     if self.use_apical_segregation:
-                        bac_drive = torch.clamp(torch.tanh(v_apical_prev_err), min=0.0)
+                        # Normalize the apical deviation by the steady-state apical deviation produced by
+                        # maximum excitatory feedback at rest. dend_error_v_scale_mV is D1's plasticity
+                        # scale, not a scale for BAC recruitment.
+                        fb_max = max(float(self.cfg.fb_gain_nS), 0.0)
+                        if fb_max > 0.0:
+                            apical_max_mv = (
+                                fb_max
+                                / (
+                                    float(self.neuron_cfg.g_leak_dend_nS)
+                                    + float(self.neuron_cfg.g_axial_dend_soma_nS) * float(self.cfg.apical_axial_scale)
+                                    + fb_max
+                                )
+                                * (float(self.neuron_cfg.e_ampa_mV) - float(self.neuron_cfg.e_leak_mV))
+                            )
+                            apical_dev_mv = v_apical_prev_err * max(float(self.cfg.dend_error_v_scale_mV), 1e-6)
+                            bac_drive = torch.clamp(apical_dev_mv / max(apical_max_mv, 1e-12), min=0.0, max=1.0)
+                        else:
+                            bac_drive = torch.zeros_like(bac_gate)
                     else:
                         bac_drive = torch.clamp(fb_drive, min=0.0)
                     g_bac = torch.zeros_like(bac_gate) if ablate_now else (float(self.cfg.bac_gain_nS) * bac_gate * bac_drive)
@@ -864,14 +882,19 @@ class Phase6SHDV2Network:
             # Opt-in AIS burst detection (tracked on both train and test when burst_plasticity_enabled)
             if self.use_bio_credit and self.cfg.burst_plasticity_enabled:
                 fired = spk_e > 0.5
-                is_burst = fired & (time_since_spk <= float(self.cfg.burst_isi_ms))
+                # time_since_spk holds elapsed time at the previous step; advance it to the current step.
+                elapsed_spk = time_since_spk + dt
+                is_burst = fired & (elapsed_spk < float(self.cfg.burst_isi_ms))
                 is_event = fired & (~is_burst)
                 consec_burst_len = torch.where(is_burst, consec_burst_len + 1, torch.where(is_event, torch.ones_like(consec_burst_len), consec_burst_len))
+                # Payeur et al. (2021): each burst contributes one burst event, at its second spike.
+                is_burst_event = is_burst & (consec_burst_len == 2)
                 is_path_burst = is_burst & (consec_burst_len >= 5)
                 tot_burst_spk = tot_burst_spk + is_burst.to(self.dtype)
+                tot_burst_events = tot_burst_events + is_burst_event.to(self.dtype)
                 tot_event_spk = tot_event_spk + is_event.to(self.dtype)
                 tot_path_burst_spk = tot_path_burst_spk + is_path_burst.to(self.dtype)
-                time_since_spk = torch.where(fired, torch.zeros_like(time_since_spk), time_since_spk + dt)
+                time_since_spk = torch.where(fired, torch.zeros_like(time_since_spk), elapsed_spk)
                 # BAC coincidence window opens strictly on event spikes (never re-triggered by burst spikes)
                 bac_gate = torch.where(is_event, torch.ones_like(bac_gate), bac_gate)
 
@@ -898,7 +921,7 @@ class Phase6SHDV2Network:
 
                 if self.cfg.burst_plasticity_enabled:
                     # Payeur et al. (2021) burst-dependent rule: (b_i - p_bar_i * e_i) * elig_ij
-                    teach_t = is_burst.to(self.dtype) - self.burst_p_bar.unsqueeze(0) * is_event.to(self.dtype)
+                    teach_t = is_burst_event.to(self.dtype) - self.burst_p_bar.unsqueeze(0) * is_event.to(self.dtype)
                 else:
                     # Urbanczik & Senn (2014) / Sacramento (2018) local dendritic-vs-predicted error
                     teach_t = e_dend_local
@@ -947,7 +970,7 @@ class Phase6SHDV2Network:
                     # Update neuron-local baseline burst probability p_bar_i via slow EMA
                     if self.cfg.burst_plasticity_enabled and self.burst_p_bar is not None:
                         ev_sum = tot_event_spk.sum(dim=0)
-                        bu_sum = tot_burst_spk.sum(dim=0)
+                        bu_sum = tot_burst_events.sum(dim=0)
                         has_ev = ev_sum > 0.0
                         p_obs = torch.where(has_ev, torch.clamp(bu_sum / torch.clamp(ev_sum, min=1.0), 0.05, 0.95), self.burst_p_bar)
                         alpha_b = float(self.cfg.burst_baseline_alpha)
@@ -1043,6 +1066,7 @@ class Phase6SHDV2Network:
             out_dict["burst_spikes"] = tot_burst_spk.sum(dim=1).cpu().numpy()
             out_dict["event_spikes"] = tot_event_spk.sum(dim=1).cpu().numpy()
             out_dict["pathological_burst_spikes"] = tot_path_burst_spk.sum(dim=1).cpu().numpy()
+            out_dict["burst_events"] = tot_burst_events.sum(dim=1).cpu().numpy()
         if do_bio_online:
             inv_t = 1.0 / max(1, T)
             bw: Dict[str, Any] = {
@@ -1060,6 +1084,18 @@ class Phase6SHDV2Network:
                 bw["train_burst_spikes"] = tb
                 bw["train_event_spikes"] = te
                 bw["train_burst_fraction"] = (tb / ts) if ts > 0.0 else 0.0
+                tbe = float(tot_burst_events.sum().item())
+                bw["train_burst_events"] = tbe
+                bw["train_burst_probability"] = (tbe / te) if te > 0.0 else 0.0
+            bw["gradient_in_l2"] = float(torch.linalg.vector_norm(g_w_in).item())
+            bw["gradient_in_mean_abs"] = float(g_w_in.abs().mean().item())
+            if self.has_rec_pv and acc_g_ee is not None:
+                bw["gradient_ee_l2"] = float(torch.linalg.vector_norm(g_w_ee).item())
+            # Pre-optimizer gradients for diagnostic inspection; not serialized into worker results.
+            self.last_bio_gradients = {
+                "w_in": g_w_in.detach().clone(),
+                "w_ee": g_w_ee.detach().clone() if (self.has_rec_pv and acc_g_ee is not None) else None,
+            }
             out_dict["bio_wiring"] = bw
         return out_dict
 
@@ -1085,11 +1121,36 @@ def train_eval_shd_v2(
     n_tr = len(y_train)
     n_te = len(y_test)
 
+    training_wiring: List[Dict[str, Any]] = []
     for _ep in range(int(epochs)):
         perm = rng.permutation(n_tr)
+        epoch_batches: List[Dict[str, Any]] = []
         for start in range(0, n_tr, batch_size):
             idx = perm[start : start + batch_size]
-            net.run_batch(train_bins[idx], labels=y_train[idx], learn=True)
+            rb = net.run_batch(train_bins[idx], labels=y_train[idx], learn=True)
+            if cfg.dendritic_error_enabled or cfg.burst_plasticity_enabled:
+                if "bio_wiring" in rb:
+                    epoch_batches.append(dict(rb["bio_wiring"]))
+        if cfg.dendritic_error_enabled or cfg.burst_plasticity_enabled:
+            summary: Dict[str, Any] = {"epoch": int(_ep) + 1, "batches": len(epoch_batches)}
+            if epoch_batches:
+                for key in (
+                    "fb_g_apical_mean_nS", "fb_g_soma_mean_nS", "apical_v_err_mean_abs_mV",
+                    "soma_v_err_mean_abs_mV", "teach_signal_mean_abs", "bac_g_mean_nS",
+                    "gradient_in_l2", "gradient_in_mean_abs", "gradient_ee_l2",
+                ):
+                    vals = [float(b[key]) for b in epoch_batches if key in b]
+                    if vals:
+                        summary[key] = float(np.mean(vals))
+                summary["bac_active_batches"] = int(sum(float(b["bac_g_mean_nS"]) > 0.0 for b in epoch_batches))
+                if cfg.burst_plasticity_enabled:
+                    for key in ("train_burst_spikes", "train_event_spikes", "train_burst_events"):
+                        summary[key] = float(sum(float(b[key]) for b in epoch_batches))
+                    eb = summary["train_burst_spikes"]
+                    ee = summary["train_event_spikes"]
+                    summary["train_burst_fraction"] = eb / (eb + ee) if (eb + ee) > 0.0 else 0.0
+                    summary["train_burst_probability"] = summary["train_burst_events"] / ee if ee > 0.0 else 0.0
+            training_wiring.append(summary)
 
     # Evaluate normal + spikes-zeroed check
     preds_all: List[np.ndarray] = []
@@ -1099,6 +1160,7 @@ def train_eval_shd_v2(
     burst_all: List[np.ndarray] = []
     event_all: List[np.ndarray] = []
     path_burst_all: List[np.ndarray] = []
+    burst_events_all: List[np.ndarray] = []
     # Verify zero-spikes readout on batch 0 (exact zero features -> pure bias argmax)
     rz0 = net.run_batch(test_bins[: min(batch_size, n_te)], learn=False, zero_spikes_for_readout=True)
     bias_pred = int(net.ro_b.argmax().item())
@@ -1114,6 +1176,7 @@ def train_eval_shd_v2(
             burst_all.append(r["burst_spikes"])
             event_all.append(r["event_spikes"])
             path_burst_all.append(r["pathological_burst_spikes"])
+            burst_events_all.append(r["burst_events"])
 
     preds = np.concatenate(preds_all)
     preds_z = np.concatenate(preds_zero)
@@ -1168,4 +1231,13 @@ def train_eval_shd_v2(
         res["mean_burst_fraction"] = (tot_b / tot_s) if tot_s > 0.0 else 0.0
         res["pathological_burst_fraction"] = (tot_pb / tot_s) if tot_s > 0.0 else 0.0
         res["mean_event_spikes"] = tot_e / max(1, len(spks))
+        tot_be = float(np.sum(np.concatenate(burst_events_all)))
+        res["mean_burst_probability"] = (tot_be / tot_e) if tot_e > 0.0 else 0.0
+    if cfg.dendritic_error_enabled or cfg.burst_plasticity_enabled:
+        res["training_bio_wiring"] = training_wiring
+        if cfg.burst_plasticity_enabled:
+            active = [e for e in training_wiring if e["batches"] > 0]
+            te_all = float(sum(e["train_event_spikes"] for e in active))
+            be_all = float(sum(e["train_burst_events"] for e in active))
+            res["training_burst_probability"] = (be_all / te_all) if te_all > 0.0 else 0.0
     return res

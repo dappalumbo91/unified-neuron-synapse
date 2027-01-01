@@ -92,8 +92,8 @@ def main() -> None:
             got_cfg = per_seed[str(s)]["arms"][arm_name]["config"]
             d = shd_v2_config_differences(ref_cfg, got_cfg)
             implementation = per_seed[str(s)]["arms"][arm_name].get("credit_implementation")
-            if implementation != "2027-01-01-matched-soma-control":
-                d["credit_implementation"] = ["2027-01-01-matched-soma-control", implementation]
+            if implementation != "2027-01-01-payeur-burst-events":
+                d["credit_implementation"] = ["2027-01-01-payeur-burst-events", implementation]
             if d:
                 s_diffs[arm_name] = d
                 config_check["all_identical"] = False

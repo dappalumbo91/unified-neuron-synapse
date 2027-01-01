@@ -203,3 +203,57 @@ Check 8 details (actual feedback vectors recorded during the run):
 - **(d)** Changing labels on identical inputs changed the feedback (cosine D1 `-0.269`, soma control `-0.277`). True vs changed-label `dw_in`: D1 cosine `0.844`, maximum absolute difference `0.0600`; soma control cosine `0.922`, maximum absolute difference `0.0600`. The corresponding `dw_ee` cosines were `0.429` and `0.756`.
 
 The structural test `test_soma_control_matches_d1_structure_except_injection_site` checks all initial tensors for all four anchor profiles, masks, accounting, basal scaling, actual solver axial conductances, injection sites, and the teaching signal reconstructed at every time step. With feedback disabled, the two arms are bit-identical.
+
+---
+
+## Amendment 2027-01-01 — Burst detection, BAC drive, and training wiring telemetry
+
+This amendment was made before any full training on seeds `64001–64005`. No hypotheses, project gates, statistical contrasts, or existing success thresholds were changed. The anchor profile for the credit run is `benchmark_best`, because the refinement round lost and Section 2 therefore retains the benchmark best arm. Use `--anchor-profile benchmark_best` for all workers and the merger.
+
+### Root cause of the earlier synthetic finding
+
+The earlier synthetic audit (seed `707`, 4 samples, 200 ms, 16 neurons) used independent input spikes with probability 0.08 per channel per ms. With BAC on/off, the legacy fraction of spikes classified as bursts was 88.05% / 87.97% for `Burst_Payeur` and 92.82% / 92.23% for `D1_Burst_Combined`. Maximum input-weight differences were 0.06 and approximately `2e-12`, respectively.
+
+The configuration did propagate in both arms (`bac_gain_nS` 18 vs. 0). BAC conductance was nonzero only when enabled, and the spikes differed. In the combined arm, the input gradients before Adam differed (maximum difference 0.735), but none of the 512 gradient signs changed. The first Adam step is approximately proportional to the gradient sign, so it hid that difference in the resulting weights. The unit test used shorter, clustered synthetic input and did show a weight difference. The pipeline also discarded training-time wiring telemetry, so the saved results recorded only test-time burst statistics, when BAC is disabled.
+
+### Evidence-derived criterion
+
+- **Timing:** Naud & Sprekeler (2018), *PNAS* 115(27):E6329–E6338, doi:10.1073/pnas.1720995115, define bursts using interspike intervals smaller than 16 ms. Payeur et al. (2021), *Nature Neuroscience* 24:1010–1019, doi:10.1038/s41593-021-00857-x, use the same threshold of 16 ms (Methods, "Event and burst detection", in the open preprint doi:10.1101/2020.03.30.015511). The threshold therefore remains 16 ms, with the published strict inequality: ISI < 16 ms.
+- **Events:** The first spike of a burst, or an isolated spike, is an event. Only the second spike of a burst marks one burst event for plasticity; later spikes in the same burst belong to that burst but do not generate additional burst learning signals (Payeur et al. 2021; Naud & Sprekeler 2018).
+- **Expected burst probability:** F = number of burst events / number of events. Naud & Sprekeler (2018) report 10–30% in the quiet awake state in sensory cortex and other regions. Payeur et al. report in vivo values of 15–25%, while their simulated stationary burst probabilities were 10–50%. This biological reference range is checked by the new synthetic pipeline test; it is not a new gate for the credit experiment.
+- De Kock & Sakmann (2008), *Journal of Physiology* 586:3353–3364, used a different, stricter criterion (≥100 Hz, ISI <10 ms) and reported that about 15% of action potentials occurred in high-frequency bursts. That is a fraction of spikes, not F, and is consistent with most cortical spikes being isolated.
+
+### Past-run firing data
+
+- Real-SHD smoke run, consumed seed `64000`: test legacy burst fraction was 12.90% for `Burst_Payeur` (17.05 spikes/sample) and 4.37% for `D1_Burst_Combined` (11.45 spikes/sample), with no pathological bursts. The upper bounds on event-based F are 2.20/14.85 = 14.81% and 0.50/10.95 = 4.57%. Thus the combined arm was below the biological reference range at evaluation in that one-epoch smoke run.
+- Earlier real-SHD wiring audit, seed `64000`: `Burst_Payeur` had 28 burst spikes and 182 events; `D1_Burst_Combined` had 48 burst spikes and 114 events.
+- The benchmark best model fired sparsely: 63.22–82.75 spikes per 64-neuron, 1000 ms trial across seeds `62001–62003` and `62009–62011` (about 1.0–1.3 Hz). The earlier dense synthetic input drove 16–23 Hz. Saved benchmark results do not contain individual spike times, so their interspike intervals cannot be reconstructed.
+
+### Changes
+
+1. The burst timer was one simulation step behind: a spike 8 ms after the previous spike saw a stored elapsed time of 7 ms. At 1 ms steps, the old detector counted intervals up to 17 ms as bursts. The detector now uses the actual elapsed time and ISI < 16 ms.
+2. In both burst arms, burst plasticity and the running baseline `burst_p_bar` now count each burst once, at its second spike.
+3. The combined arm previously converted apical voltage error into BAC drive using `dend_error_v_scale_mV = 10 mV`, D1's plasticity scale. On repeated synthetic training this produced increasingly frequent bursts: with full-size 64-neuron networks and synthetic SHD-like input, combined F rose from 50.0% to 93.55% over four epochs, while the same arm with BAC off remained at 0%. The combined BAC drive is now the positive apical deviation divided by the steady-state apical deviation produced by maximum excitatory feedback at rest, clipped to [0, 1]:
+   `ΔV_max = fb_gain_nS / (g_leak_dend_nS + apical_axial_scale * g_axial_dend_soma_nS + fb_gain_nS) * (E_AMPA − E_leak)`.
+   For the benchmark configuration, `ΔV_max ≈ 45.08 mV`. BAC still depends on the apical compartment and its feedback. No new parameter was added. D1's own plasticity signal is unchanged.
+4. `train_eval_shd_v2` now returns per-epoch `training_bio_wiring` for biological credit arms, including BAC conductance, active batches, gradient magnitudes before optimization, and burst counts. The worker saves and logs this summary. New fields `training_burst_probability` and `mean_burst_probability` report F for training and testing. Existing `mean_burst_fraction` and `pathological_burst_fraction` retain their spike-based definitions, now using the corrected timer.
+5. Worker and merger implementation identifier: `2027-01-01-payeur-burst-events`.
+
+### Synthetic before/after audit
+
+Fresh synthetic seed `731904`; 8 training samples, 8 neurons, 70 input channels, 1000 ms, two batches of 4, one epoch. The existing synthetic generator spreads its 65 input spikes over the full trial.
+
+| Arm | Training F before | Training F after, BAC on | Training F after, BAC off | Legacy spike fraction before → after, BAC on | Max input-weight difference on/off before → after | Max recurrent-weight difference on/off before → after |
+|---|---:|---:|---:|---:|---:|---:|
+| `Burst_Payeur` | 8/60 = 13.33% | 8/60 = 13.33% | 5/60 = 8.33% | 14.49% → 13.04% | 0.10185 → 0.10185 | 0.05010 → 0.05010 |
+| `D1_Burst_Combined` | 25/51 = 49.02% | 16/57 = 28.07% | 9/57 = 15.79% | 48.31% → 24.00% | 0.11765 → 0.11539 | 0.10020 → <0.000001 |
+
+The new test `tests/test_phase6_shd_v2_bac_pipeline.py` runs both arms through `worker.run_seed` → `train_eval_shd_v2` → saved JSON, with BAC on and off. It independently reconstructs bursts from solver spikes and checks saved configuration, BAC conductance, pre-optimizer gradients, final input weights, and training F in 10–30%. Test data use synthetic seed `842917`.
+
+Limitations: Adam is unchanged, so a particular single batch can still produce nearly identical weights even when pre-optimizer gradients differ. In the pipeline test above, the combined arm's input weights differed by 0.11839, but its recurrent weights differed by only `2.96e-7`; after three epochs in a separate synthetic run, the recurrent-weight difference was larger. Burst probability also rose over repeated epochs on the small synthetic datasets, reaching 43.33% in the third epoch for the corrected combined arm. Input and evaluation on very sparse full-size synthetic data produced few bursts in both arms. These synthetic checks establish wiring activity, not accuracy on real SHD. The saved per-epoch telemetry will show whether bursting remains within the biological range during the credit run.
+
+### Wiring-audit rerun
+
+Existing credit-assignment and SHD v2 tests were rerun on fresh synthetic seeds `853102–853111` through a temporary in-memory remapping; the committed existing tests retain their original synthetic test seeds for CI. 22 of 23 passed, covering off-switch identity, configuration isolation, feedback injection, dendritic error, burst detection, differences between arms, mid-run ablation, disconnection checks, soma-control structure, and worker configuration verification. Check 8 failed on fresh seed `853105`: D1 DC ratio was 0.457 against the existing test assertion <0.45. The previous implementation gives exactly the same values on that seed (DC ratio 0.45703; cosine with shuffled feedback 0.13672; cosine with flipped labels 0.02995). The assertion was not changed.
+
+A separate before/after comparison showed bit-identical weights and logits for the anchor, frozen control, random-feedback control, shuffled D1 control, soma control, and D1. In both corrected burst arms, mid-run ablation, label changes, and changes to `tau_bac_ms`, `burst_isi_ms`, and `burst_p_init` changed gradients and weights.
