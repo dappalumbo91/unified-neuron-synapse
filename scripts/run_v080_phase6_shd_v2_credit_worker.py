@@ -55,6 +55,32 @@ def build_arms(anchor_profile: str = "benchmark_best") -> List[Phase6SHDV2Config
     return build_credit_assignment_arms(anchor_profile=anchor_profile)  # type: ignore[arg-type]
 
 
+CREDIT_IMPLEMENTATION = "2027-01-01-matched-soma-control"
+
+
+def assert_credit_arm_config(cfg, anchor_profile: str, saved=None) -> Dict[str, Any]:
+    """Assert every field against the benchmark anchor plus the independent arm specification."""
+    from unified_neuron_synapse.experimental.phase6_shd_v2 import make_shd_v2_benchmark_best_arm_config
+    from unified_neuron_synapse.experimental.phase6_shd_v2_credit import credit_assignment_arm_specs
+
+    specs = dict(credit_assignment_arm_specs())
+    if cfg.name not in specs:
+        raise RuntimeError(f"Unknown credit-assignment arm: {cfg.name}")
+    kw = dict(ANCHOR_PROFILE_OVERRIDES[anchor_profile])
+    kw.update(specs[cfg.name])
+    expected = make_shd_v2_benchmark_best_arm_config(name=cfg.name, **kw).to_dict()
+    actual = cfg.to_dict() if saved is None else dict(saved)
+    mismatch = {
+        k: [expected.get(k), actual.get(k)]
+        for k in sorted(set(expected) | set(actual))
+        if k not in expected or k not in actual or expected[k] != actual[k]
+    }
+    if mismatch:
+        raise RuntimeError(f"Resolved config mismatch for {cfg.name}: {mismatch}")
+    return actual
+
+
+
 def run_seed(
     seed: int,
     anchor_profile: str,
@@ -114,13 +140,18 @@ def run_seed(
     anchor_ref_dict = arms_list[0].to_dict()
     for cfg in arms_list:
         if cfg.name in record["arms"]:
+            assert_credit_arm_config(cfg, anchor_profile, saved=record["arms"][cfg.name]["config"])
+            if record["arms"][cfg.name].get("credit_implementation") != CREDIT_IMPLEMENTATION:
+                raise RuntimeError(f"Checkpoint for {cfg.name} was produced by a different credit-assignment implementation.")
             print(f"[CREDIT SEED {seed}] Skipping completed arm {cfg.name}", flush=True)
             continue
         # Runtime config assertion & logging (prevents silent anchor/arm misconfiguration)
-        diffs_vs_anchor = shd_v2_config_differences(anchor_ref_dict, cfg.to_dict())
+        resolved = assert_credit_arm_config(cfg, anchor_profile)
+        diffs_vs_anchor = shd_v2_config_differences(anchor_ref_dict, resolved)
         if cfg.name == "Anchor_Eprop_Symmetric" and diffs_vs_anchor:
             raise RuntimeError(f"Anchor config drift detected at runtime: {diffs_vs_anchor}")
         print(f"[CREDIT SEED {seed}] Resolved config {cfg.name} (diffs_vs_anchor={diffs_vs_anchor})", flush=True)
+        print(f"[CREDIT SEED {seed}] Full resolved config {cfg.name}: {json.dumps(resolved, sort_keys=True, default=str)}", flush=True)
         t0 = time.time()
         res = train_eval_shd_v2(
             cfg,
@@ -134,6 +165,16 @@ def run_seed(
             epochs=epochs,
             batch_size=batch_size,
         )
+        assert_credit_arm_config(cfg, anchor_profile, saved=res["config"])
+        res["credit_implementation"] = CREDIT_IMPLEMENTATION
+        if cfg.dendritic_error_enabled:
+            res["resolved_credit_structure"] = {
+                "apical_segregation": True,
+                "basal_dendrites": int(cfg.num_dendrites) - 1,
+                "apical_axial_scale": float(cfg.apical_axial_scale),
+                "teaching_signal": "apical_voltage_minus_passive_prediction",
+                "feedback_injection": "soma" if cfg.feedback_target == "soma" else f"dend_{int(cfg.num_dendrites) - 1}",
+            }
         res["wall_s"] = round(time.time() - t0, 2)
         res["resolved_config_verified"] = True
         res["resolved_diffs_vs_anchor"] = diffs_vs_anchor

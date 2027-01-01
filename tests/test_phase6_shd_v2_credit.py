@@ -129,7 +129,7 @@ def test_d1_and_burst_arms_run_cleanly_with_guards_and_accounting() -> None:
         kw.update(num_input_channels=70, raw_input_channels=70, num_classes=4, num_neurons=8, num_dendrites=4, fan_in_per_dendrite=8, duration_ms=100.0)
         cfg = Phase6SHDV2Config(**kw)
         net = Phase6SHDV2Network(cfg, seed=64001)
-        if cfg.dendritic_error_enabled and cfg.feedback_target == "apical":
+        if cfg.dendritic_error_enabled:
             assert net.accounting().input_synaptic_params == 8 * 3 * 8
             assert float(net.w_in[:, 3, :].abs().max().item()) == 0.0
         else:
@@ -201,7 +201,9 @@ def test_wiring_audit_1_feedback_reaches_apical_and_not_soma_and_vice_versa() ->
     bw_s = out_soma["bio_wiring"]
     assert bw_s["fb_g_soma_mean_nS"] > 1e-4, f"Soma feedback conductance was zero: {bw_s}"
     assert bw_s["fb_g_apical_mean_nS"] == 0.0, f"Soma control leaked feedback onto apical: {bw_s}"
-    assert bw_s["soma_v_err_mean_abs_mV"] > 1e-3, f"Soma voltage error was zero: {bw_s}"
+    # Both arms now derive the teaching signal from the same apical voltage difference.
+    assert bw_s["soma_v_err_mean_abs_mV"] == 0.0, f"Soma control used a separate somatic error: {bw_s}"
+    assert bw_s["apical_v_err_mean_abs_mV"] > 0.0, f"Soma control apical error was absent: {bw_s}"
 
 
 def test_wiring_audit_2_dendritic_error_drives_dw_and_differs_from_eprop() -> None:
@@ -381,3 +383,238 @@ def test_wiring_audit_8_feedback_content_and_ei_balance() -> None:
     # Shuffle permutation must actually permute neurons
     perm = n_shuf.fb_shuffle_perm.detach().cpu().numpy()
     assert int(np.sum(perm != np.arange(len(perm)))) >= len(perm) // 2
+
+def _trace_credit_arm(cfg, X, y, seed=64001):
+    """Record actual solver inputs and local teaching-signal values without changing the simulation."""
+    import sys as _sys
+    import inspect
+    import unified_neuron_synapse.experimental.phase6_shd_v2 as v2
+
+    traces = {"conductances": [], "teaching": [], "neurons": []}
+
+    class RecordingStar(StarDendriteFeedbackNeuron):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            traces["neurons"].append(self)
+
+        def _record(self, kwargs):
+            ga = kwargs.get("g_ampa_nS")
+            gg = kwargs.get("g_gaba_a_nS")
+            traces["conductances"].append((
+                None if ga is None else ga.detach().clone(),
+                None if gg is None else gg.detach().clone(),
+            ))
+
+        def step_fast(self, *args, **kwargs):
+            self._record(kwargs)
+            out = super().step_fast(*args, **kwargs)
+            traces.setdefault("outputs", []).append(out.v_mV.detach().clone())
+            return out
+
+        def step(self, *args, **kwargs):
+            self._record(kwargs)
+            out = super().step(*args, **kwargs)
+            traces.setdefault("outputs", []).append(out.v_mV.detach().clone())
+            return out
+
+    code = inspect.unwrap(v2.Phase6SHDV2Network.run_batch).__code__
+
+    def local_trace(frame, event, arg):
+        if event == "line" and "teach_t" in frame.f_locals and frame.f_lineno == _teach_line:
+            loc = frame.f_locals
+            traces["teaching"].append({
+                k: loc[k].detach().clone()
+                for k in ("teach_t", "v_diff_ap", "v_pred", "v_ap_now", "v_soma_now", "L_now")
+                if k in loc
+            })
+            traces["predictor"] = (float(loc.get("decay_pred", 0.0)), float(loc.get("ap_leak_w", 0.0)), float(loc.get("ap_soma_w", 0.0)))
+        return local_trace
+
+    def global_trace(frame, event, arg):
+        if (frame.f_code.co_name, frame.f_code.co_filename, frame.f_code.co_firstlineno) == (code.co_name, code.co_filename, code.co_firstlineno):
+            return local_trace
+        return None
+
+    lines, start = inspect.getsourcelines(v2.Phase6SHDV2Network.run_batch)
+    found = [start + i for i, ln in enumerate(lines) if "_teach_abs_sum += " in ln]
+    assert len(found) == 1
+    _teach_line = found[0]
+
+    net = Phase6SHDV2Network(cfg, seed=seed)
+    old_cls = v2.StarDendriteFeedbackNeuron
+    old_trace = _sys.gettrace()
+    try:
+        v2.StarDendriteFeedbackNeuron = RecordingStar
+        _sys.settrace(global_trace)
+        out = net.run_batch(X, labels=y, learn=True)
+    finally:
+        _sys.settrace(old_trace)
+        v2.StarDendriteFeedbackNeuron = old_cls
+    return net, out, traces
+
+
+def test_soma_control_matches_d1_structure_except_injection_site() -> None:
+    """Control_SomaDelivered is a single-variable control: only the feedback injection compartment differs."""
+    for profile in ("benchmark_best", "ref_a", "ref_b", "ref_ab"):
+        arms = {c.name: c for c in build_credit_assignment_arms(profile)}
+        d1, soma = arms["D1_DendriticError"], arms["Control_SomaDelivered"]
+        dd, sd = d1.to_dict(), soma.to_dict()
+        assert {k for k in dd if k != "name" and dd[k] != sd[k]} == {"feedback_target"}
+        assert dd["feedback_target"] == "apical" and sd["feedback_target"] == "soma"
+        full_d1 = Phase6SHDV2Network(d1, seed=707)
+        full_soma = Phase6SHDV2Network(soma, seed=707)
+        assert full_d1.accounting() == full_soma.accounting()
+        assert full_d1.K_basal == full_soma.K_basal == full_d1.K - 1
+        for key, val in vars(full_d1).items():
+            other = getattr(full_soma, key)
+            if isinstance(val, torch.Tensor):
+                assert isinstance(other, torch.Tensor) and torch.equal(val, other), f"{profile}: initial {key} differs"
+            elif isinstance(val, np.ndarray):
+                assert np.array_equal(val, other), f"{profile}: initial {key} differs"
+
+    Xtr, ytr, _, _ = _small_credit_dataset()
+    X, y = Xtr[:4], ytr[:4]
+    n_d, o_d, t_d = _trace_credit_arm(_small_arm("D1_DendriticError"), X, y)
+    n_s, o_s, t_s = _trace_credit_arm(_small_arm("Control_SomaDelivered"), X, y)
+
+    for n in (n_d, n_s):
+        assert n.use_apical_segregation
+        assert n.K_basal == n.K - 1
+        assert torch.count_nonzero(n.w_in[:, n.K - 1, :]) == 0
+    assert n_d.accounting() == n_s.accounting()
+    assert n_d.K_basal == n_s.K_basal
+    for key in ("conn_idx", "ee_mask", "ee_branch"):
+        assert torch.equal(getattr(n_d, key), getattr(n_s, key)), key
+    for key in ("g_bar_ampa_edge", "g_bar_nmda_edge", "g_bar_ee_edge", "g_bar_ee_nmda_edge"):
+        assert getattr(n_d, key) == getattr(n_s, key), key
+
+    nd, ns = t_d["neurons"][0], t_s["neurons"][0]
+    assert isinstance(nd, StarDendriteFeedbackNeuron) and isinstance(ns, StarDendriteFeedbackNeuron)
+    assert nd.apical_axial_scale == ns.apical_axial_scale == 0.20
+    assert torch.equal(nd.g_ds_vec, ns.g_ds_vec)
+    assert torch.equal(nd.G_ax, ns.G_ax)
+    assert t_d["predictor"] == t_s["predictor"]
+
+    K = n_d.K
+    soma_idx = nd.soma_idx
+    assert len(t_d["teaching"]) == len(t_s["teaching"]) == X.shape[1]
+    assert len(t_d["conductances"]) == len(t_s["conductances"]) == X.shape[1]
+
+    # Both teaching signals are the same apical voltage minus the passive apical prediction.
+    for n, t in ((n_d, t_d), (n_s, t_s)):
+        decay, leak_w, soma_w = t["predictor"]
+        nc = n.neuron_cfg
+        prev = torch.full((X.shape[0], n.N), float(nc.e_leak_mV), dtype=torch.float64)
+        B = X.shape[0]
+        for step, rec in enumerate(t["teaching"]):
+            v = t["outputs"][step].view(B, n.N, -1)
+            v_eq = leak_w * float(nc.e_leak_mV) + soma_w * v[:, :, soma_idx]
+            prev = prev * decay + (1.0 - decay) * v_eq
+            assert torch.allclose(rec["v_pred"], prev, atol=1e-12, rtol=0)
+            expected = torch.tanh((v[:, :, K - 1] - prev) / float(n.cfg.dend_error_v_scale_mV))
+            assert torch.allclose(rec["teach_t"], expected, atol=1e-12, rtol=0)
+    assert o_d["bio_wiring"]["soma_v_err_mean_abs_mV"] == 0.0
+    assert o_s["bio_wiring"]["soma_v_err_mean_abs_mV"] == 0.0
+
+    # Before delayed feedback arrives, all solver conductances and teaching signals are identical.
+    delay = int(round(n_d.cfg.fb_delay_ms / n_d.cfg.dt_ms))
+    for step in range(delay):
+        for a, b in zip(t_d["conductances"][step], t_s["conductances"][step]):
+            assert (a is None and b is None) or torch.equal(a, b)
+        assert torch.equal(t_d["teaching"][step]["teach_t"], t_s["teaching"][step]["teach_t"])
+
+    # The first step carrying feedback injects the same conductance into dend_3 versus soma.
+    first = delay
+    B = X.shape[0]
+    ncomp = nd.cfg.num_compartments
+    B_shape = (B, n_d.N, ncomp)
+    dv = [g.view(B_shape) for g in t_d["conductances"][first]]
+    sv = [g.view(B_shape) for g in t_s["conductances"][first]]
+    apical_delta = dv[0][:, :, K - 1] + dv[1][:, :, K - 1] - sv[0][:, :, K - 1] - sv[1][:, :, K - 1]
+    soma_delta = sv[0][:, :, soma_idx] + sv[1][:, :, soma_idx] - dv[0][:, :, soma_idx] - dv[1][:, :, soma_idx]
+    assert float(apical_delta.abs().max()) > 0.0
+    assert torch.allclose(apical_delta, soma_delta, atol=1e-12, rtol=0)
+    assert torch.equal(dv[0][:, :, K - 1], sv[0][:, :, soma_idx])
+    assert torch.allclose(
+        dv[1][:, :, K - 1] - sv[1][:, :, K - 1],
+        sv[1][:, :, soma_idx] - dv[1][:, :, soma_idx],
+        atol=1e-12, rtol=0,
+    )
+    for c in range(ncomp):
+        if c not in (K - 1, soma_idx):
+            assert torch.equal(dv[0][:, :, c], sv[0][:, :, c])
+            assert torch.equal(dv[1][:, :, c], sv[1][:, :, c])
+
+    # With feedback disabled, moving the injection site has no effect at all.
+    nets = []
+    outs = []
+    for name in ("D1_DendriticError", "Control_SomaDelivered"):
+        n = Phase6SHDV2Network(_small_arm(name, fb_gain_nS=0.0), seed=64001)
+        outs.append(n.run_batch(X, labels=y, learn=True))
+        nets.append(n)
+    assert torch.equal(nets[0].w_in, nets[1].w_in)
+    assert torch.equal(nets[0].w_ee, nets[1].w_ee)
+    assert np.array_equal(outs[0]["logits"], outs[1]["logits"])
+
+
+def test_wiring_audit_6_worker_verifies_and_saves_resolved_configs(tmp_path, monkeypatch, capsys) -> None:
+    """Check 6: worker logs full configs, rejects mismatches, and saves the configs used for training."""
+    import json
+    worker = _load_script_module("run_v080_phase6_shd_v2_credit_worker.py")
+    Xtr, ytr, Xte, yte = _small_credit_dataset()
+
+    tr, te = make_synthetic_shd_smoke_dataset(seed=64001, n_train=8, n_test=4, num_classes=4, num_channels=70, duration_ms=100.0)
+    binned = {id(s): Xtr[i] for i, s in enumerate(tr)}
+    binned.update({id(s): Xte[i] for i, s in enumerate(te)})
+    monkeypatch.setattr(worker, "find_shd_files", lambda _: ("train", "test"))
+    monkeypatch.setattr(worker, "load_shd_split", lambda path, max_samples, seed: tr if path == "train" else te)
+    monkeypatch.setattr(worker, "bin_shd_spikes", lambda s, **kw: (binned[id(s)],))
+
+    real_assert = worker.assert_credit_arm_config
+    arms = [_small_arm("Anchor_Eprop_Symmetric"), _small_arm("D1_DendriticError"), _small_arm("Control_SomaDelivered")]
+    monkeypatch.setattr(worker, "build_arms", lambda anchor_profile="benchmark_best": arms)
+
+    shrink = dict(
+        num_input_channels=70, raw_input_channels=70, num_classes=4,
+        num_neurons=8, num_dendrites=4, fan_in_per_dendrite=8, duration_ms=100.0,
+    )
+    full = {c.name: c.to_dict() for c in build_credit_assignment_arms("benchmark_best")}
+
+    def restricted_assert(cfg, anchor_profile, saved=None):
+        # Map the reduced dimensions back to the full intended config, then use the real verifier.
+        actual = dict(cfg.to_dict() if saved is None else saved)
+        restored = dict(actual)
+        for k, v in shrink.items():
+            if actual.get(k) != v:
+                raise RuntimeError(f"Resolved config mismatch for {cfg.name}: {k}")
+            restored[k] = full[cfg.name][k]
+        real_assert(Phase6SHDV2Config(**full[cfg.name]), anchor_profile, saved=restored)
+        return actual
+
+    # Full-size configs: verify the actual verifier against every arm and profile.
+    checked = 0
+    for profile in ("benchmark_best", "ref_a", "ref_b", "ref_ab"):
+        for c in build_credit_assignment_arms(profile):
+            assert real_assert(c, profile) == c.to_dict()
+            bad = c.to_dict()
+            bad["apical_axial_scale"] = 0.73
+            with pytest.raises(RuntimeError, match="Resolved config mismatch"):
+                real_assert(c, profile, saved=bad)
+            checked += 1
+    assert checked == 32
+
+    monkeypatch.setattr(worker, "assert_credit_arm_config", restricted_assert)
+    worker.run_seed(
+        seed=64001, anchor_profile="benchmark_best", shd_dir=tmp_path, work_dir=tmp_path,
+        n_train=8, n_test=4, epochs=1, batch_size=8, smoke=False,
+    )
+    log = capsys.readouterr().out
+    saved = json.loads((tmp_path / "V0_8_0_PHASE6_SHD_V2_CREDIT_SEED_64001.json").read_text(encoding="utf-8"))["record"]["arms"]
+    for c in arms:
+        assert f"Full resolved config {c.name}:" in log
+        assert saved[c.name]["config"] == json.loads(json.dumps(c.to_dict()))
+        assert saved[c.name]["credit_implementation"] == worker.CREDIT_IMPLEMENTATION
+    a = saved["D1_DendriticError"]["resolved_credit_structure"]
+    b = saved["Control_SomaDelivered"]["resolved_credit_structure"]
+    assert {k for k in a if a[k] != b[k]} == {"feedback_injection"}
+    assert saved["D1_DendriticError"]["accounting"] == saved["Control_SomaDelivered"]["accounting"]

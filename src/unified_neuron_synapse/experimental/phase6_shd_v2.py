@@ -343,7 +343,8 @@ class Phase6SHDV2Network:
         self.n_steps = int(round(config.duration_ms / config.dt_ms))
 
         # Opt-in biological credit assignment flags (False = exact legacy e-prop path)
-        self.use_apical_segregation = bool(config.dendritic_error_enabled and config.feedback_target == "apical")
+        # Both dendritic-error arms use the same structure and teaching signal; feedback_target only selects the injection site.
+        self.use_apical_segregation = bool(config.dendritic_error_enabled)
         self.use_bio_credit = bool(config.dendritic_error_enabled or config.burst_plasticity_enabled)
         if self.use_apical_segregation and self.K < 2:
             raise ValueError(f"Apical segregation requires num_dendrites >= 2, got {self.K}")

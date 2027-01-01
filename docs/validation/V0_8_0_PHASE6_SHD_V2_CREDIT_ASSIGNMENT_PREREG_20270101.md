@@ -139,10 +139,67 @@ All 8 arms use the same `UnifiedNeuronV1` star topology (no new neuron category)
 
 ```powershell
 # Run from the repository root in PowerShell 7:
+$python = Join-Path $env:LOCALAPPDATA "Programs\Python\Python314\python.exe"
 $profile = "benchmark_best" # or ref_a / ref_b / ref_ab once refinement finishes
-Start-Process pwsh -ArgumentList "-NoExit","-Command","python scripts/run_v080_phase6_shd_v2_credit_worker.py --seeds 64001,64002 --anchor-profile $profile --threads 4"
-Start-Process pwsh -ArgumentList "-NoExit","-Command","python scripts/run_v080_phase6_shd_v2_credit_worker.py --seeds 64003,64004 --anchor-profile $profile --threads 4"
-Start-Process pwsh -ArgumentList "-NoExit","-Command","python scripts/run_v080_phase6_shd_v2_credit_worker.py --seeds 64005 --anchor-profile $profile --threads 4"
-Start-Process pwsh -ArgumentList "-NoExit","-Command","python scripts/watch_and_merge_v2_credit.py --seeds 64001,64002,64003,64004,64005 --anchor-profile $profile"
+$root = (Get-Location).Path
+$logDir = Join-Path (Split-Path $root -Parent) "_phase6_shd_v2_credit_logs"
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+Start-Process -FilePath $python -ArgumentList @("-u", "scripts/run_v080_phase6_shd_v2_credit_worker.py", "--seeds", "64001,64002", "--anchor-profile", $profile, "--threads", "4") -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logDir "worker1.out.log") -RedirectStandardError (Join-Path $logDir "worker1.err.log")
+Start-Process -FilePath $python -ArgumentList @("-u", "scripts/run_v080_phase6_shd_v2_credit_worker.py", "--seeds", "64003,64004", "--anchor-profile", $profile, "--threads", "4") -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logDir "worker2.out.log") -RedirectStandardError (Join-Path $logDir "worker2.err.log")
+Start-Process -FilePath $python -ArgumentList @("-u", "scripts/run_v080_phase6_shd_v2_credit_worker.py", "--seeds", "64005", "--anchor-profile", $profile, "--threads", "4") -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logDir "worker3.out.log") -RedirectStandardError (Join-Path $logDir "worker3.err.log")
+Start-Process -FilePath $python -ArgumentList @("-u", "scripts/watch_and_merge_v2_credit.py", "--seeds", "64001,64002,64003,64004,64005", "--anchor-profile", $profile) -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logDir "merger.out.log") -RedirectStandardError (Join-Path $logDir "merger.err.log")
 ```
 
+
+---
+
+## Amendment 2027-01-01 — Matched soma-delivered feedback control
+
+This amendment was made before any full training on seeds `64001–64005`. No hypotheses, gates, thresholds, or statistical contrasts were changed.
+
+### Confound and fix
+
+Before this amendment, `use_apical_segregation` required `feedback_target == "apical"`. `Control_SomaDelivered` therefore differed from `D1_DendriticError` in injection site and in three additional ways, contrary to the H3 description of identical feedback conductance. Now every arm with `dendritic_error_enabled=True` uses the same segregated `dend_3`, the same basal scaling and axial coupling, and the same teaching-signal computation. `feedback_target` only selects where the excitatory and inhibitory feedback conductances are injected.
+
+| Property (full-size network, initialization seed 707) | D1 (before and after) | Soma control before | Soma control after |
+|---|---|---|---|
+| Apical segregation; basal dendrites `K_basal` | On; 3 | Off; 4 | On; 3 |
+| Nonzero feedforward synapses on `dend_3` | 0 | 2,048 | 0 |
+| Active input synapses; total stored trainable parameters | 6,144; 19,574 | 8,192; 21,622 | 6,144; 19,574 |
+| Per-synapse input AMPA / NMDA conductance (nS) | 2.0 / 0.3333 | 1.5 / 0.25 | 2.0 / 0.3333 |
+| E→E distribution and `dend_3` masking | Basal `dend_0..2`; masked | All 4 dendrites | Basal `dend_0..2`; masked |
+| Effective axial coupling of `dend_3` | 0.20 | 1.0 | 0.20 |
+| Teaching signal | `tanh((V_dend3 - V_pred) / 10 mV)` | Soma vs. basal-mean error | `tanh((V_dend3 - V_pred) / 10 mV)` |
+| Feedback injection site | `dend_3` | Soma | Soma |
+
+The recurrent synapse count varies slightly with the initialization seed; the two arms now differ by exactly the feedback injection site, whereas previously the soma control also had 2,048 additional input synapses. This supersedes row 5 of the arm table: `Control_SomaDelivered` now has the same parameter count as `D1_DendriticError`. The soma-control smoke and audit results in Section 5 are historical measurements of the confounded control.
+
+### Why the same teaching signal was retained, and its limitation
+
+D1's teaching signal is defined at `dend_3`. That branch is passive: its voltage follows the soma, and the predictor models that passive response. Consequently, feedback injected into the soma moves both the dendrite and its prediction and largely cancels out of the difference. Giving the soma control a separate somatic error calculation would make that arm learn from its feedback, but would reintroduce a second differing variable. The cleanest single-variable control keeps the identical calculation in both arms. H3 therefore tests whether feedback must arrive at the segregated apical compartment to generate D1's apical teaching signal; it does not test whether a separate error signal computed locally at the soma could support learning.
+
+In the post-fix audit below, the soma control's mean absolute teaching signal was `0.00457`, comparable to `0.00465` with feedback disabled and far below D1's `0.48663`. Adam still produces full-size weight updates from these small residual errors, including when feedback is disabled (mean `|dw_in|` ≈ `0.03` in all three cases). The soma control should therefore be interpreted primarily as a control in which somatic feedback changes somatic activity but conveys little of the feedback content to the apical plasticity signal. Results should consider this limitation, alongside the frozen and shuffled controls.
+
+### Post-fix wiring audit (synthetic data only)
+
+Synthetic spikes, seed `707`, 4 training and 4 test samples, 16 excitatory neurons, 200 ms, one batch, single thread, below-normal priority. No new real-SHD seed was used; `64006` remains unused and `64000` remains consumed. Diagnostic shuffled, label-flipped, random-feedback, and zero-feedback variants were applied to copies of each arm.
+
+| # | Check | Status | Result |
+|---|---|---|---|
+| 1 | Injection site | **PASS** | Mean feedback conductance, apical / soma (nS): D1 `1.5635 / 0`; soma control `0 / 1.6038`; anchor `0 / 0`. Actual solver inputs at the first delayed feedback step carry the same conductance to different compartments. |
+| 2 | Error and weight updates | **PASS for D1; limited for soma control** | D1: apical error `6.267 mV`, teaching signal `0.4866`, mean `|dw_in| / |dw_ee| = 0.03000 / 0.01050`. Soma control: apical error `0.0457 mV`, teaching signal `0.00457`, mean `|dw_in| / |dw_ee| = 0.03000 / 0.00600`. Both differ from e-prop; the soma control's teaching signal is mostly residual (see above). |
+| 3 | Burst detection and gate | **PASS on unaffected burst tests** | Burst-only and combined D1 burst arms are unchanged. Their existing test detects events and bursts and verifies that the BAC gate changes plasticity. All 23 tests in `tests/test_phase6_shd_v2.py` and `tests/test_phase6_shd_v2_credit.py` passed, including this test and the off-switch bit-identity test. In the separate synthetic audit above, the combined arm's BAC on/off weights were identical; the existing standard synthetic burst test is the one that verifies this gate. |
+| 4 | Difference from anchor and controls | **PASS** | Maximum weight / test-logit differences vs anchor: D1 `0.0600 / 0.8732`; soma control `0.0600 / 0.8812`. Soma control vs D1: weight-update cosine `0.2344`, maximum weight difference `0.0600`, maximum logit difference `0.0530`. D1 vs shuffled: `0.0600 / 0.0698`; D1 vs random feedback: `0.0600 / 0.0728`. E-prop random-feedback control vs anchor: `0.0600 / 0.0445`. |
+| 5 | Mid-run ablation at 100 ms | **PASS** | Maximum weight / logit differences: D1 `0.0600 / 0.0175`; soma control `0.0600 / 0.0584`. |
+| 6 | Runtime configuration | **PASS after strengthening** | The worker previously logged configuration differences but asserted only the anchor against itself; the merger verified saved configurations at the end. The earlier reference to `test_wiring_audit_6_config_exact_diff_and_worker_assert` and `assert_arm_config_matches_spec()` was inaccurate. The worker now logs and asserts every field before and after each arm, records the resolved structure and implementation version, and rejects incompatible checkpoints. The merger also rejects results from the previous implementation. A new worker test verifies 32 full-size arm/profile combinations, rejects mismatches, and checks saved synthetic worker output. |
+| 7 | Disconnection audit | **PASS** | Static search shows `feedback_target` is now used only for the injection site within the network. Perturbing `apical_axial_scale`, `fb_delay_ms`, `tau_fb_ms`, `fb_gain_nS`, and `dend_error_v_scale_mV` changed weights in both D1 and the soma control. For the soma control, changing `dend_error_v_scale_mV` to 2.0 changed the mean teaching signal from `0.004570` to `0.022771`, with a maximum weight change of only `0.000009`. |
+| 8 | Feedback content and labels | **PASS for D1; soma control largely insensitive, as expected** | See details below. |
+
+Check 8 details (actual feedback vectors recorded during the run):
+
+- **(a)** Cosine between true and shuffled feedback: D1 `0.0174`, soma control `0.0175`; maximum absolute differences `0.5568` and `0.5537`.
+- **(b)** Correlation across neurons between mean signed `dw_in` and assigned mean feedback: D1 true `+0.912`, D1 shuffled `+0.813` with its shuffled feedback (`-0.457` with true feedback); soma control true `+0.533`, soma control shuffled `-0.019` with its shuffled feedback (`+0.504` with true feedback). Correlation across all steps between the teaching signal and delayed feedback: D1 true `+0.635`, D1 shuffled `+0.634`; soma control true `+0.001`, soma control shuffled `-0.003`.
+- **(c)** True vs shuffled `dw_in`: D1 cosine `-0.370`, maximum absolute difference `0.0600`; soma control cosine `0.828`, maximum absolute difference `0.0600`. True vs shuffled `dw_ee`: cosine D1 `-0.286`, soma control `0.756`.
+- **(d)** Changing labels on identical inputs changed the feedback (cosine D1 `-0.269`, soma control `-0.277`). True vs changed-label `dw_in`: D1 cosine `0.844`, maximum absolute difference `0.0600`; soma control cosine `0.922`, maximum absolute difference `0.0600`. The corresponding `dw_ee` cosines were `0.429` and `0.756`.
+
+The structural test `test_soma_control_matches_d1_structure_except_injection_site` checks all initial tensors for all four anchor profiles, masks, accounting, basal scaling, actual solver axial conductances, injection sites, and the teaching signal reconstructed at every time step. With feedback disabled, the two arms are bit-identical.
